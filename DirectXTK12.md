@@ -10,7 +10,7 @@ _Note: The Xbox One exclusive application XBoxDDSTextureLoader functions are in 
 
 # Modules
 * [Audio](https://github.com/Microsoft/DirectXTK/wiki/Audio) - low-level audio API using XAudio2
-* [[CommonStates]] - factory providing commonly used D3D state objects 
+* [[CommonStates]] - common D3D state combinations
 * [[DDSTextureLoader]] - light-weight DDS file texture loader 
 * [[DescriptorHeaps]] - Helper for managing DX12 descriptor heaps
 * [[DirectXHelpers]] - misc C++ helpers for D3D programming 
