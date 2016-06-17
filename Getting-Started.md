@@ -50,7 +50,7 @@ If using VS 2015, be sure to install Visual C++ which requires using the _Custom
 * [[3D shapes]]
 * [[Rendering a model]]
 
-## Other
+## Input, Math, Audio
 For materials on using DirectX Tool Kit's Input, Math, and Audio support, see the DirectX Tool Kit for DirectX 11 [tutorials](https://github.com/Microsoft/DirectXTK/wiki/Getting-Started) as all those types and classes are identical.
 
 # Resources
