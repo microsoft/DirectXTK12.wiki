@@ -1,4 +1,6 @@
-If you are new to DirectX, the place to start is the DirectX Tool Kit for DirectX 11 [tutorials](https://github.com/Microsoft/DirectXTK/wiki/Getting-Started). DirectX 12 is an expert API which builds on knowing the ins & outs of DirectX 11.  If you are new to the DirectX Tool Kit but already known Direct3D 12, then you probably should still review the original tutorials.
+**If you are new to DirectX, the place to start is the DirectX Tool Kit for DirectX 11 [tutorials](https://github.com/Microsoft/DirectXTK/wiki/Getting-Started). DirectX 12 is an expert API which builds on knowing the ins & outs of DirectX 11.  If you are new to the DirectX Tool Kit but already known Direct3D 12, then you probably should still review the original tutorials.**
+
+This is the _Getting Started_ tutorial for _DirectX Tool Kit_ which introduces the reader to using the DirectX Tool Kit with DirectX 12.
 
 # Background
 This tutorial assumes the reader is familiar with the basics of C++ programming using Microsoft Visual C++, including writing code, building applications, and basic debugging. Coding conventions here will make use of C++11 language features such as ``nullptr``, ``auto``, simple _lambdas_  (aka anonymous functions), and the standard smart-pointer ``std::unique_ptr`` / ``std::make_unique<T>()``, but will generally be otherwise 'core' C++.
@@ -8,7 +10,7 @@ This tutorial assumes the reader is familiar with the basics of C++ programming 
 * [Smart Pointers](http://msdn.microsoft.com/en-us/library/hh279674.aspx)
 * [ComPtr](https://github.com/Microsoft/DirectXTK/wiki/ComPtr)
 
-The tutorial assumes the reader is already familiar with the DirectX 12 API, and is an expert in graphics programming.
+The tutorial assumes the reader is already familiar with the DirectX 12 API, and is an expert in graphics programming. If you are already an expert in Direct3D 11 but are new to the DirectX 12 API, then you should start by reviewing the _Direct3D 12 Programming Guide_ on [MSDN](https://msdn.microsoft.com/en-us/library/windows/desktop/dn899121.aspx)
 
 > Note that Direct3D 11 and _DirectX Tool Kit_ are not Windows Runtime (aka "WinRT") components, so we do not make use of the C++/CX language extensions or the ``/ZW`` switch. _DirectX Tool Kit_ is a 'pure' C++ library, which is why it's not directly usable by Visual Basic, C# or HTML+JavaScript applications.
 
@@ -22,3 +24,36 @@ One thing that many C++ developers, particularly game developers, may not be all
 
 # Audience
 These tutorials are written with game development in mind as the target application since games are an excellent fit for the 'immersive DirectX app' model. Keep in mind, however, that the majority of the functionality in the _DirectX Tool Kit_ is applicable to DirectX graphics programming in general for both game and non-game applications.
+
+# Software Setup
+For learning purposes, these instructions are going to focus on the following setup:
+
+* Visual Studio 2015 Community, Professional, Premium, or Ultimate
+* Windows 10
+
+We will be using a Win32 desktop application project template, but all these techniques and APIs apply to Universal Windows Platform apps and Xbox One as well.
+
+If using VS 2015, be sure to install Visual C++ which requires using the _Custom_ install as it's not part of the _Typical_ install. See the [Visual C++ Team Blog](http://blogs.msdn.com/b/vcblog/archive/2015/07/24/setup-changes-in-visual-studio-2015-affecting-c-developers.aspx) for details.
+
+> There is no need to install the legacy DirectX SDK to use DirectX Tool Kit. The DirectX SDK is deprecated and you should not use it, and has no DirectX 12 material.
+
+# Tutorials
+
+* [[The basic game loop]]
+* [[Adding the DirectX Tool Kit]]
+
+## Graphics
+
+* [[Sprites and textures]]
+* [[Drawing text]]
+* [[Simple rendering]]
+* [[3D shapes]]
+* [[Rendering a model]]
+
+## Other
+For materials on using DirectX Tool Kit's Input, Math, and Audio support, see the DirectX Tool Kit for DirectX 11 [tutorials](https://github.com/Microsoft/DirectXTK/wiki/Getting-Started) as all those types and classes are identical.
+
+# Resources
+
+[Dual-use Coding Techniques for Games](http://blogs.msdn.com/b/chuckw/archive/2012/09/17/dual-use-coding-techniques-for-games.aspx)  
+[C++ Core Guidelines](https://github.com/isocpp/CppCoreGuidelines/blob/master/CppCoreGuidelines.md)
