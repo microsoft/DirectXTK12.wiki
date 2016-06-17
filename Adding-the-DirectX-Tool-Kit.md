@@ -1,0 +1,79 @@
+After creating a new project in the [[The basic game loop]], the next step is to add the _DirectX Tool Kit_ to the project so we can make use of it in our code.
+
+# NuGet package manager
+**PENDING PUBLICATION**
+
+# Project-to-project references
+Another option rather than using NuGet is to use Visual Studio's [project-to-project references](http://blogs.msdn.com/b/vcblog/archive/2010/05/03/flexible-project-to-project-references.aspx). This approach is a little more setup, but it does ensure that you are building the full DirectX Tool Kit library as part of your solution, and allows you to make changes directly to the tool kit if desired as well.
+
+* Extract the [release .zip file](https://github.com/Microsoft/DirectXTK12/releases) into a directory relative to the new project you created. For this tutorial, we will assume the ``DirectXTK12`` folder is in the same folder as your new project's Visual Studio Solution (``.sln``) file.
+* Right-click on your solution in the Solution Explorer, and select **Add** / **Existing Project...**
+* Browse into the "DirectXTK12" folder and select ``DirectXTK_Desktop_2015_Win10.vcxproj``, click "Open"
+* If Visual Studio presents a "Security Warning", select "OK". Optional: Uncheck "Ask me for every project in this solution" first.
+* Right-click on your project in the Solution Explorer, and select **Add** / **References...**
+* Check ``DirectXTK12`` and select "OK"
+* Click on "Configuration Properties" in the left-hand tree view, then **C/C++** / **General**
+* Select "All Configurations" and "All Platforms"
+* Edit _Additional Include Directories_ to the relative path to the ``DirectXTK12\Inc`` folder. With our original assumption, you can use ``$(SolutionDir)\DirectXTK12\Inc``.
+* Select "OK"
+
+![Add Reference](https://github.com/Microsoft/DirectXTK12/wiki/images/AddReference.png)
+
+![Additional Includes](https://github.com/Microsoft/DirectXTK12/wiki/images/AdditionalIncludes.png)
+
+For more information see [[DirectXTK]] under _Adding to a VS solution_.
+
+# Adding the headers
+Now that we have the _DirectX Tool Kit_ usable in your project, the next step is to include the library headers into your project.
+
+General advice for C++ projects is that you should only add the headers you actually use to your project, but to simplify the tutorial we will go ahead and add them all to your new project's **pch.h** header:
+
+    //
+    // pch.h
+    // Header for standard system include files.
+    //
+
+    #pragma once
+
+    ...
+
+    #include "Audio.h"
+    #include "CommonStates.h"
+    #include "DDSTextureLoader.h"
+    #include "DirectXHelpers.h"
+    #include "Effects.h"
+    #include "GamePad.h"
+    #include "GeometricPrimitive.h"
+    #include "GraphicsMemory.h"
+    #include "Keyboard.h"
+    #include "Model.h"
+    #include "Mouse.h"
+    #include "PrimitiveBatch.h"
+    #include "ScreenGrab.h"
+    #include "SimpleMath.h"
+    #include "SpriteBatch.h"
+    #include "SpriteFont.h"
+    #include "VertexTypes.h"
+    #include "WICTextureLoader.h"
+
+Then finish off the setup by adding a C++ namespace using statement to your **Game.cpp** file to make it a bit easier to use the SimpleMath types:
+
+    //
+    // Game.cpp -
+    //
+
+    #include "pch.h"
+    #include "Game.h"
+
+    using namespace DirectX;
+    using namespace DirectX::SimpleMath;
+
+    using Microsoft::WRL::ComPtr;
+
+    ...
+
+# Platform notes
+
+If you are using the DirectX Tool Kit with the Xbox One XDK, then you need to build the Xbox One shaders that match your XDK release via ``CompileShaders.cmd xbox``
+
+**Next lessons:** [[Sprites and textures]]
