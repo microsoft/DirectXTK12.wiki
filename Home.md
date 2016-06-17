@@ -5,3 +5,6 @@ _If you are looking for DirectX Tool Kit for DirectX 11, see this [GitHub](https
 [[Getting Started]]
 
 [[DirectXTK12]] library
+
+# CodePlex
+DirectX Tool Kit for DirectX 11 was formerly hosted on [CodePlex](https://directxtk.codeplex.com/). It is now hosted on [GitHub](https://github.com/Microsoft/DirectXTK).
