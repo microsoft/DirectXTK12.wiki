@@ -6,5 +6,7 @@ http://go.microsoft.com/fwlink/?LinkId=248929
 
 [[DirectXTK12]] library
 
+[Resources](https://github.com/Microsoft/DirectXTK/wiki/Resources)
+
 # CodePlex
 DirectX Tool Kit for DirectX 11 was formerly hosted on [CodePlex](https://directxtk.codeplex.com/). It is now hosted on [GitHub](https://github.com/Microsoft/DirectXTK).
