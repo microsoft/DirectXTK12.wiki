@@ -1,4 +1,4 @@
-**If you are new to DirectX, the place to start is the DirectX Tool Kit for DirectX 11 [tutorials](https://github.com/Microsoft/DirectXTK/wiki/Getting-Started). DirectX 12 is an expert API which builds on knowing the ins & outs of DirectX 11.  If you are new to the DirectX Tool Kit but already known Direct3D 12, then you probably should still review the original tutorials.**
+**If you are new to DirectX, the place to start is the DirectX Tool Kit for DirectX 11 [tutorials](https://github.com/Microsoft/DirectXTK/wiki/Getting-Started). DirectX 12 is an expert API which builds on knowing the ins & outs of DirectX 11.  If you are new to the DirectX Tool Kit but already known Direct3D 12, then you probably should still review the original tutorials first.**
 
 This is the _Getting Started_ tutorial for _DirectX Tool Kit_ which introduces the reader to using the DirectX Tool Kit with DirectX 12.
 
