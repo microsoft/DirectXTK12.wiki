@@ -17,7 +17,7 @@ _Note: The Xbox One exclusive application XBoxDDSTextureLoader functions are in 
 * [[Effects]] - set of built-in shaders for common rendering tasks 
 * [GamePad](https://github.com/Microsoft/DirectXTK/wiki/GamePad) - gamepad controller helper using XInput 
 * [[GeometricPrimitive]] - draws basic shapes such as cubes and spheres 
-* [[GraphicsMemory]] - helper for managing dynamic graphics memory allocation
+* [[GraphicsMemory]] - helper for managing graphics memory allocation
 * [Keyboard](https://github.com/Microsoft/DirectXTK/wiki/Keyboard) - keyboard state tracking helper
 * [[Model]] - draws simple meshes loaded from .SDKMESH, or .VBO files 
 * [Mouse](https://github.com/Microsoft/DirectXTK/wiki/Mouse) - mouse helper
