@@ -29,6 +29,8 @@ _Note: The Xbox One exclusive application XBoxDDSTextureLoader functions are in 
 * [[WICTextureLoader]] - WIC-based image file texture loader 
 * [[XboxDDSTextureLoader]] - DDSTextureLoader variant for Xbox One exclusive app developers
 
+> Audio, GamePad, Keyboard, Mouse, and SimpleMath are identical to the original [DirectX Tool Kit](https://github.com/Microsoft/DirectXTK) implementation.
+
 # Tools
 * [MakeSpriteFont](https://github.com/Microsoft/DirectXTK/wiki/MakeSpriteFont) - builds ``.spritefont`` data files for use with SpriteFont class
 * [XWBTool](https://github.com/Microsoft/DirectXTK/wiki/XWBTool) - builds ``.xwb`` XACT-style wave banks for use with WaveBank class
