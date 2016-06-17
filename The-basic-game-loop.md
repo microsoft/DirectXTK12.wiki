@@ -78,7 +78,7 @@ When the application first starts, execution is passed to the **Initialize** met
         */
     }
 
-One of the two functions called by ``Initialize`` is the **CreateDevice** function which sets up a Direct3D 12.0 device. For _Debug_ builds, it enables the Direct3D "Debug device" which provides additional validation and diagnostic errors (seen in the "Output" window in Visual C++ when showing output from "Debug"). The TODO here is for adding the creation of objects that depend on the ``m_d3dDevice`` or ``m_d3dContext``, but do not care about the size of the rendering window.
+One of the two functions called by ``Initialize`` is the **CreateDevice** function which sets up a Direct3D 12.0 device. For _Debug_ builds, it enables the Direct3D "Debug device" which provides additional validation and diagnostic errors (seen in the "Output" window in Visual C++ when showing output from "Debug"). The TODO here is for adding the creation of objects that depend on the ``m_d3dDevice``, but do not care about the size of the rendering window.
 
     // These are the resources that depend on the device.
     void Game::CreateDevice()
