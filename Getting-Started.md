@@ -31,11 +31,11 @@ For learning purposes, these instructions are going to focus on the following se
 * Visual Studio 2015 Community, Professional, Premium, or Ultimate
 * Windows 10
 
-We will be using a Win32 desktop application project template, but all these techniques and APIs apply to Universal Windows Platform apps and Xbox One as well.
+We will be using a Win32 desktop application project template, but all these techniques and APIs apply to Universal Windows Platform (UWP) apps and Xbox One XDK apps as well.
 
-If using VS 2015, be sure to install Visual C++ which requires using the _Custom_ install as it's not part of the _Typical_ install. See the [Visual C++ Team Blog](http://blogs.msdn.com/b/vcblog/archive/2015/07/24/setup-changes-in-visual-studio-2015-affecting-c-developers.aspx) for details.
+Be sure to install Visual C++ which requires using the _Custom_ install as it's not part of the _Typical_ install. See the [Visual C++ Team Blog](http://blogs.msdn.com/b/vcblog/archive/2015/07/24/setup-changes-in-visual-studio-2015-affecting-c-developers.aspx) for details.
 
-> There is no need to install the legacy DirectX SDK to use DirectX Tool Kit. The DirectX SDK is deprecated and you should not use it, and has no DirectX 12 material.
+> There is no need to install the legacy DirectX SDK to use DirectX Tool Kit. The DirectX SDK is deprecated, you should not use it, and has no DirectX 12 material.
 
 # Tutorials
 
