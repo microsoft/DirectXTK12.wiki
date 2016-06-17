@@ -112,6 +112,9 @@ DirectXTK encourages and makes use of a number of smart-pointers to simplify res
 * [COM Coding Practices](http://msdn.microsoft.com/en-us/library/windows/desktop/ff485839.aspx#smartptr)
 * [Reference Counting (Direct3D 10)](http://msdn.microsoft.com/en-us/library/windows/desktop/bb205070.aspx)
 
+# Platform support
+_DirectX Tool Kit for Direct3D 12_ requires Windows 10. If you want support for Windows 8.x or Windows 7, you should use [DirectX Tool Kit for Direct3D 11](https://github.com/Microsoft/DirectXTK). You cannot use both versions of the DirectX Tool Kit in the same application EXE/DLL as many of the names conflict. You are expected to use one or the other.
+
 # Additional information
 [Implementation](https://github.com/Microsoft/DirectXTK/wiki/Implementation)
 
