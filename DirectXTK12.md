@@ -79,6 +79,8 @@ In your application's project settings, on the "C++ / General" page set Configur
 
 ![Settings dialog](https://github.com/Microsoft/DirectXTK12/wiki/images/settingsAID.PNG)
 
+> All DirectXTK12 projects are built to require Windows 10, so _DirectX Tool Kit for Audio_ is included which makes use of XAudio 2.9, built into the Windows 10 OS and Windows 10 SDK.
+
 See also the [Visual C+ Team Blog](http://blogs.msdn.com/b/vcblog/archive/2010/05/03/flexible-project-to-project-references.aspx)
 
 ## Using NuGet package manager
