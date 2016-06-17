@@ -69,7 +69,7 @@ Then build the Xbox One XDK version of the DirectXTK library.
 ## Using project-to-project references
 In your application's solution, right-click on the Solution and use **Add \ Existing Project...** to add the appropriate ``.vcxproj`` file to your solution.
 
-* _DirectXTK_Windows10_ is for universal Windows apps building with VS 2015 and the Windows 10 Tools targeting Windows 10
+* _DirectXTK_Windows10_ is for Universal Windows Platform (UWP) apps building with VS 2015 and the Windows 10 Tools targeting Windows 10
 * _DirectXTK_Desktop_2015_Win10_ is for Windows desktop C++ applications for Windows 10 building with VS 2015 Express for Desktop, VS 2015 Community, or VS 2015 Professional and the Windows 10 Tools
 * _DirectXTK_XboxOneXDK_2015_ is for Xbox One exclusive C++ applications building with VS 2015 using the Xbox One XDK
 
