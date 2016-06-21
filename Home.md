@@ -10,3 +10,11 @@ http://go.microsoft.com/fwlink/?LinkId=248929
 
 # CodePlex
 DirectX Tool Kit for DirectX 11 was formerly hosted on [CodePlex](https://directxtk.codeplex.com/). It is now hosted on [GitHub](https://github.com/Microsoft/DirectXTK).
+
+# Credits
+
+The DirectX Tool Kit for DirectX 11 was the work of Shawn Hargreaves and Chuck Walbourn, with contributions from Aaron Rodriguez Hernandez, and Daniel Roman.
+
+The DirectX Tool Kit for DirectX 12 is the work of Pete Lewis, Justin Saunders, and Chuck Walbourn.
+
+Thanks to Adrian Tsai for the geodesic sphere implementation.
