@@ -22,8 +22,8 @@ _Note: The Xbox One exclusive application XBoxDDSTextureLoader functions are in 
 * [[Model]] - draws simple meshes loaded from .SDKMESH or .VBO files 
 * [Mouse](https://github.com/Microsoft/DirectXTK/wiki/Mouse) - mouse helper
 * [[PrimitiveBatch]] - simple and efficient way to draw user primitives 
-* [[RenderTargetState]] - Helper for communicating render target requirements when creating PSOs
-* [[ResourceUploadBatch]] - Helper for managing texture resource upload to the GPU
+* [[RenderTargetState]] - helper for communicating render target requirements when creating PSOs
+* [[ResourceUploadBatch]] - helper for managing texture resource upload to the GPU
 * [[ScreenGrab]] - light-weight screen shot saver 
 * [SimpleMath](https://github.com/Microsoft/DirectXTK/wiki/SimpleMath) - simplified C++ wrapper for DirectXMath 
 * [[SpriteBatch]] - simple & efficient 2D sprite rendering 
