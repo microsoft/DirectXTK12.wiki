@@ -19,7 +19,7 @@ _Note: The Xbox One exclusive application XBoxDDSTextureLoader functions are in 
 * [[GeometricPrimitive]] - draws basic shapes such as cubes and spheres 
 * [[GraphicsMemory]] - helper for managing graphics memory allocation
 * [Keyboard](https://github.com/Microsoft/DirectXTK/wiki/Keyboard) - keyboard state tracking helper
-* [[Model]] - draws simple meshes loaded from .SDKMESH, or .VBO files 
+* [[Model]] - draws simple meshes loaded from .SDKMESH or .VBO files 
 * [Mouse](https://github.com/Microsoft/DirectXTK/wiki/Mouse) - mouse helper
 * [[PrimitiveBatch]] - simple and efficient way to draw user primitives 
 * [[RenderTargetState]] - Helper for communicating render target requirements when creating PSOs
