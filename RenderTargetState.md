@@ -1,4 +1,4 @@
-When creating Pipeline State Objects, DirectX 12 requires knowing the render target format, the depth/stencil buffer format, number of render targets, etc. This information is wrapped up by this helper structure.
+When creating Pipeline State Objects, DirectX 12 requires knowing the render target format, the depth/stencil buffer format, number of render targets, etc. This information is wrapped up by this helper structure which is used by [[Effects] and [[SpriteBatch]].
 
 # Header
     #include "RenderTargetState.h"
