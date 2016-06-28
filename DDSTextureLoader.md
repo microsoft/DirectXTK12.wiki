@@ -89,7 +89,8 @@ The last optional parameter _alphaMode_ is a pointer to return the _alpha mode_ 
     resourceUpload.Begin();
 
     DX::ThrowIfFailed(
-        CreateDDSTextureFromFile(device, resourceUpload, L"texture.dds", tex.ReleaseAndGetAddressOf())
+        CreateDDSTextureFromFile(device, resourceUpload, L"texture.dds",
+            tex.ReleaseAndGetAddressOf())
     );
 
     // Upload the resources to the GPU.
