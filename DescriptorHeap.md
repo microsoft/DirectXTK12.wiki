@@ -1,4 +1,4 @@
-In order to render with resources like textures, DirectX 12 requires a descriptor to provide the meta-data required. This helper provides a simple manager for maintain the GPU memory descriptors.
+In order to render with resources like textures, DirectX 12 requires a descriptor to provide the meta-data required. This helper provides a simple manager for managing the GPU memory heap for resource descriptors.
 
 # Header
     #include "DescriptorHeap.h"
