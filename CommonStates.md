@@ -5,7 +5,7 @@ The CommonStates class is a static class which defines the most common combinati
 
 # Usage
 
-Each type provides a ``D3D12_INPUT_ELEMENT_DESC`` structure which can be used to create a Pipeline State Object (PSO):
+Each state provides a ``D3D12_*_DESC`` structure which can be used to create a Pipeline State Object (PSO):
 
     D3D12_GRAPHICS_PIPELINE_STATE_DESC psoDesc = {};
     psoDesc.RasterizerState = CommonStates::CullNone;
