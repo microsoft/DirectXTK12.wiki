@@ -11,7 +11,7 @@ This helper is typically used during load and setup as follows which ends with a
     resourceUpload.Begin();
 
     DX::ThrowIfFailed(
-        CreateDDSTextureFromFile(device, &resourceUpload, L"mytexture.dds",
+        CreateDDSTextureFromFile(device, resourceUpload, L"mytexture.dds",
             tex.ReleaseAndGetAddressOf())
     );
 
