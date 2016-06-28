@@ -4,7 +4,7 @@ This provides a helper for uploading resources such as textures to GPU memory.
     #include "ResourceUploadBatch.h"
 
 # Usage
-This helper is typically used during load and setup as follows:
+This helper is typically used during load and setup as follows which ends with a wait to ensure the GPU is ready before rendering is started.
 
     ResourceUploadBatch resourceUpload(device);
 
