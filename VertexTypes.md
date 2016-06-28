@@ -56,4 +56,4 @@ The ``.SDKMESH`` format describes input layouts as Direct3D 9 style vertex decls
 
 # Remarks
 
-The DirectX 11 version of _DirectX Tool Kit_ also defines ``VertexPositionNormalTangentColorTexture`` and ``VertexPositionNormalTangentColorTextureSkinning`` which were created to support the Visual Studio DGSL/CMO content pipeline which is not implemented for DirectX 12.
+The DirectX 11 version of _DirectX Tool Kit_ also defines ``VertexPositionNormalTangentColorTexture`` and ``VertexPositionNormalTangentColorTextureSkinning`` created to support the Visual Studio DGSL/CMO content pipeline which is not implemented for DirectX 12.
