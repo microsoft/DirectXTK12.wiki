@@ -18,7 +18,7 @@ The client application maintains a list of identifiers for each resource, such a
         D3D12_DESCRIPTOR_HEAP_FLAG_SHADER_VISIBLE,
         Descriptors::Count);
 
-You can then use this to create shader resource views:
+You can then use this to create shader resource view as a resource descriptor:
 
     D3D12_SHADER_RESOURCE_VIEW_DESC desc = {};
     ...
