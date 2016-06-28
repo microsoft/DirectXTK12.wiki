@@ -1,0 +1,107 @@
+Simple light-weight runtime ``.DDS`` file loader. This performs no runtime pixel data conversions (see _Release Notes_ for more details). This is ideal for runtime usage, and supports the full complement of Direct3D 12 texture resources (1D, 2D, volume maps, cubemaps, mipmap levels, texture arrays, BC formats, etc.). It supports both legacy and 'DX10' extension header format ``.dds`` files.
+
+To load legacy files that require runtime format conversion, use _DirectXTex_ or convert them with the [texconv](https://github.com/Microsoft/DirectXTex/wiki/Texconv) utility.
+
+> To load FourCC "XBOX" variant ``.DDS`` files, use [[XboxDDSTextureLoader]].
+
+# Header
+    #include <DDSTextureLoader.h>
+
+# Functions
+## CreateDDSTextureFromMemory
+Loads a ``.DDS`` file assuming the image of the file is located in a memory buffer. Creates a Direct3D 12 resource.
+
+    HRESULT CreateDDSTextureFromMemory(
+        ID3D12Device* device,
+        ResourceUploadBatch* resourceUpload,
+        const uint8_t* ddsData,
+        size_t ddsDataSize,
+        ID3D12Resource** texture,
+        bool generateMipsIfMissing = false,
+        size_t maxsize = 0,
+        DDS_ALPHA_MODE* alphaMode = nullptr,
+        bool* isCubeMap = nullptr);
+
+## CreateDDSTextureFromFile
+Loads a ``.DDS`` file from disk and creates a Direct3D 12 resource.
+
+    HRESULT CreateDDSTextureFromFile(
+        ID3D12Device* device,
+        ResourceUploadBatch* resourceUpload,
+        const wchar_t* szFileName,
+        ID3D12Resource** texture,
+        bool generateMipsIfMissing = false,
+        size_t maxsize = 0,
+        DDS_ALPHA_MODE* alphaMode = nullptr,
+        bool* isCubeMap = nullptr);
+
+## CreateDDSTextureFromMemoryEx, CreateDDSTextureFromFileEx
+These versions provide explicit control over the created resource's flags.
+
+* The standard routines default to ``D3D11_USAGE_DEFAULT``, ``D3D11_BIND_SHADER_RESOURCE``, 0, and 0 respectively.
+
+* For cubemaps, this is indicated by the return value of _isCubeMap_.
+
+* For auto-gen mipmaps, set the _generateMipsIfMissing_ parameter to true.
+
+There is also a _forceSRGB_ option for working around gamma issues with content that is in the sRGB or similar color space but is not encoded explicitly as an SRGB format.
+
+    HRESULT CreateDDSTextureFromMemoryEx(
+        ID3D12Device* device,
+        ResourceUploadBatch* resourceUpload,
+        const uint8_t* ddsData,
+        size_t ddsDataSize,
+        size_t maxsize,
+        D3D12_RESOURCE_FLAGS flags,
+        bool forceSRGB,
+        bool generateMipsIfMissing,
+        ID3D12Resource** texture,
+        DDS_ALPHA_MODE* alphaMode = nullptr,
+        bool* isCubeMap = nullptr);
+
+    HRESULT CreateDDSTextureFromFileEx(
+        ID3D12Device* device,
+        ResourceUploadBatch* resourceUpload,
+        const wchar_t* szFileName,
+        size_t maxsize,
+        D3D12_RESOURCE_FLAGS flags,
+        bool forceSRGB,
+        bool generateMipsIfMissing,
+        ID3D12Resource** texture,
+        DDS_ALPHA_MODE* alphaMode = nullptr,
+        bool* isCubeMap = nullptr);
+
+# Parameters
+If _maxsize_ parameter non-zero, then all mipmap levels larger than the maxsize are ignored before creating the Direct3D 12 resource. This allows for load-time scaling. If '0', then if the attempt to create the Direct3D 12 resource fails and there are mipmaps present, it will retry assuming a maxsize based on the device's current feature level.
+
+The last optional parameter _alphaMode_ is a pointer to return the _alpha mode_ of the ``.DDS`` file, or it can be nullptr. This can be one of the following values to return information about the alpha channel if present in the file:
+
+* ``DDS_ALPHA_MODE_UNKNOWN`` (0) - This is the default for most ``.DDS`` files if the specific metadata isn't present, and it's up to the application to know if it's really something else. Viewers should assume the alpha channel is intended for 'normal' alpha blending.
+* ``DDS_ALPHA_MODE_STRAIGHT`` (1) - This indicates that the alpha channel if present is assumed to be using 'straight' alpha. Viewers should use the alpha channel with 'normal' alpha blending.
+* ``DDS_ALPHA_MODE_PREMULTIPLIED`` (2) - This indicates the alpha channel if present is premultiplied alpha. This information is only present if the file is written using the latest version of the "DX10" extended header, or if the file is BC2/BC3 with the "DXT2"/"DXT4" FourCC which are explicitly stored as premultiplied alpha. Viewers should use the alpha channel with premultiplied alpha blending.
+* ``DDS_ALPHA_MODE_OPAQUE`` (3) - This indicates that the alpha channel if present is fully opaque for all pixels. Viewers can assume there is no alpha blending.
+* ``DDS_ALPHA_MODE_CUSTOM`` (4) - This indicates the alpha channel if present does not contain transparency (neither straight or premultiplied alpha) and instead is encoding some other channel of information. Viewers should not use the alpha channel for blending, and should instead view it as a distinct image channel.
+
+# Example
+
+# Release Notes
+* DDSTextureLoader performs no run-time conversions. If there is not a direct mapping to a DXGI supported format, the function fails. You can make use of the [DirectXTex library](http://go.microsoft.com/fwlink/?LinkId=248926) or ``texconv`` tool to convert legacy Direct3D9 ``.DDS`` files to a supported format. Legacy formats which require conversion include:
+
+ * ``D3DFMT_R8G8B8`` (24bpp RGB) - Use a 32bpp format 
+ * ``D3DFMT_X8B8G8R8`` (32bpp RGBX) - Use BGRX, BGRA, or RGBA
+ * ``D3DFMT_A2R10G10B10`` (BGRA 10:10:10:2) - Use RGBA 10:10:10:2
+ * ``D3DFMT_X1R5G5B5`` (BGR 5:5:5) - Use BGRA 5:5:5:1 or BGR 5:6:5
+ * ``D3DFMT_A8R3G3B2``, ``D3DFMT_R3G3B2`` (BGR 3:3:2) - Expand to a supported format
+ * ``D3DFMT_P8``, ``D3DFMT_A8P8`` (8-bit palette) - Expand to a supported format
+ * ``D3DFMT_A4L4`` (Luminance 4:4) - Expand to a supported format
+ * ``D3DFMT_UYVY`` (YUV 4:2:2 16bpp) - Swizzle to YUY2
+
+* Partial cubemaps (i.e. ``.DDS`` files without all six faces defined) are not supported by Direct3D 11.
+
+# DDS Files
+This function loads both traditional and FourCC "DX10" variant ``.DDS`` files.
+
+[DDS on MSDN](http://msdn.microsoft.com/en-us/library/windows/desktop/bb943990.aspx)
+
+# Further Reading
+[The DDS File Format Lives](http://blogs.msdn.com/b/chuckw/archive/2010/02/05/the-dds-file-format-lives.aspx)
