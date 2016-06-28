@@ -35,14 +35,14 @@ Loads a ``.DDS`` file from disk and creates a Direct3D 12 resource.
         DDS_ALPHA_MODE* alphaMode = nullptr,
         bool* isCubeMap = nullptr);
 
-## CreateDDSTextureFromMemoryEx, CreateDDSTextureFromFileEx
-These versions provide explicit control over the created resource's flags.
-
 * For cubemaps, this is indicated by the return value of _isCubeMap_.
 
 * For auto-gen mipmaps, set the _generateMipsIfMissing_ parameter to true.
 
-There is also a _forceSRGB_ option for working around gamma issues with content that is in the sRGB or similar color space but is not encoded explicitly as an SRGB format.
+## CreateDDSTextureFromMemoryEx, CreateDDSTextureFromFileEx
+These versions provide explicit control over the created resource's flags (the standard version default to ``D3D12_RESOURCE_FLAG_NONE``).
+
+There is a _forceSRGB_ option for working around gamma issues with content that is in the sRGB or similar color space but is not encoded explicitly as an SRGB format.
 
     HRESULT CreateDDSTextureFromMemoryEx(
         ID3D12Device* device,
