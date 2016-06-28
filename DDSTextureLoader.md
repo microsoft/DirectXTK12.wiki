@@ -35,10 +35,6 @@ Loads a ``.DDS`` file from disk and creates a Direct3D 12 resource.
         DDS_ALPHA_MODE* alphaMode = nullptr,
         bool* isCubeMap = nullptr);
 
-* For cubemaps, this is indicated by the return value of _isCubeMap_.
-
-* For auto-gen mipmaps, set the _generateMipsIfMissing_ parameter to true.
-
 ## CreateDDSTextureFromMemoryEx, CreateDDSTextureFromFileEx
 These versions provide explicit control over the created resource's flags (the standard version default to ``D3D12_RESOURCE_FLAG_NONE``).
 
@@ -70,6 +66,12 @@ There is a _forceSRGB_ option for working around gamma issues with content that 
         bool* isCubeMap = nullptr);
 
 # Parameters
+The loaders rely on the [[ResourceUploadBatch]] class to manage the GPU upload.
+
+For cubemaps, this is indicated by the return value of _isCubeMap_.
+
+For auto-gen mipmaps, set the _generateMipsIfMissing_ parameter to true.
+
 If _maxsize_ parameter non-zero, then all mipmap levels larger than the maxsize are ignored before creating the Direct3D 12 resource. This allows for load-time scaling. If '0', then if the attempt to create the Direct3D 12 resource fails and there are mipmaps present, it will retry assuming a maxsize based on the device's current feature level.
 
 The last optional parameter _alphaMode_ is a pointer to return the _alpha mode_ of the ``.DDS`` file, or it can be nullptr. This can be one of the following values to return information about the alpha channel if present in the file:
@@ -81,6 +83,23 @@ The last optional parameter _alphaMode_ is a pointer to return the _alpha mode_ 
 * ``DDS_ALPHA_MODE_CUSTOM`` (4) - This indicates the alpha channel if present does not contain transparency (neither straight or premultiplied alpha) and instead is encoding some other channel of information. Viewers should not use the alpha channel for blending, and should instead view it as a distinct image channel.
 
 # Example
+
+    ResourceUploadBatch resourceUpload(device);
+
+    resourceUpload.Begin();
+
+    DX::ThrowIfFailed(
+        CreateDDSTextureFromFile(device, &resourceUpload, L"texture.dds", tex.ReleaseAndGetAddressOf())
+    );
+
+    // Upload the resources to the GPU.
+    auto uploadResourcesFinished = resourceUpload.End(m_deviceResources->GetCommandQueue());
+
+    // Wait for the command list to finish executing
+    m_deviceResources->WaitForGpu();
+
+    // Wait for the upload thread to terminate
+    uploadResourcesFinished.wait();
 
 # Release Notes
 * DDSTextureLoader performs no run-time conversions. If there is not a direct mapping to a DXGI supported format, the function fails. You can make use of the [DirectXTex library](http://go.microsoft.com/fwlink/?LinkId=248926) or ``texconv`` tool to convert legacy Direct3D9 ``.DDS`` files to a supported format. Legacy formats which require conversion include:
@@ -94,7 +113,7 @@ The last optional parameter _alphaMode_ is a pointer to return the _alpha mode_ 
  * ``D3DFMT_A4L4`` (Luminance 4:4) - Expand to a supported format
  * ``D3DFMT_UYVY`` (YUV 4:2:2 16bpp) - Swizzle to YUY2
 
-* Partial cubemaps (i.e. ``.DDS`` files without all six faces defined) are not supported by Direct3D 11.
+* Partial cubemaps (i.e. ``.DDS`` files without all six faces defined) are not supported by Direct3D 12.
 
 # DDS Files
 This function loads both traditional and FourCC "DX10" variant ``.DDS`` files.
