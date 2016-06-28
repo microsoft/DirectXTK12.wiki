@@ -38,8 +38,6 @@ Loads a ``.DDS`` file from disk and creates a Direct3D 12 resource.
 ## CreateDDSTextureFromMemoryEx, CreateDDSTextureFromFileEx
 These versions provide explicit control over the created resource's flags.
 
-* The standard routines default to ``D3D11_USAGE_DEFAULT``, ``D3D11_BIND_SHADER_RESOURCE``, 0, and 0 respectively.
-
 * For cubemaps, this is indicated by the return value of _isCubeMap_.
 
 * For auto-gen mipmaps, set the _generateMipsIfMissing_ parameter to true.
