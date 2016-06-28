@@ -11,14 +11,15 @@ This helper is typically used during load and setup as follows:
     resourceUpload.Begin();
 
     DX::ThrowIfFailed(
-        CreateDDSTextureFromFile(device, &resourceUpload, L"assets\\windowslogo.dds", m_texture2.ReleaseAndGetAddressOf())
+        CreateDDSTextureFromFile(device, &resourceUpload, L"mytexture.dds",
+            tex.ReleaseAndGetAddressOf())
     );
 
     // Upload the resources to the GPU.
-    auto uploadResourcesFinished = resourceUpload.End(m_deviceResources->GetCommandQueue());
+    auto uploadResourcesFinished = resourceUpload.End(commandQueue);
 
     // Wait for the command list to finish executing
     m_deviceResources->WaitForGpu();
 
-    // WaitForGpu also implies our resource upload will have finished, so wait for the upload thread to terminate
+    // Wait for the upload thread to terminate
     uploadResourcesFinished.wait();
