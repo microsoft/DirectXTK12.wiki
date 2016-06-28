@@ -10,8 +10,6 @@ The client application maintains a list of identifiers for each resource, such a
     enum Descriptors
     {
         WindowsLogo,
-        SeaFloor,
-        SegoeFont,
         Count = 256
     };
 
@@ -19,6 +17,13 @@ The client application maintains a list of identifiers for each resource, such a
         D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV,
         D3D12_DESCRIPTOR_HEAP_FLAG_SHADER_VISIBLE,
         Descriptors::Count);
+
+You can then use this to create shader resource views:
+
+    D3D12_SHADER_RESOURCE_VIEW_DESC desc = {};
+    ...
+    device->CreateShaderResourceView(tex, &desc,
+        resourceDescriptors->GetCpuHandle(Descriptors::WindowsLogo)); 
 
 # Usage
 To render, the descriptor heap must be made active on the current command list:
