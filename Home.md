@@ -4,7 +4,7 @@ http://go.microsoft.com/fwlink/?LinkId=248929
 
 [[Getting Started]]
 
-[[DirectXTK12]] library
+[[DirectXTK]] library
 
 [Resources](https://github.com/Microsoft/DirectXTK/wiki/Resources)
 
