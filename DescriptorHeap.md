@@ -12,7 +12,7 @@ The client application maintains a list of identifiers for each resource, such a
         WindowsLogo,
         SeaFloor,
         SegoeFont,
-        Count = 256     // Hard coded limit
+        Count = 256
     };
 
     resourceDescriptors = std::make_unique<DescriptorHeap>(device,
