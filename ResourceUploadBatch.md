@@ -1,4 +1,4 @@
-This provides a helper for uploading resources such as textures to GPU memory.
+This provides a helper for uploading resources such as textures to GPU memory. This class also handles automatic generation of mipmaps using shaders on the GPU.
 
 # Header
     #include "ResourceUploadBatch.h"
