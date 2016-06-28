@@ -33,8 +33,4 @@ To render, the descriptor heap must be made active on the current command list:
 
 References to elements on the heap are made using the client identifiers:
 
-    sprites->Begin(commandList);
-    sprites->Draw(m_resourceDescriptors->GetGpuHandle(Descriptors::WindowsLogo),
-        GetTextureSize(m_windowsLogo.Get()),
-        XMFLOAT2(10, 75), nullptr, Colors::White);
-    sprites->End();
+    m_resourceDescriptors->GetGpuHandle(Descriptors::WindowsLogo)
