@@ -13,7 +13,7 @@ Loads a ``.DDS`` file assuming the image of the file is located in a memory buff
 
     HRESULT CreateDDSTextureFromMemory(
         ID3D12Device* device,
-        ResourceUploadBatch* resourceUpload,
+        ResourceUploadBatch& resourceUpload,
         const uint8_t* ddsData,
         size_t ddsDataSize,
         ID3D12Resource** texture,
@@ -27,7 +27,7 @@ Loads a ``.DDS`` file from disk and creates a Direct3D 12 resource.
 
     HRESULT CreateDDSTextureFromFile(
         ID3D12Device* device,
-        ResourceUploadBatch* resourceUpload,
+        ResourceUploadBatch& resourceUpload,
         const wchar_t* szFileName,
         ID3D12Resource** texture,
         bool generateMipsIfMissing = false,
@@ -42,7 +42,7 @@ There is a _forceSRGB_ option for working around gamma issues with content that 
 
     HRESULT CreateDDSTextureFromMemoryEx(
         ID3D12Device* device,
-        ResourceUploadBatch* resourceUpload,
+        ResourceUploadBatch& resourceUpload,
         const uint8_t* ddsData,
         size_t ddsDataSize,
         size_t maxsize,
@@ -55,7 +55,7 @@ There is a _forceSRGB_ option for working around gamma issues with content that 
 
     HRESULT CreateDDSTextureFromFileEx(
         ID3D12Device* device,
-        ResourceUploadBatch* resourceUpload,
+        ResourceUploadBatch& resourceUpload,
         const wchar_t* szFileName,
         size_t maxsize,
         D3D12_RESOURCE_FLAGS flags,
@@ -89,7 +89,7 @@ The last optional parameter _alphaMode_ is a pointer to return the _alpha mode_ 
     resourceUpload.Begin();
 
     DX::ThrowIfFailed(
-        CreateDDSTextureFromFile(device, &resourceUpload, L"texture.dds", tex.ReleaseAndGetAddressOf())
+        CreateDDSTextureFromFile(device, resourceUpload, L"texture.dds", tex.ReleaseAndGetAddressOf())
     );
 
     // Upload the resources to the GPU.
