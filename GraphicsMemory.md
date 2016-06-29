@@ -4,10 +4,10 @@ This class is used to manage video memory allocations.
     #include <GraphicsMemory.h>
 
 # Initialization
-The graphics memory helper is a singleton. It needs explicit initialization because it requires the backbuffer count provided when you set up your swapchain.
+The graphics memory helper is a singleton. It needs explicit initialization because it requires the device.
 
     std::unique_ptr<GraphicsMemory> graphicsMemory;
-    graphicsMemory = std::make_unique<GraphicsMemory>(device, backBufferCount);
+    graphicsMemory = std::make_unique<GraphicsMemory>(device);
 
 For exception safety, it is recommended you make use of the C++ [RAII](http://en.wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr``.
 
@@ -16,5 +16,5 @@ The graphics memory helper manages memory allocation for 'in-flight' data shared
 
     swapChain->Present(...);
 
-    graphicsMemory->Commit();
+    graphicsMemory->Commit(m_deviceResources->GetCommandQueue());
 
