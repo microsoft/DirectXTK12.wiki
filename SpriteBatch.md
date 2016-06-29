@@ -1,0 +1,132 @@
+This is a native Direct3D 12 implementation of the SpriteBatch helper from [XNA Game Studio](https://msdn.microsoft.com/en-us/library/microsoft.xna.framework.graphics.spritebatch.aspx), providing the same functionality and API.
+
+# Header
+    #include <SpriteBatch.h>
+
+# Initialization
+To create the Pipeline State Object internally, the SpriteBatch class needs a state description. The class also requires a [[ResourceUploadBatch]] to handle setup, as well as a [[RenderTargetState]] structure.
+
+    ResourceUploadBatch resourceUpload(device);
+
+    resourceUpload.Begin();
+
+    RenderTargetState rtState(m_deviceResources->GetBackBufferFormat(), m_deviceResources->GetDepthBufferFormat());
+
+    SpriteBatchPipelineStateDescription pd(&rtState);
+
+    spriteBatch = std::make_unique<SpriteBatch>(device, resourceUpload, &pd);
+
+    // Upload the resources to the GPU.
+    auto uploadResourcesFinished = resourceUpload.End(m_deviceResources->GetCommandQueue());
+
+    // Wait for the command list to finish executing
+    m_deviceResources->WaitForGpu();
+
+    // Wait for the upload thread to terminate
+    uploadResourcesFinished.wait();
+
+For exception safety, it is recommended you make use of the C++ [RAII](http://en.wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
+
+> Because of the way that DirectX 12 works, if you need a different combination of state you need to create a distinct instance of SpriteBatch.
+
+# Simple drawing
+
+The viewport needs to be set explicitly before drawing:
+
+    spriteBatch->SetViewport(viewPort);
+
+Then use *Draw* to submit the work to the command-list:
+
+    spriteBatch->Begin(commandList);
+
+    spriteBatch->Draw(m_resourceDescriptors->GetGpuHandle(Descriptors::MySpriteTexture),
+                      GetTextureSize(tex),
+                      XMFLOAT2(x, y));
+
+    spriteBatch->End();
+
+The **Draw** method has many overloads with parameters controlling:
+
+* Specify screen position as XMFLOAT2, XMVECTOR or RECT
+* Optional source rectangle for drawing just part of a sprite sheet
+* Tint color
+* Rotation (in radians)
+* Origin point (position, scaling and rotation are relative to this)
+* Scale
+* SpriteEffects enum (for horizontal or vertical mirroring)
+* Layer depth (for sorting)
+
+# Sorting
+The first parameter to ``SpriteBatch::Begin`` is a SpriteSortMode enum. For  most efficient rendering, use ``SpriteSortMode_Deferred`` (which batches up sprites, then submits them all to the GPU during the End call), and manually draw everything in texture order. If it is not possible to draw in texture order, the second most efficient approach is to use ``SpriteSortMode_Texture``, which will automatically sort on your behalf.
+
+When drawing scenes with multiple depth layers, ``SpriteSortMode_BackToFront`` or ``SpriteSortMode_FrontToBack`` will sort by the layerDepth parameter specified to each ``Draw`` call.
+
+``SpriteSortMode_Immediate`` disables all batching, submitting a separate Direct3D draw call for each sprite. This is expensive, but convenient in rare cases  when you need to set shader constants differently per sprite.
+
+Multiple SpriteBatch instances are lightweight. It is reasonable to  create several, Begin them at the same time with different sort modes, submit sprites to different batches in arbitrary orders as you traverse a scene, then End the batches in whatever order you want these groups of sprites to be drawn.
+
+[SpriteBatch and SpriteSortMode](http://blogs.msdn.com/b/shawnhar/archive/2006/12/13/spritebatch-and-spritesortmode.aspx)  
+[SpriteBatch sorting part 2](http://blogs.msdn.com/b/shawnhar/archive/2006/12/14/spritebatch-sorting-part-2.aspx)  
+[Return of the SpriteBatch: sorting part 3](http://blogs.msdn.com/b/shawnhar/archive/2006/12/14/return-of-the-spritebatch-sorting-part-3.aspx)  
+[SpriteSortMode.Immediate in XNA Game Studio 4.0](http://blogs.msdn.com/b/shawnhar/archive/2010/04/05/spritesortmode-immediate-in-xna-game-studio-4-0.aspx)
+
+# Alpha blending
+Alpha blending defaults to using premultiplied alpha. To make use of 'straight' alpha textures, provide a blend state when creating the SpriteBatch:
+
+    SpriteBatchPipelineStateDescription pd(
+        &rtState,
+        &CommonStates::NonPremultiplied);
+
+    spriteBatch = std::make_unique<SpriteBatch>(device, resourceUpload, &pd);
+
+# Custom render states
+When creating the SpriteBatch, you can control the PSO settings via ``SpriteBatchPipelineStateDescription``
+
+    SpriteBatchPipelineStateDescription(
+        const RenderTargetState* renderTarget,
+        const D3D12_BLEND_DESC* blend = nullptr,
+        const D3D12_DEPTH_STENCIL_DESC* depthStencil = nullptr,
+        const D3D12_RASTERIZER_DESC* rasterizer = nullptr,
+        const SpriteBatchShaderDescription* shaders = nullptr)
+
+# Custom transform
+
+``SpriteBatch::Begin`` also has a _transformMatrix_ parameter, which can be used for global transforms such as scaling or translation of an entire scene. It otherwise defaults to matrix identity.
+
+    XMMATRIX matrix = ...;
+    spriteBatch->Begin(commandList, SpriteSortMode_Deferred, matrix );
+
+The full transformation depends on the orientation setting and/or the viewport setting for the device. The viewport is obtained from the ``SpriteBatch::SetViewport`` method, and then used to construct a view matrix based on the setting provided by the``SpriteBatch::SetRotation`` method.
+
+    // DXGI_MODE_ROTATION_ROTATE90
+    finalMatrix =
+        matrix * XMMATRIX(0, -yScale, 0, 0, -xScale, 0, 0, 0, 0, 0, 1, 0, 1, 1, 0, 1);
+
+    // DXGI_MODE_ROTATION_ROTATE270
+    finalMatrix =
+        matrix * XMMATRIX(0, yScale, 0, 0, xScale, 0, 0, 0, 0, 0, 1, 0, -1, -1, 0, 1);
+
+    //DXGI_MODE_ROTATION_ROTATE180
+    finalMatrix =
+        matrix * XMMATRIX(-xScale, 0, 0, 0, 0, yScale, 0, 0, 0, 0, 1, 0, 1, -1, 0, 1);
+
+    // DXGI_MODE_ROTATION_IDENTITY (the default)
+    finalMatrix =
+        matrix * XMMATRIX(xScale, 0, 0, 0, 0, -yScale, 0, 0, 0, 0, 1, 0, -1, 1, 0, 1);
+
+    // DXGI_MODE_ROTATION_UNSPECIFIED
+    finalMatrix = matrix;
+
+# Orientation
+For phones, laptops, and tablets the orientation of the display can be changed by the user. For Windows Store apps, DirectX applications are encouraged to handle the rotation internally rather than relying on DXGI's auto-rotation handling.
+
+Using the DirectX starting template for Universal Windows Platform (UWP) apps, you will want to add to your ``CreateWindowSizeDependentResources`` method:
+
+    spriteBatch->SetRotation( m_deviceResources->ComputeDisplayRotation() );
+
+_In ``Common\DeviceResources.h``, you need to make ``ComputeDisplayRotation`` a public function instead of being private._
+
+# Further reading
+[ShawnHar's blog on SpriteBatch](http://www.shawnhargreaves.com/blogindex.html#spritebatch)  
+[ShawnHar's blog on Premultiplied Alpha](http://www.shawnhargreaves.com/blogindex.html#premultipliedalpha)    
+[SpriteBatch and renderstates in XNA Game Studio 4.0](http://blogs.msdn.com/b/shawnhar/archive/2010/06/18/spritebatch-and-renderstates-in-xna-game-studio-4-0.aspx)
