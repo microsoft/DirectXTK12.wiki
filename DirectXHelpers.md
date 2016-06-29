@@ -43,3 +43,22 @@ The ``d3dx12.h`` header provides a number of helper classes intended to simplify
 * ``CommandListCast``
 
 Note that ``d3dx12.h`` is not included in the Windows SDK. It is part of the project templates. You can find the latest version on [GitHub](https://github.com/Microsoft/DirectX-Graphics-Samples/blob/master/Templates/DirectX12App/Common/d3dx12.h).
+
+> For Xbox One XDK development ``d3dx12_x.h`` is included in the Xbox One XDK
+
+# Misc helpers
+
+The ``DirectXHelpers.h`` header includes the following helpers in the **DirectX** namespace:
+
+* ``CreateShaderResourceView``
+* ``CreateRootSignature``
+* ``GetTextureSize``
+* ``TransitionResource``
+
+# Debug object naming
+
+To help track down resource leaks, the Direct3D 12 debug layer allows you to provide debug names to Direct3D 12 objects. The ``SetDebugObjectName`` template simplifies this for static debug name strings.
+
+# PIX events
+
+The Windows SDK header ``pix.h`` defines various standard PIX events for use with Visual Studio Graphics Diagnostics. The ``DirectXHelpers.h`` header provides a ``ScopedPixEvent`` class.
