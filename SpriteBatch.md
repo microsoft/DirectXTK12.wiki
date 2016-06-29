@@ -36,11 +36,16 @@ The viewport needs to be set explicitly before drawing:
 
     spriteBatch->SetViewport(viewPort);
 
+And the resource descriptor heap for the sprite textures need to be set (see [[DescriptorHeap]] for more information):
+
+    ID3D12DescriptorHeap* heaps[] = { resourceDescriptors->Heap() };
+    commandList->SetDescriptorHeaps(1, heaps);
+
 Then use *Draw* to submit the work to the command-list:
 
     spriteBatch->Begin(commandList);
 
-    spriteBatch->Draw(m_resourceDescriptors->GetGpuHandle(Descriptors::MySpriteTexture),
+    spriteBatch->Draw(resourceDescriptors->GetGpuHandle(Descriptors::MySpriteTexture),
                       GetTextureSize(tex),
                       XMFLOAT2(x, y));
 
