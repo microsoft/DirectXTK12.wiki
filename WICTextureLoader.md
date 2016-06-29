@@ -1,0 +1,114 @@
+A Direct3D 12 2D texture loader that uses WIC to load a bitmap (``BMP``, ``JPEG``, ``PNG``, ``TIFF``, ``GIF``, HD Photo, or other WIC supported file container), resize if needed, format convert to a standard DXGI format if required, and then create a 2D texture.
+
+This loader does not support array textures, 1D textures, 3D volume textures, or cubemaps. For these scenarios, use the ``.DDS`` file format and [[DDSTextureLoader]] instead.
+
+[[DDSTextureLoader]] is recommended for fully "precooked" textures for maximum performance and image quality, but this loader can be useful for creating simple 2D texture from standard image files at runtime.
+
+The module assumes that the client code will have already called ``CoInitialize``, ``CoInitializeEx``, or ``Windows::Foundation::Initialize`` as needed by the application before calling the WIC loader routines.
+
+# Header
+    #include <WICTextureLoader.h>
+
+# Functions
+
+## CreateWICTextureFromMemory
+Loads a WIC-supported bitmap file from a memory buffer. It creates a Direct3D 12 resource from it.
+
+    HRESULT CreateWICTextureFromMemory(
+        ID3D12Device* d3dDevice,
+        ResourceUploadBatch& resourceUpload,
+        const uint8_t* wicData,
+        size_t wicDataSize,
+        ID3D12Resource** texture,
+        bool generateMips = true,
+        size_t maxsize = 0);
+
+## CreateWICTextureFromFile
+Loads a WIC-supported bitmap file from disk, creates a Direct3D 12 resource from it.
+
+    HRESULT CreateWICTextureFromFile(
+        ID3D12Device* d3dDevice,
+        ResourceUploadBatch& resourceUpload,
+        const wchar_t* szFileName,
+        ID3D12Resource** texture,
+        bool generateMips = true,
+        size_t maxsize = 0);
+
+## CreateWICTextureFromMemoryEx, CreateWICTextureFromFileEx
+These versions provide explicit control over the created resource's flags (the standard version default to ``D3D12_RESOURCE_FLAG_NONE``).
+
+There is a _forceSRGB_ option for working around gamma issues with content that is in the sRGB or similar color space but is not encoded explicitly as an SRGB format.
+
+    HRESULT CreateWICTextureFromMemoryEx(
+        ID3D12Device* d3dDevice,
+        ResourceUploadBatch& resourceUpload,
+        const uint8_t* wicData,
+        size_t wicDataSize,
+        size_t maxsize,
+        D3D12_RESOURCE_FLAGS flags,
+        bool forceSRGB,
+        bool generateMips,
+        ID3D12Resource** texture);
+
+    HRESULT CreateWICTextureFromFileEx(
+        ID3D12Device* d3dDevice,
+        ResourceUploadBatch& resourceUpload,
+        const wchar_t* szFileName,
+        size_t maxsize,
+        D3D12_RESOURCE_FLAGS flags,
+        bool forceSRGB,
+        bool generateMips,
+        ID3D12Resource** texture);
+
+# Parameters
+The loaders rely on the [[ResourceUploadBatch]] class to manage the GPU upload.
+
+To skip auto-gen mipmaps, set the _generateMips_ parameter to false.
+
+For all these functions above, the _maxsize_ parameter provides an upper limit on the size of the resulting texture. If given a 0, the functions assume a maximum size determined from the device's current feature level. If the bitmap file contains a larger image, it will be resized using WIC at load-time to provide scaling.
+
+# Example
+This loads a bitmap and creates mipmaps for it.
+
+    ResourceUploadBatch resourceUpload(device);
+
+    resourceUpload.Begin();
+
+    DX::ThrowIfFailed(
+        CreateWICTextureFromFile(device, resourceUpload, L"logo.bmp",
+            tex.ReleaseAndGetAddressOf())
+    );
+
+    // Upload the resources to the GPU.
+    auto uploadResourcesFinished = resourceUpload.End(m_deviceResources->GetCommandQueue());
+
+    // Wait for the command list to finish executing
+    m_deviceResources->WaitForGpu();
+
+    // Wait for the upload thread to terminate
+    uploadResourcesFinished.wait();
+
+# Release Notes
+* WICTextureLoader cannot load ``.TGA`` files unless the system has a 3rd party WIC codec installed. You must use the [DirectXTex library](http://go.microsoft.com/fwlink/?LinkId=248926) for ``TGA`` file format support without relying on an add-on WIC codec.
+
+* While there is no explicit 'sRGB' pixel format defined for WIC, the load function will check for known metadata tags and may return ``DXGI_FORMAT_*_SRGB`` formats if there are equivalents of the same size and channel configuration available.
+
+# Implementation Details
+* The conversion tables are designed so that they prefer to convert to RGB if a conversion is required as a general preferance for DXGI 1.0 supporting formats supported by WDDM 1.0 drivers. The majority of Direct3D 11 devices actually support BGR DXGI 1.1 formats so we use them when they are the best match. For example, ``GUID_WICPixelFormat32bppBGRA`` loads directly as ``DXGI_FORMAT_B8G8R8A8_UNORM``, but ``GUID_WICPixelFormat32bppPBGRA`` converts to ``DXGI_FORMAT_R8G8B8A8_UNORM``.
+
+* ``GUID_WICPixelFormatBlackWhite`` is always converted to a greyscale ``DXGI_FORMAT_R8_UNORM`` since ``DXGI_FORMAT_R1_UNORM`` is not supported by Direct3D 10.x/11.x.
+
+* ``GUID_WICPixelFormat32bppRGBE`` is an 8:8:8:8 format, which does not match ``DXGI_FORMAT_R9G9B9E5_SHAREDEXP``. This WIC pixel format is therefore converted to ``GUID_WICPixelFormat128bppRGBAFloat`` and returns as ``DXGI_FORMAT_R32G32B32A32_FLOAT``.
+
+# WIC2
+Since WIC2 is available on Windows 10, it is always used by DirectX Tool Kit for DirectX 12.
+
+See [Windows Imaging Component and Windows 8](http://blogs.msdn.com/b/chuckw/archive/2012/11/19/windows-imaging-component-and-windows-8.aspx)
+
+# Further reading
+
+[Linear-Space Lighting (i.e. Gamma)](http://filmicgames.com/archives/299)
+
+[Chapter 24. The Importance of Being Linear](http://http.developer.nvidia.com/GPUGems3/gpugems3_ch24.html), GPU Gems 3
+
+
