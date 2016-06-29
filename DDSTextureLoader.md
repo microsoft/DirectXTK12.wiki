@@ -123,3 +123,9 @@ This function loads both traditional and FourCC "DX10" variant ``.DDS`` files.
 
 # Further Reading
 [The DDS File Format Lives](http://blogs.msdn.com/b/chuckw/archive/2010/02/05/the-dds-file-format-lives.aspx)
+
+[Linear-Space Lighting (i.e. Gamma)](http://filmicgames.com/archives/299)
+
+[Chapter 24. The Importance of Being Linear](http://http.developer.nvidia.com/GPUGems3/gpugems3_ch24.html), GPU Gems 3
+
+
