@@ -42,7 +42,7 @@ The ``d3dx12.h`` header provides a number of helper classes intended to simplify
 * ``D3D12IsLayoutOpaque``
 * ``CommandListCast``
 
-Note that ``d3dx12.h`` is not included in the Windows SDK. It is part of the project templates. You can find the latest version on [GitHub](https://github.com/Microsoft/DirectX-Graphics-Samples/blob/master/Templates/DirectX12App/Common/d3dx12.h).
+Note that ``d3dx12.h`` is not included in the Windows SDK. It is part of the DirectX project templates built into Visual Studio and in the [Direct3D Game VS Templates](https://github.com/walbourn/directx-vs-templates). You can find the latest version on [GitHub](https://github.com/Microsoft/DirectX-Graphics-Samples/blob/master/Templates/DirectX12App/Common/d3dx12.h).
 
 > For Xbox One development ``d3dx12_x.h`` is included in the Xbox One XDK
 
