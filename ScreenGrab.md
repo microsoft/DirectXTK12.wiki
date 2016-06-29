@@ -1,0 +1,45 @@
+A Direct3D 12 2D texture save routine for generating a "screenshot" from a render target texture. There is a function that will dump the 2D texture to a ``.DDS`` file, and another that will write using WIC (``BMP``, ``JPEG``, ``PNG``, ``TIFF``, ``GIF``, JPEG-XR / HD Photo, or other WIC supported file container).
+
+These writers do not support array textures, 1D textures, 3D volume textures, or cubemaps. Mipmaps are also ignored. For those scenarios, use the _DirectXTex_ library functionality. The ScreenGrab module is really designed to make a quick and light-weight solution for capturing screenshots at runtime.
+
+MSAA textures are resolved before being written.
+
+The module assumes that the client code will have already called ``CoInitialize``, ``CoInitializeEx``, or ``Windows::Foundation::Initialize`` as needed by the application before calling the WIC save routines.
+
+# Header
+    #include <ScreenGrab.h>
+
+# Functions
+## SaveDDSTextureToFile
+Saves a texture to a ``DDS`` file on disk. It performs no format conversions, but will try to favor writing legacy ``.DDS`` files when possible for improved tool support.
+
+    HRESULT SaveDDSTextureToFile(
+        ID3D12CommandQueue* pCommandQueue,
+        ID3D12Resource* pSource,
+        const wchar_t* fileName);
+
+## SaveWICTextureToFile
+Saves a texture to a WIC-supported bitmap file on disk. The caller provides the desired WIC container format via _guidContainerFormat_ and can optionally specify a desired WIC pixel format via _targetFormat_ (which will result in ``E_FAIL`` if the requested pixel format is not supported by the WIC codec). If no WIC pixel format GUID is provided as the _targetFormat_ parameter, it will default to a non-alpha format since 'screenshots' usually ignore the alpha channel in render targets.
+
+    HRESULT SaveWICTextureToFile(
+        ID3D12CommandQueue* pCommandQ,
+        ID3D12Resource* pSource,
+        REFGUID guidContainerFormat,
+        const wchar_t* fileName,
+        const GUID* targetFormat = nullptr,
+        std::function<void __cdecl(IPropertyBag2*)> setCustomProps = nullptr);
+
+# Remarks
+The ``pSource`` resource must be put into the ``COPY_SOURCE`` state before calling these functions.
+
+# Release Notes
+* JPEG-XR / HD Photo supports nearly all WIC pixel formats including floating-point for both encoding and decoding.
+
+* TIFF can contain floating-point data (128bpp or 96bpp), but the WIC built-in codec can only decode such images. It always converts floating-point data to unorm when encoding.
+
+* Paletted WIC formats are not supported for writing by the ``SaveWICTextureToFile`` function.
+
+# WIC2
+Since WIC2 is available on Windows 10, it is always used by DirectX Tool Kit for DirectX 12.
+
+See [Windows Imaging Component and Windows 8](http://blogs.msdn.com/b/chuckw/archive/2012/11/19/windows-imaging-component-and-windows-8.aspx)
