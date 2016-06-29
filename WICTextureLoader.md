@@ -65,7 +65,7 @@ The loaders rely on the [[ResourceUploadBatch]] class to manage the GPU upload.
 
 To skip auto-gen mipmaps, set the _generateMips_ parameter to false.
 
-For all these functions above, the _maxsize_ parameter provides an upper limit on the size of the resulting texture. If given a 0, the functions assume a maximum size determined from the device's current feature level. If the bitmap file contains a larger image, it will be resized using WIC at load-time to provide scaling.
+For all these functions above, the _maxsize_ parameter provides an upper limit on the size of the resulting texture. If given a 0, the functions assume a maximum size of ``D3D12_REQ_TEXTURE2D_U_OR_V_DIMENSION`` (16384). If the bitmap file contains a larger image, it will be resized using WIC at load-time to provide scaling.
 
 # Example
 This loads a bitmap and creates mipmaps for it.
