@@ -4,7 +4,7 @@ This is a native Direct3D 12 implementation of the SpriteBatch helper from [XNA 
     #include <SpriteBatch.h>
 
 # Initialization
-To create the Pipeline State Object internally, the SpriteBatch class needs a state description. The class also requires a [[ResourceUploadBatch]] to handle setup, as well as a [[RenderTargetState]] structure.
+To create the Pipeline State Object (PSO) used internally, the SpriteBatch class needs a state description. The class also requires a [[ResourceUploadBatch]] to handle setup, as well as a [[RenderTargetState]] structure.
 
     ResourceUploadBatch resourceUpload(device);
 
@@ -27,7 +27,7 @@ To create the Pipeline State Object internally, the SpriteBatch class needs a st
 
 For exception safety, it is recommended you make use of the C++ [RAII](http://en.wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
 
-> Because of the way that DirectX 12 works, if you need a different combination of state you need to create a distinct instance of SpriteBatch.
+> Because of the way that DirectX 12 works, if you need a different combination of state you need to create a distinct instance of ``SpriteBatch``. Each ``SpriteBatch`` instance has one PSO.
 
 # Simple drawing
 
