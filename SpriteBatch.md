@@ -58,7 +58,7 @@ The **Draw** method has many overloads with parameters controlling:
 * Layer depth (for sorting)
 
 # Sorting
-The first parameter to ``SpriteBatch::Begin`` is a SpriteSortMode enum. For  most efficient rendering, use ``SpriteSortMode_Deferred`` (which batches up sprites, then submits them all to the GPU during the End call), and manually draw everything in texture order. If it is not possible to draw in texture order, the second most efficient approach is to use ``SpriteSortMode_Texture``, which will automatically sort on your behalf.
+The second parameter to ``SpriteBatch::Begin`` is a SpriteSortMode enum. For  most efficient rendering, use ``SpriteSortMode_Deferred`` (which batches up sprites, then submits them all to the GPU during the End call), and manually draw everything in texture order. If it is not possible to draw in texture order, the second most efficient approach is to use ``SpriteSortMode_Texture``, which will automatically sort on your behalf.
 
 When drawing scenes with multiple depth layers, ``SpriteSortMode_BackToFront`` or ``SpriteSortMode_FrontToBack`` will sort by the layerDepth parameter specified to each ``Draw`` call.
 
