@@ -113,4 +113,4 @@ In **Game.cpp**, add to the TODO of **OnDeviceLost**:
 
 If you are using the DirectX Tool Kit with the Xbox One XDK, then you need to build the Xbox One shaders that match your XDK release via ``CompileShaders.cmd xbox``
 
-**Next lessons:** [[Sprites and textures]]
+**Next lessons:** [[Sprites and textures]], [Game controller input](https://github.com/Microsoft/DirectXTK/wiki/Game-controller-input), [Using the SimpleMath library](https://github.com/Microsoft/DirectXTK/wiki/Using-the-SimpleMath-library), [Adding audio to your project](https://github.com/Microsoft/DirectXTK/wiki/Adding-audio-to-your-project)
