@@ -10,7 +10,8 @@ To create the Pipeline State Object (PSO) used internally, the SpriteBatch class
 
     resourceUpload.Begin();
 
-    RenderTargetState rtState(m_deviceResources->GetBackBufferFormat(), m_deviceResources->GetDepthBufferFormat());
+    RenderTargetState rtState(m_deviceResources->GetBackBufferFormat(),
+        m_deviceResources->GetDepthBufferFormat());
 
     SpriteBatchPipelineStateDescription pd(&rtState);
 
