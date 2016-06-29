@@ -23,7 +23,7 @@ One thing that many C++ developers, particularly game developers, may not be all
 * [ThrowIfFailed](https://github.com/Microsoft/DirectXTK/wiki/ThrowIfFailed)
 
 # Audience
-These tutorials are written with game development in mind as the target application since games are an excellent fit for the 'immersive DirectX app' model. DirectX 12 can also be used for non-game applications.
+These tutorials are written with game development in mind as the target application since games are an excellent fit for the 'immersive DirectX app' model. DirectX 12 can also be used for non-game applications. The reader is assumed to be an expert in Direct3D programming and have a basic understanding of the DirectX 12 API.
 
 # Software Setup
 For learning purposes, these instructions are going to focus on the following setup:
