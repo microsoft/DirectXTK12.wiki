@@ -40,7 +40,7 @@ General advice for C++ projects is that you should only add the headers you actu
     #include "Audio.h"
     #include "CommonStates.h"
     #include "DDSTextureLoader.h"
-    #include "DescriptorHeaps.h"
+    #include "DescriptorHeap.h"
     #include "DirectXHelpers.h"
     #include "Effects.h"
     #include "GamePad.h"
@@ -59,7 +59,7 @@ General advice for C++ projects is that you should only add the headers you actu
     #include "VertexTypes.h"
     #include "WICTextureLoader.h"
 
-Then finish off the setup by adding a C++ namespace using statement to your **Game.cpp** file to make it a bit easier to use the SimpleMath types:
+Next, adding a C++ namespace using statement to your **Game.cpp** file will make it a bit easier to use the SimpleMath types:
 
     //
     // Game.cpp -
@@ -74,6 +74,40 @@ Then finish off the setup by adding a C++ namespace using statement to your **Ga
     using Microsoft::WRL::ComPtr;
 
     ...
+
+# Graphics memory
+
+To finish off setup, in the **Game.h** file, add the following variable to the bottom of the Game class's private declarations:
+
+    std::unique_ptr<DirectX::GraphicsMemory> m_graphicsMemory;
+
+In **Game.cpp**, add to the TODO of **CreateDevice**:
+
+    m_graphicsMemory = std::make_unique<GraphicsMemory>(m_d3dDevice.Get());
+
+In **Game.cpp**, in **Render** add a call to [[GraphicsMemory]] right after the present:
+
+    void Sample::Render()
+    {
+        // Don't try to render anything before the first Update.
+        if (m_timer.GetFrameCount() == 0)
+        {
+            return;
+        }
+
+        // Prepare the command list to render a new frame.
+        Clear();
+
+        // TODO: Add your rendering code here.
+
+        // Show the new frame.
+        Present();
+        m_graphicsMemory->Commit(m_commandQueue.Get());
+    }
+
+In **Game.cpp**, add to the TODO of **OnDeviceLost**:
+
+    m_graphicsMemory.reset();
 
 # Platform notes
 
