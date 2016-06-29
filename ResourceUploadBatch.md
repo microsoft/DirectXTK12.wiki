@@ -25,4 +25,4 @@ This helper is typically used during load and setup as follows which ends with a
     uploadResourcesFinished.wait();
 
 # Remarks
-Resource uploading is done for 'static' resources where the data is going to reside in GPU memory and be reused. For 'dynamic' data explicit 'uploading' is not needed as the memory is allocated by [[GraphicsMemory]] and then released once the frame is completed.
+Resource uploading is done for 'static' resources where the data is going to reside in GPU memory and be reused. For 'dynamic' data explicit _uploading_ is not needed as the memory is allocated by [[GraphicsMemory]] and then released once the frame is completed.
