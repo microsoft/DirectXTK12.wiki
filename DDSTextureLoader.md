@@ -72,7 +72,7 @@ For cubemaps, this is indicated by the return value of _isCubeMap_.
 
 For auto-gen mipmaps, set the _generateMipsIfMissing_ parameter to true.
 
-If _maxsize_ parameter non-zero, then all mipmap levels larger than the maxsize are ignored before creating the Direct3D 12 resource. This allows for load-time scaling. If '0', then if the attempt to create the Direct3D 12 resource fails and there are mipmaps present, it will retry assuming a maxsize based on the device's current feature level.
+If _maxsize_ parameter non-zero, then all mipmap levels larger than the maxsize are ignored before creating the Direct3D 12 resource. This allows for load-time scaling. If '0', then if the attempt to create the Direct3D 12 resource fails and there are mipmaps present, it will retry assuming a maxsize of ``D3D12_REQ_TEXTURE2D_U_OR_V_DIMENSION`` (16384).
 
 The last optional parameter _alphaMode_ is a pointer to return the _alpha mode_ of the ``.DDS`` file, or it can be nullptr. This can be one of the following values to return information about the alpha channel if present in the file:
 
