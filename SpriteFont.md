@@ -90,14 +90,14 @@ This implementation supports sparse fonts, so if you are localizing into languag
 > Note: This XNA Game Studio article [How to: Create a Localized Game](https://msdn.microsoft.com/en-us/library/ff966426.aspx) describes how to use the C# content pipeline to scan the game's strings and create a font from it. You have to use a different solution for DirectX Tool Kit but the idea is the same.
 
 # ASCII
-The default character region for [[MakeSpriteFont]] from 32 to 127 covers the standard 7-bit [ASCII](http://ascii-table.com/ascii.php) range. For example, here is a C++ Unicode string for the printable characters (this would be an ASCII string if you remove the L prefix).
+The default character region for [MakeSpriteFont](https://github.com/Microsoft/DirectXTK/wiki/MakeSpriteFont) from 32 to 127 covers the standard 7-bit [ASCII](http://ascii-table.com/ascii.php) range. For example, here is a C++ Unicode string for the printable characters (this would be an ASCII string if you remove the L prefix).
 
     L" !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`"
     L"abcdefghijklmnopqrstuvwxyz{|}~"
 
 # Extended ASCII
 
-If you are wanting to render an [extended ASCII](http://ascii-table.com/ascii-extended-pc-list.php) string with SpriteFont, you need to capture the full set of characters which are not contiguous in Unicode (see [[MakeSpriteFont]] for details). You then need to convert your 'extended ASCII' string to Unicode using [Code page 437](http://en.wikipedia.org/wiki/Code_page_437) before calling ``DrawString``.
+If you are wanting to render an [extended ASCII](http://ascii-table.com/ascii-extended-pc-list.php) string with SpriteFont, you need to capture the full set of characters which are not contiguous in Unicode (see [MakeSpriteFont](https://github.com/Microsoft/DirectXTK/wiki/MakeSpriteFont) for details). You then need to convert your 'extended ASCII' string to Unicode using [Code page 437](http://en.wikipedia.org/wiki/Code_page_437) before calling ``DrawString``.
 
     char ascii[...];
     wchar_t unicode[...];
