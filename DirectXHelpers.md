@@ -1,0 +1,45 @@
+Contains various C++ utilities that simplify Direct3D 12 programming.
+
+# Direct3D 12 "core" helpers
+
+The ``d3dx12.h`` header provides a number of helper classes intended to simplify the usage of the API when working with C++. These are all in the global C++ namespace.
+
+* ``CD3DX12_RECT``
+* ``CD3DX12_BOX``
+* ``CD3DX12_DEPTH_STENCIL_DESC``
+* ``CD3DX12_BLEND_DESC``
+* ``CD3DX12_RASTERIZER_DESC``
+* ``CD3DX12_RESOURCE_ALLOCATION_INFO``
+* ``CD3DX12_HEAP_PROPERTIES``
+* ``CD3DX12_HEAP_DESC``
+* ``CD3DX12_CLEAR_VALUE``
+* ``CD3DX12_RANGE``
+* ``CD3DX12_SHADER_BYTECODE``
+* ``CD3DX12_TILED_RESOURCE_COORDINATE``
+* ``CD3DX12_TILE_REGION_SIZE``
+* ``CD3DX12_SUBRESOURCE_TILING``
+* ``CD3DX12_TILE_SHAPE``
+* ``CD3DX12_RESOURCE_BARRIER``
+* ``CD3DX12_PACKED_MIP_INFO``
+* ``CD3DX12_SUBRESOURCE_FOOTPRINT``
+* ``CD3DX12_TEXTURE_COPY_LOCATION``
+* ``CD3DX12_DESCRIPTOR_RANGE``
+* ``CD3DX12_ROOT_DESCRIPTOR_TABLE``
+* ``CD3DX12_ROOT_CONSTANTS``
+* ``CD3DX12_ROOT_DESCRIPTOR``
+* ``CD3DX12_ROOT_PARAMETER``
+* ``CD3DX12_STATIC_SAMPLER_DESC``
+* ``CD3DX12_ROOT_SIGNATURE_DESC``
+* ``CD3DX12_CPU_DESCRIPTOR_HANDLE``
+* ``CD3DX12_GPU_DESCRIPTOR_HANDLE``
+* ``CD3DX12_RESOURCE_DESC``
+* ``D3D12CalcSubresource``
+* ``D3D12DecomposeSubresource``
+* ``D3D12GetFormatPlaneCount``
+* ``MemcpySubresource``
+* ``GetRequiredIntermediateSize``
+* ``UpdateSubresources``
+* ``D3D12IsLayoutOpaque``
+* ``CommandListCast``
+
+Note that ``d3dx12.h`` is not included in the Windows SDK. It is part of the project templates. You can find the latest version on [GitHub](https://github.com/Microsoft/DirectX-Graphics-Samples/blob/master/Templates/DirectX12App/Common/d3dx12.h).
