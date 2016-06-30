@@ -80,15 +80,19 @@ The **EnableDefaultLighting** method sets up a standard three light setup (key, 
 
 # Draw using the effect
 
-    effect->SetDescriptorHeaps(...);
+    commandList->SetDescriptorHeaps(...);
 
     effect->Apply(commandList);
 
-    effect->IASetVertexBuffers(...);
-    effect->IASetIndexBuffer(...);
-    effect->IASetPrimitiveTopology(...);
+    commandList->IASetVertexBuffers(...);
+    commandList->IASetIndexBuffer(...);
+    commandList->IASetPrimitiveTopology(...);
+    commandList->OMSetBlendFactor(...);
+    commandList->OMSetStencilRef(...);
 
-    effect->DrawIndexedInstanced(...);
+    commandList->DrawIndexedInstanced(...);
+
+> Effects ``Apply`` method typically calls ``SetGraphicsRootSignature``, ``SetGraphicsRootDescriptorTable``, ``SetGraphicsRootConstantBufferView``, and ``SetPipelineState``.
 
 # Interfaces
 
