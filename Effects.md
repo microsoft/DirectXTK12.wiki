@@ -35,11 +35,11 @@ For exception safety, it is recommended you make use of the C++ [RAII](http://en
 Effects flags supported for built-in shaders:
 
 * ``EffectFlags::None``
-* ``EffectFlags::Fog``
-* ``EffectFlags::Lighting``
-* ``EffectFlags::PerPixelLighting``
-* ``EffectFlags::VertexColor``
-* ``EffectFlags::Texture``
+* ``EffectFlags::Fog``: Enables fogging.
+* ``EffectFlags::Lighting``: Enables lighting.
+* ``EffectFlags::PerPixelLighting``: Enables per pixel lighting.
+* ``EffectFlags::VertexColor``: Enables use of a per-vertex color found in the input layout.
+* ``EffectFlags::Texture``: Enables use of texturing.
 
 The effect state description provides the following information:
 
@@ -92,8 +92,8 @@ The built-in effects support a number of different settings, some of which are o
 
 * ``IEffect`` is the basic interface for all effects which sets the Pipeline State Object (PSO) to the command list.
 * ``IEffectMatrices`` is the interface for setting an effects' world, view, and projection matrices. All the built-in effects support this interface.
-* ``IEffectLights`` is the interface for controlling the effects' lighting computations and settings. This is supported by _BasicEffect_, _EnvironmentMapEffect_, and _SkinningEffect_
-* ``IEffectFog`` is the interface to control the effects' fog settings. This is supported by _BasicEffect_, _AlphaTestEffect_, _DualTextureEffect_, _EnvironmentMapEffect_, and _SkinnedEffect_.
+* ``IEffectLights`` is the interface for controlling the effects' lighting computations and settings. This is supported by _BasicEffect_, _EnvironmentMapEffect_, and _SkinningEffect_ if ``EffectFlags::Lighting`` or ``EffectFlags::PerPixelLighting`` is provided at creation.
+* ``IEffectFog`` is the interface to control the effects' fog settings. This is supported by _BasicEffect_, _AlphaTestEffect_, _DualTextureEffect_, _EnvironmentMapEffect_, and _SkinnedEffect_ if ``EffectFlags::Fog`` is provided at creation.
 * ``IEffectSkinning`` is the interface to control skinned animation settings. This is supported by _SkinnedEffect_. This includes setting the bone transform matrices, and optimizing the number of bone influences per vertex to process (1, 2, or 4; defaults to 4).
 
 # Coordinate systems
