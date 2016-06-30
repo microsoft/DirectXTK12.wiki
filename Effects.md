@@ -14,7 +14,7 @@ See also [[EffectFactory]]
     #include <Effects.h>
 
 # Initialization
-The built-in effect constructors require a Direct3D 12 device, effect flags, and ``EffectPipelineStateDescription``:
+The built-in effect constructors require a Direct3D 12 device, optional effect flags, and state description:
 
     std::unique_ptr<BasicEffect> effect;
 
