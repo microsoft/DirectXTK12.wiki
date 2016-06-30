@@ -40,9 +40,9 @@ Effects flags supported for built-in shaders:
 * ``EffectFlags::None``
 * ``EffectFlags::Fog``: Enables fogging.
 * ``EffectFlags::Lighting``: Enables lighting which requires a vertex normal in the input layout.
-* ``EffectFlags::PerPixelLighting``: Enables per pixel lighting which requires a vertex normal in the input layout.
-* ``EffectFlags::VertexColor``: Enables use of a per-vertex color found in the input layout.
-* ``EffectFlags::Texture``: Enables use of texturing which expects texture coordinates in the input layout.
+* ``EffectFlags::PerPixelLighting``: Enables per-pixel lighting which requires a vertex normal in the input layout.
+* ``EffectFlags::VertexColor``: Enables use of a per-vertex color which requires a vertex color in the input layout.
+* ``EffectFlags::Texture``: Enables use of texturing which requires texture coordinates in the input layout.
 
 ## State
 The effect state description provides the following information:
