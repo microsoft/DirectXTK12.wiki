@@ -40,7 +40,7 @@ Effects flags supported for built-in shaders:
 * ``EffectFlags::Lighting``: Enables lighting.
 * ``EffectFlags::PerPixelLighting``: Enables per pixel lighting.
 * ``EffectFlags::VertexColor``: Enables use of a per-vertex color found in the input layout.
-* ``EffectFlags::Texture``: Enables use of texturing.
+* ``EffectFlags::Texture``: Enables use of texturing which expects texture coordinates in the input layout.
 
 ## State
 The effect state description provides the following information:
