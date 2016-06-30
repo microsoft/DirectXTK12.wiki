@@ -36,7 +36,8 @@ Setting up a suitable BasicEffect for the given input layout:
         &CommonStates::Opaque,
         &CommonStates::DepthDefault,
         &CommonStates::CullNone,
-        &rtState);
+        &rtState,
+        D3D12_PRIMITIVE_TOPOLOGY_TYPE_LINE);
 
     m_basicEffect = std::make_unique<BasicEffect>(device,
         EffectFlags::VertexColor,
