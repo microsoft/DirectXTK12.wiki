@@ -8,6 +8,8 @@ This is a native Direct3D 12 implementation of the five built-in effects from XN
 
 > DirectX Tool Kit for DirectX 12 does not support the Visual Studio Shader Designer (DGSL) content pipeline (i.e. ``DGSLEffect``)
 
+See also [[EffectFactory]]
+
 # Header
     #include <Effects.h>
 
