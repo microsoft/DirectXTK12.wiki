@@ -40,7 +40,7 @@ Auto-gen mipmaps are not supported with these functions.
 
 Be sure to flush the GPU caches before using textures created with these functions
 
-    ID3D12CommandList::FlushPipelineX(D3D12XBOX_FLUSH_IDLE, 0, 0);
+    commandList->FlushPipelineX(D3D12XBOX_FLUSH_IDLE, 0, 0);
 
 You may wish to consider more fine-grained flushes if creating textures at run-time. See the documentation for ``FlushPipelineX`` on GDNP.
 
