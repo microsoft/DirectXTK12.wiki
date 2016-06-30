@@ -18,7 +18,7 @@ For exception safety, it is recommended you make use of the C++ [RAII](http://en
 
 The default values assume that your maximum batch size is 4096 vertices arranged in triangles. If you want to use larger batches, you need to provide the additional constructor parameter.
 
-    PrimitiveBatch<T>( ID3D11DeviceContext* deviceContext,
+    PrimitiveBatch<T>(  ID3D12Device* device,
         size_t maxIndices = DefaultBatchSize * 3,
         size_t maxVertices = DefaultBatchSize)
 
@@ -26,7 +26,7 @@ The default values assume that your maximum batch size is 4096 vertices arranged
 
 Setting up a suitable BasicEffect for the given input layout:
 
-    std::unique_ptr<BasicEffect> basicEffect;
+    std::unique_ptr<BasicEffect> lineEffect;
 
     RenderTargetState rtState(m_deviceResources->GetBackBufferFormat(),
         m_deviceResources->GetDepthBufferFormat());
@@ -39,16 +39,16 @@ Setting up a suitable BasicEffect for the given input layout:
         &rtState,
         D3D12_PRIMITIVE_TOPOLOGY_TYPE_LINE);
 
-    m_basicEffect = std::make_unique<BasicEffect>(device,
+    lineEffect= std::make_unique<BasicEffect>(device,
         EffectFlags::VertexColor,
         pd);
 
-    basicEffect->SetProjection(XMMatrixOrthographicOffCenterRH(0,
+    lineEffect->SetProjection(XMMatrixOrthographicOffCenterRH(0,
         screenWidth, screenHeight, 0, 0, 1));
 
 # Drawing
 
-    basicEffect->Apply(commandList);
+    lineEffect->Apply(commandList);
 
     primitiveBatch->Begin(commandList);
     primitiveBatch->DrawLine(VertexPositionColor(...), VertexPositionColor(...));
@@ -62,7 +62,7 @@ PrimitiveBatch provides five drawing methods:
 * **Draw**(topology, vertices, vertexCount): Draws an array of vertices with the given topology
 * **DrawIndexed**(topology, indices, indexCount, vertices, vertexCount): Draws an indexed array of vertices with a given topology.
 
-> Because of the way that Direct3D 12 Pipeline State Objects (PSOs) work, you must submit all the same 'topology group' items together that match the active PSO, end the batch, set up a new PSO with a different tpology type, and then start new batch. For example, if your PSO is set for ``D3D12_PRIMITIVE_TOPOLOGY_TYPE_TRIANGLE``, you must use ``DrawTriangle``, ``DrawQuad``, or ``Draw``/``DrawIndexed`` using  ``D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST``, ``D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST_ADJ``, ``D3D_PRIMITIVE_TOPOLOGY_TRIANGLESTRIP``, or ``D3D_PRIMITIVE_TOPOLOGY_TRIANGLESTRIP_ADJ``. Any other topology type will fail.
+> Because of the way that Direct3D 12 Pipeline State Objects (PSOs) work, you must submit all the same 'topology group' items together that match the active PSO, end the batch, set up a new PSO with a different topology type, and then start new batch. For example, if your PSO is set for ``D3D12_PRIMITIVE_TOPOLOGY_TYPE_TRIANGLE``, you must use ``DrawTriangle``, ``DrawQuad``, or ``Draw``/``DrawIndexed`` using  ``D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST``, ``D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST_ADJ``, ``D3D_PRIMITIVE_TOPOLOGY_TRIANGLESTRIP``, or ``D3D_PRIMITIVE_TOPOLOGY_TRIANGLESTRIP_ADJ``. Any other topology type will fail until you change the active PSO.
 
 # Optimization
 
