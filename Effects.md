@@ -32,6 +32,7 @@ The built-in effect constructors require a Direct3D 12 device, effect flags, and
 
 For exception safety, it is recommended you make use of the C++ [RAII](http://en.wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
 
+## Flags
 Effects flags supported for built-in shaders:
 
 * ``EffectFlags::None``
@@ -41,6 +42,7 @@ Effects flags supported for built-in shaders:
 * ``EffectFlags::VertexColor``: Enables use of a per-vertex color found in the input layout.
 * ``EffectFlags::Texture``: Enables use of texturing.
 
+## State
 The effect state description provides the following information:
 
     EffectPipelineStateDescription(
@@ -49,8 +51,10 @@ The effect state description provides the following information:
         const D3D12_DEPTH_STENCIL_DESC* depthStencil,
         const D3D12_RASTERIZER_DESC* rasterizer,
         const RenderTargetState* renderTarget,
-        D3D12_PRIMITIVE_TOPOLOGY_TYPE primitiveTopology = D3D12_PRIMITIVE_TOPOLOGY_TYPE_TRIANGLE,
-        D3D12_INDEX_BUFFER_STRIP_CUT_VALUE stripCutValue = D3D12_INDEX_BUFFER_STRIP_CUT_VALUE_DISABLED);
+        D3D12_PRIMITIVE_TOPOLOGY_TYPE primitiveTopology
+            = D3D12_PRIMITIVE_TOPOLOGY_TYPE_TRIANGLE,
+        D3D12_INDEX_BUFFER_STRIP_CUT_VALUE stripCutValue
+            = D3D12_INDEX_BUFFER_STRIP_CUT_VALUE_DISABLED);
 
 # Set effect parameters
 
