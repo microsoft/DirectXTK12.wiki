@@ -1,0 +1,109 @@
+This is a native Direct3D 12 implementation of the five built-in effects from XNA Game Studio 4, providing identical functionality and API:
+
+* ``BasicEffect`` supports texture mapping, vertex coloring, directional lighting, and fog
+* ``AlphaTestEffect`` supports per-pixel alpha testing
+* ``DualTextureEffect`` supports two layer multi-texturing (for light maps or detail textures)
+* ``EnvironmentMapEffect`` supports cubic environment mapping
+* ``SkinnedEffect`` supports skinned animation with up to 72 bones and 1, 2, or 4 bone influences per vertex.
+
+> DirectX Tool Kit for DirectX 12 does not support the Visual Studio Shader Designer (DGSL) content pipeline (i.e. ``DGSLEffect``)
+
+# Header
+    #include <Effects.h>
+
+# Initialization
+The built-in effect constructors require a Direct3D 12 device, effect flags, and ``EffectPipelineStateDescription``:
+
+    std::unique_ptr<BasicEffect> effect;
+
+    RenderTargetState rtState(m_deviceResources->GetBackBufferFormat(),
+        m_deviceResources->GetDepthBufferFormat());
+
+    EffectPipelineStateDescription pd(
+        &VertexPositionNormalTexture::InputLayout,
+        &CommonStates::Opaque,
+        &CommonStates::DepthDefault,
+        &CommonStates::CullNone,
+        &rtState);
+
+    effect = std::make_unique<BasicEffect>(device,
+        EffectFlags::Lighting,
+        pd);
+
+For exception safety, it is recommended you make use of the C++ [RAII](http://en.wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
+
+Effects flags supported for built-in shaders:
+
+* ``EffectFlags::None``
+* ``EffectFlags::Fog``
+* ``EffectFlags::Lighting``
+* ``EffectFlags::PerPixelLighting``
+* ``EffectFlags::VertexColor``
+* ``EffectFlags::Texture``
+
+The effect state description provides the following information:
+
+    EffectPipelineStateDescription(
+        const D3D12_INPUT_LAYOUT_DESC* inputLayout,
+        const D3D12_BLEND_DESC* blend,
+        const D3D12_DEPTH_STENCIL_DESC* depthStencil,
+        const D3D12_RASTERIZER_DESC* rasterizer,
+        const RenderTargetState* renderTarget,
+        D3D12_PRIMITIVE_TOPOLOGY_TYPE primitiveTopology = D3D12_PRIMITIVE_TOPOLOGY_TYPE_TRIANGLE,
+        D3D12_INDEX_BUFFER_STRIP_CUT_VALUE stripCutValue = D3D12_INDEX_BUFFER_STRIP_CUT_VALUE_DISABLED);
+
+# Set effect parameters
+
+    effect->SetWorld(world);
+    effect->SetView(view);
+    effect->SetProjection(projection);
+
+    // Effect had to be created with EffectFlags::Texture
+    effect->SetTexture(cat);
+
+    // Effect had to be created with EffectFlags::Lighting or ::PerPixelLighting
+    effect->EnableDefaultLighting();
+
+The built-in effects default to a standard lighting and color set
+
+* Matrices are all set to identity
+* Ambient, diffuse, and emissive colors default to black
+* Fully opaque (alpha set to 1)
+* Specular defaults to white with a power of 16
+* Default lights are set to white with no specular highlight and a default direction of ``[0, -1, 0]``. All lights are disabled by default.
+
+The **EnableDefaultLighting** method sets up a standard three light setup (key, fill, and back) with some ambient light and some soft specular highlights.
+
+# Draw using the effect
+
+    effect->SetDescriptorHeaps(...);
+
+    effect->Apply(commandList);
+
+    effect->IASetVertexBuffers(...);
+    effect->IASetIndexBuffer(...);
+    effect->IASetPrimitiveTopology(...);
+
+    effect->DrawIndexedInstanced(...);
+
+# Interfaces
+
+The built-in effects support a number of different settings, some of which are organized into more 'generic' interfaces.
+
+* ``IEffect`` is the basic interface for all effects which sets the Pipeline State Object (PSO) to the command list.
+* ``IEffectMatrices`` is the interface for setting an effects' world, view, and projection matrices. All the built-in effects support this interface.
+* ``IEffectLights`` is the interface for controlling the effects' lighting computations and settings. This is supported by _BasicEffect_, _EnvironmentMapEffect_, and _SkinningEffect_
+* ``IEffectFog`` is the interface to control the effects' fog settings. This is supported by _BasicEffect_, _AlphaTestEffect_, _DualTextureEffect_, _EnvironmentMapEffect_, and _SkinnedEffect_.
+* ``IEffectSkinning`` is the interface to control skinned animation settings. This is supported by _SkinnedEffect_. This includes setting the bone transform matrices, and optimizing the number of bone influences per vertex to process (1, 2, or 4; defaults to 4).
+
+# Coordinate systems
+
+The built-in effects work equally well for both right-handed and left-handed coordinate systems. The one difference is that the fog settings start & end for left-handed coordinate systems need to be negated (i.e. ``SetFogStart(6)``, ``SetFogEnd(8)`` for right-handed coordinates becomes ``SetFogStart(-6)``, ``SetFogEnd(-8)`` for left-handed coordinates).
+
+# Remarks
+Because DirectX 12 Pipeline State Objects (PSOs) are immutable, all options must be provided to the effect constructor. Any change to state or input layout requires creating a new effect instance.
+
+# Further reading
+
+[New built-in effects in XNA Game Studio 4.0](http://blogs.msdn.com/b/shawnhar/archive/2010/04/28/new-built-in-effects-in-xna-game-studio-4-0.aspx)  
+[Built-in effects, permutations, and performance](http://blogs.msdn.com/b/shawnhar/archive/2010/04/30/built-in-effects-permutations-and-performance.aspx)  
