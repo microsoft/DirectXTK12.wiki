@@ -32,17 +32,27 @@ The newly created project contains the following files:
  * StepTimer.h
 * D3DX12 Utility Header
  * d3dx12.h
-* Resources
- * directx.ico
- * resource.rc
- * settings.manifest
 * The Game class
  * Game.h
  * Game.cpp
 
+The Win32 version will have the following files as well:
+
+* Resources
+ * directx.ico
+ * resource.rc
+ * settings.manifest
+
+While the UWP version will have:
+
+* Package.appxmanifest
+* *TemporaryKey.pfx
+* Assets
+  * logo PNG files
+
 # Running the application
 
-Visual Studio will default to the _x86_ platform / _Debug_ configuration which builds an x86 (32-bit) application with debugging enabled. The template contains both _Debug_ and _Release_ configurations for both _x86_ and _x64_ (x64 native 64-bit) platforms.
+Visual Studio will default to the _x86_ platform / _Debug_ configuration which builds an x86 (32-bit) application with debugging enabled. The templates contain both _Debug_ and _Release_ configurations for both _x86_ and _x64_ (x64 native 64-bit) platforms, with UWP also including the ARM (32-bit) platform.
 
 Press F5 to build and run the application It displays the following window:
 
