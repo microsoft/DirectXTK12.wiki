@@ -156,6 +156,9 @@ The **Clear** function defaults to a background color of the classic "Cornflower
         m_commandList->RSSetScissorRects(1, &scissorRect);
     }
 
+### Present
+In DirectX 12, the application is responsible for implementing the swapping of the back buffer. The **Present** method inserts a barrier to transition the render target to the present state, closes and executes the command list, presents the current frame, and then advances to the next frame. If needed, any fencing or blocking of rendering due to too many queued frames takes place here as well.
+
 ## Events
 The template includes a number of message handlers that are called for process state changes: **OnActivated**, **OnDeactivated**, **OnSuspending**, **OnResuming**, and **OnWindowSizeChanged**. 
 
