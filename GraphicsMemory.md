@@ -19,9 +19,9 @@ The graphics memory helper manages memory allocation for 'in-flight' data shared
     graphicsMemory->Commit(m_deviceResources->GetCommandQueue());
 
 # Usage
-Most use of ``GraphicsMemory`` is internal to the library, but it can be used directly for allocating video memory via ``Allocate`` and ``AllocateConstant``. The ``GraphicsResource`` class is a smart-pointer that manages the GPU address, CPU address, and fencing for a particular memory allocation.
+Most use of ``GraphicsMemory`` is internal to the library, but it can be used directly for allocating video memory via **Allocate** and **AllocateConstant**. The ``GraphicsResource`` class is a smart-pointer that manages the GPU address, CPU address, and fencing for a particular memory allocation.
 
-Generally memory is reclaimed on subsequent calls to ``Commit``, but an application can explicitly call ``GarbageCollect`` as well to force a cleanup (typically switching between game levels). If you idle the GPU, the maximum amount of memory will be reclaimed.
+Generally memory is reclaimed on subsequent calls to ``Commit``, but an application can explicitly call **GarbageCollect** as well to force a cleanup (typically switching between game levels). If you idle the GPU, the maximum amount of memory will be reclaimed.
 
     m_deviceResources->WaitForGpu();
 
