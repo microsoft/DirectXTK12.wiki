@@ -41,7 +41,7 @@ _Note: The Xbox One exclusive application XBoxDDSTextureLoader functions are in 
 > Note that the tools are hosted on the original [DirectX Tool Kit](https://github.com/Microsoft/DirectXTK) site since they are unchanged for DirectX 12.
 
 # Building
-This code is designed to build with Visual Studio 2015. It requires the Windows 10 SDK, and makes no use of the legacy DirectX SDK. The expectation is that you are building with ``_WIN32_WINNT`` set to ``0x0a00``. See [Using the Windows Headers](https://msdn.microsoft.com/en-us/library/windows/desktop/aa383745.aspx)
+This code is designed to build with Visual Studio 2015. It requires the Windows 10 SDK, and makes no use of the legacy DirectX SDK. The expectation is that you are building with ``_WIN32_WINNT`` set to ``0x0A00``. See [Using the Windows Headers](https://msdn.microsoft.com/en-us/library/windows/desktop/aa383745.aspx)
 
 ## HLSL shaders
 The distribution package comes with a set of `Src\Shader\*.inc` files containing the compiled HLSL shaders which are included into the DirectXTK static library. They can be rebuilt if using a newer HLSL ``FXC.EXE`` or if the ``.fx`` or ``.hlsl`` files in the library are modified.
