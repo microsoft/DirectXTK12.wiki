@@ -37,7 +37,7 @@ For exception safety, the factory functions return a ``std::unique_ptr``.
 
 # Drawing
 
-Before you can draw, you need an [[Effect]] instance or provide your own root signature, Pipeline State Object (PSO), etc.
+Before you can draw, you need an [[effect|Effects]] instance or provide your own root signature, Pipeline State Object (PSO), etc.
 
     RenderTargetState rtState(m_deviceResources->GetBackBufferFormat(),
         m_deviceResources->GetDepthBufferFormat());
