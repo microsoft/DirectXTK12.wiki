@@ -253,7 +253,6 @@ The tour above has made use of the following accessors:
 
 * **GetD3DDevice**: Returns the Direct3D device.
 * **GetCommandQueue**: Returns the Direct3D command queue.
-* **GetCommandAllocator**: Returns the Direct3D command allocator.
 * **GetCommandList**: Returns the Direct3D graphics command list.
 * **GetBackBufferRenderTargetView**: Returns the render target view for the swap chain back-buffer.
 * **GetDepthStencilView**: Returns the depth/stencil buffer created for the back-buffer.
@@ -261,6 +260,7 @@ The tour above has made use of the following accessors:
 
 The **DeviceResources** class also includes a number of useful assessors not already used above:
 
+* **GetCommandAllocator**: Returns the Direct3D command allocator.
 * **GetOutputSize**: Returns the output size of the presentation window associated with the device.
 * **GetSwapChain**: Returns the DXGI swap chain interface.
 * **GetDeviceFeatureLevel**: Returns the Direct3D hardware feature level in use.
