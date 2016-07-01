@@ -102,7 +102,7 @@ When the application first starts, execution is passed to the **Initialize** met
         */
     }
 
-The first Game method ``Initialize`` calls is **CreateDeviceDependentResources** for the creation of objects that depend on the device or context, but do not care about the size of the rendering window.
+The first Game method ``Initialize`` calls is **CreateDeviceDependentResources** for the creation of objects that depend on the device, but do not care about the size of the rendering window.
 
     void Game::CreateDeviceDependentResources()
     {
@@ -112,7 +112,7 @@ The first Game method ``Initialize`` calls is **CreateDeviceDependentResources**
         device; // This is only here to avoid a warning. You can remove it once you make use of device!
     }
 
-> Instead of using the class variable ``m_d3dDevice`` we have to obtain the device interface from the ``DeviceResources`` object. See ``Render`` for how you get the device context from ``DeviceResources``.
+> Instead of using the class variable ``m_d3dDevice`` we have to obtain the device interface from the ``DeviceResources`` object. See ``Render`` for how you get the graphics command list from ``DeviceResources``.
 
 The second Game method ``Initialize`` calls is **CreateWindowSizeDependentResources** for creation of objects that depend on the size of the rendering window. Note that this function could be creating these objects for the first time, it could be re-creating already existing objects due to a window-size change, or could be creating 'fresh' objects after a Direct3D device-removed or device-reset case.
 
