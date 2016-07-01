@@ -119,5 +119,7 @@ The minimum [Direct3D Hardware Feature Level](https://blogs.msdn.microsoft.com/c
 _DirectX Tool Kit for DirectX 12_ requires Windows 10. If you want support for Windows 8.x or Windows 7, you should use [DirectX Tool Kit for DirectX 11](https://github.com/Microsoft/DirectXTK). You cannot use both versions of the DirectX Tool Kit in the same application EXE/DLL as many of the names conflict. You are expected to use one or the other.
 
 # Additional information
+[[Textures]]
+
 [Implementation](https://github.com/Microsoft/DirectXTK/wiki/Implementation)
 
