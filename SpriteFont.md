@@ -1,4 +1,4 @@
-This is a native Direct3D implementation of a bitmap font renderer, similar to the SpriteFont type from [XNA Game Studio](https://msdn.microsoft.com/en-us/library/microsoft.xna.framework.graphics.spritefont.aspx), plus a command line tool ([MakeSpriteFont](https://github.com/Microsoft/DirectXTK/wiki/MakeSpriteFont)) for building fonts into bitmap format. It is less fully featured than Direct2D and DirectWrite, but may be useful for those who want something simpler and lighter weight.
+This is a native Direct3D 12 implementation of a bitmap font renderer, similar to the SpriteFont type from [XNA Game Studio](https://msdn.microsoft.com/en-us/library/microsoft.xna.framework.graphics.spritefont.aspx), plus a command line tool ([MakeSpriteFont](https://github.com/Microsoft/DirectXTK/wiki/MakeSpriteFont)) for building fonts into bitmap format. It is less fully featured than Direct2D and DirectWrite, but may be useful for those who want something simpler and lighter weight.
 
 > SpriteFont is particularly useful for the Xbox One XDK platform that lacks support for Direct2D and DirectWrite.
 
