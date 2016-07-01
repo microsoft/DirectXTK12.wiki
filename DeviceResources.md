@@ -254,7 +254,7 @@ The tour above has made use of the following accessors:
 * **GetD3DDevice**: Returns the Direct3D device.
 * **GetCommandQueue**: Returns the Direct3D command queue.
 * **GetCommandList**: Returns the Direct3D graphics command list.
-* **GetBackBufferRenderTargetView**: Returns the render target view for the swap chain back-buffer.
+* **GetRenderTargetView**: Returns the render target view for the swap chain back-buffer.
 * **GetDepthStencilView**: Returns the depth/stencil buffer created for the back-buffer.
 * **GetScreenViewport**: Returns a viewport for the swap chain back-buffer.
 * **GetScissorRect**: Returns a default scissor rectangle for the swap chain back-buffer.
