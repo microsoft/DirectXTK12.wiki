@@ -6,6 +6,8 @@ http://go.microsoft.com/fwlink/?LinkID=615561
 
 [[DirectXTK]] library
 
+[[Samples]]
+
 [Resources](https://github.com/Microsoft/DirectXTK/wiki/Resources)
 
 # DirectX 11
