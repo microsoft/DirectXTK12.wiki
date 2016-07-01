@@ -33,4 +33,8 @@ To render, the descriptor heap must be made active on the current command list:
 
 References to elements on the heap are made using the client identifiers:
 
+    // Returns a D3D12_GPU_DESCRIPTOR_HANDLE 
     resourceDescriptors->GetGpuHandle(Descriptors::WindowsLogo)
+
+    // Returns a D3D12_CPU_DESCRIPTOR_HANDLE 
+    resourceDescriptors->GetCpuHandle(Descriptors::WindowsLogo)
