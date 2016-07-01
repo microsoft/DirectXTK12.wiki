@@ -269,6 +269,7 @@ The **DeviceResources** class also includes a number of useful assessors not alr
 * **GetDepthBufferFormat**: Returns the format of the depth/stencil buffer returned by ``GetDepthStencilView``.
 * **GetCurrentFrameIndex**: Returns the current present frame index (0-based).
 * **GetBackBufferCount**: Returns the number of back-buffers in the swap chain.
+* **GetRenderTarget**, **GetDepthStencil**: Returns the resource objects for the swap chain & depth/stencil buffer.
 
 # Platform notes
 
