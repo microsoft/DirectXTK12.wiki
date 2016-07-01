@@ -85,7 +85,7 @@ In **Game.cpp**, add to the TODO of **CreateDevice**:
 
     m_graphicsMemory = std::make_unique<GraphicsMemory>(m_d3dDevice.Get());
 
-In **Game.cpp**, in **Render** add a call to [[GraphicsMemory]] right after the present:
+In **Game.cpp**, in **Render** add a call to [[GraphicsMemory]] ``Commit`` right after the present:
 
     void Sample::Render()
     {
