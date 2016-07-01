@@ -9,7 +9,7 @@
 
 # Related Projects
 
-[DirectXTK](https://github.com/Microsoft/DirectXTK)
+[DirectX Tool Kit for DirectX 11](https://github.com/Microsoft/DirectXTK)
 
 [DirectXMesh](https://github.com/Microsoft/DirectXMesh)
 
