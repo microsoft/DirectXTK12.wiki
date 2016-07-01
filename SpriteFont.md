@@ -71,7 +71,7 @@ For example, ``RECT result = spriteFont->MeasureDrawBounds( L"Measure", XMFLOAT2
 
 * **FindGlyph** can be used to obtain size and other metadata for a character in the font. Note if the character is not defined in the font and there is no default character, this function will throw a C++ exception.
 
-* **GetSpriteSheet** returns a reference to the texture used for the sprite font for custom rendering.
+* **GetSpriteSheet** / **GetSpriteSheetSize** returns the texture used for the sprite font for custom rendering.
 
 # Default character
 
