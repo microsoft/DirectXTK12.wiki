@@ -141,7 +141,7 @@ If in the ``Initialize`` method above you uncomment the TODO code, then each ``U
 > ``PIXBeginEvent`` and ``PIXEndEvent`` provide annotations for the Visual Studio Graphics Diagnostics tool (aka VSPIX).
 
 ## Render
-The **Render** function which should render a single 'frame' of the scene, which starts with a ``Prepare`` and ``Clear`` of the render targeting and setting the rendering viewport, then ends with a call to ``DeviceResources::Present`` to show the rendered frame.
+The **Render** function which should render a single 'frame' of the scene, which starts with a ``Prepare`` and ``Clear`` of the render target, and setting the rendering viewport & scissors. It ends with a call to ``DeviceResources::Present`` to show the rendered frame.
 
     void Game::Render()
     {
