@@ -7,7 +7,7 @@ There is therefore a "DR" variant of each of the Direct3D Game VS template in th
 # Creating a new project
 * From the drop-down menu, select **File** and then **New** -> **Project...**
 * Select "Visual C++" on the left-hand tree-view.
-* Select "Direct3D 12 Win32 Game DR" or "Direct3D 12 UWP Game DR".
+* Select "Direct3D12 Win32 Game DR" or "Direct3D12 UWP Game DR".
 * Fill in the "Name" and "Location" fields as desired.
 * Optional: Uncheck "Create directory for solution" to keep the directory structure as bit flatter.
 * Select "OK".
