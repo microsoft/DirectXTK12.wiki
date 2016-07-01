@@ -170,6 +170,9 @@ The **Render** function which should render a single 'frame' of the scene, which
 
 > Instead of using the class variable ``m_commandList`` we have to obtain the graphics command list interface from the ``DeviceResources`` object. See ``CreateDeviceDependentResources`` for how you get the device from ``DeviceResources``.
 
+### Prepare
+In the non-DR versions of the template, the ``Clear`` method would perform the initial command list and allocator reset, as well as transition the render target to the proper state which is required to begin rendering a new frame. In the DeviceResources version, this is handled by the **Prepare** method while ``Clear`` still performs the actual render target and depth/stencil buffer clear.
+
 ### Clear
 The **Clear** method defaults to a background color of the classic "Cornflower blue".
 
