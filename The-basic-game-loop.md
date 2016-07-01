@@ -101,7 +101,6 @@ The **Update** method is intended to handle game-world state modification which 
 
 If in the ``Initialize`` method above you uncomment the TODO code, then each ``Update`` will be for a fixed time-step (1/60th of a second), with ``Update`` called as many time in a single 'frame' as needed to keep it up-to-date. This is called a 'fixed-step' mode and potentially be more stable for many kinds of simulations.
 
-    // Updates the world
     void Game::Update(DX::StepTimer const& timer)
     {
         float elapsedTime = float(timer.GetElapsedSeconds());
