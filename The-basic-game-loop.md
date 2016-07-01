@@ -159,6 +159,34 @@ The **Clear** function defaults to a background color of the classic "Cornflower
 ### Present
 In DirectX 12, the application is responsible for implementing the swapping of the back buffer. The **Present** method inserts a barrier to transition the render target to the present state, closes and executes the command list, presents the current frame, and then advances to the next frame. If needed, any fencing or blocking of rendering due to too many queued frames takes place here as well.
 
+    void Game::Present()
+    {
+        // Transition the render target to the state that allows it to be presented to the display.
+        D3D12_RESOURCE_BARRIER barrier = CD3DX12_RESOURCE_BARRIER::Transition(m_renderTargets[m_backBufferIndex].Get(), D3D12_RESOURCE_STATE_RENDER_TARGET, D3D12_RESOURCE_STATE_PRESENT);
+        m_commandList->ResourceBarrier(1, &barrier);
+
+        // Send the command list off to the GPU for processing.
+        DX::ThrowIfFailed(m_commandList->Close());
+        m_commandQueue->ExecuteCommandLists(1, CommandListCast(m_commandList.GetAddressOf()));
+
+        // The first argument instructs DXGI to block until VSync, putting the application
+        // to sleep until the next VSync. This ensures we don't waste any cycles rendering
+        // frames that will never be displayed to the screen.
+        HRESULT hr = m_swapChain->Present(1, 0);
+
+        // If the device was reset we must completely reinitialize the renderer.
+        if (hr == DXGI_ERROR_DEVICE_REMOVED || hr == DXGI_ERROR_DEVICE_RESET)
+        {
+            OnDeviceLost();
+        }
+        else
+        {
+            DX::ThrowIfFailed(hr);
+
+            MoveToNextFrame();
+        }
+    }
+
 ## Events
 The template includes a number of message handlers that are called for process state changes: **OnActivated**, **OnDeactivated**, **OnSuspending**, **OnResuming**, and **OnWindowSizeChanged**. 
 
