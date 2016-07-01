@@ -257,6 +257,7 @@ The tour above has made use of the following accessors:
 * **GetBackBufferRenderTargetView**: Returns the render target view for the swap chain back-buffer.
 * **GetDepthStencilView**: Returns the depth/stencil buffer created for the back-buffer.
 * **GetScreenViewport**: Returns a viewport for the swap chain back-buffer.
+* **GetScissorRect**: Returns a default scissor rectangle for the swap chain back-buffer.
 
 The **DeviceResources** class also includes a number of useful assessors not already used above:
 
@@ -266,6 +267,7 @@ The **DeviceResources** class also includes a number of useful assessors not alr
 * **GetDeviceFeatureLevel**: Returns the Direct3D hardware feature level in use.
 * **GetBackBufferFormat**: Returns the format of the render target returned by ``GetBackBufferRenderTargetView``.
 * **GetDepthBufferFormat**: Returns the format of the depth/stencil buffer returned by ``GetDepthStencilView``.
+* **GetCurrentFrameIndex**: Returns the current present frame index (0-based).
 * **GetBackBufferCount**: Returns the number of back-buffers in the swap chain.
 
 # Platform notes
