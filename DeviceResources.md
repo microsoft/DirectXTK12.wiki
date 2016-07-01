@@ -171,7 +171,7 @@ The **Render** function which should render a single 'frame' of the scene, which
 > Instead of using the class variable ``m_commandList`` we have to obtain the graphics command list interface from the ``DeviceResources`` object. See ``CreateDeviceDependentResources`` for how you get the device from ``DeviceResources``.
 
 ### Prepare
-In the non-DR versions of the template, the ``Clear`` method would perform the initial command list and allocator reset, as well as transition the render target to the proper state which is required to begin rendering a new frame. In the DeviceResources version, this is handled by the **Prepare** method while ``Clear`` still performs the actual render target and depth/stencil buffer clear.
+In the non-DR versions of the template, the ``Clear`` method would perform the initial command list and allocator reset, as well as transition the render target to the proper state which is required to begin rendering a new frame. In the DeviceResources version, this is handled by the ``DeviceResources::Prepare`` method while ``Clear`` still performs the actual render target and depth/stencil buffer clear.
 
 ### Clear
 The **Clear** method defaults to a background color of the classic "Cornflower blue".
@@ -220,6 +220,9 @@ If you chose to not have DeviceResources create a depth-stencil buffer (see the 
         commandList->RSSetViewports(1, &viewport);
         commandList->RSSetScissorRects(1, &scissorRect);
     }
+
+### Present
+In DirectX 12, the application is responsible for implementing the swapping of the back buffer. The ``DeviceResources::Present`` method of inserts a barrier to transition the render target to the present state, closes and executes the command list, presents the current frame, and then advances to the next frame. If needed, any fencing or blocking of rendering due to too many queued frames takes place here as well.
 
 ## Events
 The template includes a number of message handlers that are called for process state changes: **OnActivated**, **OnDeactivated**, **OnSuspending**, **OnResuming**, and **OnWindowSizeChanged**. 
