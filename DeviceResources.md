@@ -168,7 +168,7 @@ The **Render** function which should render a single 'frame' of the scene, which
         PIXEndEvent(m_deviceResources->GetCommandQueue());
     }
 
-> Instead of using the class variable ``m_d3dContext`` we have to obtain the device context interface from the ``DeviceResources`` object. See ``CreateDeviceDependentResources`` for how you get the device from ``DeviceResources``.
+> Instead of using the class variable ``m_commandList`` we have to obtain the graphics command list interface from the ``DeviceResources`` object. See ``CreateDeviceDependentResources`` for how you get the device from ``DeviceResources``.
 
 ### Clear
 The **Clear** method defaults to a background color of the classic "Cornflower blue".
