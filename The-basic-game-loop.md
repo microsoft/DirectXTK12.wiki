@@ -129,7 +129,7 @@ The **Render** function which should render a single 'frame' of the scene, which
         Present();
     }
 
-The **Clear** function defaults to a background color of the classic "Cornflower blue".
+The **Clear** function defaults to a background color of the classic "Cornflower blue". For simplicity, the ``Clear`` method also performs the initial command list and allocator reset, as well as transition the render target to the proper state which is required to begin rendering a new frame. 
 
     void Game::Clear()
     {
