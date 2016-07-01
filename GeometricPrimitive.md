@@ -50,7 +50,8 @@ Before you can draw, you need an [[effect|Effects]] instance or provide your own
         &rtState);
 
     effect= std::make_unique<BasicEffect>(device,
-        EffectFlags::PerPixelLighting | EffectFlags::Texture, pd);
+        EffectFlags::PerPixelLighting
+        | EffectFlags::Texture, pd);
     effect->EnableDefaultLighting();
     effect->SetTexture(m_resourceDescriptors->GetGpuHandle(Descriptors::MyTexture));
 
@@ -64,6 +65,8 @@ Then draw the shape using the effect:
 
     effect->Apply(commandList);
     shape->Draw(commandList);
+
+> Note that ``GeometricPrimitive::VertexType`` is an alias for [[VertexPositionNormalTexture|VertexTypes]]
 
 # Coordinate systems
 These geometric primitives (based on the XNA Game Studio conventions) use right-handed coordinates. They can be used with left-handed coordinates by setting the _rhcoords_ parameter on the factory methods to 'false' to reverse the winding ordering (the parameter defaults to 'true').
