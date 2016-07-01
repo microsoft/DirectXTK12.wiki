@@ -37,6 +37,34 @@ For exception safety, the factory functions return a ``std::unique_ptr``.
 
 # Drawing
 
+Before you can draw, you need an [[Effect]] instance or provide your own root signature, Pipeline State Object (PSO), etc.
+
+    RenderTargetState rtState(m_deviceResources->GetBackBufferFormat(),
+        m_deviceResources->GetDepthBufferFormat());
+
+    EffectPipelineStateDescription pd(
+        &GeometricPrimitive::VertexType::InputLayout,
+        &CommonStates::Opaque,
+        &CommonStates::DepthDefault,
+        &CommonStates::CullNone,
+        &rtState);
+
+    effect= std::make_unique<BasicEffect>(device,
+        EffectFlags::PerPixelLighting | EffectFlags::Texture, pd);
+    effect->EnableDefaultLighting();
+    effect->SetTexture(m_resourceDescriptors->GetGpuHandle(Descriptors::MyTexture));
+
+The draw transformations are set on the effect before drawing:
+
+    effect->SetProjection(projection);
+    effect->SetView(view);
+    effect->SetWorld(world);
+
+Then draw the shape using the effect:
+
+    effect->Apply(commandList);
+    shape->Draw(commandList);
+
 # Coordinate systems
 These geometric primitives (based on the XNA Game Studio conventions) use right-handed coordinates. They can be used with left-handed coordinates by setting the _rhcoords_ parameter on the factory methods to 'false' to reverse the winding ordering (the parameter defaults to 'true').
 
