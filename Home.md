@@ -11,7 +11,10 @@ http://go.microsoft.com/fwlink/?LinkID=615561
 [Resources](https://github.com/Microsoft/DirectXTK/wiki/Resources)
 
 # DirectX 11
-DirectX Tool Kit for DirectX 11 was formerly hosted on [CodePlex](https://directxtk.codeplex.com/). It is now hosted on [GitHub](https://github.com/Microsoft/DirectXTK).
+DirectX Tool Kit for DirectX 11 was formerly hosted on [CodePlex](https://directxtk.codeplex.com/). It is now hosted on [GitHub](https://github.com/Microsoft/DirectXTK). Use of DirectX 11 for beginners, indies, small projects, and small teams is highly recommended.
+
+# DirectX 12
+DirectX 12 is an expert API which builds on knowing the ins & outs of DirectX 11. DirectX 12 is an extremely low-level API designed for graphic experts who have a solid understanding of the architecture of modern GPU hardware, and can essentially write the DirectX 11 Runtime from scratch. Both DirectX 11 and DirectX 12 provide access to the same hardware features on Windows 10, but drive the hardware in different ways.
 
 # Credits
 
