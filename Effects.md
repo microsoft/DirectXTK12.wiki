@@ -6,7 +6,7 @@ This is a native Direct3D 12 implementation of the five built-in effects from XN
 * ``EnvironmentMapEffect`` supports cubic environment mapping
 * ``SkinnedEffect`` supports skinned animation with up to 72 bones and 1, 2, or 4 bone influences per vertex.
 
-> DirectX Tool Kit for DirectX 12 does not support the Visual Studio Shader Designer (DGSL) content pipeline (i.e. ``DGSLEffect``)
+> DirectX Tool Kit for DirectX 12 does not support the Visual Studio Shader Designer (DGSL) content pipeline (i.e. ``DGSLEffect``) that is supported by the DirectX 11 version.
 
 See also [[EffectFactory]]
 
