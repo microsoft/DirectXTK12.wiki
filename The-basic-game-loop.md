@@ -8,7 +8,7 @@ Our starting point is to use the **Direct3D12 Win32 Game** or the **Direct3D12 U
 # Creating a new project
 * From the drop-down menu, select **File** and then **New** -> **Project...**
 * Select "Visual C++" on the left-hand tree-view.
-* Select "Direct3D 12 Win32 Game" or "Direct3D 12 UWP Game" .
+* Select "Direct3D12 Win32 Game" or "Direct3D12 UWP Game" .
 * Fill in the "Name" and "Location" fields as desired.
 * Optional: Uncheck "Create directory for solution" to keep the directory structure as bit flatter.
 * Select "OK".
