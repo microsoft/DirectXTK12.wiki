@@ -15,8 +15,8 @@ DirectX Tool Kit for DirectX 11 was formerly hosted on [CodePlex](https://direct
 
 # Credits
 
-The DirectX Tool Kit for DirectX 11 was the work of Shawn Hargreaves and Chuck Walbourn, with contributions from Aaron Rodriguez Hernandez, and Daniel Roman.
+The _DirectX Tool Kit for DirectX 11_ is the work of Shawn Hargreaves and Chuck Walbourn, with contributions from Aaron Rodriguez Hernandez, and Daniel Roman.
 
-The DirectX Tool Kit for DirectX 12 is the work of Pete Lewis, Justin Saunders, and Chuck Walbourn based heavily on the DirectX Tool Kit for DirectX 11.
+The _DirectX Tool Kit for DirectX 12_ is the work of Pete Lewis, Justin Saunders, and Chuck Walbourn based heavily on the DirectX Tool Kit for DirectX 11.
 
 Thanks to Adrian Tsai for the geodesic sphere implementation.
