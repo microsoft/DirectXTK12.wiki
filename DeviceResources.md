@@ -7,7 +7,7 @@ There is therefore a "DR" variant of each of the Direct3D Game VS template in th
 # Creating a new project
 * From the drop-down menu, select **File** and then **New** -> **Project...**
 * Select "Visual C++" on the left-hand tree-view.
-* Select "Direct3D 12 Win32 Game DR".
+* Select "Direct3D 12 Win32 Game DR" or "Direct3D 12 UWP Game DR".
 * Fill in the "Name" and "Location" fields as desired.
 * Optional: Uncheck "Create directory for solution" to keep the directory structure as bit flatter.
 * Select "OK".
@@ -34,13 +34,23 @@ The newly created project contains the following files:
  * StepTimer.h
 * D3DX12 Utility Header
  * d3dx12.h
+* The Game class
+ * Game.h
+ * Game.cpp
+
+The Win32 version will have the following files as well:
+
 * Resources
  * directx.ico
  * resource.rc
  * settings.manifest
-* The Game class
- * Game.h
- * Game.cpp
+
+While the UWP version will have:
+
+* Package.appxmanifest
+* Name_TemporaryKey.pfx
+* Assets
+ * logo PNG files
 
 # Running the application
 
