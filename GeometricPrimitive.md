@@ -1,0 +1,85 @@
+This is a helper for drawing simple geometric shapes including texture coordinates and surface normals.
+
+* Box/Cube
+* Cone
+* Cylinder
+* Dodecahedron
+* Icosahedron
+* Octahedron
+* Sphere (uv or geodesic)
+* Teapot
+* Tetrahedron
+* Torus
+
+# Header
+    #include <GeometricPrimitive.h>
+
+# Initialization
+The GeometryPrimitive class must be created from a factory method..
+
+    std::unique_ptr<GeometricPrimitive> shape;
+    shape = GeometricPrimitive::CreateTeapot();
+
+For exception safety, the factory functions return a ``std::unique_ptr``.
+
+* **CreateBox**( const XMFLOAT3& size): Creates a box with a non-uniform size.
+* **CreateCone**( float diameter = 1, float height = 1, size_t tessellation = 32): Creates a [cone](http://en.wikipedia.org/wiki/Cone) of a given height, diameter, and tessellation factor.
+* **CreateCube**( float size = 1): Creates a [cube](http://en.wikipedia.org/wiki/Cube) (also known as a [hexahedron](http://en.wikipedia.org/wiki/Hexahedron)) of the given size.
+* **CreateCylinder**( float height = 1, float diameter = 1, size_t tessellation = 32): Creates a [cylinder](http://en.wikipedia.org/wiki/Cylinder_(geometry)) of given height, diameter, tessellation factor.
+* **CreateDodecahedron**( float size = 1): Creates a [dodecahedron](http://en.wikipedia.org/wiki/Dodecahedron) of a given size..
+* **CreateGeoSphere**( float diameter = 1, size_t tessellation = 3): Creates a geodesic [sphere](http://en.wikipedia.org/wiki/Sphere) with the given diameter and tessellation factor.
+* **CreateIcosahedron**( float size = 1): Creates a [icosahedron](http://en.wikipedia.org/wiki/Icosahedron) of a given size..
+* **CreateOctahedron**( float size = 1): Creates a [octahedron](http://en.wikipedia.org/wiki/Octahedron) of a given size..
+* **CreateSphere**( float diameter = 1, size_t tessellation = 16): Creates a uv-[sphere](http://en.wikipedia.org/wiki/Sphere) of given diameter with the given tessellation factor.
+* **CreateTeapot**( float size = 1, size_t tessellation = 8): Creates the [Utah Teapot](http://en.wikipedia.org/wiki/Utah_teapot) of a given size and tessellation factor.
+* **CreateTetrahedron**( float size = 1): Creates a [tetrahedron](http://en.wikipedia.org/wiki/Tetrahedron) of given size..
+* **CreateTorus**( float diameter = 1, float thickness = 0.333f, size_t tessellation = 32): Creates a [torus](http://en.wikipedia.org/wiki/Torus) of given diameter, thickness, and tessellation factor.
+
+# Drawing
+
+# Coordinate systems
+These geometric primitives (based on the XNA Game Studio conventions) use right-handed coordinates. They can be used with left-handed coordinates by setting the _rhcoords_ parameter on the factory methods to 'false' to reverse the winding ordering (the parameter defaults to 'true').
+
+For a left-handed view system: 
+
+    shape = GeometricPrimitive::CreateTeapot( 1.f, 8, false ) );
+
+_Note: Using the wrong value for rhcoords for your viewing setup will result in the objects looking 'inside out'._
+
+# Inside vs. Outside
+These geometric primitives are intended for view from the 'outside' for efficient back-face culling. However, both spheres and boxes are commonly used to form 'skyboxes' for backgrounds. To support this, you set the _rhcoords_ parameter backwards for your view coordinates, and then set _invertn_ to true.
+
+For a right-handed view system: 
+
+    sky = GeometricPrimitive::CreateBox( XMFLOAT3(10,10,10), false, true);
+
+    sky = GeometricPrimitive::CreateSphere( 100.f, false, true);
+
+For a left-handed view system: 
+
+    sky = GeometricPrimitive::CreateBox( XMFLOAT3(10,10,10), true, true);
+
+    sky = GeometricPrimitive::CreateSphere( 100.f, true, true);
+
+# Custom geometry
+
+There are equivalent static methods for each of the factory methods that return the vertex and index buffer data as ``std::vector``. These values can be modified, and then used to create a customized geometric primitive or drawn through some other mechanism.
+
+    std::vector<VertexPositionNormalTexture> vertices;
+    std::vector<uint16_t> indices;
+    GeometricPrimitive::CreateBox( vertices, indices,
+        XMFLOAT3(1.f/2.f, 2.f/2.f, 3.f/2.f) );
+
+    // Tile the texture in a 5x5 grid
+    for( auto it = vertices.begin(); it != vertices.end(); ++it )
+    {
+        it->textureCoordinate.x *= 5.f;
+        it->textureCoordinate.y *= 5.f;
+    }
+
+    customBox = GeometricPrimitive::CreateCustom( vertices, indices ) );
+
+# Remark
+In the DirectX 11 version of DirectX Tool Kit, the geometric primitive automatically creates a BasicEffect to simplify usage. With DirectX 12, you must always provide the effect yourself.
+
+Tetrahedron, Cube/Hexahedron, Octahedron, Dodecahedron, and Icosahedron comprise the five [Platonic solid](https://en.wikipedia.org/wiki/Platonic_solid). The Utah Teapot is sometimes referred to as the "Sixth Platonic solid" due to its prevalence in rendering sample images.
