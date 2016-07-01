@@ -111,6 +111,6 @@ There are equivalent static methods for each of the factory methods that return 
     customBox = GeometricPrimitive::CreateCustom( vertices, indices ) );
 
 # Remark
-In the DirectX 11 version of DirectX Tool Kit, the geometric primitive automatically creates a BasicEffect to simplify usage. With DirectX 12, you must always provide the effect yourself.
+In the DirectX 11 version of _DirectX Tool Kit_, the geometric primitive automatically creates a BasicEffect to simplify usage. With DirectX 12, you must always provide the effect yourself.
 
 Tetrahedron, Cube/Hexahedron, Octahedron, Dodecahedron, and Icosahedron comprise the five [Platonic solid](https://en.wikipedia.org/wiki/Platonic_solid). The Utah Teapot is sometimes referred to as the "Sixth Platonic solid" due to its prevalence in rendering sample images.
