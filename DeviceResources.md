@@ -312,10 +312,10 @@ Anywhere you are asked to use ``m_d3dDevice.Get()``, use ``m_deviceResources->Ge
     auto device = m_deviceResources->GetD3DDevice();
     m_states = std::make_unique<CommonStates>(device);
 
-Anywhere you are asked to use ``m_d3dContext.Get()``, use ``m_deviceResources->GetD3DDeviceContext()`` instead:
+Anywhere you are asked to use ``m_d3dCommandList.Get()``, use ``m_deviceResources->GetCommandList()`` instead:
 
-    auto context = m_deviceResources->GetD3DDeviceContext();
-    m_spriteBatch = std::make_unique<SpriteBatch>(context);
+    auto commandList = m_deviceResources->GetCommandList();
+    m_spriteBatch->Begin(commandList);
 
 When asked to use ``backBufferWidth`` or ``backBufferHeight``, use ``m_deviceResources->GetOutputSize()`` instead:
 
