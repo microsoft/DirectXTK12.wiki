@@ -46,9 +46,9 @@ The Win32 version will have the following files as well:
 While the UWP version will have:
 
 * Package.appxmanifest
-* *TemporaryKey.pfx
+ *  Name_TemporaryKey.pfx
 * Assets
-  * logo PNG files
+ * logo PNG files
 
 # Running the application
 
