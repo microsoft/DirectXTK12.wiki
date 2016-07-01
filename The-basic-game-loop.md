@@ -26,7 +26,7 @@ The newly created project contains the following files:
 * Precompiled header files
  * pch.h 
  * pch.cpp
-* Main application entry-point and classic Windows procedure function
+* Main application entry-point and classic Windows procedure function or CoreWindow class
  * Main.cpp
 * Timer helper class
  * StepTimer.h
