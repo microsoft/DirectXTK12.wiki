@@ -1,4 +1,4 @@
-**If you are new to DirectX, the place to start is the _DirectX Tool Kit for DirectX 11_ [tutorials](https://github.com/Microsoft/DirectXTK/wiki/Getting-Started). DirectX 12 is an expert API which builds on knowing the ins & outs of DirectX 11.**
+**If you are new to DirectX, the place to start is the _DirectX Tool Kit for DirectX 11_ [tutorials](https://github.com/Microsoft/DirectXTK/wiki/Getting-Started). DirectX 12 is an expert API which builds on knowing the ins & outs of DirectX 11. DirectX 12 is an API designed for graphic experts, have a solid understanding of the architecture of modern GPU hardware, and can essentially write the DirectX 11 Runtime from scratch.**
 
 This is the _Getting Started_ tutorial for _DirectX Tool Kit_ which introduces the reader to using the DirectX Tool Kit with DirectX 12.
 
