@@ -30,7 +30,7 @@ For exception safety, it is recommended you make use of the C++ [RAII](http://en
 
 > Because of the way that DirectX 12 works, if you need a different combination of state you need to create a distinct instance of ``SpriteBatch``. Each ``SpriteBatch`` instance has one PSO.
 
-# Simple drawing
+# Drawing
 
 The viewport needs to be set explicitly before drawing:
 
