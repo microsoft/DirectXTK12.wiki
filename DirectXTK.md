@@ -114,7 +114,7 @@ DirectXTK encourages and makes use of a number of smart-pointers to simplify res
 
 # Feature Level Notes
 
-The minimum [Direct3D Hardware Feature Level](https://blogs.msdn.microsoft.com/chuckw/2012/06/20/direct3d-feature-levels/) supported for DirectX 12 is Feature Level 11.0 (i.e. there are no WDDM 2.0 drivers planned to support DirectX 12 on Feature Level 9.x or 10.x feature levels). The _DirectX Tool Kit for Direct3D 12_ assumes the hardware features and resource size limitations defined for [Direct3D Feature Level 11.0](https://msdn.microsoft.com/en-us/library/windows/desktop/ff476876.aspx)
+The minimum [Direct3D Hardware Feature Level](https://blogs.msdn.microsoft.com/chuckw/2012/06/20/direct3d-feature-levels/) supported for DirectX 12 is Feature Level 11.0 (i.e. there are no WDDM 2.0 drivers planned to support DirectX 12 on 9.x or 10.x feature levels). The _DirectX Tool Kit for Direct3D 12_ assumes the hardware features and resource size limitations defined for [Direct3D Feature Level 11.0](https://msdn.microsoft.com/en-us/library/windows/desktop/ff476876.aspx)
 
 # Platform support
 _DirectX Tool Kit for Direct3D 12_ requires Windows 10. If you want support for Windows 8.x or Windows 7, you should use [DirectX Tool Kit for Direct3D 11](https://github.com/Microsoft/DirectXTK). You cannot use both versions of the DirectX Tool Kit in the same application EXE/DLL as many of the names conflict. You are expected to use one or the other.
