@@ -4,7 +4,7 @@ This is a class hierarchy for drawing simple meshes with support for loading mod
 
 A Model consists of one or more [[ModelMesh]] instances. The ModelMesh instances can be shared by multiple instances of Model. A ModelMesh instance consists of one or more ModelMeshPart instances.
 
-Each [[ModelMeshPart]] references an index buffer, a vertex buffer, an input layout, an [[Effects]] instance, and includes various metadata for drawing the geometry. Each ModelMeshPart represents a single material to be drawn at the same time (i.e. a submesh).
+Each [[ModelMeshPart]] references an index buffer, a vertex buffer, an input layout, and includes various metadata for drawing the geometry. Each ModelMeshPart represents a single material to be drawn at the same time (i.e. a submesh).
 
 See also [[EffectFactory]], [[EffectTextureFactory]]
 
