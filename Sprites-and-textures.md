@@ -15,7 +15,7 @@ In the **Game.h** file, add the following variable to the bottom of the Game cla
     enum Descriptors
     {
         Cat,
-        Count = 1
+        Count
     };
 
 In **Game.cpp**, add to the TODO of **CreateDevice**:
@@ -273,7 +273,7 @@ and change
     enum Descriptors
     {
         Cat,
-        Count = 1
+        Count
     };
 
 to
@@ -282,7 +282,7 @@ to
     {
         Cat,
         Background,
-        Count = 2
+        Count
     };
 
 In **Game.cpp**, add to the TODO of **CreateDevice** to include after ``resourceUpload.Begin`` and before the ``resourceUpload.End``:
