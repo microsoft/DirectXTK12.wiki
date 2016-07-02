@@ -4,6 +4,8 @@ PrimitiveBatch manages the vertex and index buffers for you. It automatically me
 
 PrimitiveBatch is responsible for setting the vertex buffer, index buffer, and primitive topology, then issuing the final draw call. Unlike the higher level [[SpriteBatch]] helper, it does not provide the Pipeline State Object (PSO). PrimitiveBatch is often used in conjunction with [[BasicEffect|Effects]] and the structures from [[VertexTypes]], but it can work with any other shader or vertex formats of your own.
 
+**Related tutorial:** [[Simple rendering]]
+
 # Header
     #include <PrimitiveBatch.h>
 
