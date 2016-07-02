@@ -54,6 +54,6 @@ A ``.VBO`` file does not contain any material or attribute information. The load
 _DirectX Tool Kit for DirectX 12_ does not implement support for the Visual Studio mesh content pipeline ``CMO`` models or DGSL effects.
 
 # Further reading
-[Models, meshes, parts, and bones](http://msdn.microsoft.com/en-us/library/windows/desktop/ff476891.aspx)  
+[Models, meshes, parts, and bones](https://blogs.msdn.microsoft.com/shawnhar/2006/11/20/models-meshes-parts-and-bones/)  
 
 
