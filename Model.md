@@ -26,13 +26,21 @@ The ``.VBO`` file format is a very simple geometry format containing a index buf
 A Model instance also contains a name (a wide-character string) for tracking and application logic. Model can be copied to create a new Model instance which will have shared references to the same set of ModelMesh instances (i.e. a 'shallow' copy).
 
 # Material
-In order to draw a loaded model, you must provide the effects and optionally textures required to render.
+In order to draw a loaded model, you must provide the effects and textures required to render. First, loading textures requires the use of [[ResourceUploadBatch]]:
 
     ResourceUploadBatch resourceUpload(device);
 
     resourceUpload.Begin();
 
     modelResources = model->LoadTextures(device, resourceUpload);
+
+    auto uploadResourcesFinished = resourceUpload.End(m_deviceResources->GetCommandQueue());
+
+    m_deviceResources->WaitForGpu();
+
+    uploadResourcesFinished.wait();
+
+Creation of the effects requires providing all require state description:
 
     RenderTargetState rtState(m_deviceResources->GetBackBufferFormat(),
         m_deviceResources->GetDepthBufferFormat());
@@ -46,23 +54,23 @@ In order to draw a loaded model, you must provide the effects and optionally tex
 
     modelEffects = model->CreateEffects(psd, modelResources->DescriptorHeap(), 0);
 
-    auto uploadResourcesFinished = resourceUpload.End(m_deviceResources->GetCommandQueue());
+You are free to create more than one set of effects for the same model to support additional rendering state combinations.
 
-    m_deviceResources->WaitForGpu();
+> Note that this design requires your code make strong assumptions about the exact vertex layout described in the model file or the binding will fail at render time.
 
-    uploadResourcesFinished.wait();
-
-# Simple drawing
+# Drawing
 The **Model::Draw** functions provides a high-level, easy to use method for drawing models.
 
     ID3D12DescriptorHeap* heaps[] = { modelResources->DescriptorHeap() };
     commandList->SetDescriptorHeaps(1, heaps);
 
+    Model::UpdateEffectMatrices(modelEffects, world, view, projection);
+
     model->Draw(commandList, modelEffects.begin());
 
-# Advanced drawing
-
 # Effects control
+
+``UpdateEffectMatrices`` is a helper method to simplify the use of Model, but you can modify settings directly on each Effect instead.
 
 # Alpha blending
 
@@ -87,7 +95,7 @@ A ``.VBO`` file does not contain any material or attribute information. The load
 # Remark
 _DirectX Tool Kit for DirectX 12_ does not implement support for the Visual Studio mesh content pipeline ``CMO`` models or DGSL effects.
 
-The DirectX 12 version of Model explicit separates the creation of the geometry rendering resources from the material setup, and the material setup takes places in two distinct steps. In the DirectX 11 version, this is all done as part of one loading operation.
+The DirectX 12 version of Model explicit separates the creation of the geometry rendering resources from the material setup, and the material setup takes places in two distinct steps. In the DirectX 11 version, this is all done as part of one loading operation. The requirements for the vertex layout were also less strict than in DirectX 12 due to the Pipeline State Object (PSO) design.
 
 # Further reading
 [Models, meshes, parts, and bones](https://blogs.msdn.microsoft.com/shawnhar/2006/11/20/models-meshes-parts-and-bones/)  
