@@ -8,7 +8,7 @@ The easiest way to achieve this is to use the [NuGet package manager](https://ww
 * In the text search field on the top-right type "DirectXTK12" and hit enter to search for the packages
 * Select the package with the id **[directxtk12_desktop_2015](https://www.nuget.org/packages/directxtk12_desktop_2015/)** or **[directxtk12_uwp](https://www.nuget.org/packages/directxtk12_uwp/)**
 * Select "Install", then "OK".
-* Close the NuGet Manager
+* When finished, close the NuGet Manager
 
 ![Manage NuGet Packages](https://github.com/Microsoft/DirectXTK12/wiki/images/nuget.png)
 
