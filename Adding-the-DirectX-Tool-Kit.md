@@ -1,7 +1,18 @@
 After creating a new project in the [[The basic game loop]], the next step is to add the _DirectX Tool Kit_ to the project so we can make use of it in our code.
 
 # NuGet package manager
-**PENDING PUBLICATION**
+The easiest way to achieve this is to use the [NuGet package manager](https://www.nuget.org/) built into Visual Studio.
+
+* From the drop-down menu, select **Project** / **Manage NuGet Packages...**
+* Select "Browse" on the top tab, and make sure the Package source is set to "nuget.org"
+* In the text search field on the top-right type "DirectXTK12" and hit enter to search for the packages
+* Select the package with the id **[directxtk12_desktop_2015](https://www.nuget.org/packages/directxtk12_desktop_2015/)** or **[directxtk12_uwp](https://www.nuget.org/packages/directxtk12_uwp/)**
+* Select "Install", then "OK".
+* Close the NuGet Manager
+
+![Manage NuGet Packages](https://github.com/Microsoft/DirectXTK12/wiki/images/nuget.png)
+
+You can check for updates to the NuGet package by selecting "Updates" in the top tab.
 
 # Project-to-project references
 Another option rather than using NuGet is to use Visual Studio's [project-to-project references](http://blogs.msdn.com/b/vcblog/archive/2010/05/03/flexible-project-to-project-references.aspx). This approach is a little more setup, but it does ensure that you are building the full DirectX Tool Kit library as part of your solution, and allows you to make changes directly to the tool kit if desired as well.
