@@ -84,7 +84,12 @@ In your application's project settings, on the "C++ / General" page set Configur
 See also the [Visual C+ Team Blog](http://blogs.msdn.com/b/vcblog/archive/2010/05/03/flexible-project-to-project-references.aspx)
 
 ## Using NuGet package manager
-**PENDING PUBLICATION**
+Alternatively you can use NuGet to install one of the DirectX Tool Kit packages. Use *Project / Manage NuGet Packages...* then select "Online" and search for "DirectXTK12".
+
+* Use Id: [directxtk12_desktop_2015](https://www.nuget.org/packages/directxtk12_desktop_2015/) for Windows desktop C++ applications building for Windows 10 with VS 2015 Community, VS 2015 Professional or higher.
+* Use id: [directxtk12_uwp](https://www.nuget.org/packages/directxtk12_uwp/) for Universal Windows Platform apps for Windows 10 building with VS 2015 Community, VS 2015 Professional or higher.
+
+You should use the NuGet interface to check for updates if you have an older version installed.
 
 # Content pipeline
 To use the Visual Studio 2015 graphics assets tools in the build system, be sure to [add them to your project](http://msdn.microsoft.com/en-us/library/hh972446.aspx). 
