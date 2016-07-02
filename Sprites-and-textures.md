@@ -137,7 +137,7 @@ Now will return to **Game.cpp** in the **CreateDevice** and change our use of ``
 
     DX::ThrowIfFailed(
         CreateDDSTextureFromFile(m_d3dDevice.Get(), resourceUpload, L"cat.dds",
-            m_texture.ReleaseAndGetAddressOf(), false));
+            m_texture.ReleaseAndGetAddressOf()));
 
 Note that since we used the option ``-pmalpha``, we should also make sure we change back using premultipled alpha because our "cat.dds" has premultiplied alpha in it.
 
