@@ -331,7 +331,7 @@ Build and run to see our cat drawing over a sunset background.
 
 ![Screenshot of cat sprite](https://github.com/Microsoft/DirectXTK/wiki/images/screenshotSpriteCat4.PNG)
 
-**Next lesson:** [[More tricks with sprites]]
+**Next lesson:** [[Drawing text]]
 
 # Further reading
 
