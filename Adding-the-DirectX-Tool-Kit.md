@@ -4,7 +4,7 @@ After creating a new project in the [[The basic game loop]], the next step is to
 The easiest way to achieve this is to use the [NuGet package manager](https://www.nuget.org/) built into Visual Studio.
 
 * From the drop-down menu, select **Project** / **Manage NuGet Packages...**
-* Select "Browse" on the top tab, and make sure the _Package source_is set to "nuget.org"
+* Select "Browse" on the top tab, and make sure the _Package source_ is set to "nuget.org"
 * In the text search field type "DirectXTK12" and hit enter to search for the packages
 * Select the package with the id **[directxtk12_desktop_2015](https://www.nuget.org/packages/directxtk12_desktop_2015/)** for Win32 or **[directxtk12_uwp](https://www.nuget.org/packages/directxtk12_uwp/)** for UWP
 * Select "Install", then "OK"
