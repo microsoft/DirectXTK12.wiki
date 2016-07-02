@@ -2,6 +2,8 @@ This is a native Direct3D 12 implementation of a bitmap font renderer, similar t
 
 > SpriteFont is particularly useful for the Xbox One XDK platform that lacks support for Direct2D and DirectWrite.
 
+**Related tutorial:** [[Drawing text]]
+
 # Header
     #include <SpriteFont.h>
 
