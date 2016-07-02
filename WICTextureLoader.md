@@ -6,6 +6,8 @@ This loader does not support array textures, 1D textures, 3D volume textures, or
 
 The module assumes that the client code will have already called ``CoInitialize``, ``CoInitializeEx``, or ``Windows::Foundation::Initialize`` as needed by the application before calling the WIC loader routines.
 
+**Related tutorial:** [[Sprites and textures]]
+
 # Header
     #include <WICTextureLoader.h>
 
