@@ -94,7 +94,8 @@ In **Game.cpp**, add to the TODO of **Render**:
 
     m_spriteBatch->Begin(m_commandList.Get());
 
-    m_spriteBatch->Draw(m_resourceDescriptors->GetGpuHandle(Descriptors::Cat), GetTextureSize(m_texture.Get()),
+    m_spriteBatch->Draw(m_resourceDescriptors->GetGpuHandle(Descriptors::Cat),
+        GetTextureSize(m_texture.Get()),
         m_screenPos, nullptr, Colors::White, 0.f, m_origin);
 
     m_spriteBatch->End();
@@ -162,6 +163,9 @@ In **Game.cpp**, modify the TODO of **Render**:
 
     float time = float(m_timer.GetTotalSeconds());
 
+    ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap() };
+    m_commandList->SetDescriptorHeaps(1, heaps);
+
     m_spriteBatch->Begin(m_commandList.Get());
 
     m_spriteBatch->Draw(m_resourceDescriptors->GetGpuHandle(Descriptors::Cat),
@@ -180,11 +184,14 @@ In **Game.cpp**, modify the TODO of **Render**:
 
     float time = float(m_timer.GetTotalSeconds());
 
-    m_spriteBatch->Begin();
+    ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap() };
+    m_commandList->SetDescriptorHeaps(1, heaps);
 
-    m_spriteBatch->Draw(m_texture.Get(), m_screenPos, nullptr, Colors::White,
-        0.f, m_origin,
-        cosf(time) + 2.f);
+    m_spriteBatch->Begin(m_commandList.Get());
+
+    m_spriteBatch->Draw(m_resourceDescriptors->GetGpuHandle(Descriptors::Cat),
+        GetTextureSize(m_texture.Get()),
+        m_screenPos, nullptr, Colors::White, 0.f, m_origin, cosf(time) + 2.f);
 
     m_spriteBatch->End();
 
@@ -196,10 +203,14 @@ We can modify the color of the sprite with a tint as well:
 
 In **Game.cpp**, modify the TODO of **Render**:
 
-    m_spriteBatch->Begin();
+    ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap() };
+    m_commandList->SetDescriptorHeaps(1, heaps);
 
-    m_spriteBatch->Draw(m_texture.Get(), m_screenPos, nullptr, Colors::Green,
-        0.f, m_origin);
+    m_spriteBatch->Begin(m_commandList.Get());
+
+    m_spriteBatch->Draw(m_resourceDescriptors->GetGpuHandle(Descriptors::Cat),
+        GetTextureSize(m_texture.Get()),
+        m_screenPos, nullptr, Colors::Green, 0.f, m_origin);
 
     m_spriteBatch->End();
 
@@ -217,25 +228,29 @@ In the **Game.cpp** file, modify in the TODO section of **CreateDevice**:
 
 change 
 
-    m_origin.x = float(catDesc.Width / 2);
-    m_origin.y = float(catDesc.Height / 2);
+    m_origin.x = float(catSize.x / 2);
+    m_origin.y = float(catSize.y / 2);
 
 to
 
-    m_origin.x = float(catDesc.Width * 2);
-    m_origin.y = float(catDesc.Height * 2);
-    
-    m_tileRect.left = catDesc.Width * 2;
-    m_tileRect.right = catDesc.Width * 6;
-    m_tileRect.top = catDesc.Height * 2;
-    m_tileRect.bottom = catDesc.Height * 6;
+    m_origin.x = float(catSize.x * 2);
+    m_origin.y = float(catSize.y * 2);
+
+    m_tileRect.left = catSize.x * 2;
+    m_tileRect.right = catSize.x * 6;
+    m_tileRect.top = catSize.y * 2;
+    m_tileRect.bottom = catSize.y * 6;
 
 In the **Game.cpp** file, modify in the TODO section of **Render**:
 
-    m_spriteBatch->Begin(SpriteSortMode_Deferred, nullptr, m_states->LinearWrap());
+    ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap() };
+    m_commandList->SetDescriptorHeaps(1, heaps);
 
-    m_spriteBatch->Draw(m_texture.Get(), m_screenPos, &m_tileRect, Colors::White,
-        0.f, m_origin);
+    m_spriteBatch->Begin(m_commandList.Get());
+
+    m_spriteBatch->Draw(m_resourceDescriptors->GetGpuHandle(Descriptors::Cat),
+        GetTextureSize(m_texture.Get()),
+        m_screenPos, &m_tileRect, Colors::White, 0.f, m_origin);
 
     m_spriteBatch->End();
 
@@ -251,13 +266,33 @@ Our last exercise for this lesson is rendering a sprite as a full background ima
 In the **Game.h** file, add  the following variables to the bottom of the Game class's private declarations:
 
     RECT m_fullscreenRect;
-    Microsoft::WRL::ComPtr<ID3D11ShaderResourceView> m_background;
+    Microsoft::WRL::ComPtr<ID3D12Resource> m_background;
 
-In **Game.cpp**, add to the TODO of **CreateDevice**:
+and change
+
+    enum Descriptors
+    {
+        Cat,
+        Count = 1
+    };
+
+to
+
+    enum Descriptors
+    {
+        Cat,
+        Background,
+        Count = 2
+    };
+
+In **Game.cpp**, add to the TODO of **CreateDevice** to include after ``resourceUpload.Begin`` and before the ``resourceUpload.End``:
 
     DX::ThrowIfFailed(
-        CreateWICTextureFromFile(m_d3dDevice.Get(), L"sunset.jpg", nullptr,
-        m_background.ReleaseAndGetAddressOf()));
+        CreateWICTextureFromFile(m_d3dDevice.Get(), resourceUpload, L"sunset.jpg",
+            m_background.ReleaseAndGetAddressOf(), false));
+
+    CreateShaderResourceView(m_d3dDevice.Get(), m_background.Get(),
+        m_resourceDescriptors->GetCpuHandle(Descriptors::Background));
 
 In **Game.cpp**, add to the TODO of **CreateResources**:
 
@@ -268,8 +303,8 @@ In **Game.cpp**, add to the TODO of **CreateResources**:
 
 and then modify the ``m_origin`` initialization back to:
 
-    m_origin.x = float(catDesc.Width / 2);
-    m_origin.y = float(catDesc.Height / 2);
+    m_origin.x = float(catSize.x / 2);
+    m_origin.y = float(catSize.y / 2);
 
 In **Game.cpp**, add to the TODO of **OnDeviceLost**:
 
@@ -277,12 +312,18 @@ In **Game.cpp**, add to the TODO of **OnDeviceLost**:
 
 In **Game.cpp**, modify the TODO section of **Render** to be:
 
-    m_spriteBatch->Begin();
+    ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap() };
+    m_commandList->SetDescriptorHeaps(1, heaps);
 
-    m_spriteBatch->Draw(m_background.Get(), m_fullscreenRect);
+    m_spriteBatch->Begin(m_commandList.Get());
 
-    m_spriteBatch->Draw(m_texture.Get(), m_screenPos, nullptr, Colors::White,
-        0.f, m_origin);
+    m_spriteBatch->Draw(m_resourceDescriptors->GetGpuHandle(Descriptors::Background),
+        GetTextureSize(m_background.Get()),
+        m_fullscreenRect);
+
+    m_spriteBatch->Draw(m_resourceDescriptors->GetGpuHandle(Descriptors::Cat),
+        GetTextureSize(m_texture.Get()),
+        m_screenPos, nullptr, Colors::White, 0.f, m_origin);
 
     m_spriteBatch->End();
 
