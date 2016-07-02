@@ -9,30 +9,30 @@ All the functions in the library are in the **DirectX** C++ namespace.
 _Note: The Xbox One exclusive application XBoxDDSTextureLoader functions are in the **Xbox** C++ namespace_
 
 # Modules
-* [Audio](https://github.com/Microsoft/DirectXTK/wiki/Audio) - low-level audio API using XAudio2
+* [Audio*](https://github.com/Microsoft/DirectXTK/wiki/Audio) - low-level audio API using XAudio2
 * [[CommonStates]] - common D3D state combinations
 * [[DDSTextureLoader]] - light-weight DDS file texture loader 
 * [[DescriptorHeap]] - helper for managing DX12 descriptor heaps
 * [[DirectXHelpers]] - misc C++ helpers for D3D programming 
 * [[Effects]] - set of built-in shaders for common rendering tasks 
-* [GamePad](https://github.com/Microsoft/DirectXTK/wiki/GamePad) - gamepad controller helper using XInput 
+* [GamePad*](https://github.com/Microsoft/DirectXTK/wiki/GamePad) - gamepad controller helper using XInput 
 * [[GeometricPrimitive]] - draws basic shapes such as cubes and spheres 
 * [[GraphicsMemory]] - helper for managing graphics memory allocation
-* [Keyboard](https://github.com/Microsoft/DirectXTK/wiki/Keyboard) - keyboard state tracking helper
+* [Keyboard*](https://github.com/Microsoft/DirectXTK/wiki/Keyboard) - keyboard state tracking helper
 * [[Model]] - draws simple meshes loaded from .SDKMESH or .VBO files 
-* [Mouse](https://github.com/Microsoft/DirectXTK/wiki/Mouse) - mouse helper
+* [Mouse*](https://github.com/Microsoft/DirectXTK/wiki/Mouse) - mouse helper
 * [[PrimitiveBatch]] - simple and efficient way to draw user primitives 
 * [[RenderTargetState]] - helper for communicating render target requirements when creating PSOs
 * [[ResourceUploadBatch]] - helper for managing texture resource upload to the GPU
 * [[ScreenGrab]] - light-weight screen shot saver 
-* [SimpleMath](https://github.com/Microsoft/DirectXTK/wiki/SimpleMath) - simplified C++ wrapper for DirectXMath 
+* [SimpleMath*](https://github.com/Microsoft/DirectXTK/wiki/SimpleMath) - simplified C++ wrapper for DirectXMath 
 * [[SpriteBatch]] - simple & efficient 2D sprite rendering 
 * [[SpriteFont]] - bitmap based text rendering 
 * [[VertexTypes]] - structures for commonly used vertex data formats 
 * [[WICTextureLoader]] - WIC-based image file texture loader 
 * [[XboxDDSTextureLoader]] - DDSTextureLoader variant for Xbox One exclusive app developers
 
-> Audio, GamePad, Keyboard, Mouse, and SimpleMath are identical to the original [DirectX Tool Kit](https://github.com/Microsoft/DirectXTK) implementation.
+> * = Audio, GamePad, Keyboard, Mouse, and SimpleMath are identical to the original [DirectX Tool Kit](https://github.com/Microsoft/DirectXTK) implementation.
 
 # Tools
 * [MakeSpriteFont](https://github.com/Microsoft/DirectXTK/wiki/MakeSpriteFont) - builds ``.spritefont`` data files for use with SpriteFont class
