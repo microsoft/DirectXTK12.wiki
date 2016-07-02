@@ -15,6 +15,8 @@ See also [[EffectFactory]], [[EffectTextureFactory]]
 
 # Initialization
 
+Model instances can be loaded from either ``.SDKMESH`` or  ``.VBO`` files, or from custom file formats. The loaded Model instance includes all the rendering geometry as well materials information and texture filenames.
+
 The [Samples Content Exporter](http://go.microsoft.com/fwlink/?LinkId=226208) will generate ``.SDKMESH`` files from an Autodesk ``.FBX``.
 
     auto tiny = Model::CreateFromSDKMESH( L"tiny.sdkmesh" );
@@ -25,8 +27,9 @@ The ``.VBO`` file format is a very simple geometry format containing a index buf
 
 A Model instance also contains a name (a wide-character string) for tracking and application logic. Model can be copied to create a new Model instance which will have shared references to the same set of ModelMesh instances (i.e. a 'shallow' copy).
 
-# Material
-In order to draw a loaded model, you must provide the effects and textures required to render. First, loading textures requires the use of [[ResourceUploadBatch]]:
+# Materials
+
+In order to draw a loaded model, you must provide the effects and textures required to render. First, loading textures described in the model requires the use of [[ResourceUploadBatch]] and makes use of either a default or explicit [[EffectTextureFactory]]:
 
     ResourceUploadBatch resourceUpload(device);
 
@@ -40,7 +43,7 @@ In order to draw a loaded model, you must provide the effects and textures requi
 
     uploadResourcesFinished.wait();
 
-Creation of the effects requires providing all require state description:
+Creation of the effects requires providing all require state description and either a default or explicit [[EffectFactory]]:
 
     RenderTargetState rtState(m_deviceResources->GetBackBufferFormat(),
         m_deviceResources->GetDepthBufferFormat());
