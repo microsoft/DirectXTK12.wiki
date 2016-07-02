@@ -10,6 +10,8 @@ This is a native Direct3D 12 implementation of the five built-in effects from XN
 
 See also [[EffectFactory]]
 
+**Related tutorials:** [[Simple rendering]], [[3D shapes]], [[Rendering a model]]
+
 # Header
     #include <Effects.h>
 
