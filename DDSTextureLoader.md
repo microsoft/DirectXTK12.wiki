@@ -4,6 +4,8 @@ To load legacy files that require runtime format conversion, use _DirectXTex_ or
 
 > To load FourCC "XBOX" variant ``.DDS`` files, use [[XboxDDSTextureLoader]].
 
+**Related tutorial:** [[Sprites and textures]]
+
 # Header
     #include <DDSTextureLoader.h>
 
