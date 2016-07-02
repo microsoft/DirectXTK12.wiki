@@ -1,4 +1,4 @@
-See the [DirectXTK Samples](https://github.com/walbourn/directxtk-samples)
+[DirectXTK Samples](https://github.com/walbourn/directxtk-samples)
 
 * SimpleSampleWin32DX12 
 * SimpleSampleWindows10DX12 
