@@ -50,6 +50,9 @@ The ``.SDKMESH`` [Samples Content Exporter](http://go.microsoft.com/fwlink/?Link
 ## VBO
 A ``.VBO`` file does not contain any material or attribute information. The loader will create a default untextured BasicEffect when loading the model, or you can provide your own instance to use:
 
+# Remark
+_DirectX Tool Kit for DirectX 12_ does not implement support for the Visual Studio mesh content pipeline ``CMO`` models or DGSL effects.
+
 # Further reading
 [Models, meshes, parts, and bones](http://msdn.microsoft.com/en-us/library/windows/desktop/ff476891.aspx)  
 
