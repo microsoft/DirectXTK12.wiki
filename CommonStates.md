@@ -1,5 +1,7 @@
 The CommonStates class is a static class which defines the most common combinations of Direct3D rendering states.
 
+**Related tutorials:** [[Sprites and textures]]
+
 # Header
     #include <CommonStates.h>
 
