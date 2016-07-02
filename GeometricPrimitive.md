@@ -11,6 +11,8 @@ This is a helper for drawing simple geometric shapes including texture coordinat
 * Tetrahedron
 * Torus
 
+**Related tutorial:** [[3D shapes]]
+
 # Header
     #include <GeometricPrimitive.h>
 
