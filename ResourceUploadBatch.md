@@ -1,5 +1,7 @@
 This provides a helper for uploading resources such as textures to GPU memory. This class also handles automatic generation of mipmaps using shaders on the GPU.
 
+**Related tutorial:** [[Sprites and textures]]
+
 # Header
     #include "ResourceUploadBatch.h"
 
