@@ -88,12 +88,13 @@ For "double-sided" geometry, use ``CullNone``. Keep in mind this is a potentiall
 * static const D3D12_SAMPLER_DESC AnisotropicWrap;
 * static const D3D12_SAMPLER_DESC AnisotropicClamp;
 
-* static const D3D12_STATIC_SAMPLER_DESC StaticPointWrap(shaderRegister, shaderVisbility, registerSpace);
-* static const D3D12_STATIC_SAMPLER_DESC StaticPointClamp(shaderRegister, shaderVisbility, registerSpace);
-* static const D3D12_STATIC_SAMPLER_DESC StaticLinearWrap(shaderRegister, shaderVisbility, registerSpace);
-* static const D3D12_STATIC_SAMPLER_DESC StaticLinearClamp(shaderRegister, shaderVisbility, registerSpace);
-* static const D3D12_STATIC_SAMPLER_DESC StaticAnisotropicWrap(shaderRegister, shaderVisbility, registerSpace);
-* static const D3D12_STATIC_SAMPLER_DESC StaticAnisotropicClamp(shaderRegister, shaderVisbility, registerSpace);
+These helpers return ``D3D12_STATIC_SAMPLER_DESC`` versions:
+* CommonStates::StaticPointWrap(shaderRegister, shaderVisbility, registerSpace);
+* CommonStates::StaticPointClamp(shaderRegister, shaderVisbility, registerSpace);
+* CommonStates::StaticLinearWrap(shaderRegister, shaderVisbility, registerSpace);
+* CommonStates::StaticLinearClamp(shaderRegister, shaderVisbility, registerSpace);
+* CommonStates::StaticAnisotropicWrap(shaderRegister, shaderVisbility, registerSpace);
+* CommonStates::StaticAnisotropicClamp(shaderRegister, shaderVisbility, registerSpace);
 
 ## Typical usage
 
