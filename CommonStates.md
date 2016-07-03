@@ -88,6 +88,13 @@ For "double-sided" geometry, use ``CullNone``. Keep in mind this is a potentiall
 * static const D3D12_SAMPLER_DESC AnisotropicWrap;
 * static const D3D12_SAMPLER_DESC AnisotropicClamp;
 
+* static const D3D12_STATIC_SAMPLER_DESC StaticPointWrap(shaderRegister, shaderVisbility, registerSpace);
+* static const D3D12_STATIC_SAMPLER_DESC StaticPointClamp(shaderRegister, shaderVisbility, registerSpace);
+* static const D3D12_STATIC_SAMPLER_DESC StaticLinearWrap(shaderRegister, shaderVisbility, registerSpace);
+* static const D3D12_STATIC_SAMPLER_DESC StaticLinearClamp(shaderRegister, shaderVisbility, registerSpace);
+* static const D3D12_STATIC_SAMPLER_DESC StaticAnisotropicWrap(shaderRegister, shaderVisbility, registerSpace);
+* static const D3D12_STATIC_SAMPLER_DESC StaticAnisotropicClamp(shaderRegister, shaderVisbility, registerSpace);
+
 ## Typical usage
 
 ``AnisotropicWrap`` is the default sampler settings for DirectX 12 and the built-in effects.
