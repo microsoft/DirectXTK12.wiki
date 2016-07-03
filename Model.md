@@ -86,7 +86,21 @@ The **Model::Draw** functions provides a high-level, easy to use method for draw
 
 ``UpdateEffectMatrices`` is a helper method to simplify the use of Model, but you can modify settings directly on each Effect instead.
 
+# Wireframe rendering
+
+To draw the mesh as a wireframe, create your effects with this state description:
+
+    EffectPipelineStateDescription psd(
+        &GeometricPrimitive::VertexType::InputLayout,
+        &CommonStates::Opaque,
+        &CommonStates::DepthDefault,
+        &CommonStates::Wireframe,
+        &rtState);
+
+    modelEffects = model->CreateEffects(psd, psd, modelResources->DescriptorHeap(), 0);
+
 # Alpha blending
+
 For alpha blending meshes parts, you typically use ``CommonStates::DepthRead`` rather than the normal ``CommonStates::DepthDefault``. To indicate the use of ‘premultiplied’ alpha blending modes, use ``CommonStates::AlphaBlend``.
 
     EffectPipelineStateDescription alphapsd(
