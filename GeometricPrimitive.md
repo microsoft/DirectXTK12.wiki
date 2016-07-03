@@ -86,7 +86,7 @@ To draw the geometry as a wireframe, use an effect created with this state descr
 For alpha blending meshes parts, you typically use ``CommonStates::DepthRead`` rather than the normal ``CommonStates::DepthDefault``. To indicate the use of ‘premultiplied’ alpha blending modes, use ``CommonStates::AlphaBlend``.
 
     EffectPipelineStateDescription psd(
-        &VertexPositionNormalColorTexture::InputLayout,
+        &GeometricPrimitive::VertexType::InputLayout,
         &CommonStates::AlphaBlend,
         &CommonStates::DepthRead,
         &CommonStates::CullCounterClockwise,
@@ -95,7 +95,7 @@ For alpha blending meshes parts, you typically use ``CommonStates::DepthRead`` r
 If using 'straight' alpha for textures, use ``CommonStates::NonPremultiplied``. 
 
     EffectPipelineStateDescription psd(
-        &VertexPositionNormalColorTexture::InputLayout,
+        &GeometricPrimitive::VertexType::InputLayout,
         &CommonStates::NonPremultiplied,
         &CommonStates::DepthRead,
         &CommonStates::CullCounterClockwise,
