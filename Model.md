@@ -68,6 +68,10 @@ You are free to create more than one set of effects for the same model to suppor
 
 > Note that this design requires your code make strong assumptions about the exact vertex layout described in the model file or the binding will fail at render time.
 
+If your model will be rendered fully opaque (i.e. no alpha-blending), you can also pass the same pipelineState for both:
+
+    modelEffects = model->CreateEffects(psd, psd, modelResources->DescriptorHeap(), 0);
+
 # Drawing
 The **Model::Draw** functions provides a high-level, easy to use method for drawing models.
 
