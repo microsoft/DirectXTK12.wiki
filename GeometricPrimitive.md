@@ -103,7 +103,7 @@ If using 'straight' alpha for textures, use ``CommonStates::NonPremultiplied``.
 
 # Coordinate systems
 
-Meshes are authored in a specific winding order, typically using the standard counter-clockwise winding common in graphics (i.e. ``CommonStates::CullCounterClockwise``). The choice of viewing handedness (right-handed vs. left-handed coordinates) is largely a matter of preference and convenience, but it impacts how the geometry is built.
+Geometry is created in a specific winding order, typically using the standard counter-clockwise winding common in graphics (i.e. ``CommonStates::CullCounterClockwise``). The choice of viewing handedness (right-handed vs. left-handed coordinates) is largely a matter of preference and convenience, but it impacts how the geometry is built.
 
     EffectPipelineStateDescription psd(
         &GeometricPrimitive::VertexType::InputLayout,
