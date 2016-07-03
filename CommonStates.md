@@ -92,6 +92,35 @@ For "double-sided" geometry, use ``CullNone``. Keep in mind this is a potentiall
 
 ``AnisotropicWrap`` is the default sampler settings for DirectX 12 and the built-in effects.
 
+# Remarks
+
+These common states are equivalent to using the following descriptors:
+
+## Blend states
+
+    CD3DX12_DEFAULT default;
+
+    // Opaque
+    CD3DX12_BLEND_DESC desc(default);
+
+    // AlphaBlend
+    CD3DX12_BLEND_DESC desc(default);
+    desc.RenderTarget[0].BlendEnable = TRUE;
+    desc.RenderTarget[0].SrcBlend = desc.RenderTarget[0].SrcBlendAlpha = D3D11_BLEND_ONE;
+    desc.RenderTarget[0].DestBlend = desc.RenderTarget[0].DestBlendAlpha = D3D11_BLEND_INV_SRC_ALPHA;
+
+    // Additive
+    CD3DX12_BLEND_DESC desc(default);
+    desc.RenderTarget[0].BlendEnable = TRUE;
+    desc.RenderTarget[0].SrcBlend = desc.RenderTarget[0].SrcBlendAlpha = D3D11_BLEND_SRC_ALPHA;
+    desc.RenderTarget[0].DestBlend = desc.RenderTarget[0].DestBlendAlpha = D3D11_BLEND_ONE;
+
+    // NonPremultiplied
+    CD3DX12_BLEND_DESC desc(default);
+    desc.RenderTarget[0].BlendEnable = TRUE;
+    desc.RenderTarget[0].SrcBlend = desc.RenderTarget[0].SrcBlendAlpha = D3D11_BLEND_SRC_ALPHA;
+    desc.RenderTarget[0].DestBlend = desc.RenderTarget[0].DestBlendAlpha = D3D11_BLEND_INV_SRC_ALPHA;
+
 # Further reading
 
 [State objects in XNA Game Studio 4.0](http://blogs.msdn.com/b/shawnhar/archive/2010/04/02/state-objects-in-xna-game-studio-4-0.aspx)
