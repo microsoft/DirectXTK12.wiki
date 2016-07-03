@@ -120,7 +120,7 @@ The legacy DirectX SDK’s ``.SDKMESH`` files assume the developer is using left
         &CommonStates::CullCounterClockwise,
         &rtState);
 
-If using a ``.SDKMESH`` with left-handed viewing coordinates, you should use ``CommonStates::CullCounterClockwise``.
+If using a left-handed ``.SDKMESH`` with left-handed viewing coordinates, you should use the normal ``CommonStates::CullCounterClockwise``.
 
     EffectPipelineStateDescription psd(
         &VertexPositionNormalColorTexture::InputLayout,
@@ -135,7 +135,6 @@ If using a ``.SDKMESH`` with left-handed viewing coordinates, you should use ``C
         &CommonStates::DepthRead,
         &CommonStates::CullCounterClockwise,
         &rtState);
-
 
 # Content Notes
 
