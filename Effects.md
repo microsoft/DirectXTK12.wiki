@@ -62,7 +62,7 @@ The effect state description provides the following information including [[Rend
 
 ## Texture samplers
 
-The ``EffectPipelineStateDescription`` does not take any ``D3D12_SAMPLER_DESC``. For efficiency and simplicity, the built-in effect use static samplers in the Root Signature which use the default, equivalent to ``CommonStates::AnisotropicWrap``.
+The ``EffectPipelineStateDescription`` does not take a ``D3D12_SAMPLER_DESC``. For efficiency and simplicity, the built-in effect use static samplers in the Root Signature which use the default, equivalent to ``CommonStates::AnisotropicWrap``.
 
 # Set effect parameters
 
