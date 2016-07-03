@@ -43,7 +43,7 @@ In order to draw a loaded model, you must provide the effects and textures requi
 
     uploadResourcesFinished.wait();
 
-Creation of the effects requires providing all require state description and either a default or explicit [[EffectFactory]]:
+Creation of the effects requires providing all state description and either a default or explicit [[EffectFactory]]:
 
     RenderTargetState rtState(m_deviceResources->GetBackBufferFormat(),
         m_deviceResources->GetDepthBufferFormat());
