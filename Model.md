@@ -15,7 +15,7 @@ See also [[EffectFactory]], [[EffectTextureFactory]]
 
 # Initialization
 
-Model instances can be loaded from either ``.SDKMESH`` or  ``.VBO`` files, or from custom file formats. The loaded Model instance includes all the rendering geometry as well materials information and texture filenames.
+Model instances can be loaded from either ``.SDKMESH`` or  ``.VBO`` files, or from custom file formats. The loaded Model instance includes all the rendering geometry, materials information, and texture filenames.
 
 The [Samples Content Exporter](http://go.microsoft.com/fwlink/?LinkId=226208) will generate ``.SDKMESH`` files from an Autodesk ``.FBX``.
 
