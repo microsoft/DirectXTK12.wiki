@@ -134,17 +134,17 @@ These common states are equivalent to using the following descriptors:
     // DepthNone
     CD3DX12_DEPTH_STENCIL_DESC desc(def);
     desc.DepthEnable = FALSE;
-    desc.DepthWriteMask = D3D11_DEPTH_WRITE_MASK_ZERO;
-    desc.DepthFunc = D3D11_COMPARISON_LESS_EQUAL;
+    desc.DepthWriteMask = D3D12_DEPTH_WRITE_MASK_ZERO;
+    desc.DepthFunc = D3D12_COMPARISON_FUNC_LESS_EQUAL;
 
     // DepthDefault
     CD3DX12_DEPTH_STENCIL_DESC desc(def);
-    desc.DepthFunc = D3D11_COMPARISON_LESS_EQUAL;
+    desc.DepthFunc = D3D12_COMPARISON_FUNC_LESS_EQUAL;
 
     // DepthRead
     CD3DX12_DEPTH_STENCIL_DESC desc(def);
-    desc.DepthWriteMask = D3D11_DEPTH_WRITE_MASK_ZERO;
-    desc.DepthFunc = D3D11_COMPARISON_LESS_EQUAL;
+    desc.DepthWriteMask = D3D12_DEPTH_WRITE_MASK_ZERO;
+    desc.DepthFunc = D3D12_COMPARISON_FUNC_LESS_EQUAL;
 
 ## Rasterizer states
 
