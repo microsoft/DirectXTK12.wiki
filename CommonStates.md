@@ -98,28 +98,53 @@ These common states are equivalent to using the following descriptors:
 
 ## Blend states
 
-    CD3DX12_DEFAULT default;
+    CD3DX12_DEFAULT def;
 
     // Opaque
-    CD3DX12_BLEND_DESC desc(default);
+    CD3DX12_BLEND_DESC desc(def);
 
     // AlphaBlend
-    CD3DX12_BLEND_DESC desc(default);
+    CD3DX12_BLEND_DESC desc(def);
     desc.RenderTarget[0].BlendEnable = TRUE;
-    desc.RenderTarget[0].SrcBlend = desc.RenderTarget[0].SrcBlendAlpha = D3D11_BLEND_ONE;
-    desc.RenderTarget[0].DestBlend = desc.RenderTarget[0].DestBlendAlpha = D3D11_BLEND_INV_SRC_ALPHA;
+    desc.RenderTarget[0].SrcBlend =
+    desc.RenderTarget[0].SrcBlendAlpha = D3D11_BLEND_ONE;
+    desc.RenderTarget[0].DestBlend =
+    desc.RenderTarget[0].DestBlendAlpha = D3D11_BLEND_INV_SRC_ALPHA;
 
     // Additive
-    CD3DX12_BLEND_DESC desc(default);
+    CD3DX12_BLEND_DESC desc(def);
     desc.RenderTarget[0].BlendEnable = TRUE;
-    desc.RenderTarget[0].SrcBlend = desc.RenderTarget[0].SrcBlendAlpha = D3D11_BLEND_SRC_ALPHA;
-    desc.RenderTarget[0].DestBlend = desc.RenderTarget[0].DestBlendAlpha = D3D11_BLEND_ONE;
+    desc.RenderTarget[0].SrcBlend =
+    desc.RenderTarget[0].SrcBlendAlpha = D3D11_BLEND_SRC_ALPHA;
+    desc.RenderTarget[0].DestBlend =
+    desc.RenderTarget[0].DestBlendAlpha = D3D11_BLEND_ONE;
 
     // NonPremultiplied
-    CD3DX12_BLEND_DESC desc(default);
+    CD3DX12_BLEND_DESC desc(def);
     desc.RenderTarget[0].BlendEnable = TRUE;
-    desc.RenderTarget[0].SrcBlend = desc.RenderTarget[0].SrcBlendAlpha = D3D11_BLEND_SRC_ALPHA;
-    desc.RenderTarget[0].DestBlend = desc.RenderTarget[0].DestBlendAlpha = D3D11_BLEND_INV_SRC_ALPHA;
+    desc.RenderTarget[0].SrcBlend =
+    desc.RenderTarget[0].SrcBlendAlpha = D3D11_BLEND_SRC_ALPHA;
+    desc.RenderTarget[0].DestBlend =
+    desc.RenderTarget[0].DestBlendAlpha = D3D11_BLEND_INV_SRC_ALPHA;
+
+## Depth/Stencil states
+
+    CD3DX12_DEFAULT def;
+
+    // DepthNone
+    CD3DX12_DEPTH_STENCIL_DESC desc(def);
+    desc.DepthEnable = FALSE;
+    desc.DepthWriteMask = D3D11_DEPTH_WRITE_MASK_ZERO;
+    desc.DepthFunc = D3D11_COMPARISON_LESS_EQUAL;
+
+    // DepthDefault
+    CD3DX12_DEPTH_STENCIL_DESC desc(def);
+    desc.DepthFunc = D3D11_COMPARISON_LESS_EQUAL;
+
+    // DepthRead
+    CD3DX12_DEPTH_STENCIL_DESC desc(def);
+    desc.DepthWriteMask = D3D11_DEPTH_WRITE_MASK_ZERO;
+    desc.DepthFunc = D3D11_COMPARISON_LESS_EQUAL;
 
 # Further reading
 
