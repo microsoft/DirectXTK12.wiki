@@ -91,7 +91,7 @@ The **Model::Draw** functions provides a high-level, easy to use method for draw
 To draw the mesh as a wireframe, create your effects with this state description:
 
     EffectPipelineStateDescription psd(
-        &GeometricPrimitive::VertexType::InputLayout,
+        &VertexPositionNormalColorTexture::InputLayout,
         &CommonStates::Opaque,
         &CommonStates::DepthDefault,
         &CommonStates::Wireframe,
