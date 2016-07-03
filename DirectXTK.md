@@ -128,5 +128,7 @@ _DirectX Tool Kit for DirectX 12_ requires Windows 10. If you want support for W
 
 [[PSOs, Shaders, and Signatures]]
 
+[[Memory Management]]
+
 [Implementation](https://github.com/Microsoft/DirectXTK/wiki/Implementation)
 
