@@ -146,6 +146,56 @@ These common states are equivalent to using the following descriptors:
     desc.DepthWriteMask = D3D11_DEPTH_WRITE_MASK_ZERO;
     desc.DepthFunc = D3D11_COMPARISON_LESS_EQUAL;
 
+## Rasterizer states
+
+    // CullNone
+    CD3DX12_RASTERIZER_DESC desc(D3D12_FILL_MODE_SOLID, D3D12_CULL_MODE_NONE,
+        FALSE /* FrontCounterClockwise */,
+        D3D11_DEFAULT_DEPTH_BIAS,
+        D3D11_DEFAULT_DEPTH_BIAS_CLAMP,
+        D3D11_DEFAULT_SLOPE_SCALED_DEPTH_BIAS,
+        TRUE /* DepthClipEnable */,
+        TRUE /* MultisampleEnable */,
+        FALSE /* AntialiasedLineEnable */,
+        0 /* ForceSampleCount */,
+        D3D12_CONSERVATIVE_RASTERIZATION_MODE_OFF);
+
+    // CullClockwise
+    CD3DX12_RASTERIZER_DESC desc(D3D12_FILL_MODE_SOLID, D3D12_CULL_MODE_FRONT,
+        FALSE /* FrontCounterClockwise */,
+        D3D11_DEFAULT_DEPTH_BIAS,
+        D3D11_DEFAULT_DEPTH_BIAS_CLAMP,
+        D3D11_DEFAULT_SLOPE_SCALED_DEPTH_BIAS,
+        TRUE /* DepthClipEnable */,
+        TRUE /* MultisampleEnable */,
+        FALSE /* AntialiasedLineEnable */,
+        0 /* ForceSampleCount */,
+        D3D12_CONSERVATIVE_RASTERIZATION_MODE_OFF);
+
+    // CullCounterClockwise
+    CD3DX12_RASTERIZER_DESC desc(D3D12_FILL_MODE_SOLID, D3D12_CULL_MODE_BACK,
+        FALSE /* FrontCounterClockwise */,
+        D3D11_DEFAULT_DEPTH_BIAS,
+        D3D11_DEFAULT_DEPTH_BIAS_CLAMP,
+        D3D11_DEFAULT_SLOPE_SCALED_DEPTH_BIAS,
+        TRUE /* DepthClipEnable */,
+        TRUE /* MultisampleEnable */,
+        FALSE /* AntialiasedLineEnable */,
+        0 /* ForceSampleCount */,
+        D3D12_CONSERVATIVE_RASTERIZATION_MODE_OFF);
+
+    // Wireframe
+    CD3DX12_RASTERIZER_DESC desc(D3D12_FILL_MODE_WIREFRAME, D3D12_CULL_MODE_NONE,
+        FALSE /* FrontCounterClockwise */,
+        D3D11_DEFAULT_DEPTH_BIAS,
+        D3D11_DEFAULT_DEPTH_BIAS_CLAMP,
+        D3D11_DEFAULT_SLOPE_SCALED_DEPTH_BIAS,
+        TRUE /* DepthClipEnable */,
+        TRUE /* MultisampleEnable */,
+        FALSE /* AntialiasedLineEnable */,
+        0 /* ForceSampleCount */,
+        D3D12_CONSERVATIVE_RASTERIZATION_MODE_OFF);
+
 # Further reading
 
 [State objects in XNA Game Studio 4.0](http://blogs.msdn.com/b/shawnhar/archive/2010/04/02/state-objects-in-xna-game-studio-4-0.aspx)
