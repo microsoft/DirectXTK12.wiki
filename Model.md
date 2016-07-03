@@ -124,14 +124,14 @@ The legacy DirectX SDK’s ``.SDKMESH`` files assume the developer is using left
         &VertexPositionNormalColorTexture::InputLayout,
         &CommonStates::Opaque,
         &CommonStates::DepthDefault,
-        &CommonStates::CullCounterClockwise,
+        &CommonStates::CullClockwise,
         &rtState);
 
     EffectPipelineStateDescription alphapsd(
         &VertexPositionNormalColorTexture::InputLayout,
         &CommonStates::AlphaBlend,
         &CommonStates::DepthRead,
-        &CommonStates::CullCounterClockwise,
+        &CommonStates::CullClockwise,
         &rtState);
 
 If using a left-handed ``.SDKMESH`` with left-handed viewing coordinates, you should use the normal ``CommonStates::CullCounterClockwise``.
