@@ -77,13 +77,12 @@ The **Model::Draw** functions provides a high-level, easy to use method for draw
 
 # Alpha blending
 
+To indicate the use of ‘straight’ alpha vs. ‘premultiplied’ alpha blending modes, _pmalpha_ is set when creating the effects and defaults to 'true'.
+
 # Coordinate systems
 Meshes are authored in a specific winding order, typically using the standard counter-clockwise winding common in graphics. The choice of viewing handedness (right-handed vs. left-handed coordinates) is largely a matter of preference and convenience, but it impacts how the models are built and/or exported.
 
 The legacy DirectX SDK’s ``.SDKMESH`` files assume the developer is using left-handed coordinates. DirectXTK’s default parameters assume you are using right-handed coordinates, so the _ccw_ parameter defaults to false which will use clockwise winding and potentially have the ‘flipped in U’ texture problem. If using a ``.SDKMESH`` with left-handed coordinates, you should pass true for the _ccw_ parameter.
-
-    // When using LH coordinates
-    auto tiny = Model::CreateFromSDKMESH( L"tiny.sdkmesh", true );
 
 # Content Notes
 
