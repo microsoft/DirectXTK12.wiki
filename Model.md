@@ -52,10 +52,17 @@ Creation of the effects requires providing all require state description and eit
         &VertexPositionNormalColorTexture::InputLayout,
         &CommonStates::Opaque,
         &CommonStates::DepthDefault,
-        &CommonStates::CullNone,
+        &CommonStates::CullCounterClockwise,
         &rtState);
 
-    modelEffects = model->CreateEffects(psd, modelResources->DescriptorHeap(), 0);
+    EffectPipelineStateDescription alphapsd(
+        &VertexPositionNormalColorTexture::InputLayout,
+        &CommonStates::AlphaBlend,
+        &CommonStates::DepthRead,
+        &CommonStates::CullCounterClockwise,
+        &rtState);
+
+    modelEffects = model->CreateEffects(psd, alphapsd, modelResources->DescriptorHeap(), 0);
 
 You are free to create more than one set of effects for the same model to support additional rendering state combinations.
 
@@ -76,15 +83,59 @@ The **Model::Draw** functions provides a high-level, easy to use method for draw
 ``UpdateEffectMatrices`` is a helper method to simplify the use of Model, but you can modify settings directly on each Effect instead.
 
 # Alpha blending
+For alpha blending meshes parts, you typically use ``CommonStates::DepthRead`` rather than the normal ``CommonStates::DepthDefault``. To indicate the use of ‘premultiplied’ alpha blending modes, use ``CommonStates::AlphaBlend``.
 
-For alpha blending meshes parts, you typically use ``CommonStates::DepthRead`` rather than the normal ``CommonStates::DepthDefault``.
+    EffectPipelineStateDescription alphapsd(
+        &VertexPositionNormalColorTexture::InputLayout,
+        &CommonStates::AlphaBlend,
+        &CommonStates::DepthRead,
+        &CommonStates::CullCounterClockwise,
+        &rtState);
 
-If using 'straight' alpha for textures, be sure to use ``CommonStates::NonPremultiplied``. To indicate the use of ‘premultiplied’ alpha blending modes, use ``CommonStates::AlphaBlend``.
+If using 'straight' alpha for textures, use ``CommonStates::NonPremultiplied``. 
+
+    EffectPipelineStateDescription alphapsd(
+        &VertexPositionNormalColorTexture::InputLayout,
+        &CommonStates::NonPremultiplied,
+        &CommonStates::DepthRead,
+        &CommonStates::CullCounterClockwise,
+        &rtState);
 
 # Coordinate systems
 Meshes are authored in a specific winding order, typically using the standard counter-clockwise winding common in graphics (i.e. ``CommonStates::CullCounterClockwise``). The choice of viewing handedness (right-handed vs. left-handed coordinates) is largely a matter of preference and convenience, but it impacts how the models are built and/or exported.
 
-The legacy DirectX SDK’s ``.SDKMESH`` files assume the developer is using left-handed coordinates. DirectXTK’s default parameters assume you are using right-handed coordinates, so you should use ``CommonStates::CullClockwise``. This will use clockwise winding and potentially have the ‘flipped in U’ texture problem. If using a ``.SDKMESH`` with left-handed coordinates, you should use ``CommonStates::CullCounterClockwise``.
+The legacy DirectX SDK’s ``.SDKMESH`` files assume the developer is using left-handed coordinates. DirectXTK’s default parameters assume you are using right-handed coordinates, so you should use ``CommonStates::CullClockwise``. This will use clockwise winding and potentially have the ‘flipped in U’ texture problem.
+
+    EffectPipelineStateDescription psd(
+        &VertexPositionNormalColorTexture::InputLayout,
+        &CommonStates::Opaque,
+        &CommonStates::DepthDefault,
+        &CommonStates::CullCounterClockwise,
+        &rtState);
+
+    EffectPipelineStateDescription alphapsd(
+        &VertexPositionNormalColorTexture::InputLayout,
+        &CommonStates::AlphaBlend,
+        &CommonStates::DepthRead,
+        &CommonStates::CullCounterClockwise,
+        &rtState);
+
+If using a ``.SDKMESH`` with left-handed viewing coordinates, you should use ``CommonStates::CullCounterClockwise``.
+
+    EffectPipelineStateDescription psd(
+        &VertexPositionNormalColorTexture::InputLayout,
+        &CommonStates::Opaque,
+        &CommonStates::DepthDefault,
+        &CommonStates::CullCounterClockwise,
+        &rtState);
+
+    EffectPipelineStateDescription alphapsd(
+        &VertexPositionNormalColorTexture::InputLayout,
+        &CommonStates::AlphaBlend,
+        &CommonStates::DepthRead,
+        &CommonStates::CullCounterClockwise,
+        &rtState);
+
 
 # Content Notes
 
