@@ -60,7 +60,7 @@ The effect state description provides the following information including [[Rend
         D3D12_INDEX_BUFFER_STRIP_CUT_VALUE stripCutValue
             = D3D12_INDEX_BUFFER_STRIP_CUT_VALUE_DISABLED);
 
-# Texture samplers
+## Texture samplers
 
 The ``EffectPipelineStateDescription`` does not take any ``D3D12_SAMPLER_DESC``. For efficiency and simplicity, the built-in effect use static samplers in the Root Signature which use the default, equivalent to ``CommonStates::AnisotropicWrap``.
 
