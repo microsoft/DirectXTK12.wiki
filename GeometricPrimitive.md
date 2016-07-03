@@ -118,7 +118,7 @@ For a left-handed view system:
 
     shape = GeometricPrimitive::CreateTeapot( 1.f, 8, false ) );
 
-Alternatively, you can reverse the winding order for the culling although this can potentially have the ‘flipped in U’ texture problem.
+Alternatively, you can instead reverse the winding order for the culling although this can potentially have the ‘flipped in U’ texture problem.
 
     EffectPipelineStateDescription psd(
         &GeometricPrimitive::VertexType::InputLayout,
@@ -128,6 +128,15 @@ Alternatively, you can reverse the winding order for the culling although this c
         &rtState);
 
 _Note: Using the wrong value for rhcoords for your viewing setup will result in the objects looking 'inside out'._
+
+Lastly you can choose to render with back-face culling disabled, but this generally results in less performance.
+
+    EffectPipelineStateDescription psd(
+        &GeometricPrimitive::VertexType::InputLayout,
+        &CommonStates::Opaque,
+        &CommonStates::DepthDefault,
+        &CommonStates::CullNone,
+        &rtState);
 
 # Inside vs. Outside
 These geometric primitives are intended for view from the 'outside' for efficient back-face culling. However, both spheres and boxes are commonly used to form 'skyboxes' for backgrounds. To support this, you set the _rhcoords_ parameter backwards for your view coordinates, and then set _invertn_ to true.
