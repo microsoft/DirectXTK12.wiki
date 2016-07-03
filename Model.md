@@ -104,6 +104,20 @@ If using 'straight' alpha for textures, use ``CommonStates::NonPremultiplied``.
 # Coordinate systems
 Meshes are authored in a specific winding order, typically using the standard counter-clockwise winding common in graphics (i.e. ``CommonStates::CullCounterClockwise``). The choice of viewing handedness (right-handed vs. left-handed coordinates) is largely a matter of preference and convenience, but it impacts how the models are built and/or exported.
 
+    EffectPipelineStateDescription psd(
+        &VertexPositionNormalColorTexture::InputLayout,
+        &CommonStates::Opaque,
+        &CommonStates::DepthDefault,
+        &CommonStates::CullCounterClockwise,
+        &rtState);
+
+    EffectPipelineStateDescription alphapsd(
+        &VertexPositionNormalColorTexture::InputLayout,
+        &CommonStates::AlphaBlend,
+        &CommonStates::DepthRead,
+        &CommonStates::CullCounterClockwise,
+        &rtState);
+
 The legacy DirectX SDK’s ``.SDKMESH`` files assume the developer is using left-handed coordinates. DirectXTK’s default parameters assume you are using right-handed coordinates, so you should use ``CommonStates::CullClockwise``. This will use clockwise winding and potentially have the ‘flipped in U’ texture problem.
 
     EffectPipelineStateDescription psd(
@@ -121,20 +135,6 @@ The legacy DirectX SDK’s ``.SDKMESH`` files assume the developer is using left
         &rtState);
 
 If using a left-handed ``.SDKMESH`` with left-handed viewing coordinates, you should use the normal ``CommonStates::CullCounterClockwise``.
-
-    EffectPipelineStateDescription psd(
-        &VertexPositionNormalColorTexture::InputLayout,
-        &CommonStates::Opaque,
-        &CommonStates::DepthDefault,
-        &CommonStates::CullCounterClockwise,
-        &rtState);
-
-    EffectPipelineStateDescription alphapsd(
-        &VertexPositionNormalColorTexture::InputLayout,
-        &CommonStates::AlphaBlend,
-        &CommonStates::DepthRead,
-        &CommonStates::CullCounterClockwise,
-        &rtState);
 
 # Content Notes
 
