@@ -44,16 +44,16 @@ Before you can draw, you need an [[effect|Effects]] instance or provide your own
     RenderTargetState rtState(m_deviceResources->GetBackBufferFormat(),
         m_deviceResources->GetDepthBufferFormat());
 
-    EffectPipelineStateDescription pd(
+    EffectPipelineStateDescription psd(
         &GeometricPrimitive::VertexType::InputLayout,
         &CommonStates::Opaque,
         &CommonStates::DepthDefault,
-        &CommonStates::CullNone,
+        &CommonStates::CullCounterClockwise,
         &rtState);
 
     effect= std::make_unique<BasicEffect>(device,
         EffectFlags::PerPixelLighting
-        | EffectFlags::Texture, pd);
+        | EffectFlags::Texture, psd);
     effect->EnableDefaultLighting();
     effect->SetTexture(m_resourceDescriptors->GetGpuHandle(Descriptors::MyTexture));
 
@@ -70,12 +70,62 @@ Then draw the shape using the effect:
 
 > Note that ``GeometricPrimitive::VertexType`` is an alias for [[VertexPositionNormalTexture|VertexTypes]]
 
+# Wireframe rendering
+
+To draw the geometry as a wireframe, use an effect created with this state description:
+
+    EffectPipelineStateDescription psd(
+        &GeometricPrimitive::VertexType::InputLayout,
+        &CommonStates::Opaque,
+        &CommonStates::DepthDefault,
+        &CommonStates::Wireframe,
+        &rtState);
+
+# Alpha blending
+
+For alpha blending meshes parts, you typically use ``CommonStates::DepthRead`` rather than the normal ``CommonStates::DepthDefault``. To indicate the use of ‘premultiplied’ alpha blending modes, use ``CommonStates::AlphaBlend``.
+
+    EffectPipelineStateDescription psd(
+        &VertexPositionNormalColorTexture::InputLayout,
+        &CommonStates::AlphaBlend,
+        &CommonStates::DepthRead,
+        &CommonStates::CullCounterClockwise,
+        &rtState);
+
+If using 'straight' alpha for textures, use ``CommonStates::NonPremultiplied``. 
+
+    EffectPipelineStateDescription psd(
+        &VertexPositionNormalColorTexture::InputLayout,
+        &CommonStates::NonPremultiplied,
+        &CommonStates::DepthRead,
+        &CommonStates::CullCounterClockwise,
+        &rtState);
+
 # Coordinate systems
+
+Meshes are authored in a specific winding order, typically using the standard counter-clockwise winding common in graphics (i.e. ``CommonStates::CullCounterClockwise``). The choice of viewing handedness (right-handed vs. left-handed coordinates) is largely a matter of preference and convenience, but it impacts how the geometry is built.
+
+    EffectPipelineStateDescription psd(
+        &GeometricPrimitive::VertexType::InputLayout,
+        &CommonStates::Opaque,
+        &CommonStates::DepthDefault,
+        &CommonStates::CullCounterClockwise,
+        &rtState);
+
 These geometric primitives (based on the XNA Game Studio conventions) use right-handed coordinates. They can be used with left-handed coordinates by setting the _rhcoords_ parameter on the factory methods to 'false' to reverse the winding ordering (the parameter defaults to 'true').
 
 For a left-handed view system: 
 
     shape = GeometricPrimitive::CreateTeapot( 1.f, 8, false ) );
+
+Alternatively, you can reverse the winding order for the culling although this can potentially have the ‘flipped in U’ texture problem.
+
+    EffectPipelineStateDescription psd(
+        &GeometricPrimitive::VertexType::InputLayout,
+        &CommonStates::Opaque,
+        &CommonStates::DepthDefault,
+        &CommonStates::CullClockwise,
+        &rtState);
 
 _Note: Using the wrong value for rhcoords for your viewing setup will result in the objects looking 'inside out'._
 
