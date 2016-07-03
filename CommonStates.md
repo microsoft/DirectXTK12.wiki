@@ -90,7 +90,7 @@ For "double-sided" geometry, use ``CullNone``. Keep in mind this is a potentiall
 
 ## Typical usage
 
-Usually ``LinearClamp`` is the standard setting, and covers a large number of cases. For improved mipmap filtering quality use the ``Ansiotropic`` settings.
+``AnisotropicWrap`` is the default sampler settings for DirectX 12 and the built-in effects.
 
 # Further reading
 
