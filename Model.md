@@ -154,6 +154,22 @@ The legacy DirectX SDK’s ``.SDKMESH`` files assume the developer is using left
 
 If using a left-handed ``.SDKMESH`` with left-handed viewing coordinates, you should use the normal ``CommonStates::CullCounterClockwise``.
 
+You can also choose to render with back-face culling disabled, but this generally results in less performance.
+
+    EffectPipelineStateDescription psd(
+        &VertexPositionNormalColorTexture::InputLayout,
+        &CommonStates::Opaque,
+        &CommonStates::DepthDefault,
+        &CommonStates::CullNone,
+        &rtState);
+
+    EffectPipelineStateDescription alphapsd(
+        &VertexPositionNormalColorTexture::InputLayout,
+        &CommonStates::AlphaBlend,
+        &CommonStates::DepthRead,
+        &CommonStates::CullNone,
+        &rtState);
+
 # Content Notes
 
 See [Geometry formats](https://github.com/Microsoft/DirectXMesh/wiki/Geometry-formats) for more information.
