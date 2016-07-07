@@ -104,6 +104,10 @@ The last optional parameter _alphaMode_ is a pointer to return the _alpha mode_ 
     // Wait for the upload thread to terminate
     uploadResourcesFinished.wait();
 
+# Remarks
+
+Auto-gen mipmaps are only supported for 2D non-array textures.
+
 # Release Notes
 * DDSTextureLoader performs no run-time conversions. If there is not a direct mapping to a DXGI supported format, the function fails. You can make use of the [DirectXTex library](http://go.microsoft.com/fwlink/?LinkId=248926) or ``texconv`` tool to convert legacy Direct3D9 ``.DDS`` files to a supported format. Legacy formats which require conversion include:
 
