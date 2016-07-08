@@ -67,9 +67,17 @@ There is a _forceSRGB_ option for working around gamma issues with content that 
         DDS_ALPHA_MODE* alphaMode = nullptr,
         bool* isCubeMap = nullptr);
 
-# Parameters
-The loaders rely on the [[ResourceUploadBatch]] class to manage the GPU upload.
+# Non-upload versions
+The ``Create`` loaders rely on the [[ResourceUploadBatch]] class to manage the GPU upload. For applications where you want to handle the upload directly, you can make use of:
 
+* LoadDDSTextureFromMemory
+* LoadDDSTextureFromFile
+* LoadDDSTextureFromMemoryEx
+* LoadDDSTextureFromFileEx
+
+> The ``Create`` functions are not included in the stand-alone copy of DDSTextureLoader12 that is included with [DirectXTex](https://github.com/Microsoft/DirectXTex), only the ``Load`` functions.
+
+# Parameters
 For cubemaps, this is indicated by the return value of _isCubeMap_.
 
 For auto-gen mipmaps, set the _generateMipsIfMissing_ parameter to true.
