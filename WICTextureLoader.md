@@ -22,7 +22,7 @@ Loads a WIC-supported bitmap file from a memory buffer. It creates a Direct3D 12
         const uint8_t* wicData,
         size_t wicDataSize,
         ID3D12Resource** texture,
-        bool generateMips = true,
+        bool generateMips = false,
         size_t maxsize = 0);
 
 ## CreateWICTextureFromFile
@@ -33,7 +33,7 @@ Loads a WIC-supported bitmap file from disk, creates a Direct3D 12 resource from
         ResourceUploadBatch& resourceUpload,
         const wchar_t* szFileName,
         ID3D12Resource** texture,
-        bool generateMips = true,
+        bool generateMips = false,
         size_t maxsize = 0);
 
 ## CreateWICTextureFromMemoryEx, CreateWICTextureFromFileEx
@@ -62,10 +62,18 @@ There is a _forceSRGB_ option for working around gamma issues with content that 
         bool generateMips,
         ID3D12Resource** texture);
 
-# Parameters
-The loaders rely on the [[ResourceUploadBatch]] class to manage the GPU upload.
+# Non-upload versions
+The ``Create`` loaders rely on the [[ResourceUploadBatch]] class to manage the GPU upload. For applications where you want to handle the upload directly, you can make use of:
 
-To skip auto-gen mipmaps, set the _generateMips_ parameter to false.
+* LoadWICTextureFromMemory
+* LoadWICTextureFromFile
+* LoadWICTextureFromMemoryEx
+* LoadWICTextureFromFileEx
+
+> The ``Create`` functions are not included in the stand-alone copy of WICTextureLoader12 that is included with [DirectXTex](https://github.com/Microsoft/DirectXTex), only the ``Load`` functions.
+
+# Parameters
+To automatically generate mipmaps, set the _generateMips_ parameter to true.
 
 For all these functions above, the _maxsize_ parameter provides an upper limit on the size of the resulting texture. If given a 0, the functions assume a maximum size of ``D3D12_REQ_TEXTURE2D_U_OR_V_DIMENSION`` (16384). If the bitmap file contains a larger image, it will be resized using WIC at load-time to provide scaling.
 
@@ -89,6 +97,10 @@ This loads a bitmap and creates mipmaps for it.
 
     // Wait for the upload thread to terminate
     uploadResourcesFinished.wait();
+
+# Remark
+
+If the format is unsupported for auto-gen mipmaps, then a C++ exception will be thrown.
 
 # Release Notes
 * WICTextureLoader cannot load ``.TGA`` files unless the system has a 3rd party WIC codec installed. You must use the [DirectXTex library](http://go.microsoft.com/fwlink/?LinkId=248926) for ``TGA`` file format support without relying on an add-on WIC codec.
