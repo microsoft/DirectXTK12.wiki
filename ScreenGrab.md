@@ -16,7 +16,9 @@ Saves a texture to a ``DDS`` file on disk. It performs no format conversions, bu
     HRESULT SaveDDSTextureToFile(
         ID3D12CommandQueue* pCommandQueue,
         ID3D12Resource* pSource,
-        const wchar_t* fileName);
+        const wchar_t* fileName,
+        D3D12_RESOURCE_STATES beforeState = D3D12_RESOURCE_STATE_RENDER_TARGET,
+        D3D12_RESOURCE_STATES afterState = D3D12_RESOURCE_STATE_RENDER_TARGET);
 
 ## SaveWICTextureToFile
 Saves a texture to a WIC-supported bitmap file on disk. The caller provides the desired WIC container format via _guidContainerFormat_ and can optionally specify a desired WIC pixel format via _targetFormat_ (which will result in ``E_FAIL`` if the requested pixel format is not supported by the WIC codec). If no WIC pixel format GUID is provided as the _targetFormat_ parameter, it will default to a non-alpha format since 'screenshots' usually ignore the alpha channel in render targets.
@@ -26,11 +28,15 @@ Saves a texture to a WIC-supported bitmap file on disk. The caller provides the 
         ID3D12Resource* pSource,
         REFGUID guidContainerFormat,
         const wchar_t* fileName,
+        D3D12_RESOURCE_STATES beforeState = D3D12_RESOURCE_STATE_RENDER_TARGET,
+        D3D12_RESOURCE_STATES afterState = D3D12_RESOURCE_STATE_RENDER_TARGET,
         const GUID* targetFormat = nullptr,
         std::function<void __cdecl(IPropertyBag2*)> setCustomProps = nullptr);
 
 # Remarks
-The ``pSource`` resource must be put into the ``COPY_SOURCE`` state before calling these functions.
+The ``pSource`` resource must be put into the ``COPY_SOURCE`` state before calling these functions, which is why it takes a before and after state.
+
+This function is blocking as it waits for a fence for the copy to finish. Be sure that you've submitted the command list for drawing the render target to the same command-queue that you use for the screengrab.
 
 # Release Notes
 * JPEG-XR / HD Photo supports nearly all WIC pixel formats including floating-point for both encoding and decoding.
