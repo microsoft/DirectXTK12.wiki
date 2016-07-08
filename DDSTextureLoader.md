@@ -141,7 +141,8 @@ If handling your own upload, use the ``Load`` functions:
         D3D12_RESOURCE_STATE_COPY_DEST, D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE));
 
     DX::ThrowIfFailed(commandList->Close());
-    m_deviceResources->GetCommandQueue()->ExecuteCommandLists(1, CommandListCast(&commandList));
+    m_deviceResources->GetCommandQueue()->ExecuteCommandLists(1,
+        CommandListCast(&commandList));
 
     // Wait until assets have been uploaded to the GPU.
     m_deviceResources->WaitForGpu();    
