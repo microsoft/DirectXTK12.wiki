@@ -82,7 +82,7 @@ These functions create the texture resource and return the initialization data i
 # Parameters
 For cubemaps, this is indicated by the return value of _isCubeMap_.
 
-For auto-gen mipmaps, set the _generateMipsIfMissing_ parameter to true.
+For auto-gen mipmaps for missing or partial mipchains, set the _generateMipsIfMissing_ parameter to true.
 
 If _maxsize_ parameter non-zero, then all mipmap levels larger than the maxsize are ignored before creating the Direct3D 12 resource. This allows for load-time scaling. If '0', then if the attempt to create the Direct3D 12 resource fails and there are mipmaps present, it will retry assuming a maxsize of ``D3D12_REQ_TEXTURE2D_U_OR_V_DIMENSION`` (16384).
 
@@ -95,6 +95,8 @@ The last optional parameter _alphaMode_ is a pointer to return the _alpha mode_ 
 * ``DDS_ALPHA_MODE_CUSTOM`` (4) - This indicates the alpha channel if present does not contain transparency (neither straight or premultiplied alpha) and instead is encoding some other channel of information. Viewers should not use the alpha channel for blending, and should instead view it as a distinct image channel.
 
 # Example
+
+This loads a texture, and [[ResourceUploadBatch]] performs the upload.
 
     ResourceUploadBatch resourceUpload(device);
 
