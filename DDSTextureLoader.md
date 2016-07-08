@@ -114,6 +114,36 @@ The last optional parameter _alphaMode_ is a pointer to return the _alpha mode_ 
     // Wait for the upload thread to terminate
     uploadResourcesFinished.wait();
 
+If handling your own upload, use the ``Load`` functions:
+
+    std::unique_ptr<uint8_t[]> ddsData;
+    std::vector<D3D12_SUBRESOURCE_DATA> subresources;
+    DX::ThrowIfFailed(
+        LoadDDSTextureFromFile(device, L"texture.dds", tex.ReleaseAndGetAddressOf(),
+            ddsData, subresources));
+
+    const UINT64 uploadBufferSize = GetRequiredIntermediateSize(m_dx5logo.Get(), 0, static_cast<UINT>(subresources.size()));
+
+    // Create the GPU upload buffer.
+    DX::ThrowIfFailed(
+        device->CreateCommittedResource(
+            &CD3DX12_HEAP_PROPERTIES(D3D12_HEAP_TYPE_UPLOAD),
+            D3D12_HEAP_FLAG_NONE,
+            &CD3DX12_RESOURCE_DESC::Buffer(uploadBufferSize),
+            D3D12_RESOURCE_STATE_GENERIC_READ,
+            nullptr,
+            IID_PPV_ARGS(ddsUploadHeap.GetAddressOf())));
+
+    UpdateSubresources(commandList, m_dx5logo.Get(), ddsUploadHeap.Get(), 0, 0, 1, subresources.data());
+    commandList->ResourceBarrier(1, &CD3DX12_RESOURCE_BARRIER::Transition(m_dx5logo.Get(),
+        D3D12_RESOURCE_STATE_COPY_DEST, D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE));
+
+    DX::ThrowIfFailed(commandList->Close());
+    m_deviceResources->GetCommandQueue()->ExecuteCommandLists(1, CommandListCast(&commandList));
+
+    // Wait until assets have been uploaded to the GPU.
+    m_deviceResources->WaitForGpu();    
+
 # Remarks
 
 Auto-gen mipmaps are only supported for 2D non-array textures. If the format is unsupported for auto-gen mipmaps, then a C++ exception will be thrown.
