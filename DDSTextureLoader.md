@@ -122,7 +122,8 @@ If handling your own upload, use the ``Load`` functions:
         LoadDDSTextureFromFile(device, L"texture.dds", tex.ReleaseAndGetAddressOf(),
             ddsData, subresources));
 
-    const UINT64 uploadBufferSize = GetRequiredIntermediateSize(m_dx5logo.Get(), 0, static_cast<UINT>(subresources.size()));
+    const UINT64 uploadBufferSize = GetRequiredIntermediateSize(tex.Get(), 0,
+        static_cast<UINT>(subresources.size()));
 
     // Create the GPU upload buffer.
     DX::ThrowIfFailed(
@@ -134,7 +135,8 @@ If handling your own upload, use the ``Load`` functions:
             nullptr,
             IID_PPV_ARGS(ddsUploadHeap.GetAddressOf())));
 
-    UpdateSubresources(commandList, m_dx5logo.Get(), ddsUploadHeap.Get(), 0, 0, 1, subresources.data());
+    UpdateSubresources(commandList, m_dx5logo.Get(), ddsUploadHeap.Get(),
+        0, 0, 1, subresources.data());
     commandList->ResourceBarrier(1, &CD3DX12_RESOURCE_BARRIER::Transition(m_dx5logo.Get(),
         D3D12_RESOURCE_STATE_COPY_DEST, D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE));
 
