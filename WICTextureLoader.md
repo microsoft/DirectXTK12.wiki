@@ -63,12 +63,14 @@ There is a _forceSRGB_ option for working around gamma issues with content that 
         ID3D12Resource** texture);
 
 # Non-upload versions
-The ``Create`` loaders rely on the [[ResourceUploadBatch]] class to manage the GPU upload. For applications where you want to handle the upload directly, you can make use of:
+The ``Create`` functions rely on the [[ResourceUploadBatch]] class to manage the GPU upload. For applications where you want to handle the upload directly, you can make use of:
 
 * LoadWICTextureFromMemory
 * LoadWICTextureFromFile
 * LoadWICTextureFromMemoryEx
 * LoadWICTextureFromFileEx
+
+These functions create the texture resource and return the initialization data in ``decodedData`` which is pointed into by ``subresource``.
 
 > The ``Create`` functions are not included in the stand-alone copy of WICTextureLoader12 that is included with [DirectXTex](https://github.com/Microsoft/DirectXTex), only the ``Load`` functions.
 
