@@ -75,6 +75,8 @@ The ``Create`` loaders rely on the [[ResourceUploadBatch]] class to manage the G
 * LoadDDSTextureFromMemoryEx
 * LoadDDSTextureFromFileEx
 
+These functions create the texture resource and return the initialization data in ``ddsData`` which is pointed into by the vector of ``subresources``.
+
 > The ``Create`` functions are not included in the stand-alone copy of DDSTextureLoader12 that is included with [DirectXTex](https://github.com/Microsoft/DirectXTex), only the ``Load`` functions.
 
 # Parameters
