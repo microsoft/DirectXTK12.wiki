@@ -135,9 +135,9 @@ If handling your own upload, use the ``Load`` functions:
             nullptr,
             IID_PPV_ARGS(ddsUploadHeap.GetAddressOf())));
 
-    UpdateSubresources(commandList, m_dx5logo.Get(), ddsUploadHeap.Get(),
+    UpdateSubresources(commandList, tex.Get(), ddsUploadHeap.Get(),
         0, 0, 1, subresources.data());
-    commandList->ResourceBarrier(1, &CD3DX12_RESOURCE_BARRIER::Transition(m_dx5logo.Get(),
+    commandList->ResourceBarrier(1, &CD3DX12_RESOURCE_BARRIER::Transition(tex.Get(),
         D3D12_RESOURCE_STATE_COPY_DEST, D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE));
 
     DX::ThrowIfFailed(commandList->Close());
