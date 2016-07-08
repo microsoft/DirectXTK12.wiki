@@ -35,17 +35,24 @@ Saves a texture to a WIC-supported bitmap file on disk. The caller provides the 
 
 # Example
 
-    DX::ThrowIfFailed(
-        SaveDDSTextureToFile(m_deviceResources->GetCommandQueue(), m_screenshot.Get(),
-            L"screenshot.dds",
-            D3D12_RESOURCE_STATE_PRESENT, D3D12_RESOURCE_STATE_PRESENT)
-        );
+    m_screenshot = m_deviceResources->GetRenderTarget();
 
-    DX::ThrowIfFailed(
-        SaveWICTextureToFile(m_deviceResources->GetCommandQueue(), m_screenshot.Get(),
-            GUID_ContainerFormatJpeg, L"screenshot.jpg",
-            D3D12_RESOURCE_STATE_PRESENT, D3D12_RESOURCE_STATE_PRESENT)
-        );
+    m_deviceResources->Present();
+
+    if (m_screenshot)
+    {
+        DX::ThrowIfFailed(
+            SaveDDSTextureToFile(m_deviceResources->GetCommandQueue(), m_screenshot.Get(),
+                L"screenshot.dds",
+                D3D12_RESOURCE_STATE_PRESENT, D3D12_RESOURCE_STATE_PRESENT)
+            );
+
+        DX::ThrowIfFailed(
+            SaveWICTextureToFile(m_deviceResources->GetCommandQueue(), m_screenshot.Get(),
+                GUID_ContainerFormatJpeg, L"screenshot.jpg",
+                D3D12_RESOURCE_STATE_PRESENT, D3D12_RESOURCE_STATE_PRESENT)
+            );
+    }
 
 # Remarks
 The ``pSource`` resource must be put into the ``COPY_SOURCE`` state before calling these functions, which is why it takes a before and after state.
