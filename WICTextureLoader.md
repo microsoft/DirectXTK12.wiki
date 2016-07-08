@@ -70,7 +70,7 @@ The ``Create`` functions rely on the [[ResourceUploadBatch]] class to manage the
 * LoadWICTextureFromMemoryEx
 * LoadWICTextureFromFileEx
 
-These functions create the texture resource and return the initialization data in ``decodedData`` which is pointed into by ``subresource``.
+These functions create the texture resource and return the initialization data in ``decodedData`` which is pointed into by ``subresource``. They don't support mipmaps generation, but do support reserving space for mipmaps.
 
 > The ``Create`` functions are not included in the stand-alone copy of WICTextureLoader12 that is included with [DirectXTex](https://github.com/Microsoft/DirectXTex), only the ``Load`` functions.
 
