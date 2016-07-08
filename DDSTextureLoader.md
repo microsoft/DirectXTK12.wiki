@@ -126,6 +126,7 @@ If handling your own upload, use the ``Load`` functions:
         static_cast<UINT>(subresources.size()));
 
     // Create the GPU upload buffer.
+    ComPtr<ID3D12Resource> uploadHeap;
     DX::ThrowIfFailed(
         device->CreateCommittedResource(
             &CD3DX12_HEAP_PROPERTIES(D3D12_HEAP_TYPE_UPLOAD),
@@ -133,9 +134,9 @@ If handling your own upload, use the ``Load`` functions:
             &CD3DX12_RESOURCE_DESC::Buffer(uploadBufferSize),
             D3D12_RESOURCE_STATE_GENERIC_READ,
             nullptr,
-            IID_PPV_ARGS(ddsUploadHeap.GetAddressOf())));
+            IID_PPV_ARGS(uploadHeap.GetAddressOf())));
 
-    UpdateSubresources(commandList, tex.Get(), ddsUploadHeap.Get(),
+    UpdateSubresources(commandList, tex.Get(), uploadHeap.Get(),
         0, 0, 1, subresources.data());
     commandList->ResourceBarrier(1, &CD3DX12_RESOURCE_BARRIER::Transition(tex.Get(),
         D3D12_RESOURCE_STATE_COPY_DEST, D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE));
