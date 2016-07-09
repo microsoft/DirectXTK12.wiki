@@ -1,4 +1,4 @@
-This is the abstract interfaced implemented by all effects in _DirectX Tool Kit_, and is typically used as the 'base' reference.
+This is the abstract interface implemented by all effects in _DirectX Tool Kit_, and is typically used as the 'base' reference.
 
 # Drawing
 The **Apply** method is used to set the Pipeline State Object (PSO) and root signature for drawing with the effect. This includes updating and setting the required constants consumed by these shaders.
