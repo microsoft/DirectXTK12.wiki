@@ -20,7 +20,7 @@ Construction requires a Direct3D 12 device, optional effect flags, and state des
         &CommonStates::CullNone,
         &rtState);
 
-    effect = std::make_unique<EnvironmentMapEffect>(device, EffectFlags::None);
+    effect = std::make_unique<EnvironmentMapEffect>(device, EffectFlags::None, pd);
 
 The constructor takes two additional optional parameters to select additional controls (see below).
 
