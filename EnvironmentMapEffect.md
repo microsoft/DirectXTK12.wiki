@@ -6,10 +6,27 @@ See also [[Effects]]
     #include <Effects.h>
 
 # Initialization
-Construction requires a Direct3D 12 device.
+Construction requires a Direct3D 12 device, optional effect flags, and state description:
 
     std::unique_ptr<EnvironmentMapEffect> effect;
-    effect = std::make_unique<EnvironmentMapEffect>(device);
+
+    RenderTargetState rtState(m_deviceResources->GetBackBufferFormat(),
+        m_deviceResources->GetDepthBufferFormat());
+
+    EffectPipelineStateDescription pd(
+        &VertexPositionNormalTexture::InputLayout,
+        &CommonStates::Opaque,
+        &CommonStates::DepthDefault,
+        &CommonStates::CullNone,
+        &rtState);
+
+    effect = std::make_unique<EnvironmentMapEffect>(device, EffectFlags::None);
+
+The full constructor takes two additional optional parameters:
+
+    EnvironmentMapEffect(ID3D12Device* device, int effectFlags,
+        const EffectPipelineStateDescription& pipelineDescription,
+        bool fresnelEnabled = true, bool specularEnabled = false);
 
 For exception safety, it is recommended you make use of the C++ [RAII](http://en.wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
 
@@ -34,9 +51,9 @@ This effect requires ``SV_Position``, ``NORMAL`` and ``TEXCOORD``.
 
 * **SetEnvironmentMapAmount**: Controls the diffuse vs. environment map blending percentage, and ranges from 0 to 1. It defaults to 1.
 
-* **SetEnvironmentMapSpecular**: Sets the specular color for the environment map if the constructor ```` parameter was set to true. Defaults to black (0,0,0).
+* **SetEnvironmentMapSpecular**: Sets the specular color for the environment map if the constructor ``specularEnabled`` parameter was set to true. Defaults to black (0,0,0).
 
-* **SetFresnelFactor**: Sets the Frensel factor for the environment map if the constructor ```` parameter was set to to true. Defaults to 1.
+* **SetFresnelFactor**: Sets the Frensel factor for the environment map if the constructor ``fresnelEnabled`` parameter was set to true. Defaults to 1.
 
 # Remarks
 EnvironmentMapEffect always uses vertex lighting, and does not support per-pixel lighting (``EffectFlags::PerPixelLighting``) or per-vertex color (``EffectFlags::VertexColor``).
