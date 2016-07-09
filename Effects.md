@@ -1,10 +1,10 @@
 This is a native Direct3D 12 implementation of the five built-in effects from XNA Game Studio 4, providing identical functionality and API:
 
-* ``BasicEffect`` supports texture mapping, vertex coloring, directional lighting, and fog
-* ``AlphaTestEffect`` supports per-pixel alpha testing
-* ``DualTextureEffect`` supports two layer multi-texturing (for light maps or detail textures)
-* ``EnvironmentMapEffect`` supports cubic environment mapping
-* ``SkinnedEffect`` supports skinned animation with up to 72 bones and 1, 2, or 4 bone influences per vertex.
+* [[BasicEffect]] supports texture mapping, vertex coloring, directional lighting, and fog
+* [[AlphaTestEffect]] supports per-pixel alpha testing
+* [[DualTextureEffect]] supports two layer multi-texturing (for light maps or detail textures)
+* [[EnvironmentMapEffect]] supports cubic environment mapping
+* [[SkinnedEffect]] supports skinned animation with up to 72 bones and 1, 2, or 4 bone influences per vertex.
 
 > DirectX Tool Kit for DirectX 12 does not support the Visual Studio Shader Designer (DGSL) content pipeline (i.e. ``DGSLEffect``) that is supported by the DirectX 11 version.
 
