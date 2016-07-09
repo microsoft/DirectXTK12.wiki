@@ -30,11 +30,11 @@ The constructor takes two additional optional parameters to select additional co
 
 For exception safety, it is recommended you make use of the C++ [RAII](http://en.wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
 
-> ``EffectFlags::Lighting`` and ``EffectFlags::Texture`` are always enabled with this effect.
+> ``EffectFlags::Lighting`` and ``EffectFlags::Texture`` are always enabled for this effect.
 
 # Interfaces
 
-EnvironmentMapEffect supports [[IEffect]], [[IEffectMatrices]], [[IEffectLights]], and [[IEffectFog]]
+EnvironmentMapEffect supports [[IEffect]], [[IEffectMatrices]], and [[IEffectLights]]. [[IEffectFog]] is supported if the constructor is given ``EffectFlags::Fog``.
 
 # Input layout
 This effect requires ``SV_Position``, ``NORMAL`` and ``TEXCOORD``.
