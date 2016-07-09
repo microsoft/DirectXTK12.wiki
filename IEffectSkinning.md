@@ -58,4 +58,3 @@ These built-in effects do not implement skinning animation.
 See [Built-in effects, permutations, and performance](http://blogs.msdn.com/b/shawnhar/archive/2010/04/30/built-in-effects-permutations-and-performance.aspx) for performance costs of the various shader permutations.
 
 *Note*: As an optimization, _SkinnedEffect_ assumes that all the matrices are affine transformations, and that the final column is (0 0 0 1). This means that the value of the last column is effectively ignored when set into the constant buffer containing the bone transformations (i.e. the shaders use ``float4x3``)
-
