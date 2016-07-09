@@ -15,7 +15,8 @@ _Note: The Xbox One exclusive application XBoxDDSTextureLoader functions are in 
 * [[DescriptorHeap]] - helper for managing DX12 descriptor heaps
 * [[DirectXHelpers]] - misc C++ helpers for D3D programming 
 * [[Effects]] - set of built-in shaders for common rendering tasks 
- * [[IEffectFactory|EffectFactory]], [[IEffectTextureFactory|EffectTextureFactory]], [[IEffect]], [[IEffectMatrices]], [[IEffectLights]], [[IEffectFog]], [[IEffectSkinning]] 
+ * [[IEffectFactory|EffectFactory]], [[IEffectTextureFactory|EffectTextureFactory]]
+ * [[IEffect]], [[IEffectMatrices]], [[IEffectLights]], [[IEffectFog]], [[IEffectSkinning]] 
  * [[AlphaTestEffect]], [[BasicEffect]], [[DualTextureEffect]], [[EnvironmentMapEffect]], [[SkinnedEffect]]
 * [GamePad*](https://github.com/Microsoft/DirectXTK/wiki/GamePad) - gamepad controller helper using XInput 
 * [[GeometricPrimitive]] - draws basic shapes such as cubes and spheres 
