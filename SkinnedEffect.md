@@ -14,7 +14,7 @@ Construction requires a Direct3D 12 device, optional effect flags, and state des
         m_deviceResources->GetDepthBufferFormat());
 
     EffectPipelineStateDescription pd(
-        &VertexPositionNormalTexture::InputLayout,
+        &InputLayout,
         &CommonStates::Opaque,
         &CommonStates::DepthDefault,
         &CommonStates::CullCounterClockwise,
