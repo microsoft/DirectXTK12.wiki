@@ -26,7 +26,7 @@ For exception safety, it is recommended you make use of the C++ [RAII](http://en
 
 # Interfaces
 
-BasicEffect supports [[IEffect]], [[IEffectMatrices]], [[IEffectLights]], and [[IEffectFog]]
+BasicEffect supports [[IEffect]], [[IEffectMatrices]], [[IEffectLights]], and [[IEffectFog]]. ``EffectFlags::Fog`` is required to enable fogging.
 
 # Input layout
 This effect requires ``SV_Position``, ``NORMAL`` if lighting is enabled (``EffectFlags::Lighting`` or ``EffectFlags::PerPixelLighting``), ``COLOR`` if per-vertex colors are enabled (``EffectFlags::VertexColor``), and  ``TEXCOORD0`` if texturing is enabled (``EffectFlags::Texture``).
