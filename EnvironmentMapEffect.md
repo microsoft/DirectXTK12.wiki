@@ -17,7 +17,7 @@ Construction requires a Direct3D 12 device, optional effect flags, and state des
         &VertexPositionNormalTexture::InputLayout,
         &CommonStates::Opaque,
         &CommonStates::DepthDefault,
-        &CommonStates::CullNone,
+        &CommonStates::CullCounterClockwise,
         &rtState);
 
     effect = std::make_unique<EnvironmentMapEffect>(device, EffectFlags::None, pd);
