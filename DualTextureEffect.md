@@ -1,0 +1,55 @@
+This is a native Direct3D 12 implementation of the built-in DualTextureEffect from [XNA Game Studio 4](https://msdn.microsoft.com/en-us/library/microsoft.xna.framework.graphics.dualtextureeffect.aspx) which supports two layer multi-texturing (for light maps or detail textures), vertex color, and fogging.
+
+See also [[Effects]]
+
+# Header
+    #include <Effects.h>
+
+# Initialization
+Construction requires a Direct3D 12 device, optional effect flags, and state description:
+
+    std::unique_ptr<DualTextureEffect> effect;
+
+    RenderTargetState rtState(m_deviceResources->GetBackBufferFormat(),
+        m_deviceResources->GetDepthBufferFormat());
+
+    EffectPipelineStateDescription pd(
+        &InputLayout,
+        &CommonStates::Opaque,
+        &CommonStates::DepthDefault,
+        &CommonStates::CullCounterClockwise,
+        &rtState);
+
+    effect = std::make_unique<DualTextureEffect>(device, EffectFlags::None, pd);
+
+For exception safety, it is recommended you make use of the C++ [RAII](http://en.wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
+
+# Interfaces
+
+DualTextureEffect supports [[IEffect]], [[IEffectMatrices]], and [[IEffectFog]]. ``EffectFlags::Fog`` is required to enable fogging.
+
+# Input layout
+This effect requires ``SV_Position``, ``TEXCOORD0``, and  ``TEXCOORD1``. It requires ``COLOR`` if per-vertex colors are enabled.
+
+# Properties
+
+* **SetDiffuseColor**: Sets the diffuse color of the effect. Defaults to white (1,1,1). Alpha channel (.w component) is ignored.
+
+* **SetAlpha**: Sets the alpha (transparency) of the effect. Defaults to 1 (fully opaque).
+
+* **SetColorAndAlpha**: Sets the diffuse color of the effect and the alpha (transparency).
+
+* **SetVertexColorEnabled**: Enables per-vertex color. Defaults to false. Modifying this setting requires recreating associated input layouts, and enabling it requires ``COLOR``.
+
+* **SetTexture**: Associates a texture shader resource view with the effect.
+
+* **SetTexture2**: Associates a texture shader resource view with the effect.
+
+# Remarks
+Does not support lighting (``EffectFlags::Lighting`` or ``EffectsFlags::PerPixelLighting``) as it is assumed to be 'baked' into one of the two textures.
+
+The ``EffectFlags::Texture`` flag is always enabled for this effect, so use or absence of this flag is ignored for this effect.
+
+# Further reading
+
+[DualTextureEffect](http://blogs.msdn.com/b/shawnhar/archive/2010/08/04/dualtextureeffect.aspx)  
