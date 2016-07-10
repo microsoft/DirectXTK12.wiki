@@ -29,7 +29,7 @@ For exception safety, it is recommended you make use of the C++ [RAII](http://en
 BasicEffect supports [[IEffect]], [[IEffectMatrices]], [[IEffectLights]], and [[IEffectFog]]
 
 # Input layout
-This effect requires ``SV_Position``, ``NORMAL`` if lighting is enabled, ``COLOR`` if per-vertex colors are enabled, and  ``TEXCOORD0`` if texturing is enabled.
+This effect requires ``SV_Position``, ``NORMAL`` if lighting is enabled(``EffectFlags::Lighting`` or ``EffectFlags::PerPixelLighting``), ``COLOR`` if per-vertex colors are enabled (``EffectFlags::VertexColor``), and  ``TEXCOORD0`` if texturing is enabled (``EffectFlags::Texture``).
 
 # Properties
 
@@ -46,10 +46,6 @@ This effect requires ``SV_Position``, ``NORMAL`` if lighting is enabled, ``COLOR
 * **SetAlpha**: Sets the alpha (transparency) of the effect. Defaults to 1 (fully opaque).
 
 * **SetColorAndAlpha**: Sets the diffuse color of the effect and the alpha (transparency).
-
-* **SetVertexColorEnabled**: Enables per-vertex color. Defaults to false. Modifying this setting requires recreating associated input layouts, and enabling it requires ``COLOR``.
-
-* **SetTextureEnabled**: Enables texturing. Defaults to false. Modifying this setting requires recreating associated input layouts, and enabling it requires ``TEXCOORD0``.
 
 * **SetTexture**: Associates a texture shader resource view with the effect. Can be set to nullptr to remove a reference.
 
