@@ -24,7 +24,7 @@ Construction requires a Direct3D 12 device, optional effect flags, and state des
 
 For exception safety, it is recommended you make use of the C++ [RAII](http://en.wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
 
-The constructor takes one additional optional parameter that controls the test function:
+The constructor takes one additional optional parameter that controls the test function (see [D3D12_COMPARISON_FUNC](https://msdn.microsoft.com/en-us/library/windows/desktop/dn770349.aspx))
 
     AlphaTestEffect(ID3D12Device* device, int effectFlags,
         const EffectPipelineStateDescription& pipelineDescription,
