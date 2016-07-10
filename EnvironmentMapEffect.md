@@ -47,9 +47,9 @@ This effect requires ``SV_Position``, ``NORMAL`` and ``TEXCOORD``.
 
 * **SetColorAndAlpha**: Sets the diffuse color of the effect and the alpha (transparency).
 
-* **SetTexture**: Associates a texture shader resource view with the effect for the diffuse layer. Can be set to nullptr to remove a reference.
+* **SetTexture**: Associates a texture shader resource view with the effect for the diffuse layer.
 
-* **SetEnvironmentMap**: Associates the cubemap shader resource view with the effect. Can be set to nullptr to remove a reference.
+* **SetEnvironmentMap**: Associates the cubemap shader resource view with the effect.
 
 * **SetEnvironmentMapAmount**: Controls the diffuse vs. environment map blending percentage, and ranges from 0 to 1. It defaults to 1.
 
