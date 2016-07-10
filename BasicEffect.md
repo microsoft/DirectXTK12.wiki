@@ -20,7 +20,7 @@ Construction requires a Direct3D 12 device, optional effect flags, and state des
         &CommonStates::CullNone,
         &rtState);
 
-    effect = std::make_unique<BasicEffect>(device, EffectFlags::Lighting, pd);
+    effect = std::make_unique<BasicEffect>(device, EffectFlags::None, pd);
 
 For exception safety, it is recommended you make use of the C++ [RAII](http://en.wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
 
