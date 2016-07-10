@@ -47,7 +47,7 @@ This effect requires ``SV_Position``, ``NORMAL`` if lighting is enabled (``Effec
 
 * **SetColorAndAlpha**: Sets the diffuse color of the effect and the alpha (transparency).
 
-* **SetTexture**: Associates a texture shader resource view with the effect. Can be set to nullptr to remove a reference.
+* **SetTexture**: Associates a texture shader resource view with the effect.
 
 # Further reading
 
