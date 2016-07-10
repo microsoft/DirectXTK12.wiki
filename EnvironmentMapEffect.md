@@ -32,7 +32,7 @@ For exception safety, it is recommended you make use of the C++ [RAII](http://en
 
 # Interfaces
 
-EnvironmentMapEffect supports [[IEffect]], [[IEffectMatrices]], and [[IEffectLights]]. [[IEffectFog]] is supported if the constructor is given ``EffectFlags::Fog``.
+EnvironmentMapEffect supports [[IEffect]], [[IEffectMatrices]], [[IEffectLights]], and [[IEffectFog]]. ``EffectFlags::Fog`` is required to enable fogging.
 
 # Input layout
 This effect requires ``SV_Position``, ``NORMAL`` and ``TEXCOORD``.
