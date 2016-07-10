@@ -29,7 +29,7 @@ For exception safety, it is recommended you make use of the C++ [RAII](http://en
 DualTextureEffect supports [[IEffect]], [[IEffectMatrices]], and [[IEffectFog]]. ``EffectFlags::Fog`` is required to enable fogging.
 
 # Input layout
-This effect requires ``SV_Position``, ``TEXCOORD0``, and  ``TEXCOORD1``. It requires ``COLOR`` if per-vertex colors are enabled.
+This effect requires ``SV_Position``, ``TEXCOORD0``, and  ``TEXCOORD1``. It requires ``COLOR`` if per-vertex colors are enabled (``EffectFlags::VertexColor``).
 
 # Properties
 
@@ -38,8 +38,6 @@ This effect requires ``SV_Position``, ``TEXCOORD0``, and  ``TEXCOORD1``. It requ
 * **SetAlpha**: Sets the alpha (transparency) of the effect. Defaults to 1 (fully opaque).
 
 * **SetColorAndAlpha**: Sets the diffuse color of the effect and the alpha (transparency).
-
-* **SetVertexColorEnabled**: Enables per-vertex color. Defaults to false. Modifying this setting requires recreating associated input layouts, and enabling it requires ``COLOR``.
 
 * **SetTexture**: Associates a texture shader resource view with the effect.
 
