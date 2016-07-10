@@ -1,0 +1,63 @@
+This is a native Direct3D 12 implementation of the built-in SkinnedEffect from [XNA Game Studio 4](https://msdn.microsoft.com/en-us/library/microsoft.xna.framework.graphics.skinnedeffect.aspx) which supports skinned animation with up to 72 bones and 1, 2, or 4 bone influences per vertex.
+
+See also [[Effects]]
+
+# Header
+    #include <Effects.h>
+
+# Initialization
+Construction requires a Direct3D 12 device, optional effect flags, and state description:
+
+    std::unique_ptr<SkinnedEffect> effect;
+
+    RenderTargetState rtState(m_deviceResources->GetBackBufferFormat(),
+        m_deviceResources->GetDepthBufferFormat());
+
+    EffectPipelineStateDescription pd(
+        &VertexPositionNormalTexture::InputLayout,
+        &CommonStates::Opaque,
+        &CommonStates::DepthDefault,
+        &CommonStates::CullCounterClockwise,
+        &rtState);
+
+    effect = std::make_unique<SkinnedEffect>(device, Effects::None, pd);
+
+The constructor takes one additional optional parameter to optimize the shader (see below):
+
+    SkinnedEffect(ID3D12Device* device, int effectFlags,
+        const EffectPipelineStateDescription& pipelineDescription, int weightsPerVertex = 4);
+
+For exception safety, it is recommended you make use of the C++ [RAII](http://en.wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
+
+# Interfaces
+
+SkinnedEffect supports [[IEffect]], [[IEffectMatrices]], [[IEffectLights]], and [[IEffectFog]]
+
+# Input layout
+This effect requires ``NORMAL``, ``TEXCOORD0``, ``BLENDINDICES`` and ``BLENDWEIGHT``.
+
+# Properties
+
+* **SetDiffuseColor**: Sets the diffuse color of the effect. Defaults to white (1,1,1). Alpha channel (.w component) is ignored.
+
+* **SetEmissiveColor**: Sets the emissive color of the effect. Defaults to black (0,0,0).
+
+* **SetSpecularColor**: Sets the specular color of the effect. Defaults to white (1,1,1).
+
+* **SetSpecularPower**: Sets the specular power of the effect. Defaults to 16. _Settings power to 0 can cause strange rendering artifacts._
+
+* **DisableSpecular**: Disables the specular lighting for the effect. Sets the color to black (0,0,0) and power to 1.
+
+* **SetAlpha**: Sets the alpha (transparency) of the effect. Defaults to 1 (fully opaque).
+
+* **SetColorAndAlpha**: Sets the diffuse color of the effect and the alpha (transparency).
+
+* **SetTexture**: Associates a texture shader resource view with the effect.
+
+# Remarks
+The effect always performs either vertex (``EffectFlags::Lighting``) or per-pixel lighting (``EffectFlags::PerPixelLighting``). It does support per-vertex color (``EffectFlags::VertexColor``).
+
+This effect always performs texturing, so if 'untextured' rendering is desired you must provide texture coordinates, and a 1x1 texture with white (1,1,1,1).
+
+Both ``EffectFlags::Lighting`` and ``EffectFlags::Texture`` are always enabled for this effect, so use or absence of these flags is ignored for this effect.
+
