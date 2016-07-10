@@ -42,3 +42,8 @@ This effect requires ``SV_Position`` and ``TEXCOORD0``. It requires ``COLOR`` if
 * **SetTexture**: Associates a texture shader resource view with the effect.
 
 * **SetReferenceAlpha**: Sets the alpha reference value for the test.
+
+# Remarks
+Does not support lighting (``EffectFlags::Lighting`` or ``EffectsFlags::PerPixelLighting``).
+
+The ``EffectFlags::Texture`` flag is always enabled for this effect, so use or absence of this flag is ignored for this effect.
