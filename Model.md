@@ -72,6 +72,19 @@ If your model will be rendered fully opaque (i.e. no alpha-blending), you can al
 
     modelEffects = model->CreateEffects(psd, psd, modelResources->DescriptorHeap(), 0);
 
+## VBO
+Note that VBO files do not contain any material information, just a single index buffer and vertex buffer. Therefore, you cannot call ``CreateEffects`` on such models. Instead you create your own using the ``VertexPositionNormalTexture`` input layout:
+
+    EffectPipelineStateDescription pd(
+        &VertexPositionNormalTexture::InputLayout,
+        &CommonStates::Opaque,
+        &CommonStates::DepthDefault,
+        &ncull,
+        &rtState);
+
+    m_shipEffect = std::make_unique<BasicEffect>(device, EffectFlags::Lighting, pd);
+    m_shipEffect->EnableDefaultLighting();
+
 # Drawing
 The **Model::Draw** functions provides a high-level, easy to use method for drawing models.
 
@@ -81,6 +94,11 @@ The **Model::Draw** functions provides a high-level, easy to use method for draw
     Model::UpdateEffectMatrices(modelEffects, world, view, projection);
 
     model->Draw(commandList, modelEffects.begin());
+
+## VBO
+To draw a VBO where you are required to create your own effect (see above), you can pass a pointer to the single effect to draw:
+
+    ship->Draw(commandList, m_shipEffect.get());
 
 # Effects control
 
