@@ -104,9 +104,7 @@ To draw a VBO where you are required to create your own effect (see above), you 
 
 # Effects control
 
-``UpdateEffectMatrices`` is a helper method to simplify the use of Model, but you can modify settings directly on each Effect instead.
-
-Otherwise, you generally just perform a loop on the array and obtain the required interface(s):
+``UpdateEffectMatrices`` is a helper method to simplify the use of Model, but you can modify settings directly on each Effect instead:
 
     for (auto& it : modelEffects)
     {
