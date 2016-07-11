@@ -74,7 +74,7 @@ If your model will be rendered fully opaque (i.e. no alpha-blending), you can al
 
     modelEffects = model->CreateEffects(psd, psd, modelResources->DescriptorHeap(), 0);
 
-## VBO
+## VBO effects
 Note that VBO files do not contain any material information, just a single index buffer and vertex buffer. Therefore, you cannot call ``CreateEffects`` on such models. Instead you create your own using the ``VertexPositionNormalTexture`` input layout:
 
     EffectPipelineStateDescription pd(
@@ -97,9 +97,10 @@ The **Model::Draw** functions provides a high-level, easy to use method for draw
 
     model->Draw(commandList, modelEffects.begin());
 
-## VBO
+## VBO drawing
 To draw a VBO where you are required to create your own effect (see above), you can pass a pointer to the single effect to draw:
 
+    shipEffect->SetMatrices(world, view, projection);
     ship->Draw(commandList, shipEffect.get());
 
 # Effects control
