@@ -21,7 +21,6 @@ For more general cases where a number of effect classes can be in use (such as [
     auto ifog = dynamic_cast<IEffectFog*>( effect.get() );
     if ( ifog )
     {
-        ifog->SetFogEnable(true);
         ifog->SetFogStart(6);
         ifog->SetFogEnd(8);
         ifog->SetFogColor( Colors::CornflowerBlue );
