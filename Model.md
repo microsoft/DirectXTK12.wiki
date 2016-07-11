@@ -64,7 +64,7 @@ Creation of the effects requires providing all state description and either a de
 
     modelEffects = model->CreateEffects(psd, alphapsd, modelResources->DescriptorHeap(), 0);
 
-> The input layout provided here is just a placeholder as the input layout information inside the 
+> The input layout provided in the ``EffectPipelineStateDescription`` is ignored since the vertex layout is part of the [[ModelMeshPart]] structure.
 
 You are free to create more than one set of effects for the same model to support additional rendering state combinations.
 
