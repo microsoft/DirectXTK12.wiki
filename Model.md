@@ -45,6 +45,8 @@ In order to draw a loaded model, you must provide the effects and textures requi
 
 Creation of the effects requires providing all state description and either a default or explicit [[EffectFactory]]:
 
+    std::vector<std::shared_ptr<DirectX::IEffect>> modelEffects;
+
     RenderTargetState rtState(m_deviceResources->GetBackBufferFormat(),
         m_deviceResources->GetDepthBufferFormat());
 
