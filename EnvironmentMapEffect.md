@@ -58,7 +58,7 @@ This effect requires ``SV_Position``, ``NORMAL`` and ``TEXCOORD``.
 * **SetFresnelFactor**: Sets the Frensel factor for the environment map if the constructor ``fresnelEnabled`` parameter was set to true. Defaults to 1.
 
 # Remarks
-EnvironmentMapEffect always uses vertex lighting, and does not support per-pixel lighting (``EffectFlags::PerPixelLighting``) or per-vertex color (``EffectFlags::VertexColor``).
+EnvironmentMapEffect always uses vertex lighting, and does not support per-pixel lighting (``EffectFlags::PerPixelLighting``) or per-vertex color (``EffectFlags::VertexColor``). Specular light color is also ignored.
 
 Both ``EffectFlags::Lighting`` and ``EffectFlags::Texture`` are always enabled for this effect, so use or absence of these flags is ignored for this effect.
 
