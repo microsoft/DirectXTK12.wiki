@@ -60,6 +60,8 @@ This effect requires ``SV_Position``, ``NORMAL`` and ``TEXCOORD``.
 # Remarks
 EnvironmentMapEffect always uses vertex lighting, and does not support per-pixel lighting (``EffectFlags::PerPixelLighting``) or per-vertex color (``EffectFlags::VertexColor``). Specular light color is also ignored.
 
+This effect always performs texturing, so if 'untextured' rendering is desired you must provide texture coordinates, and a 1x1 texture with white (1,1,1,1).
+
 Both ``EffectFlags::Lighting`` and ``EffectFlags::Texture`` are always enabled for this effect, so use or absence of these flags are ignored for this effect.
 
 # Further reading
