@@ -84,8 +84,8 @@ Note that VBO files do not contain any material information, just a single index
         &ncull,
         &rtState);
 
-    m_shipEffect = std::make_unique<BasicEffect>(device, EffectFlags::Lighting, pd);
-    m_shipEffect->EnableDefaultLighting();
+    shipEffect = std::make_unique<BasicEffect>(device, EffectFlags::Lighting, pd);
+    shipEffect->EnableDefaultLighting();
 
 # Drawing
 The **Model::Draw** functions provides a high-level, easy to use method for drawing models.
@@ -100,11 +100,22 @@ The **Model::Draw** functions provides a high-level, easy to use method for draw
 ## VBO
 To draw a VBO where you are required to create your own effect (see above), you can pass a pointer to the single effect to draw:
 
-    ship->Draw(commandList, m_shipEffect.get());
+    ship->Draw(commandList, shipEffect.get());
 
 # Effects control
 
 ``UpdateEffectMatrices`` is a helper method to simplify the use of Model, but you can modify settings directly on each Effect instead.
+
+Otherwise, you generally just perform a loop on the array and obtain the required interface(s):
+
+    for (auto& it : modelEffects)
+    {
+        auto skin = dynamic_cast<IEffectSkinning*>(it.get());
+        if (skin)
+        {
+            skin->SetBoneTransforms(m_bones.get(), SkinnedEffect::MaxBones);
+        }
+    }
 
 # Wireframe rendering
 
