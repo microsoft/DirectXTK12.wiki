@@ -208,7 +208,7 @@ See [Geometry formats](https://github.com/Microsoft/DirectXMesh/wiki/Geometry-fo
 The ``.SDKMESH`` [Samples Content Exporter](http://go.microsoft.com/fwlink/?LinkId=226208) uses Autodesk FBX 2013.3.1 or later.
 
 ## VBO
-A ``.VBO`` file does not contain any material or attribute information. The loader will create a default untextured BasicEffect when loading the model, or you can provide your own instance to use:
+A ``.VBO`` file does not contain any material or attribute information.
 
 # Remark
 _DirectX Tool Kit for DirectX 12_ does not implement support for the Visual Studio mesh content pipeline ``CMO`` models or DGSL effects.
