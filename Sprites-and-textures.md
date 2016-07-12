@@ -110,7 +110,7 @@ One thing you should notice is that the edges of the cat look strange with a bit
 In **Game.cpp**, modify the creation of ``SpriteBatchPipelineStateDescription`` in **CreateDevice**:
 
     SpriteBatchPipelineStateDescription pd(rtState,
-        CommonStates::NonPremultiplied);
+        &CommonStates::NonPremultiplied);
 
 Build and run again, and you'll get a nice clean cat:
 
