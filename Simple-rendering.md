@@ -232,7 +232,7 @@ Build and run to see the shimmering of the lines lessen, although they will appe
 
 ## Multisampling
 
-*** UNDER DEVELOPMENT ***
+> **UNDER CONSTRUCTION**
 
 **Next lesson:** [[3D shapes]]
 
