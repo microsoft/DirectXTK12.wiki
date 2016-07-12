@@ -83,7 +83,7 @@ Alpha blending defaults to using premultiplied alpha. To make use of 'straight' 
 
     SpriteBatchPipelineStateDescription pd(
         rtState,
-        CommonStates::NonPremultiplied);
+        &CommonStates::NonPremultiplied);
 
     spriteBatch = std::make_unique<SpriteBatch>(device, resourceUpload, pd);
 
