@@ -18,7 +18,7 @@ In the **Game.h** file, add the following variable to the bottom of the Game cla
         Count
     };
 
-In **Game.cpp**, add to the TODO of **CreateDevice**:
+In **Game.cpp**, add to the TODO of **CreateDevice** after where you have created ``m_graphicsMemory``:
 
     m_resourceDescriptors = std::make_unique<DescriptorHeap>(m_d3dDevice.Get(),
         D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV,
