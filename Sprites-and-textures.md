@@ -63,8 +63,8 @@ In **Game.cpp**, modify TODO of **CreateDevice** to include after ``resourceUplo
 
     RenderTargetState rtState(DXGI_FORMAT_B8G8R8A8_UNORM, DXGI_FORMAT_D32_FLOAT);
 
-    SpriteBatchPipelineStateDescription pd(&rtState);
-    m_spriteBatch = std::make_unique<SpriteBatch>(m_d3dDevice.Get(), resourceUpload, &pd);
+    SpriteBatchPipelineStateDescription pd(rtState);
+    m_spriteBatch = std::make_unique<SpriteBatch>(m_d3dDevice.Get(), resourceUpload, pd);
 
     XMUINT2 catSize = GetTextureSize(m_texture.Get());
 
@@ -109,8 +109,8 @@ One thing you should notice is that the edges of the cat look strange with a bit
 
 In **Game.cpp**, modify the creation of ``SpriteBatchPipelineStateDescription`` in **CreateDevice**:
 
-    SpriteBatchPipelineStateDescription pd(&rtState,
-        &CommonStates::NonPremultiplied);
+    SpriteBatchPipelineStateDescription pd(rtState,
+        CommonStates::NonPremultiplied);
 
 Build and run again, and you'll get a nice clean cat:
 
@@ -143,7 +143,7 @@ Note that since we used the option ``-pmalpha``, we should also make sure we cha
 
 In **Game.cpp**, modify ``SpriteBatchPipelineStateDescription`` in **CreateDevice**:
 
-    SpriteBatchPipelineStateDescription pd(&rtState);
+    SpriteBatchPipelineStateDescription pd(rtState);
 
 Build and run we are rendering our 'clean' cat with premultiplied alpha:
 

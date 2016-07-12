@@ -15,10 +15,10 @@ Construction requires a Direct3D 12 device, optional effect flags, and state des
 
     EffectPipelineStateDescription pd(
         &InputLayout,
-        &CommonStates::Opaque,
-        &CommonStates::DepthDefault,
-        &CommonStates::CullCounterClockwise,
-        &rtState);
+        CommonStates::Opaque,
+        CommonStates::DepthDefault,
+        CommonStates::CullCounterClockwise,
+        rtState);
 
     effect = std::make_unique<SkinnedEffect>(device, Effects::None, pd);
 

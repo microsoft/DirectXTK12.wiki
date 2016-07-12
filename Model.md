@@ -51,22 +51,22 @@ Creation of the effects requires providing all state description and either a de
         m_deviceResources->GetDepthBufferFormat());
 
     EffectPipelineStateDescription psd(
-        &VertexPositionNormalColorTexture::InputLayout,
-        &CommonStates::Opaque,
-        &CommonStates::DepthDefault,
-        &CommonStates::CullCounterClockwise,
-        &rtState);
+        nullptr,
+        CommonStates::Opaque,
+        CommonStates::DepthDefault,
+        CommonStates::CullCounterClockwise,
+        rtState);
 
     EffectPipelineStateDescription alphapsd(
-        &VertexPositionNormalColorTexture::InputLayout,
-        &CommonStates::AlphaBlend,
-        &CommonStates::DepthRead,
-        &CommonStates::CullCounterClockwise,
-        &rtState);
+        nullptr,
+        CommonStates::AlphaBlend,
+        CommonStates::DepthRead,
+        CommonStates::CullCounterClockwise,
+        rtState);
 
     modelEffects = model->CreateEffects(psd, alphapsd, modelResources->DescriptorHeap(), 0);
 
-> The input layout provided in the ``EffectPipelineStateDescription`` is ignored since the vertex layout is part of the [[ModelMeshPart]] structure.
+> The input layout provided in the ``EffectPipelineStateDescription`` is ignored since the vertex layout is part of the [[ModelMeshPart]] structure, so you can safely pass ``nullptr``.
 
 You are free to create more than one set of effects for the same model to support additional rendering state combinations.
 
@@ -75,14 +75,14 @@ If your model will be rendered fully opaque (i.e. no alpha-blending), you can al
     modelEffects = model->CreateEffects(psd, psd, modelResources->DescriptorHeap(), 0);
 
 ## VBO effects
-Note that VBO files do not contain any material information, just a single index buffer and vertex buffer. Therefore, you cannot call ``CreateEffects`` on such models. Instead you create your own using the ``VertexPositionNormalTexture`` input layout:
+Note that VBO files do not contain any material information, just a single index buffer and vertex buffer. Therefore, you cannot call ``CreateEffects`` on such models. Instead you create your own using the ``VertexPositionNormalTexture`` input layout (you cannot pass ``nullptr`` here):
 
     EffectPipelineStateDescription pd(
         &VertexPositionNormalTexture::InputLayout,
-        &CommonStates::Opaque,
-        &CommonStates::DepthDefault,
-        &ncull,
-        &rtState);
+        CommonStates::Opaque,
+        CommonStates::DepthDefault,
+        ncull,
+        rtState);
 
     shipEffect = std::make_unique<BasicEffect>(device, EffectFlags::Lighting, pd);
     shipEffect->EnableDefaultLighting();
@@ -121,11 +121,11 @@ To draw a VBO where you are required to create your own effect (see above), you 
 To draw the mesh as a wireframe, create your effects with this state description:
 
     EffectPipelineStateDescription psd(
-        &VertexPositionNormalColorTexture::InputLayout,
-        &CommonStates::Opaque,
-        &CommonStates::DepthDefault,
-        &CommonStates::Wireframe,
-        &rtState);
+        nullptr,
+        CommonStates::Opaque,
+        CommonStates::DepthDefault,
+        CommonStates::Wireframe,
+        rtState);
 
     modelEffects = model->CreateEffects(psd, psd, modelResources->DescriptorHeap(), 0);
 
@@ -134,71 +134,71 @@ To draw the mesh as a wireframe, create your effects with this state description
 For alpha blending meshes parts, you typically use ``CommonStates::DepthRead`` rather than the normal ``CommonStates::DepthDefault``. To indicate the use of ‘premultiplied’ alpha blending modes, use ``CommonStates::AlphaBlend``.
 
     EffectPipelineStateDescription alphapsd(
-        &VertexPositionNormalColorTexture::InputLayout,
-        &CommonStates::AlphaBlend,
-        &CommonStates::DepthRead,
-        &CommonStates::CullCounterClockwise,
-        &rtState);
+        nullptr,
+        CommonStates::AlphaBlend,
+        CommonStates::DepthRead,
+        CommonStates::CullCounterClockwise,
+        rtState);
 
 If using 'straight' alpha for textures, use ``CommonStates::NonPremultiplied``. 
 
     EffectPipelineStateDescription alphapsd(
-        &VertexPositionNormalColorTexture::InputLayout,
-        &CommonStates::NonPremultiplied,
-        &CommonStates::DepthRead,
-        &CommonStates::CullCounterClockwise,
-        &rtState);
+        nullptr,
+        CommonStates::NonPremultiplied,
+        CommonStates::DepthRead,
+        CommonStates::CullCounterClockwise,
+        rtState);
 
 # Coordinate systems
 Meshes are authored in a specific winding order, typically using the standard counter-clockwise winding common in graphics (i.e. ``CommonStates::CullCounterClockwise``). The choice of viewing handedness (right-handed vs. left-handed coordinates) is largely a matter of preference and convenience, but it impacts how the models are built and/or exported.
 
     EffectPipelineStateDescription psd(
-        &VertexPositionNormalColorTexture::InputLayout,
-        &CommonStates::Opaque,
-        &CommonStates::DepthDefault,
-        &CommonStates::CullCounterClockwise,
-        &rtState);
+        nullptr,
+        CommonStates::Opaque,
+        CommonStates::DepthDefault,
+        CommonStates::CullCounterClockwise,
+        rtState);
 
     EffectPipelineStateDescription alphapsd(
-        &VertexPositionNormalColorTexture::InputLayout,
-        &CommonStates::AlphaBlend,
-        &CommonStates::DepthRead,
-        &CommonStates::CullCounterClockwise,
-        &rtState);
+        nullptr,
+        CommonStates::AlphaBlend,
+        CommonStates::DepthRead,
+        CommonStates::CullCounterClockwise,
+        rtState);
 
 The legacy DirectX SDK’s ``.SDKMESH`` files assume the developer is using left-handed coordinates. DirectXTK’s default parameters assume you are using right-handed coordinates, so you should use ``CommonStates::CullClockwise``. This will use clockwise winding and potentially have the ‘flipped in U’ texture problem.
 
     EffectPipelineStateDescription psd(
-        &VertexPositionNormalColorTexture::InputLayout,
-        &CommonStates::Opaque,
-        &CommonStates::DepthDefault,
-        &CommonStates::CullClockwise,
-        &rtState);
+        nullptr,
+        CommonStates::Opaque,
+        CommonStates::DepthDefault,
+        CommonStates::CullClockwise,
+        rtState);
 
     EffectPipelineStateDescription alphapsd(
-        &VertexPositionNormalColorTexture::InputLayout,
-        &CommonStates::AlphaBlend,
-        &CommonStates::DepthRead,
-        &CommonStates::CullClockwise,
-        &rtState);
+        nullptr,
+        CommonStates::AlphaBlend,
+        CommonStates::DepthRead,
+        CommonStates::CullClockwise,
+        rtState);
 
 If using a left-handed ``.SDKMESH`` with left-handed viewing coordinates, you should use the normal ``CommonStates::CullCounterClockwise``.
 
 You can also choose to render with back-face culling disabled, but this generally results in less performance.
 
     EffectPipelineStateDescription psd(
-        &VertexPositionNormalColorTexture::InputLayout,
-        &CommonStates::Opaque,
-        &CommonStates::DepthDefault,
-        &CommonStates::CullNone,
-        &rtState);
+        nullptr,
+        CommonStates::Opaque,
+        CommonStates::DepthDefault,
+        CommonStates::CullNone,
+        rtState);
 
     EffectPipelineStateDescription alphapsd(
-        &VertexPositionNormalColorTexture::InputLayout,
-        &CommonStates::AlphaBlend,
-        &CommonStates::DepthRead,
-        &CommonStates::CullNone,
-        &rtState);
+        nullptr,
+        CommonStates::AlphaBlend,
+        CommonStates::DepthRead,
+        CommonStates::CullNone,
+        rtState);
 
 # Content Notes
 

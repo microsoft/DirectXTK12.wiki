@@ -35,10 +35,10 @@ Setting up a suitable BasicEffect for the given input layout:
 
     EffectPipelineStateDescription pd(
         &VertexPositionColor::InputLayout,
-        &CommonStates::Opaque,
-        &CommonStates::DepthDefault,
-        &CommonStates::CullNone,
-        &rtState,
+        CommonStates::Opaque,
+        CommonStates::DepthDefault,
+        CommonStates::CullNone,
+        rtState,
         D3D12_PRIMITIVE_TOPOLOGY_TYPE_LINE);
 
     lineEffect= std::make_unique<BasicEffect>(device,

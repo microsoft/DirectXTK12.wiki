@@ -15,9 +15,9 @@ To create the Pipeline State Object (PSO) used internally, the SpriteBatch class
     RenderTargetState rtState(m_deviceResources->GetBackBufferFormat(),
         m_deviceResources->GetDepthBufferFormat());
 
-    SpriteBatchPipelineStateDescription pd(&rtState);
+    SpriteBatchPipelineStateDescription pd(rtState);
 
-    spriteBatch = std::make_unique<SpriteBatch>(device, resourceUpload, &pd);
+    spriteBatch = std::make_unique<SpriteBatch>(device, resourceUpload, pd);
 
     // Upload the resources to the GPU.
     auto uploadResourcesFinished = resourceUpload.End(m_deviceResources->GetCommandQueue());
@@ -82,20 +82,38 @@ Multiple SpriteBatch instances are lightweight. It is reasonable to  create seve
 Alpha blending defaults to using premultiplied alpha. To make use of 'straight' alpha textures, provide a blend state when creating the SpriteBatch:
 
     SpriteBatchPipelineStateDescription pd(
-        &rtState,
-        &CommonStates::NonPremultiplied);
+        rtState,
+        CommonStates::NonPremultiplied);
 
-    spriteBatch = std::make_unique<SpriteBatch>(device, resourceUpload, &pd);
+    spriteBatch = std::make_unique<SpriteBatch>(device, resourceUpload, pd);
 
 # Custom render states
 When creating the SpriteBatch, you can control the PSO settings via ``SpriteBatchPipelineStateDescription``
 
     SpriteBatchPipelineStateDescription(
-        const RenderTargetState* renderTarget,
+        const RenderTargetState& renderTarget,
         const D3D12_BLEND_DESC* blend = nullptr,
         const D3D12_DEPTH_STENCIL_DESC* depthStencil = nullptr,
-        const D3D12_RASTERIZER_DESC* rasterizer = nullptr,
-        const SpriteBatchShaderDescription* shaders = nullptr)
+        const D3D12_RASTERIZER_DESC* rasterizer = nullptr)
+
+# Custom shaders
+You can provide your own shaders when creating the SpriteBatch by overridding defaults for ``SpriteBatchPipelineStateDescription.customRootSignature``, ``customVertexShader``, and ``customPixelShader``.
+
+To write a custom sprite batch shader in HLSL, make sure it makes the following signature:
+
+    void SpriteVertexShader(inout float4 color    : COLOR0,
+                            inout float2 texCoord : TEXCOORD0,
+                            inout float4 position : SV_Position)
+    {
+        // TODO 
+    }
+
+
+    float4 SpritePixelShader(float4 color    : COLOR0,
+                             float2 texCoord : TEXCOORD0) : SV_Target0
+    {
+        // TODO
+    }
 
 # Custom transform
 

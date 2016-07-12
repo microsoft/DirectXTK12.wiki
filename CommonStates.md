@@ -25,10 +25,10 @@ They are typically used with [[EffectPipelineStateDescription|Effects]]:
 
     EffectPipelineStateDescription pd(
         &VertexPositionColor::InputLayout,
-        &CommonStates::Opaque,
-        &CommonStates::DepthDefault,
-        &CommonStates::CullNone,
-        &rtState);
+        CommonStates::Opaque,
+        CommonStates::DepthDefault,
+        CommonStates::CullNone,
+        rtState);
 
 # Blending State
 [XNA Game Studio](http://msdn.microsoft.com/en-us/library/microsoft.xna.framework.graphics.blendstate_fields.aspx)  

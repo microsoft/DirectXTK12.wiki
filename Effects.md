@@ -25,10 +25,10 @@ The built-in effect constructors require a Direct3D 12 device, optional effect f
 
     EffectPipelineStateDescription pd(
         &VertexPositionNormalTexture::InputLayout,
-        &CommonStates::Opaque,
-        &CommonStates::DepthDefault,
-        &CommonStates::CullNone,
-        &rtState);
+        CommonStates::Opaque,
+        CommonStates::DepthDefault,
+        CommonStates::CullNone,
+        rtState);
 
     effect = std::make_unique<BasicEffect>(device,
         EffectFlags::Lighting,

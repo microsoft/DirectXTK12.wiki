@@ -30,10 +30,10 @@ They are typically used with [[EffectPipelineStateDescription|Effects]]:
 
     EffectPipelineStateDescription pd(
         &VertexPositionColor::InputLayout,
-        &CommonStates::Opaque,
-        &CommonStates::DepthDefault,
-        &CommonStates::CullNone,
-        &rtState);
+        CommonStates::Opaque,
+        CommonStates::DepthDefault,
+        CommonStates::CullNone,
+        rtState);
 
 # Usage
 
