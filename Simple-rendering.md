@@ -194,7 +194,7 @@ Build and run to see a 3D grid.
 
 ![Screenshot of the grid](https://github.com/Microsoft/DirectXTK/wiki/images/screenshotGrid.PNG)
 
-> *Technical notes:* Because of the design of the Direct3D 12 pipeline state object (PSO), you'll note that you can't mix the drawing of points, lines, and triangles with the same effect. Each effect is created for one of those basic primitives, meaning you need more than one pipeline state object to draw them all. Be sure to ``End`` the batch before applying a new PSO to ensure all pending draws are submitted with the proper active PSO.
+> *Technical notes:* Because of the design of the Direct3D 12 pipeline state object (PSO), you'll note that you can't mix the drawing of points, lines, and triangles/quads with the same effect. Each effect is created for one of those basic primitives, meaning you need more than one pipeline state object to draw them all. Be sure to ``End`` the batch before applying a new PSO to ensure all pending draws are submitted with the proper active PSO.
 
 # Anti-aliasing
 
