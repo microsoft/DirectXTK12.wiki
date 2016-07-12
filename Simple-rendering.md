@@ -8,8 +8,8 @@ First create a new project using the instructions from the first two lessons: [[
 In order to do a draw operation with Direct3D 12, we need to provide the following objects and settings:
 
 * A *vertex buffer* containing the vertices of the elements to draw.
-* A *root signature*
-* A *pipeline state object*
+* A *root signature* which defines how the CPU and GPU shader programs share data.
+* A *pipeline state object* which defines all state, the vertex input layout, and the compiled shader programs.
 * A *primitive topology* setting that indicates how to interpret the individual vertices (as a point, a line, a triangle, etc.)
 
 For this lesson, the [[BasicEffect]] object will provide the root signature and pipeline state object, [[VertexPositionColor|VertexTypes]] will provide the input layout, and **PrimitiveBatch** will provide the vertex buffer and primitive topology.
@@ -130,6 +130,16 @@ In **Game.cpp**, add to the TODO of **CreateDevice**:
 
     m_world = Matrix::Identity;
 
+and modify the effect creation with this ``EffectPipelineStateDescription``:
+
+    EffectPipelineStateDescription pd(
+        &VertexPositionColor::InputLayout,
+        CommonStates::Opaque,
+        CommonStates::DepthDefault,
+        CommonStates::CullNone,
+        rtState,
+        D3D12_PRIMITIVE_TOPOLOGY_TYPE_LINE);
+
 In **Game.cpp**, add to the TODO of **CreateResources**:
 
     m_view = Matrix::CreateLookAt(Vector3(2.f, 2.f, 2.f),
@@ -142,17 +152,11 @@ In **Game.cpp**, add to the TODO of **CreateResources**:
 
 In **Game.cpp**, modify to the TODO of **Render**:
 
-    m_d3dContext->OMSetBlendState( m_states->Opaque(), nullptr, 0xFFFFFFFF );
-    m_d3dContext->OMSetDepthStencilState( m_states->DepthNone(), 0 );
-    m_d3dContext->RSSetState( m_states->CullNone() );
-
     m_effect->SetWorld(m_world);
 
     m_effect->Apply(m_d3dContext.Get());
 
-    m_d3dContext->IASetInputLayout(m_inputLayout.Get());
-
-    m_batch->Begin();
+    m_batch->Begin(m_commandList.Get());
 
     Vector3 xaxis(2.f, 0.f, 0.f);
     Vector3 yaxis(0.f, 0.f, 2.f);
@@ -190,6 +194,8 @@ Build and run to see a 3D grid.
 
 ![Screenshot of the grid](https://github.com/Microsoft/DirectXTK/wiki/images/screenshotGrid.PNG)
 
+> *Technical notes:* Because of the design of the Direct3D 12 pipeline state object (PSO), you'll note that you can't mix the drawing of points, lines, and triangles with the same effect. Each effect is created for one of those basic primitives, meaning you need more than one pipeline state object to draw them all. Be sure to ``End`` the batch before applying a new PSO to ensure all pending draws are submitted with the proper active PSO.
+
 # Anti-aliasing
 
 Taking a closer look at the grid in the previous screenshot, you can see the lines are a little thin and jagged in places. To make this more visible, in **Game.cpp**, add to the TODO of **Update**:
@@ -203,75 +209,30 @@ There are two approaches to addressing this problem, known as [aliasing](https:/
 ## Anti-aliased lines
 The first is to enable a special anti-aliasing mode specific to line drawing in Direct3D.
 
-In the **Game.h** file, add the following variable to the bottom of the Game class's private declarations:
+In **Game.cpp**, modify **CreateDevice**:
 
-    Microsoft::WRL::ComPtr<ID3D11RasterizerState> m_raster;
+    CD3DX12_RASTERIZER_DESC rastDesc(D3D12_FILL_MODE_SOLID, D3D12_CULL_MODE_NONE, FALSE,
+        D3D12_DEFAULT_DEPTH_BIAS, D3D12_DEFAULT_DEPTH_BIAS_CLAMP,
+        D3D12_DEFAULT_SLOPE_SCALED_DEPTH_BIAS, TRUE, FALSE, TRUE,
+        0, D3D12_CONSERVATIVE_RASTERIZATION_MODE_OFF);
 
-In **Game.cpp**, add to the TODO of **CreateDevice**:
+    EffectPipelineStateDescription pd(
+        &VertexPositionColor::InputLayout,
+        CommonStates::Opaque,
+        CommonStates::DepthDefault,
+        rastDesc,
+        rtState,
+        D3D12_PRIMITIVE_TOPOLOGY_TYPE_LINE);
 
-    CD3D11_RASTERIZER_DESC rastDesc(D3D11_FILL_SOLID, D3D11_CULL_NONE, FALSE,
-        D3D11_DEFAULT_DEPTH_BIAS, D3D11_DEFAULT_DEPTH_BIAS_CLAMP,
-        D3D11_DEFAULT_SLOPE_SCALED_DEPTH_BIAS, TRUE, FALSE,
-        TRUE, TRUE);
-
-    DX::ThrowIfFailed(m_d3dDevice->CreateRasterizerState( &rastDesc,
-        m_raster.ReleaseAndGetAddressOf() ));
-
-> This creates a raster state that is the same as our standard ``CullNone`` but with ``AntialiasedLineEnable`` set to TRUE.
-
-In **Game.cpp**, add to the TODO of **OnDeviceLost**:
-
-    m_raster.Reset();
-
-In **Game.cpp**, modify **Render**, changing:
-
-    m_d3dContext->RSSetState(m_states->CullNone());
-
-to
- 
-    m_d3dContext->RSSetState(m_raster.Get());
+> This creates a raster state that is the same as our standard ``CullNone`` but with ``AntialiasedLineEnable`` set to TRUE and ``MultisampleEnable`` set to FALSE. Note also that in Direct3D 12, there's no ``ScissorEnable`` setting as there is in Direct3D 11.
 
 Build and run to see the shimmering of the lines lessen, although they will appear to be a bit thicker than a single pixel.
 
 ![Screenshot of the AA grid](https://github.com/Microsoft/DirectXTK/wiki/images/screenshotGridAA.PNG)
 
 ## Multisampling
-A second more general solution is to use [Multisample anti-aliasing](https://en.wikipedia.org/wiki/Multisample_anti-aliasing) (MSAA) which uses more video memory and pixel-fill performance to achieve higher quality rendering results. In this case, we will make use of 4x MSAA where the render target and the depth buffer will be 4 times larger. MSAA can be used with all primitives, not just lines.
 
-In **Game.cpp**, modify **CreateDevice**:
-
-    CD3D11_RASTERIZER_DESC rastDesc(D3D11_FILL_SOLID, D3D11_CULL_NONE, FALSE,
-        D3D11_DEFAULT_DEPTH_BIAS, D3D11_DEFAULT_DEPTH_BIAS_CLAMP,
-        D3D11_DEFAULT_SLOPE_SCALED_DEPTH_BIAS, TRUE, FALSE,
-        TRUE, FALSE);
-
-> This creates a raster state that is the same as our standard ``CullNone`` which has ``MultisampleEnable`` set to TRUE.
-
-In **Game.cpp**, modify **CreateResources**:
-
-Change the sample count in both places for ``DXGI_SWAP_CHAIN_DESC1`` and ``DXGI_SWAP_CHAIN_DESC`` 
-
-    swapChainDesc.SampleDesc.Count = 4;
-
-Change the depth/stencil texture description to:
-
-    CD3D11_TEXTURE2D_DESC depthStencilDesc(depthBufferFormat,
-        backBufferWidth, backBufferHeight,
-        1, 1, D3D11_BIND_DEPTH_STENCIL, D3D11_USAGE_DEFAULT, 0, 4, 0);
-
-Change the depth/stencil view description to:
-
-    CD3D11_DEPTH_STENCIL_VIEW_DESC depthStencilViewDesc(D3D11_DSV_DIMENSION_TEXTURE2DMS);
-
-Build and run to see the shimmering of the lines lessen compared to the first version, and is slightly less thickened than when we used the AA line mode.
-
-![Screenshot of the MSAA grid](https://github.com/Microsoft/DirectXTK/wiki/images/screenshotGridMSAA.PNG)
-
-> _Troubleshooting:_ If you get an exception, it may be because your device does not support 4x MSAA--which you can confirm by checking the debug device output at the failure point. Direct3D Feature Level 10.1 or later devices all support 4x MSAA for most render target formats, but some 10.0 and 9.x feature levels do not. You can try using 2 instead of 4 in the sample counts if this happens. If you have a Feature Level 11.0 or later device, you can try using 4 or 8. Be sure to change `` DXGI_SWAP_CHAIN_DESC1 ``, `` DXGI_SWAP_CHAIN_DESC``, and ``depthStencilDesc``. See also [CheckMultisampleQualityLevels](https://msdn.microsoft.com/en-us/library/windows/desktop/ff476499.aspx).
-
-# More to explore
-
-* PrimitiveBatch is ideally suited for drawing debug displays such as visualizing bounding volumes, collision data, etc. For more on this, see [[DebugDraw]].
+*** UNDER DEVELOPMENT ***
 
 **Next lesson:** [[3D shapes]]
 
