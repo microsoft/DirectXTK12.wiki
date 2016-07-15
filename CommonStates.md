@@ -107,7 +107,7 @@ The static sampler used by [[SpriteBatch]] if you don't provide an explicit samp
 
 ``StaticAnisotropicWrap`` is the default static sampler in DirectX 12.
 
-# Sampler state
+# Sampler descriptor
 
 This class also provides heap-based descriptors for use with [[Effects]] and to override the default [[SpriteBatch]] static sampler.
 
