@@ -1,4 +1,4 @@
-This is a class hierarchy for drawing simple meshes with support for loading models from legacy DirectX SDK ``.SDKMESH`` files, and ``.VBO`` files. It is an implementation of a mesh renderer similar to the [XNA Game Studio](https://msdn.microsoft.com/en-us/library/microsoft.xna.framework.graphics.model.aspx) Model, ModelMesh, ModelMeshPart design.
+﻿This is a class hierarchy for drawing simple meshes with support for loading models from legacy DirectX SDK ``.SDKMESH`` files, and ``.VBO`` files. It is an implementation of a mesh renderer similar to the [XNA Game Studio](https://msdn.microsoft.com/en-us/library/microsoft.xna.framework.graphics.model.aspx) Model, ModelMesh, ModelMeshPart design.
 
 > _NOTE: Support for loading keyframe animations is not yet included._
 
@@ -65,7 +65,7 @@ Creation of the effects requires providing all state description and either a de
         rtState);
 
     modelEffects = model->CreateEffects(psd, alphapsd,
-        modelResources->DescriptorHeap(), states->Heap());
+        modelResources->Heap(), states->Heap());
 
 > The input layout provided in the ``EffectPipelineStateDescription`` is ignored since the vertex layout is part of the [[ModelMeshPart]] structure, so you can safely pass ``nullptr``.
 
@@ -74,7 +74,7 @@ You are free to create more than one set of effects for the same model to suppor
 If your model will be rendered fully opaque (i.e. no alpha-blending), you can also pass the same _pipelineState_ description for both:
 
     modelEffects = model->CreateEffects(psd, psd,
-        modelResources->DescriptorHeap(), states->Heap());
+        modelResources->Heap(), states->Heap());
 
 ## VBO effects
 Note that VBO files do not contain any material information, just a single index buffer and vertex buffer. Therefore, you cannot call ``CreateEffects`` on such models. Instead you create your own using the ``VertexPositionNormalTexture`` input layout (you cannot pass ``nullptr`` here):
@@ -92,7 +92,7 @@ Note that VBO files do not contain any material information, just a single index
 # Drawing
 The **Model::Draw** functions provides a high-level, easy to use method for drawing models.
 
-    ID3D12DescriptorHeap* heaps[] = { modelResources->DescriptorHeap(), states->Heap() };
+    ID3D12DescriptorHeap* heaps[] = { modelResources->Heap(), states->Heap() };
     commandList->SetDescriptorHeaps(_countof(heaps), heaps);
 
     Model::UpdateEffectMatrices(modelEffects, world, view, projection);
@@ -130,7 +130,7 @@ To draw the mesh as a wireframe, create your effects with this state description
         rtState);
 
     modelEffects = model->CreateEffects(psd, psd,
-        modelResources->DescriptorHeap(), m_states->Heap());
+        modelResources->Heap(), m_states->Heap());
 
 # Alpha blending
 
