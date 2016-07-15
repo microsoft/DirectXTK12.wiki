@@ -44,10 +44,10 @@ They are typically used with [[EffectPipelineStateDescription|Effects]]:
 # Blending State
 [XNA Game Studio](http://msdn.microsoft.com/en-us/library/microsoft.xna.framework.graphics.blendstate_fields.aspx)  
 
-* static const D3D12_BLEND_DESC Opaque;
-* static const D3D12_BLEND_DESC AlphaBlend;
-* static const D3D12_BLEND_DESC Additive;
-* static const D3D12_BLEND_DESC NonPremultiplied;
+* static const D3D12_BLEND_DESC **Opaque**;
+* static const D3D12_BLEND_DESC **AlphaBlend**;
+* static const D3D12_BLEND_DESC **Additive**;
+* static const D3D12_BLEND_DESC **NonPremultiplied**;
 
 ## Typical usage
 
@@ -61,9 +61,9 @@ For multipass rendering, you'd typically use ``Additive``.
 # Depth/Stencil State
 [XNA Game Studio](http://msdn.microsoft.com/en-us/library/microsoft.xna.framework.graphics.depthstencilstate_fields.aspx)  
 
-* static const D3D12_DEPTH_STENCIL_DESC DepthNone;
-* static const D3D12_DEPTH_STENCIL_DESC DepthDefault;
-* static const D3D12_DEPTH_STENCIL_DESC DepthRead;
+* static const D3D12_DEPTH_STENCIL_DESC **DepthNone**;
+* static const D3D12_DEPTH_STENCIL_DESC **DepthDefault**;
+* static const D3D12_DEPTH_STENCIL_DESC **DepthRead**;
 
 ## Typical usage
 
@@ -76,10 +76,10 @@ For drawing objects without any depth-sort at all, use ``DepthNone``.
 # Rasterizer State
 [XNA Game Studio](http://msdn.microsoft.com/en-us/library/microsoft.xna.framework.graphics.rasterizerstate_fields.aspx)  
 
-* static const D3D12_RASTERIZER_DESC CullNone;
-* static const D3D12_RASTERIZER_DESC CullClockwise;
-* static const D3D12_RASTERIZER_DESC CullCounterClockwise;
-* static const D3D12_RASTERIZER_DESC Wireframe;
+* static const D3D12_RASTERIZER_DESC **CullNone**;
+* static const D3D12_RASTERIZER_DESC **CullClockwise**;
+* static const D3D12_RASTERIZER_DESC **CullCounterClockwise**;
+* static const D3D12_RASTERIZER_DESC **Wireframe**;
 
 ## Typical usage
 
@@ -94,12 +94,12 @@ For "double-sided" geometry, use ``CullNone``. Keep in mind this is a potentiall
 
 Each of these takes a ``shaderRegister``, a ``shaderVisibility `` which defaults to ``D3D12_SHADER_VISIBILITY_ALL``, and ``registerSpace`` which defaults to 0.
 
-* static const D3D12_STATIC_SAMPLER_DESC StaticPointWrap(shaderRegister, shaderVisbility, registerSpace);
-* static const D3D12_STATIC_SAMPLER_DESC StaticPointClamp(shaderRegister, shaderVisbility, registerSpace);
-* static const D3D12_STATIC_SAMPLER_DESC StaticLinearWrap(shaderRegister, shaderVisbility, registerSpace);
-* static const D3D12_STATIC_SAMPLER_DESC StaticLinearClamp(shaderRegister, shaderVisbility, registerSpace);
-* static const D3D12_STATIC_SAMPLER_DESC StaticAnisotropicWrap(shaderRegister, shaderVisbility, registerSpace);
-* static const D3D12_STATIC_SAMPLER_DESC StaticAnisotropicClamp(shaderRegister, shaderVisbility, registerSpace);
+* static const D3D12_STATIC_SAMPLER_DESC **StaticPointWrap**(shaderRegister, shaderVisbility, registerSpace);
+* static const D3D12_STATIC_SAMPLER_DESC **StaticPointClamp**(shaderRegister, shaderVisbility, registerSpace);
+* static const D3D12_STATIC_SAMPLER_DESC **StaticLinearWrap**(shaderRegister, shaderVisbility, registerSpace);
+* static const D3D12_STATIC_SAMPLER_DESC **StaticLinearClamp**(shaderRegister, shaderVisbility, registerSpace);
+* static const D3D12_STATIC_SAMPLER_DESC **StaticAnisotropicWrap**(shaderRegister, shaderVisbility, registerSpace);
+* static const D3D12_STATIC_SAMPLER_DESC **StaticAnisotropicClamp**(shaderRegister, shaderVisbility, registerSpace);
 
 ## Typical usage
 
@@ -111,12 +111,12 @@ The static sampler used by [[SpriteBatch]] if you don't provide an explicit samp
 
 This class also provides heap-based descriptors for use with [[Effects]] and to override the default [[SpriteBatch]] static sampler.
 
-* D3D12_GPU_DESCRIPTOR_HANDLE PointWrap() const;
-* D3D12_GPU_DESCRIPTOR_HANDLE PointClamp() const;
-* D3D12_GPU_DESCRIPTOR_HANDLE LinearWrap() const;
-* D3D12_GPU_DESCRIPTOR_HANDLE LinearClamp() const;
-* D3D12_GPU_DESCRIPTOR_HANDLE AnisotropicWrap() const;
-* D3D12_GPU_DESCRIPTOR_HANDLE AnisotropicClamp() const;
+* D3D12_GPU_DESCRIPTOR_HANDLE **PointWrap**() const;
+* D3D12_GPU_DESCRIPTOR_HANDLE **PointClamp**() const;
+* D3D12_GPU_DESCRIPTOR_HANDLE **LinearWrap**() const;
+* D3D12_GPU_DESCRIPTOR_HANDLE **LinearClamp**() const;
+* D3D12_GPU_DESCRIPTOR_HANDLE **AnisotropicWrap**() const;
+* D3D12_GPU_DESCRIPTOR_HANDLE **AnisotropicClamp**() const;
 
 To use these you must provide the CommonStates **Heap** to the command-list. Usage for the built-in shaders is to use in conjunction with a [[DescriptorHeap]] of texture descriptors as follows:
 
@@ -125,12 +125,12 @@ To use these you must provide the CommonStates **Heap** to the command-list. Usa
 
 You can also refer to these heap samplers by index using ``SamplerIndex``
 
-* PointWrap
-* PointClamp
-* LinearWrap
-* LinearClamp
-* AnisotropicWrap
-* AnisotropicClamp
+* ``PointWrap``
+* ``PointClamp``
+* ``LinearWrap``
+* ``LinearClamp``
+* ``AnisotropicWrap``
+* ``AnisotropicClamp``
 
 > Because ``SamplerIndex`` is strongly-named enum to avoid conflicts with the method names, to use it as an integer requires an explicit cast: ``static_cast<int>( SamplerIndex::AnisotropicWrap )``
 
