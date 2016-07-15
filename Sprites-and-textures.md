@@ -90,7 +90,7 @@ In **Game.cpp**, add to the TODO of **OnDeviceLost**:
 In **Game.cpp**, add to the TODO of **Render**:
 
     ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap() };
-    m_commandList->SetDescriptorHeaps(1, heaps);
+    m_commandList->SetDescriptorHeaps(_countof(heaps), heaps);
 
     m_spriteBatch->Begin(m_commandList.Get());
 
@@ -164,7 +164,7 @@ In **Game.cpp**, modify the TODO of **Render**:
     float time = float(m_timer.GetTotalSeconds());
 
     ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap() };
-    m_commandList->SetDescriptorHeaps(1, heaps);
+    m_commandList->SetDescriptorHeaps(_countof(heaps), heaps);
 
     m_spriteBatch->Begin(m_commandList.Get());
 
@@ -185,7 +185,7 @@ In **Game.cpp**, modify the TODO of **Render**:
     float time = float(m_timer.GetTotalSeconds());
 
     ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap() };
-    m_commandList->SetDescriptorHeaps(1, heaps);
+    m_commandList->SetDescriptorHeaps(_countof(heaps), heaps);
 
     m_spriteBatch->Begin(m_commandList.Get());
 
@@ -204,7 +204,7 @@ We can modify the color of the sprite with a tint as well:
 In **Game.cpp**, modify the TODO of **Render**:
 
     ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap() };
-    m_commandList->SetDescriptorHeaps(1, heaps);
+    m_commandList->SetDescriptorHeaps(_countof(heaps), heaps);
 
     m_spriteBatch->Begin(m_commandList.Get());
 
@@ -220,13 +220,22 @@ Build and run to see a green-tinged cat.
 
 With the optional source-rectangle parameter, we can tile a sprite.
 
-In the **Game.h** file, add the following variable to the bottom of the Game class's private declarations:
+In the **Game.h** file, add the following variables to the bottom of the Game class's private declarations:
 
     RECT m_tileRect;
+    std::unique_ptr<DirectX::CommonStates> m_states;
 
-In the **Game.cpp** file, modify in the TODO section of **CreateDevice**:
+In the **Game.cpp** file, add to TODO section of **CreateDevice**:
 
-change 
+    m_states = std::make_unique<CommonStates>(m_d3dDevice.Get());
+
+change the batch creation to use the following state description:
+
+        auto sampler = m_states->LinearWrap();
+        SpriteBatchPipelineStateDescription pd(
+            rtState, nullptr, nullptr, nullptr, &sampler);
+
+and then change 
 
     m_origin.x = float(catSize.x / 2);
     m_origin.y = float(catSize.y / 2);
@@ -243,8 +252,8 @@ to
 
 In the **Game.cpp** file, modify in the TODO section of **Render**:
 
-    ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap() };
-    m_commandList->SetDescriptorHeaps(1, heaps);
+    ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap(), m_states->Heap() };
+    m_commandList->SetDescriptorHeaps(_countof(heaps), heaps);
 
     m_spriteBatch->Begin(m_commandList.Get());
 
@@ -313,7 +322,7 @@ In **Game.cpp**, add to the TODO of **OnDeviceLost**:
 In **Game.cpp**, modify the TODO section of **Render** to be:
 
     ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap() };
-    m_commandList->SetDescriptorHeaps(1, heaps);
+    m_commandList->SetDescriptorHeaps(_countof(heaps), heaps);
 
     m_spriteBatch->Begin(m_commandList.Get());
 
