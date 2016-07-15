@@ -41,7 +41,7 @@ The viewport needs to be set explicitly before drawing:
 And the resource descriptor heap for the sprite textures need to be set (see [[DescriptorHeap]] for more information):
 
     ID3D12DescriptorHeap* heaps[] = { resourceDescriptors->Heap() };
-    commandList->SetDescriptorHeaps(1, heaps);
+    commandList->SetDescriptorHeaps(_countof(heaps), heaps);
 
 Then use *Draw* to submit the work to the command-list:
 
