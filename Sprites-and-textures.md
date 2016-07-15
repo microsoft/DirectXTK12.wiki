@@ -229,7 +229,7 @@ In the **Game.cpp** file, add to TODO section of **CreateDevice**:
 
     m_states = std::make_unique<CommonStates>(m_d3dDevice.Get());
 
-change the batch creation to use the following state description:
+modify the creation of ``SpriteBatchPipelineStateDescription``:
 
         auto sampler = m_states->LinearWrap();
         SpriteBatchPipelineStateDescription pd(
