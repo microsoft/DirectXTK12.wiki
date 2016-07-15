@@ -64,7 +64,8 @@ Creation of the effects requires providing all state description and either a de
         CommonStates::CullCounterClockwise,
         rtState);
 
-    modelEffects = model->CreateEffects(psd, alphapsd, modelResources->DescriptorHeap(), states->Heap());
+    modelEffects = model->CreateEffects(psd, alphapsd,
+        modelResources->DescriptorHeap(), states->Heap());
 
 > The input layout provided in the ``EffectPipelineStateDescription`` is ignored since the vertex layout is part of the [[ModelMeshPart]] structure, so you can safely pass ``nullptr``.
 
@@ -72,7 +73,8 @@ You are free to create more than one set of effects for the same model to suppor
 
 If your model will be rendered fully opaque (i.e. no alpha-blending), you can also pass the same _pipelineState_ description for both:
 
-    modelEffects = model->CreateEffects(psd, psd, modelResources->DescriptorHeap(), states->Heap());
+    modelEffects = model->CreateEffects(psd, psd,
+        modelResources->DescriptorHeap(), states->Heap());
 
 ## VBO effects
 Note that VBO files do not contain any material information, just a single index buffer and vertex buffer. Therefore, you cannot call ``CreateEffects`` on such models. Instead you create your own using the ``VertexPositionNormalTexture`` input layout (you cannot pass ``nullptr`` here):
@@ -127,7 +129,8 @@ To draw the mesh as a wireframe, create your effects with this state description
         CommonStates::Wireframe,
         rtState);
 
-    modelEffects = model->CreateEffects(psd, psd, modelResources->DescriptorHeap(), m_states->Heap());
+    modelEffects = model->CreateEffects(psd, psd,
+        modelResources->DescriptorHeap(), m_states->Heap());
 
 # Alpha blending
 
