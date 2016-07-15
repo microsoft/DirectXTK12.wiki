@@ -33,11 +33,6 @@ To render, the descriptor heap must be made active on the current command list:
     ID3D12DescriptorHeap* heaps[] = { resourceDescriptors->Heap() };
     commandList->SetDescriptorHeaps(_countof(heaps), heaps);
 
-When used in conjunction with [[CommonStates]]:
-
-    ID3D12DescriptorHeap* heaps[] = { resourceDescriptors->Heap(), states->Heap() };
-    commandList->SetDescriptorHeaps(_countof(heaps), heaps);
-
 References to elements on the heap are made using the client identifiers:
 
     // Returns a D3D12_GPU_DESCRIPTOR_HANDLE 
@@ -48,4 +43,7 @@ References to elements on the heap are made using the client identifiers:
 
 # Remark
 
-You can use ``DescriptorHeap`` to create your own sampler descriptor heap, but you can also make use of [[CommonStates]] which provides common combinations of sampler state.
+You can use ``DescriptorHeap`` to create your own sampler descriptor heap, but you can also make use of [[CommonStates]] which provides common combinations of sampler state. When used in conjunction with ``DescriptorHeap`` for the texture descriptors, the built-in effects expect drawing with the following heap settings:
+
+    ID3D12DescriptorHeap* heaps[] = { resourceDescriptors->Heap(), states->Heap() };
+    commandList->SetDescriptorHeaps(_countof(heaps), heaps);
