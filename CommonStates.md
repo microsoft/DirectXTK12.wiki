@@ -1,4 +1,4 @@
-The CommonStates class is a class which defines the most common combinations of Direct3D rendering states.
+CommonStates is a class which defines the most common combinations of Direct3D rendering states.
 
 **Related tutorials:** [[Sprites and textures]]
 
