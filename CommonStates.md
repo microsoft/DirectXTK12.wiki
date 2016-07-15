@@ -5,6 +5,15 @@ The CommonStates class is a static class which defines the most common combinati
 # Header
     #include <CommonStates.h>
 
+# Initialization
+
+The CommonStates constructor requires a Direct3D 12 device.
+
+    std::unique_ptr<CommonStates> states;
+    states = std::make_unique<CommonStates>(device);
+
+For exception safety, it is recommended you make use of the C++ [RAII](http://en.wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
+
 # Usage
 
 Each state provides a ``D3D12_*_DESC`` structure which can be used to create a Pipeline State Object (PSO):
