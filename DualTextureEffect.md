@@ -39,9 +39,9 @@ This effect requires ``SV_Position``, ``TEXCOORD0``, and  ``TEXCOORD1``. It requ
 
 * **SetColorAndAlpha**: Sets the diffuse color of the effect and the alpha (transparency).
 
-* **SetTexture**: Associates a texture shader resource view with the effect.
+* **SetTexture**: Associates a texture and sampler descriptor with the effect for the 'base' texture.
 
-* **SetTexture2**: Associates a texture shader resource view with the effect.
+* **SetTexture2**: Associates a texture and sampler descriptor with the effect for the 'second' texture.
 
 # Remarks
 Does not support lighting (``EffectFlags::Lighting`` or ``EffectsFlags::PerPixelLighting``) as it is assumed to be 'baked' into one of the two textures.
