@@ -31,7 +31,12 @@ You can then use this to create shader resource view as a resource descriptor:
 To render, the descriptor heap must be made active on the current command list:
 
     ID3D12DescriptorHeap* heaps[] = { resourceDescriptors->Heap() };
-    commandList->SetDescriptorHeaps(1, heaps);
+    commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+
+When used in conjunction with [[CommonStates]]:
+
+    ID3D12DescriptorHeap* heaps[] = { resourceDescriptors->Heap(), states->Heap() };
+    commandList->SetDescriptorHeaps(_countof(heaps), heaps);
 
 References to elements on the heap are made using the client identifiers:
 
