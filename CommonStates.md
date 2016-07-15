@@ -123,7 +123,7 @@ To use these you must provide the CommonStates **Heap** to the command-list. Usa
     ID3D12DescriptorHeap* heaps[] = { resourceDescriptors->Heap(), states->Heap() };
     commandList->SetDescriptorHeaps(_countof(heaps), heaps);
 
-You can also refer to these heap samplers by index using ``SamplerIndex``
+You can also refer to these heap sampler descriptors by index using ``SamplerIndex``
 
 * ``PointWrap``
 * ``PointClamp``
