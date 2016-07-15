@@ -87,15 +87,7 @@ Alpha blending defaults to using premultiplied alpha. To make use of 'straight' 
 
     spriteBatch = std::make_unique<SpriteBatch>(device, resourceUpload, pd);
 
-# Custom render states
-When creating the SpriteBatch, you can control the PSO settings via ``SpriteBatchPipelineStateDescription``
-
-    SpriteBatchPipelineStateDescription(
-        const RenderTargetState& renderTarget,
-        const D3D12_BLEND_DESC* blend = nullptr,
-        const D3D12_DEPTH_STENCIL_DESC* depthStencil = nullptr,
-        const D3D12_RASTERIZER_DESC* rasterizer = nullptr,
-        const D3D12_GPU_DESCRIPTOR_HANDLE* samplerDescriptor = nullptr)
+# Texture sampler
 
 If you do not provide a ``samplerDescriptor``, the default is to use a static sampler set to linear filtering with clamp u/v addressing. If you do provide a ``samplerDescriptor``, be sure to set the heap to the command-list when drawing. [[CommonStates]] provides heap sampler descriptors which can be used for this purpose:
 
@@ -118,6 +110,16 @@ When drawing with this sprite batch:
                       XMFLOAT2(x, y));
 
     spriteBatch->End();
+
+# Custom render states
+When creating the SpriteBatch, you can control the PSO settings via ``SpriteBatchPipelineStateDescription``
+
+    SpriteBatchPipelineStateDescription(
+        const RenderTargetState& renderTarget,
+        const D3D12_BLEND_DESC* blend = nullptr,
+        const D3D12_DEPTH_STENCIL_DESC* depthStencil = nullptr,
+        const D3D12_RASTERIZER_DESC* rasterizer = nullptr,
+        const D3D12_GPU_DESCRIPTOR_HANDLE* samplerDescriptor = nullptr)
 
 # Custom shaders
 You can provide your own shaders when creating the SpriteBatch by overridding defaults for ``SpriteBatchPipelineStateDescription.customRootSignature``, ``customVertexShader``, and ``customPixelShader``.
