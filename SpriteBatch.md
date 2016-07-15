@@ -106,6 +106,8 @@ Creating the ``SpriteBatchPipelineStateDescription`` object:
     SpriteBatchPipelineStateDescription pd(
          rtState, nullptr, nullptr, nullptr, &sampler);
 
+    spriteBatch = std::make_unique<SpriteBatch>(device, resourceUpload, pd);
+
 When drawing:
 
     ID3D12DescriptorHeap* heaps[] = { resourceDescriptors->Heap(), states->Heap() };
