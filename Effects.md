@@ -60,18 +60,20 @@ The effect state description provides the following information including [[Rend
         D3D12_INDEX_BUFFER_STRIP_CUT_VALUE stripCutValue
             = D3D12_INDEX_BUFFER_STRIP_CUT_VALUE_DISABLED);
 
-## Texture samplers
+## Textures and samplers
 
-The ``EffectPipelineStateDescription`` does not take a ``D3D12_SAMPLER_DESC``. For efficiency and simplicity, the built-in effects use static samplers in the Root Signature which always use the default, equivalent to ``CommonStates::AnisotropicWrap``.
+When you set a texture for an effect, you provide a texture descriptor and a sampler descriptor. Typically you make use of a [[DescriptorHeap]] for the texture descriptors and [[CommonStates]] for the sampler descriptors.
+
+    // Effect had to be created with EffectFlags::Texture
+    effect->SetTexture(resourceDescriptors->GetGpuHandle(Descriptors::MyTexture),
+        states->AnisotropicWrap());
+
 
 # Set effect parameters
 
     effect->SetWorld(world);
     effect->SetView(view);
     effect->SetProjection(projection);
-
-    // Effect had to be created with EffectFlags::Texture
-    effect->SetTexture(cat);
 
     // Effect had to be created with EffectFlags::Lighting or ::PerPixelLighting
     effect->EnableDefaultLighting();
@@ -88,7 +90,8 @@ The **EnableDefaultLighting** method sets up a standard three light setup (key, 
 
 # Draw using the effect
 
-    commandList->SetDescriptorHeaps(...);
+    ID3D12DescriptorHeap* heaps[] = { resourceDescriptors->Heap(), states->Heap() };
+    commandList->SetDescriptorHeaps(_countof(heaps), heaps);
 
     effect->Apply(commandList);
 
