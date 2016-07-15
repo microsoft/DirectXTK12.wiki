@@ -118,7 +118,7 @@ This class also provides heap-based descriptors for use with [[Effects]] and to 
 * D3D12_GPU_DESCRIPTOR_HANDLE **AnisotropicWrap**() const;
 * D3D12_GPU_DESCRIPTOR_HANDLE **AnisotropicClamp**() const;
 
-To use these you must provide the CommonStates **Heap** to the command-list. Usage for the built-in shaders is to use in conjunction with a [[DescriptorHeap]] of texture descriptors as follows:
+To use these you must provide the CommonStates **Heap** to the command-list. Usage for the built-in shaders is typically in conjunction with a [[DescriptorHeap]] of texture descriptors as follows:
 
     ID3D12DescriptorHeap* heaps[] = { resourceDescriptors->Heap(), states->Heap() };
     commandList->SetDescriptorHeaps(_countof(heaps), heaps);
