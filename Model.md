@@ -47,6 +47,8 @@ Creation of the effects requires providing all state description and either a de
 
     std::vector<std::shared_ptr<DirectX::IEffect>> modelEffects;
 
+    std::unique_ptr<DirectX::CommonStates> states = std::make_unique<CommonStates>(device);
+
     RenderTargetState rtState(m_deviceResources->GetBackBufferFormat(),
         m_deviceResources->GetDepthBufferFormat());
 
@@ -67,7 +69,7 @@ Creation of the effects requires providing all state description and either a de
     modelEffects = model->CreateEffects(psd, alphapsd,
         modelResources->Heap(), states->Heap());
 
-> The input layout provided in the ``EffectPipelineStateDescription`` is ignored since the vertex layout is part of the [[ModelMeshPart]] structure, so you can safely pass ``nullptr``.
+> The input layout provided in the ``EffectPipelineStateDescription`` is ignored since the vertex layout is part of the [[ModelMeshPart]] structure, so you can safely pass ``nullptr``. All textures must have valid texture descriptors (created by ``LoadTextures`` above) and sampler descriptors (which in this case are provided by [[CommonStates]]).
 
 You are free to create more than one set of effects for the same model to support additional rendering state combinations.
 
@@ -130,7 +132,7 @@ To draw the mesh as a wireframe, create your effects with this state description
         rtState);
 
     modelEffects = model->CreateEffects(psd, psd,
-        modelResources->Heap(), m_states->Heap());
+        modelResources->Heap(), states->Heap());
 
 # Alpha blending
 
