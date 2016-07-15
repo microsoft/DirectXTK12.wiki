@@ -39,7 +39,7 @@ This effect requires ``SV_Position`` and ``TEXCOORD0``. It requires ``COLOR`` if
 
 # Properties
 
-* **SetTexture**: Associates a texture shader resource view with the effect.
+* **SetTexture**: Associates a texture and sampler descriptor with the effect.
 
 * **SetReferenceAlpha**: Sets the alpha reference value for the test.
 
