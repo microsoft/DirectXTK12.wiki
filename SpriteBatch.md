@@ -97,9 +97,7 @@ When creating the SpriteBatch, you can control the PSO settings via ``SpriteBatc
         const D3D12_RASTERIZER_DESC* rasterizer = nullptr,
         const D3D12_GPU_DESCRIPTOR_HANDLE* samplerDescriptor = nullptr)
 
-If you do not provide a ``samplerDescriptor``, the default is to use a static sampler set to linear filtering with clamp u/v addressing. If you do provide a ``samplerDescriptor``, be sure to set the heap to the command-list when drawing. [[CommonStates]] provides heap sampler descriptor which can be used for this purpose:
-
-Creating the ``SpriteBatchPipelineStateDescription`` object:
+If you do not provide a ``samplerDescriptor``, the default is to use a static sampler set to linear filtering with clamp u/v addressing. If you do provide a ``samplerDescriptor``, be sure to set the heap to the command-list when drawing. [[CommonStates]] provides heap sampler descriptors which can be used for this purpose:
 
     auto sampler = states->AnisotropicWrap();
 
@@ -108,7 +106,7 @@ Creating the ``SpriteBatchPipelineStateDescription`` object:
 
     spriteBatch = std::make_unique<SpriteBatch>(device, resourceUpload, pd);
 
-When drawing:
+When drawing with this sprite batch:
 
     ID3D12DescriptorHeap* heaps[] = { resourceDescriptors->Heap(), states->Heap() };
     commandList->SetDescriptorHeaps(_countof(heaps), heaps);
