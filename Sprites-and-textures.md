@@ -250,6 +250,10 @@ to
     m_tileRect.top = catSize.y * 2;
     m_tileRect.bottom = catSize.y * 6;
 
+In **Game.cpp**, add to the TODO of **OnDeviceLost**:
+
+    m_states.reset();
+
 In the **Game.cpp** file, modify in the TODO section of **Render**:
 
     ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap(), m_states->Heap() };
