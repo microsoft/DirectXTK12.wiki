@@ -45,3 +45,7 @@ References to elements on the heap are made using the client identifiers:
 
     // Returns a D3D12_CPU_DESCRIPTOR_HANDLE 
     resourceDescriptors->GetCpuHandle(Descriptors::WindowsLogo)
+
+# Remark
+
+You can use ``DescriptorHeap`` to create your own sampler descriptor heap, but you can also make use of [[CommonStates]] which provides common combinations of sampler state.
