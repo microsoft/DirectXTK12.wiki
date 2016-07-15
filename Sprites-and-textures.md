@@ -273,7 +273,7 @@ Build and run to see the sprite as an array of 4x4 cats.
 
 ## Technical Notes
 
-By default ``SpriteBatch`` uses a static sampler that is set to ``LinearClamp``. In order to do the tiling, we had to override that setting by providing our sampler. Because we are providing a non-static sampler, it had to be located on a heap bound for the rendering. The [[CommonStates]] object provides a heap and pre-defined samplers for this purpose.
+By default ``SpriteBatch`` uses a static sampler that is set to ``LinearClamp``. In order to do the tiling, we had to override that setting by providing a heap sampler. The [[CommonStates]] object provides a heap and pre-defined samplers that can be used for this purpose.
 
 # Drawing a background image
 
