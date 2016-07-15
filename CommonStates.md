@@ -14,6 +14,8 @@ The CommonStates constructor requires a Direct3D 12 device.
 
 For exception safety, it is recommended you make use of the C++ [RAII](http://en.wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
 
+> Many methods of this class are static. You do not need to create an instance of ``CommonStates`` to use them.
+
 # Usage
 
 The static methods provide a ``D3D12_*_DESC`` structure which can be used to create a Pipeline State Object (PSO):
@@ -90,24 +92,24 @@ For "double-sided" geometry, use ``CullNone``. Keep in mind this is a potentiall
 # Static Sampler State
 [XNA Game Studio](http://msdn.microsoft.com/en-us/library/microsoft.xna.framework.graphics.samplerstate_fields.aspx)  
 
-Each of these takes a ``shaderRegister``, a ``shaderVisibility `` which defaults to ``D3D12_SHADER_VISIBILITY_ALL``, and ``registerSpace`` which defaults to 0
+Each of these takes a ``shaderRegister``, a ``shaderVisibility `` which defaults to ``D3D12_SHADER_VISIBILITY_ALL``, and ``registerSpace`` which defaults to 0.
 
-* static const D3D12_STATIC_SAMPLER_DESC StaticPointWrap(...);
-* static const D3D12_STATIC_SAMPLER_DESC StaticPointClamp(...);
-* static const D3D12_STATIC_SAMPLER_DESC StaticLinearWrap(...);
-* static const D3D12_STATIC_SAMPLER_DESC StaticLinearClamp(...);
-* static const D3D12_STATIC_SAMPLER_DESC StaticAnisotropicWrap(...);
-* static const D3D12_STATIC_SAMPLER_DESC StaticAnisotropicClamp(...);
+* static const D3D12_STATIC_SAMPLER_DESC StaticPointWrap(shaderRegister, shaderVisbility, registerSpace);
+* static const D3D12_STATIC_SAMPLER_DESC StaticPointClamp(shaderRegister, shaderVisbility, registerSpace);
+* static const D3D12_STATIC_SAMPLER_DESC StaticLinearWrap(shaderRegister, shaderVisbility, registerSpace);
+* static const D3D12_STATIC_SAMPLER_DESC StaticLinearClamp(shaderRegister, shaderVisbility, registerSpace);
+* static const D3D12_STATIC_SAMPLER_DESC StaticAnisotropicWrap(shaderRegister, shaderVisbility, registerSpace);
+* static const D3D12_STATIC_SAMPLER_DESC StaticAnisotropicClamp(shaderRegister, shaderVisbility, registerSpace);
 
 ## Typical usage
 
-The static sampler used by [[SpriteBatch]] if you don't provide a sampler is ``StaticLinearClamp``.
+The static sampler used by [[SpriteBatch]] if you don't provide an explicit sampler descriptor is ``StaticLinearClamp``.
 
-``StaticAnisotropicWrap`` is the default static samplers in DirectX 12.
+``StaticAnisotropicWrap`` is the default static sampler in DirectX 12.
 
 # Sampler state
 
-This class also provides heap-based descriptors for use with [[Effects]] and to override the default [[SpriteBatch] sampler.
+This class also provides heap-based descriptors for use with [[Effects]] and to override the default [[SpriteBatch]] static sampler.
 
 * D3D12_GPU_DESCRIPTOR_HANDLE PointWrap() const;
 * D3D12_GPU_DESCRIPTOR_HANDLE PointClamp() const;
@@ -116,6 +118,10 @@ This class also provides heap-based descriptors for use with [[Effects]] and to 
 * D3D12_GPU_DESCRIPTOR_HANDLE AnisotropicWrap() const;
 * D3D12_GPU_DESCRIPTOR_HANDLE AnisotropicClamp() const;
 
+To use these you must provide the CommonStates **Heap** to the command-list. Usage for the built-in shaders is to use in conjunction with a [[DescriptorHeap]] of texture descriptors as follows:
+
+    ID3D12DescriptorHeap* heaps[] = { resourceDescriptors->Heap(), states->Heap() };
+    commandList->SetDescriptorHeaps(_countof(heaps), heaps);
 
 You can also refer to these heap samplers by index using ``SamplerIndex``
 
