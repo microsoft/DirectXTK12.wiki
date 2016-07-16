@@ -50,7 +50,10 @@ These built-in effects do not support this interface.
 Supports up to 3 directional lights with vertex or per-pixel lighting, optionally using per-vertex colors. Materials definitions include diffuse color, specular color, specular power, and emissive color. Light definitions include ambient color, diffuse color, specular color, and specular power. Note that the standard lighting model does not include an ambient material color.
 
 ## EnvironmentMapEffect
-This effect always implements vertex lighting with no specular highlights and 3 directional lights, so the **SetLightSpecularColor** method is not supported for this effect.
+This effect always implements vertex or per-pixel lighting with no specular highlights and 3 directional lights, so the **SetLightSpecularColor** method is not supported for this effect.
+
+## NormalMapEffect
+This effect always implements per-pixel lighting.
 
 ## SkinnedEffect
 This shader always implements lighting with 3 directional lights.
