@@ -1,4 +1,4 @@
-This abstract interface controls directional lighting. Settings for this interface can influence the choice of shader permutation and input layout signature. This interface is implemented by _BasicEffect_, _EnvironmentMapEffect_, and _SkinningEffect_ if created with ``EffectFlags::Lighting`` or ``EffectFlags::PerPixelLighting``.
+This abstract interface controls directional lighting. Settings for this interface can influence the choice of shader permutation and input layout signature. This interface is implemented by _BasicEffect_, _EnvironmentMapEffect_, _NormalMapEffect_, and _SkinningEffect_ if created with ``EffectFlags::Lighting`` or ``EffectFlags::PerPixelLighting``.
 
 Effects that implement this interface require ``NORMAL`` semantic data in the vertex input layout.
 
