@@ -1,4 +1,4 @@
-This is a native Direct3D 12 implementation of the built-in EnvironmentMapEffect from [XNA Game Studio 4](https://msdn.microsoft.com/en-us/library/microsoft.xna.framework.graphics.environmentmapeffect.aspx) which supports cubic environment mapping with texture mapping, vertex lighting, and fogging.
+This is a native Direct3D 12 implementation of the built-in EnvironmentMapEffect from [XNA Game Studio 4](https://msdn.microsoft.com/en-us/library/microsoft.xna.framework.graphics.environmentmapeffect.aspx) which supports cubic environment mapping with texture mapping, vertex or per-pixel lighting, and fogging.
 
 See also [[Effects]]
 
@@ -58,7 +58,7 @@ This effect requires ``SV_Position``, ``NORMAL`` and ``TEXCOORD``.
 * **SetFresnelFactor**: Sets the Frensel factor for the environment map if the constructor ``fresnelEnabled`` parameter was set to true. Defaults to 1.
 
 # Remarks
-EnvironmentMapEffect always uses vertex lighting, and does not support per-pixel lighting (``EffectFlags::PerPixelLighting``) or per-vertex color (``EffectFlags::VertexColor``). Specular light color is also ignored.
+EnvironmentMapEffect computes all specular effects using the cubemap and specular factor, and always performs vertex (``EffectFlags::Lighting``) or per-pixel lighting (``EffectFlags::PerPixelLighting``).
 
 This effect always performs texturing, so if 'untextured' rendering is desired you must provide texture coordinates, and a 1x1 texture with white (1,1,1,1).
 
