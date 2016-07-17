@@ -62,6 +62,8 @@ Otherwise you need to use the usual method of setting a [[DescriptorHeap]]:
     ID3D12DescriptorHeap* heaps[] = { resourceDescriptors->Heap(), states->Heap() };
     commandList->SetDescriptorHeaps(_countof(heaps), heaps);
 
+> For most built-in [[Effects]] you make use of heap texture samplers, which this code assumes is coming from [[CommonStates]]. If using ``EffectTextureFactory`` with ``SpriteBatch`` and the default static sampler, you could omit setting the states heap.
+
 # Directories
 The **CreateTexture** method assumes the name given is the filename. By default, this is a relative path to the current directory. To cause the factory to look in a specific directory path, use **SetDirectory**.
 
