@@ -55,7 +55,7 @@ When drawing with texture resources, if you used the first constructor that crea
     ID3D12DescriptorHeap* heaps[] = { modelResources->Heap(), states->Heap() };
     commandList->SetDescriptorHeaps(_countof(heaps), heaps);
 
-Otherwise you need to use the usual method of setting a [[DescriptorHeap]]
+Otherwise you need to use the usual method of setting a [[DescriptorHeap]]:
 
     ID3D12DescriptorHeap* heaps[] = { resourceDescriptors->Heap(), states->Heap() };
     commandList->SetDescriptorHeaps(_countof(heaps), heaps);
