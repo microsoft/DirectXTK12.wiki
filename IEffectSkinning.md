@@ -51,7 +51,7 @@ You can call **ResetBoneTransforms** to reset all per-bone transforms to the ide
 
 # Built-in Effect Notes
 
-## BasicEffect, AlphaTestEffect, DualTextureEffect, EnvironmentMapEffect
+## BasicEffect, AlphaTestEffect, DualTextureEffect, EnvironmentMapEffect, NormalMapEffect
 These built-in effects do not implement skinning animation.
 
 ## SkinnedEffect
