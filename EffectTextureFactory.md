@@ -1,0 +1,81 @@
+﻿This is a helper object primarily used by the [[Model]] loader implementations to provide sharing of texture resources. This can be used standalone as well, and allows access to any existing textures definitions already loaded.
+
+It uses a simple case-sensitive string-based (wide-character) map for finding effect instances that have already been created by the factory, which avoid duplication of resources in complex models and scenes.
+
+# Header
+    #include <Effects.h>
+
+# Initialization
+The **EffectTextureFactory** constructor requires a Direct3D 12 device, a [[ResourceUploadBatch]], and will create the required resource heap automatically.
+
+    std::unique_ptr<EffectTextureFactory> modelResources;
+
+    ResourceUploadBatch resourceUpload(device);
+
+    resourceUpload.Begin();
+
+    modelResources = std::make_unique<EffectTextureFactory>( device,
+        resourceUploadBatch,
+        numberOfDescriptors,
+        D3D12_DESCRIPTOR_HEAP_FLAG_NONE);
+
+    CreateTexture(...);
+
+    auto uploadResourcesFinished = resourceUpload.End(m_deviceResources->GetCommandQueue());
+
+    // Wait for the command list to finish executing
+    m_deviceResources->WaitForGpu();
+
+    // Wait for the upload thread to terminate
+    uploadResourcesFinished.wait();
+
+If you already have created the required heaps, you can provide your own:
+
+    states = std::make_unique<CommonStates>(device);
+
+    resourceDescriptors = std::make_unique<DescriptorHeap>(device,
+        D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV,
+        D3D12_DESCRIPTOR_HEAP_FLAG_SHADER_VISIBLE,
+        Descriptors::Count);
+
+    modelResources = std::make_unique<EffectFactory>( device,
+        resourceUploadBatch,
+        resourceDescriptors->Heap() );
+
+For exception safety, it is recommended you make use of the C++ [RAII](http://en.wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
+
+# Creating textures
+
+> **UNDER CONSTRUCTION**
+
+# Drawing
+
+When drawing with texture resources, if you used the first constructor that create it's own heap, you must set it:
+
+    ID3D12DescriptorHeap* heaps[] = { modelResources->Heap(), states->Heap() };
+    commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+
+Otherwise you need to use the usual method of setting a [[DescriptorHeap]]
+
+    ID3D12DescriptorHeap* heaps[] = { resourceDescriptors->Heap(), states->Heap() };
+    commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+
+# Directories
+The **CreateTexture** method assumes the name given is the filename. By default, this is a relative path to the current directory. To cause the factory to look in a specific directory path, use **SetDirectory**.
+
+    modelResources->SetDirectory( L".\\Assets" );
+
+# Interfaces
+The _EffectTextreFactory_ is a concrete implementation of the _IEffectTextreFactory_ interface, and provides a default implementation and caching policy. This allows the developer to create their own custom version of the Effect Factory by deriving from _IEffectTextureFactory_, which can be used with Model loaders. This could be used for alternative caching policies, locating textures in packed archives, etc.
+
+# Sharing
+You can control the sharing cache with two methods that are implemented for _EffectTextureFactory_.
+
+This method sets the sharing mode which defaults to true. By setting it to false, **CreateTexture** will always return a new instance rather than returning a cached instance.
+
+    modelResources->SetSharing( false );
+
+This method clears the sharing cache, which might not release all the instances if they are referenced by other objects.
+
+    modelResources->ReleaseCache();
+
