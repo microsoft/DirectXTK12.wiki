@@ -6,22 +6,17 @@ It uses a simple case-sensitive string-based (wide-character) map for finding ef
     #include <Effects.h>
 
 # Initialization
-The **EffectFactory** constructor requires a Direct3D 12 device, and will create any required resource heaps automatically.
+The **EffectFactory** constructor requires a Direct3D 12 device, assuming you don't have any textures used in your effects.
 
     std::unique_ptr<EffectFactory> fxFactory;
     fxFactory = std::make_unique<EffectFactory>( device );
 
-If you already have created the required heaps, you can provide your own:
+To use textures in your effects, you need to provide your resource heaps typically from [[EffectTextureFactory]]:
 
     states = std::make_unique<CommonStates>(device);
 
-    resourceDescriptors = std::make_unique<DescriptorHeap>(device,
-        D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV,
-        D3D12_DESCRIPTOR_HEAP_FLAG_SHADER_VISIBLE,
-        Descriptors::Count);
-
     fxFactory = std::make_unique<EffectFactory>( device,
-        resourceDescriptors->Heap(), states->Heap() );
+        modelResources->Heap(), states->Heap() );
 
 For exception safety, it is recommended you make use of the C++ [RAII](http://en.wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
 
