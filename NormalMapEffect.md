@@ -8,7 +8,7 @@ See also [[Effects]]
 # Initialization
 Construction requires a Direct3D 12 device, optional effect flags, and state description:
 
-    std::unique_ptr<AlphaTestEffect> effect;
+    std::unique_ptr<NormalMapEffect> effect;
 
     RenderTargetState rtState(m_deviceResources->GetBackBufferFormat(),
         m_deviceResources->GetDepthBufferFormat());
@@ -20,7 +20,7 @@ Construction requires a Direct3D 12 device, optional effect flags, and state des
         CommonStates::CullCounterClockwise,
         rtState);
 
-    effect = std::make_unique<AlphaTestEffect>(device, EffectFlags::None, pd);
+    effect = std::make_unique<NormalMapEffect>(device, EffectFlags::None, pd);
 
 Construction requires a Direct3D 11 device.
 
