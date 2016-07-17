@@ -60,9 +60,6 @@ This effect requires ``SV_Position``, ``NORMAL``, ``TEXCOORD0``, and ``TANGENT``
 * **SetSpecularTexture**: Associates a specular texture with the effectUses the same sampler as **SetTexture**.
 
 # Remarks
-
-This effect always performs per-pixel lighting. Calls to ``SetLightingEnabled(false);`` will generate a C++ exception, and calls to **SetPerPixelLighting** are ignored.
-
 The ``EffectFlags::Texture``, ``EffectFlags::Lighting`` and ``EffectsFlags::PerPixelLighting`` are always enabled for this effect, so use or absence of these flag is ignored for this effect.
 
 This effect always performs texturing, so if 'untextured' diffuse rendering is desired you must provide a 1x1 texture with white (1,1,1,1).
