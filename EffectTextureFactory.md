@@ -66,7 +66,7 @@ The **CreateTexture** method assumes the name given is the filename. By default,
     modelResources->SetDirectory( L".\\Assets" );
 
 # Interfaces
-The _EffectTextureFactory_ is a concrete implementation of the _IEffectTextureFactory_ interface, and provides a default implementation and caching policy. This allows the developer to create their own custom version of the Effect Factory by deriving from _IEffectTextureFactory_, which can be used with Model loaders. This could be used for alternative caching policies, locating textures in packed archives, etc.
+The _EffectTextureFactory_ is a concrete implementation of the _IEffectTextureFactory_ interface, and provides a default implementation and caching policy. This allows the developer to create their own custom version of the factory by deriving from _IEffectTextureFactory_, which can be used with Model loaders. This could be used for alternative caching policies, locating textures in packed archives, etc.
 
 # Sharing
 You can control the sharing cache with two methods that are implemented for _EffectTextureFactory_.
