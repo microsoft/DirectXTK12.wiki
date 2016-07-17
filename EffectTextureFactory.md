@@ -48,6 +48,8 @@ For exception safety, it is recommended you make use of the C++ [RAII](http://en
 
 > **UNDER CONSTRUCTION**
 
+    void __cdecl CreateTexture(_In_z_ const wchar_t* name, int descriptorIndex);
+
 # Drawing
 
 When drawing with texture resources, if you used the first constructor that create it's own heap, you must set it:
