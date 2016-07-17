@@ -46,7 +46,7 @@ This method clears the sharing cache, which might not release all the instances 
 # Effects flags
 Because of the DirectX 12 Pipeline State Object (PSO) model, all effect options must be determined at the time the effect is created.
 
-* **EnablePerPixelLighting** is used to determine if ``EffectFlags::PerPixelLighting`` will be used. This defaults to false.
+* **EnablePerPixelLighting** is used to determine if ``EffectFlags::PerPixelLighting`` will be used. This defaults to true.
 
 * **SetUseNormalMapEffect** is used to determine of [[NormalMapEffect]] is used for models containing tangents and normal-map textures. This defaults to true. If set to false, it will use [[BasicEffect]] instead for these materials.
 
