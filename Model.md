@@ -91,7 +91,7 @@ Note that VBO files do not contain any material information, just a single index
     shipEffect = std::make_unique<BasicEffect>(device, EffectFlags::Lighting, pd);
     shipEffect->EnableDefaultLighting();
 
-# Drawing
+# Simple drawing
 The **Model::Draw** functions provides a high-level, easy to use method for drawing models.
 
     ID3D12DescriptorHeap* heaps[] = { modelResources->Heap(), states->Heap() };
@@ -106,6 +106,10 @@ To draw a VBO where you are required to create your own effect (see above), you 
 
     shipEffect->SetMatrices(world, view, projection);
     ship->Draw(commandList, shipEffect.get());
+
+# Advanced drawing
+
+> **UNDER CONSTRUCTION**
 
 # Effects control
 
