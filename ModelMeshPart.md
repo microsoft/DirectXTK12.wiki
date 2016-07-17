@@ -22,4 +22,4 @@ All members of ModelMeshPart are public to facilitate writing custom model loade
 * _primitiveType_ - Topology for the primitives in the submesh. It is usually set to ``D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST`` with each three indices in the index buffer forming a triangle. This is used when calling Direct3D 12's ``IASetPrimitiveTopology`` method.
 
 # Metadata
-The _ModelMeshPart::vbDecl_ contains the input layout element descriptor needed for creating input layouts that match this submeshes vertex buffer and effect instance. This information is used by **ModelMeshPart::CreateInputLayout** for setting up custom effect overrides and **ModelMeshPart::ModifyEffect** when changing the effect instance used by the submesh.
+The _ModelMeshPart::vbDecl_ contains the input layout element descriptor needed for creating input layouts that match this submeshes vertex buffer and effect instance.
