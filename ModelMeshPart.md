@@ -1,0 +1,25 @@
+This class is part of the [[Model]] hierarchy. The purpose of this class is to be container for a 'submesh' which is referenced by an instance of the [[ModelMesh]] class. A 'submesh' is a portion of a mesh that is all drawn using the same 'material' settings. A submesh is drawn in a single Direct3D 12 ``Draw`` call using a single effect.
+
+_Note that ModelMesh uses a collection of ``std::unique_ptr`` instances to ModelMeshPart since submeshes are not typically shared between mesh instances. Submeshes can easily share Direct3D 12 resources (index buffers and vertex buffers)._
+
+# Header
+    #include <Model.h>
+
+# Initialization
+ModelMeshPart instances are typically created by a Model loader along with the ModelMesh instances that contain the submeshes.
+
+# Data
+All members of ModelMeshPart are public to facilitate writing custom model loaders and sophisticated rendering solutions. Care should be taken whenever modifying any of these elements as they have interdependencies, and can ultimately be referenced by numerous instances of Model via shared ModelMesh instances.
+
+* _materialIndex_ - An index into the [[Model]] material metadata used for creating effects.
+* _indexCount_ - Number of indices in the index buffer associated with this submesh. This is used as the first parameter to Direct3D12's ``DrawIndexedInstanced`` method.
+* _startIndex_ - The index to start drawing with for this submesh. This facilitates sharing index buffers between multiple submeshes. This is used as the third parameter to Direct3D12's ``DrawIndexedInstanced`` method.
+* _vertexOffset_ - base vertex location which is added to each index in the index buffer before referencing the vertex buffer. This facilitates sharing of vertex buffers between multiple submeshes. This is used as the fourth parameter to Direct3D12's ``DrawIndexedInstanced`` method.
+* _vertexBuffer_ - [[GraphicsMemory]] shared smart-pointer to the vertex buffer memory associated with this submesh. This is used when calling Direct3D 12's ``IASetVertexBuffers`` method. This vertex buffer can be shared by multiple submeshes or even other meshes.
+* _vertexStride_ - Stride in bytes for each vertex in the vertex buffer associated with this submesh. This is used when calling Direct3D 12's ``IASetVertexBuffers`` method.
+* _indexBuffer_ - [[GraphicsMemory]] shared smart-pointer to the index buffer associated with this submesh. This is used when calling Direct3D 12's ``IASetIndexBuffer`` method. This index buffer can be shared by multiple submeshes or even other meshes.
+* _indexFormat_ - Format of the index buffer. For 16-bit index buffers, this is set to ``DXGI_FORMAT_R16_UINT``. For 32-bit index buffers, this is set to ``DXGI_FORMAT_R32_UINT``. This is used when calling Direct3D11's ``IASetIndexBuffer`` method.
+* _primitiveType_ - Topology for the primitives in the submesh. It is usually set to ``D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST`` with each three indices in the index buffer forming a triangle. This is used when calling Direct3D 12's ``IASetPrimitiveTopology`` method.
+
+# Metadata
+The _ModelMeshPart::vbDecl_ contains the input layout element descriptor needed for creating input layouts that match this submeshes vertex buffer and effect instance. This information is used by **ModelMeshPart::CreateInputLayout** for setting up custom effect overrides and **ModelMeshPart::ModifyEffect** when changing the effect instance used by the submesh.
