@@ -205,6 +205,9 @@ You can also choose to render with back-face culling disabled, but this generall
         CommonStates::CullNone,
         rtState);
 
+# Metadata
+The ModelMeshPart class provides a _material index_ for each submesh which describes the effect to render with. This indexes the information in Model for _materials_ which consists of [[EffectInfo|Effects]] data. The _textureNames_ is a list of the texture filenames indexed by the ``EffectInfo``.
+
 # Content Notes
 
 See [Geometry formats](https://github.com/Microsoft/DirectXMesh/wiki/Geometry-formats) for more information.
