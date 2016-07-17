@@ -22,11 +22,6 @@ Construction requires a Direct3D 12 device, optional effect flags, and state des
 
     effect = std::make_unique<NormalMapEffect>(device, EffectFlags::None, pd);
 
-Construction requires a Direct3D 11 device.
-
-    std::unique_ptr<NormalMapEffect> effect;
-    effect = std::make_unique<NormalMapEffect>(device);
-
 For exception safety, it is recommended you make use of the C++ [RAII](http://en.wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
 
 The constructor takes one additional optional parameter that controls use of a specular map. If set to true, then **SetSpecularTexture** must be used, otherwise it is ignored.
