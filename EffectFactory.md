@@ -24,6 +24,14 @@ For exception safety, it is recommended you make use of the C++ [RAII](http://en
 
 > **UNDER CONSTRUCTION**
 
+    std::shared_ptr<IEffect> __cdecl CreateEffect(
+        const EffectInfo& info, 
+        const EffectPipelineStateDescription& opaquePipelineState,
+        const EffectPipelineStateDescription& alphaPipelineState,
+        const D3D12_INPUT_LAYOUT_DESC& inputLayout,
+        textureDescriptorOffset = 0,
+        int samplerDescriptorOffset = 0);
+
 # Interfaces
 The _EffectFactory_ is a concrete implementation of the _IEffectFactory_ interface, and provides a default implementation and caching policy. This allows the developer to create their own custom version of the Effect Factory by deriving from _IEffectFactory_, which can be used with Model loaders. This could be used for alternative caching policies, substituting special [[Effects]] triggered material name, etc.
 
