@@ -216,7 +216,7 @@ The ``.SDKMESH`` [Samples Content Exporter](http://go.microsoft.com/fwlink/?Link
 A ``.VBO`` file does not contain any material or attribute information.
 
 # Remark
-_DirectX Tool Kit for DirectX 12_ does not implement support for the Visual Studio mesh content pipeline ``CMO`` models or DGSL effects.
+_DirectX Tool Kit for DirectX 12_ does not implement support for the Visual Studio mesh content pipeline ``CMO`` models or Directed Graph Shader Language (DGSL) effects.
 
 The DirectX 12 version of Model explicit separates the creation of the geometry rendering resources from the material setup, and the material setup takes places in two distinct steps. In the DirectX 11 version, this is all done as part of one loading operation. The requirements for the vertex layout were also less strict than in DirectX 12 due to the Pipeline State Object (PSO) design.
 
