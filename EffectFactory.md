@@ -30,7 +30,7 @@ For exception safety, it is recommended you make use of the C++ [RAII](http://en
 > **UNDER CONSTRUCTION**
 
 # Interfaces
-The _EffectFactory_ is a concrete implementations of the _IEffectFactory_ interface, and provide a default implementation and caching policy. This allows the developer to create their own custom version of the Effect Factory by deriving from _IEffectFactory_, which can be used with Model loaders. This could be used for alternative caching policies, substituting special [[Effects]] triggered material name, etc.
+The _EffectFactory_ is a concrete implementation of the _IEffectFactory_ interface, and provide a default implementation and caching policy. This allows the developer to create their own custom version of the Effect Factory by deriving from _IEffectFactory_, which can be used with Model loaders. This could be used for alternative caching policies, substituting special [[Effects]] triggered material name, etc.
 
 # Sharing
 You can control the sharing cache with two methods that are implemented for _EffectFactory_.
