@@ -64,7 +64,46 @@ PrimitiveBatch provides five drawing methods:
 * **Draw**(topology, vertices, vertexCount): Draws an array of vertices with the given topology
 * **DrawIndexed**(topology, indices, indexCount, vertices, vertexCount): Draws an indexed array of vertices with a given topology.
 
-> Because of the way that Direct3D 12 Pipeline State Objects (PSOs) work, you must submit all the same 'topology group' items together that match the active PSO, end the batch, set up a new PSO with a different topology type, and then start new batch. For example, if your PSO is set for ``D3D12_PRIMITIVE_TOPOLOGY_TYPE_TRIANGLE``, you must use ``DrawTriangle``, ``DrawQuad``, or ``Draw``/``DrawIndexed`` using  ``D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST``, ``D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST_ADJ``, ``D3D_PRIMITIVE_TOPOLOGY_TRIANGLESTRIP``, or ``D3D_PRIMITIVE_TOPOLOGY_TRIANGLESTRIP_ADJ``. Any other topology type will fail until you change the active PSO.
+# Topology
+Because of the way that Direct3D 12 Pipeline State Objects (PSOs) work, you must submit all the same 'topology type'items together that match the active PSO, end the batch, set a new PSO with a different topology type, and then start new batch.
+
+## Points
+
+    EffectPipelineStateDescription pd(
+        &VertexPositionColor::InputLayout,
+        CommonStates::Opaque,
+        CommonStates::DepthDefault,
+        CommonStates::CullNone,
+        rtState,
+        D3D12_PRIMITIVE_TOPOLOGY_TYPE_POINT);
+
+This effect works with ``Draw``/``DrawIndexed`` using  ``D3D_PRIMITIVE_TOPOLOGY_POINTLIST``.
+
+## Lines
+
+    EffectPipelineStateDescription pd(
+        &VertexPositionColor::InputLayout,
+        CommonStates::Opaque,
+        CommonStates::DepthDefault,
+        CommonStates::CullNone,
+        rtState,
+        D3D12_PRIMITIVE_TOPOLOGY_TYPE_LINE);
+
+This effect works with ``DrawLine`` and ``Draw``/``DrawIndexed`` using  ``D3D_PRIMITIVE_TOPOLOGY_LINELIST``, ``D3D_PRIMITIVE_TOPOLOGY_LINESTRIP``.
+
+## Triangles & Quads
+The default for ``EffectPipelineStateDescription`` is to use ``D3D12_PRIMITIVE_TOPOLOGY_TYPE_TRIANGLE``:
+
+    EffectPipelineStateDescription pd(
+        &VertexPositionColor::InputLayout,
+        CommonStates::Opaque,
+        CommonStates::DepthDefault,
+        CommonStates::CullNone,
+        rtState);
+
+This effect works with ``DrawTriangle``, ``DrawQuad``, and ``Draw``/``DrawIndexed`` using  ``D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST``, ``D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST_ADJ``, ``D3D_PRIMITIVE_TOPOLOGY_TRIANGLESTRIP``, or ``D3D_PRIMITIVE_TOPOLOGY_TRIANGLESTRIP_ADJ``.
+
+> Direct3D does not have native support for quads, so they are drawing as two triangles.
 
 # Optimization
 
