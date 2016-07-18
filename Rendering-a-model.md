@@ -16,7 +16,7 @@ Run the following command-line
 
     meshconvert cup._obj -sdkmesh -nodds l-flip -flipv -y
 
-Then from the top menu in Visual Studio select **Project** / **Add Existing Item...**. Select [cup.cmo](https://github.com/Microsoft/DirectXTK/wiki/cup.sdkmesh) and click "OK".
+Then from the top menu in Visual Studio select **Project** / **Add Existing Item...**. Select [cup.sdkmesh](https://github.com/Microsoft/DirectXTK/wiki/cup.sdkmesh) and click "OK".
 
 ## Technical notes
 * The switch ``-sdkmesh`` selects the output type. The **meshconvert** command-line tool also supports ``-cmo`` and ``-vbo``. See [Geometry formats](https://directxmesh.codeplex.com/wikipage?title=Geometry%20formats) for more information.
@@ -114,7 +114,7 @@ Build and run and you will see our cup model rendered with default lighting:
 
 ![Screenshot of cup model](https://github.com/Microsoft/DirectXTK/wiki/images/screenshotCup.PNG)
 
-> _Troubleshooting:_ If you get a runtime exception, then you may have the "cup.jpg" or "cup.sdkmesh" in the wrong folder, have modified the "Working Directory" in the "Debugging" configuration settings, or otherwise changed the expected paths at runtime of the application. You should set a break-point on ``Model::CreateFromCMO`` and step into the code to find the exact problem.
+> _Troubleshooting:_ If you get a runtime exception, then you may have the "cup.jpg" or "cup.sdkmesh" in the wrong folder, have modified the "Working Directory" in the "Debugging" configuration settings, or otherwise changed the expected paths at runtime of the application. You should set a break-point on ``Model::CreateFromSDKMESH`` and step into the code to find the exact problem.
 
 # Further reading
 
