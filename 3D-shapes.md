@@ -142,7 +142,8 @@ In **Game.cpp**, add to the TODO of **OnDeviceLost**:
 
 In **Game.cpp** modify the TODO of **CreateDevice**:
 
-    m_effect = std::make_unique<BasicEffect>(m_d3dDevice.Get(), EffectFlags::Texture, pd);
+    m_effect = std::make_unique<BasicEffect>(m_d3dDevice.Get(),
+        EffectFlags::Lighting | EffectFlags::Texture, pd);
     m_effect->EnableDefaultLighting();
     m_effect->SetTexture(m_resourceDescriptors->GetGpuHandle(Descriptors::Earth),
                          m_states->AnisotropicWrap());
@@ -172,49 +173,15 @@ Build and you'll see planet earth spinning.
 
 # Using custom lighting and effects
 
-By default the geometric primitive renderer uses a simple [[BasicEffect]] with default lighting settings. To get more control over the rendering, you can use your own effect.
-
-In the **Game.h** file, add the following variables to the bottom of the Game class's private declarations:
-
-    std::unique_ptr<DirectX::BasicEffect> m_effect;
-    Microsoft::WRL::ComPtr<ID3D11InputLayout> m_inputLayout;
-
 In **Game.cpp** modify the TODO of **CreateDevice**:
 
-    m_effect = std::make_unique<BasicEffect>(m_d3dDevice.Get());
-    m_effect->SetTextureEnabled(true);
-    m_effect->SetPerPixelLighting(true);
-    m_effect->SetLightingEnabled(true);
+    m_effect = std::make_unique<BasicEffect>(m_d3dDevice.Get(),
+        EffectFlags::PerPixelLighting | EffectFlags::Texture, pd);
     m_effect->SetLightEnabled(0, true);
     m_effect->SetLightDiffuseColor(0, Colors::White);
     m_effect->SetLightDirection(0, -Vector3::UnitZ);
-
-    m_shape = GeometricPrimitive::CreateSphere(m_d3dContext.Get());
-    m_shape->CreateInputLayout(m_effect.get(),
-        m_inputLayout.ReleaseAndGetAddressOf());
-
-    DX::ThrowIfFailed(
-       CreateWICTextureFromFile(m_d3dDevice.Get(), L"earth.bmp", nullptr,
-            m_texture.ReleaseAndGetAddressOf()));
-
-    m_effect->SetTexture(m_texture.Get());
-
-    m_world = Matrix::Identity;
-
-In **Game.cpp**, add to the TODO of **CreateResources**:
-
-    m_effect->SetView(m_view);
-    m_effect->SetProjection(m_proj);
-
-In **Game.cpp**, add to the TODO of **OnDeviceLost**:
-
-    m_effect.reset();
-    m_inputLayout.Reset();
-
-In **Game.cpp**, modify to the TODO of **Render**:
-
-    m_effect->SetWorld(m_world);
-    m_shape->Draw(m_effect.get(), m_inputLayout.Get());
+    m_effect->SetTexture(m_resourceDescriptors->GetGpuHandle(Descriptors::Earth),
+                         m_states->AnisotropicWrap());
 
 Build and run to see earth with more 'space-like' lighting.
 
