@@ -68,11 +68,13 @@ Build and run, and you'll see a white lit sphere.
 
 ![Screenshot Sphere](https://github.com/Microsoft/DirectXTK/wiki/images/screenshotSphere.PNG)
 
+> _Note:_ Unlike _DirectX Tool Kit for DirectX 11_, you must create your own effect to render with ``GeometricPrimitive``.
+
 # Drawing other built-in shapes
 
 In **Game.cpp** modify the TODO of **CreateDevice**:
 
-    m_shape = GeometricPrimitive::CreateTorus(m_d3dContext.Get());
+    m_shape = GeometricPrimitive::CreateTorus();
 
 Build and run to see a torus instead of a sphere.
 
@@ -80,15 +82,15 @@ Build and run to see a torus instead of a sphere.
 
 You can try out other shapes like a cube, cone, cylinder, dodecahedron, or the classic teapot.
 
-    m_shape = GeometricPrimitive::CreateCube(m_d3dContext.Get());
+    m_shape = GeometricPrimitive::CreateCube();
 
-    m_shape = GeometricPrimitive::CreateCone(m_d3dContext.Get());
+    m_shape = GeometricPrimitive::CreateCone();
 
-    m_shape = GeometricPrimitive::CreateCylinder(m_d3dContext.Get());
+    m_shape = GeometricPrimitive::CreateCylinder();
 
-    m_shape = GeometricPrimitive::CreateDodecahedron(m_d3dContext.Get());
+    m_shape = GeometricPrimitive::CreateDodecahedron();
 
-    m_shape = GeometricPrimitive::CreateTeapot(m_d3dContext.Get());
+    m_shape = GeometricPrimitive::CreateTeapot();
 
 # Adding textures to 3D shapes
 
@@ -96,25 +98,67 @@ Start by saving [earth.bmp](https://github.com/Microsoft/DirectXTK/wiki/images/e
 
 In the **Game.h** file, add the following variable to the bottom of the Game class's private declarations:
 
-    Microsoft::WRL::ComPtr<ID3D11ShaderResourceView> m_texture;
+    std::unique_ptr<DirectX::DescriptorHeap> m_resourceDescriptors;
+    Microsoft::WRL::ComPtr<ID3D12Resource> m_texture;
+    std::unique_ptr<DirectX::CommonStates> m_states;
 
-In **Game.cpp**, add to the TODO of **CreateDevice**:
+    enum Descriptors
+    {
+        Earth,
+        Count
+    };
+
+In **Game.cpp**, add to the TODO of **CreateDevice** (be sure to add it before you create the ``m_effect`` instance, but after you created ``m_graphicsMemory``).
+
+    m_resourceDescriptors = std::make_unique<DescriptorHeap>(m_d3dDevice.Get(),
+        D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV,
+        D3D12_DESCRIPTOR_HEAP_FLAG_SHADER_VISIBLE,
+        Descriptors::Count);
+
+    m_states = std::make_unique<CommonStates>(m_d3dDevice.Get());
+
+    ResourceUploadBatch resourceUpload(m_d3dDevice.Get());
+
+    resourceUpload.Begin();
 
     DX::ThrowIfFailed(
-        CreateWICTextureFromFile(m_d3dDevice.Get(), L"earth.bmp", nullptr,
-        m_texture.ReleaseAndGetAddressOf()));
+        CreateWICTextureFromFile(m_d3dDevice.Get(), resourceUpload, L"earth.bmp",
+            m_texture.ReleaseAndGetAddressOf(), false));
+
+    CreateShaderResourceView(m_d3dDevice.Get(), m_texture.Get(),
+        m_resourceDescriptors->GetCpuHandle(Descriptors::Earth));
+
+    auto uploadResourcesFinished = resourceUpload.End(m_commandQueue.Get());
+
+    WaitForGpu();
+
+    uploadResourcesFinished.wait();
 
 In **Game.cpp**, add to the TODO of **OnDeviceLost**:
 
     m_texture.Reset();
+    m_states.reset();
+    m_resourceDescriptors.reset();
 
 In **Game.cpp** modify the TODO of **CreateDevice**:
 
-    m_shape = GeometricPrimitive::CreateSphere(m_d3dContext.Get());
+    m_effect = std::make_unique<BasicEffect>(m_d3dDevice.Get(), EffectFlags::Texture, pd);
+    m_effect->EnableDefaultLighting();
+    m_effect->SetTexture(m_resourceDescriptors->GetGpuHandle(Descriptors::Earth),
+                         m_states->AnisotropicWrap());
+
+    m_shape = GeometricPrimitive::CreateSphere();
 
 In **Game.cpp**, modify to the TODO of **Render**:
 
-    m_shape->Draw(m_world, m_view, m_proj, Colors::White, m_texture.Get());
+    ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap(), m_states->Heap() };
+    m_commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+
+    m_effect->SetMatrices(m_world, m_view, m_proj);
+
+    m_effect->Apply(m_commandList.Get());
+
+    m_shape->Draw(m_commandList.Get());
 
 In **Game.cpp**, modify to the TODO of **Update**:
 
