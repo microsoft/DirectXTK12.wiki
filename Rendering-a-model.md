@@ -66,14 +66,14 @@ In **Game.cpp**, add to the TODO of **CreateDevice** right after you create ``m_
         nullptr,
         CommonStates::Opaque,
         CommonStates::DepthDefault,
-        CommonStates::CullNone,
+        CommonStates::CullClockwise,
         rtState);
 
     EffectPipelineStateDescription pdAlpha(
         nullptr,
         CommonStates::AlphaBlend,
         CommonStates::DepthDefault,
-        CommonStates::CullNone,
+        CommonStates::CullClockwise,
         rtState);
 
     m_modelNormal = m_model->CreateEffects(*m_fxFactory, pd, pdAlpha);
