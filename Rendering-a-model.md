@@ -52,7 +52,7 @@ In **Game.cpp**, add to the TODO of **CreateDevice** right after you create ``m_
 
     m_modelResources = m_model->LoadTextures(m_d3dDevice.Get(), resourceUpload);
 
-    m_fxFactory = std::make_unique<EffectFactory>(m_modelResources->Heap());
+    m_fxFactory = std::make_unique<EffectFactory>(m_modelResources->Heap(), m_states->Heap());
 
     auto uploadResourcesFinished = resourceUpload.End(m_commandQueue.Get());
 
