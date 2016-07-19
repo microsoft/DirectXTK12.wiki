@@ -14,7 +14,7 @@ For this tutorial, we will make of use of the [DirectXMesh](http://go.microsoft.
 
 Run the following command-line
 
-    meshconvert cup._obj -sdkmesh -nodds l-flip -flipv -y
+    meshconvert cup._obj -sdkmesh -nodds -y -flipu
 
 Then from the top menu in Visual Studio select **Project** / **Add Existing Item...**. Select [cup.sdkmesh](https://github.com/Microsoft/DirectXTK/wiki/cup.sdkmesh) and click "OK".
 
