@@ -16,7 +16,7 @@ Run the following command-line
 
     meshconvert cup._obj -sdkmesh -nodds -y -flipu
 
-Then from the top menu in Visual Studio select **Project** / **Add Existing Item...**. Select [cup.sdkmesh](https://github.com/Microsoft/DirectXTK/wiki/cup.sdkmesh) and click "OK".
+Then from the top menu in Visual Studio select **Project** / **Add Existing Item...**. Select [cup.sdkmesh](https://github.com/Microsoft/DirectXTK12/wiki/cup.sdkmesh) and click "OK".
 
 ## Technical notes
 * The switch ``-sdkmesh`` selects the output type. The **meshconvert** command-line tool also supports ``-cmo`` and ``-vbo``. See [Geometry formats](https://directxmesh.codeplex.com/wikipage?title=Geometry%20formats) for more information.
