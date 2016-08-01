@@ -111,7 +111,7 @@ In **Game.cpp**, add to the TODO of **OnDeviceLost**:
 In **Game.cpp**, modify the TODO section of **Render** to be:
 
     ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap() };
-    m_commandList->SetDescriptorHeaps(1, heaps);
+    m_commandList->SetDescriptorHeaps(_countof(heaps), heaps);
 
     m_spriteBatch->Begin(m_commandList.Get());
 
@@ -135,7 +135,7 @@ In **Game.cpp**, modify the TODO section of **Render** to be:
     std::wstring output = std::wstring(L"Hello") + std::wstring(L" World");
 
     ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap() };
-    m_commandList->SetDescriptorHeaps(1, heaps);
+    m_commandList->SetDescriptorHeaps(_countof(heaps), heaps);
 
     m_spriteBatch->Begin(m_commandList.Get());
 
@@ -162,7 +162,7 @@ In **Game.cpp**, modify the TODO section of **Render** to be:
     std::wstring output = converter.from_bytes(ascii);
 
     ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap() };
-    m_commandList->SetDescriptorHeaps(1, heaps);
+    m_commandList->SetDescriptorHeaps(_countof(heaps), heaps);
 
     m_spriteBatch->Begin(m_commandList.Get());
 
@@ -180,7 +180,7 @@ Build and run to see our text string centered in the middle of the rendering win
 In **Game.cpp**, modify the TODO section of **Render** to be:
 
     ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap() };
-    m_commandList->SetDescriptorHeaps(1, heaps);
+    m_commandList->SetDescriptorHeaps(_countof(heaps), heaps);
 
     m_spriteBatch->Begin(m_commandList.Get());
 
@@ -207,7 +207,7 @@ Build and run to see our text string centered in the middle of the rendering win
 In **Game.cpp**, modify the TODO section of **Render** to be:
 
     ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap() };
-    m_commandList->SetDescriptorHeaps(1, heaps);
+    m_commandList->SetDescriptorHeaps(_countof(heaps), heaps);
 
     m_spriteBatch->Begin(m_commandList.Get());
 
