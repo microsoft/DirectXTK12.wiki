@@ -50,7 +50,7 @@ You also need to select the "Tools and Windows 10 SDK" feature under "Universal 
 
  See the Visual C++ Team Blog posts on the [toolset](http://blogs.msdn.com/b/vcblog/archive/2015/07/24/setup-changes-in-visual-studio-2015-affecting-c-developers.aspx) and [Windows 10 SDK](https://blogs.msdn.microsoft.com/vcblog/2015/07/29/developing-for-windows-10-with-visual-c-2015/) for further details.
 
-> There is no need to install the legacy DirectX SDK to use _DirectX Tool Kit_. The DirectX SDK is deprecated, and has no DirectX 12 material. Since the DirectX Tool Kit for DirectX 12 projects are built with ``_WIN32_WINNT`` set to ``0x0A00``, _DirectX Tool Kit for Audio_ will make use of XAudio 2.9 which is included with Windows 10 and the Windows 10 SDK.
+> There is no need to install the legacy DirectX SDK to use _DirectX Tool Kit_. The DirectX SDK is [deprecated](https://msdn.microsoft.com/en-us/library/windows/desktop/ee663275.aspx), and has no DirectX 12 material. Since the DirectX Tool Kit for DirectX 12 projects are built with ``_WIN32_WINNT`` set to ``0x0A00``, _DirectX Tool Kit for Audio_ will make use of XAudio 2.9 which is included with Windows 10 and the Windows 10 SDK.
 
 # Tutorials
 
