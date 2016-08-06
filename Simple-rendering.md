@@ -235,7 +235,7 @@ Build and run to see the shimmering of the lines lessen, although they will appe
 > **UNDER CONSTRUCTION**
 
 ### Technical Note
-The ability to create an MSAA DXGI swap chain is only supported for the older "bit-blt" style presentation modes, specifically ``DXGI_SWAP_EFFECT_DISCARD`` or ``DXGI_SWAP_EFFECT_SEQUENTIAL``. The newer "flip" style presentation modes ``DXGI_SWAP_EFFECT_FLIP_SEQUENTIAL`` or ``DXGI_SWAP_EFFECT_FLIP_DISCARD`` required for Universal Windows Platform (UWP) apps and Direct3D 12 don't support creating MSAA swap chains. Instead, you must explicitly resolve from an MSAA render target to the backbuffer for presentation.
+The ability to create an MSAA DXGI swap chain is only supported for the older "bit-blt" style presentation modes, specifically ``DXGI_SWAP_EFFECT_DISCARD`` or ``DXGI_SWAP_EFFECT_SEQUENTIAL``. The newer "flip" style presentation modes ``DXGI_SWAP_EFFECT_FLIP_SEQUENTIAL`` or ``DXGI_SWAP_EFFECT_FLIP_DISCARD`` required for Universal Windows Platform (UWP) apps and Direct3D 12 don't support creating MSAA swap chains. Instead, you create your own MSAA render target and explicitly resolve to the DXGI back-buffer for presentation.
 
 **Next lesson:** [[3D shapes]]
 
