@@ -248,6 +248,9 @@ In **Game.cpp**, modify before the TODO section of **CreateDevice**:
 
 In **Game.cpp**, modify in the TODO section of **CreateDevice**:
 
+    RenderTargetState rtState(DXGI_FORMAT_B8G8R8A8_UNORM, DXGI_FORMAT_D32_FLOAT);
+    rtState.sampleDesc.Count = 4; // <--- 4x MSAA
+
     CD3DX12_RASTERIZER_DESC rastDesc(D3D12_FILL_MODE_SOLID, D3D12_CULL_MODE_NONE, FALSE,
         D3D12_DEFAULT_DEPTH_BIAS, D3D12_DEFAULT_DEPTH_BIAS_CLAMP,
         D3D12_DEFAULT_SLOPE_SCALED_DEPTH_BIAS, TRUE, TRUE, FALSE,
@@ -301,7 +304,7 @@ In **Game.cpp**, add to the TODO section of **CreateResources**:
         &depthHeapProperties,
         D3D12_HEAP_FLAG_NONE,
         &msaaRTDesc,
-        D3D12_RESOURCE_STATE_RENDER_TARGET,
+        D3D12_RESOURCE_STATE_COPY_SOURCE,
         &msaaOptimizedClearValue,
         IID_PPV_ARGS(m_offscreenRenderTarget.ReleaseAndGetAddressOf())
     ));
