@@ -274,7 +274,7 @@ In **Game.cpp**, modify before the TODO section of **CreateResources**:
         backBufferHeight,
         1, // This depth stencil view has only one texture.
         1, // Use a single mipmap level.
-        4  // <--- Use 4xMSAA 
+        4  // <--- Use 4x MSAA 
         );
     depthStencilDesc.Flags |= D3D12_RESOURCE_FLAG_ALLOW_DEPTH_STENCIL;
 
@@ -292,7 +292,7 @@ In **Game.cpp**, add to the TODO section of **CreateResources**:
         backBufferHeight,
         1, // This render target view has only one texture.
         1, // Use a single mipmap level
-        4  // <--- Use 4xMSAA 
+        4  // <--- Use 4x MSAA 
     );
     msaaRTDesc.Flags |= D3D12_RESOURCE_FLAG_ALLOW_RENDER_TARGET;
 
@@ -304,7 +304,7 @@ In **Game.cpp**, add to the TODO section of **CreateResources**:
         &depthHeapProperties,
         D3D12_HEAP_FLAG_NONE,
         &msaaRTDesc,
-        D3D12_RESOURCE_STATE_COPY_SOURCE,
+        D3D12_RESOURCE_STATE_RESOLVE_SOURCE,
         &msaaOptimizedClearValue,
         IID_PPV_ARGS(m_offscreenRenderTarget.ReleaseAndGetAddressOf())
     ));
@@ -317,6 +317,46 @@ In **Game.cpp**, add to the TODO section of **CreateResources**:
 In **Game.cpp**, add to the TODO of **OnDeviceLost**:
 
     m_offscreenRenderTarget.Reset();
+
+In **Game.cpp**, modify **Clear**:
+
+    // Reset command list and allocator.
+    DX::ThrowIfFailed(m_commandAllocators[m_backBufferIndex]->Reset());
+    DX::ThrowIfFailed(m_commandList->Reset(m_commandAllocators[m_backBufferIndex].Get(), nullptr));
+
+    // Transition the render target into the correct state to allow for drawing into it.
+    D3D12_RESOURCE_BARRIER barrier = CD3DX12_RESOURCE_BARRIER::Transition(m_offscreenRenderTarget.Get(),
+        D3D12_RESOURCE_STATE_RESOLVE_SOURCE, D3D12_RESOURCE_STATE_RENDER_TARGET);
+    m_commandList->ResourceBarrier(1, &barrier);
+
+    // Clear the views.
+    CD3DX12_CPU_DESCRIPTOR_HANDLE rtvDescriptor(m_rtvDescriptorHeap->GetCPUDescriptorHandleForHeapStart(),
+        c_swapBufferCount, m_rtvDescriptorSize);
+    ...
+
+In **Game.cpp**, modify **Present**:
+
+    D3D12_RESOURCE_BARRIER barriers[2] =
+    {
+        CD3DX12_RESOURCE_BARRIER::Transition(m_offscreenRenderTarget.Get(), D3D12_RESOURCE_STATE_RENDER_TARGET,
+            D3D12_RESOURCE_STATE_RESOLVE_SOURCE),
+        CD3DX12_RESOURCE_BARRIER::Transition(m_renderTargets[m_backBufferIndex].Get(), D3D12_RESOURCE_STATE_PRESENT,
+            D3D12_RESOURCE_STATE_RESOLVE_DEST)
+    };
+    m_commandList->ResourceBarrier(2, barriers);
+
+    m_commandList->ResolveSubresource(m_renderTargets[m_backBufferIndex].Get(), 0,
+        m_offscreenRenderTarget.Get(), 0, DXGI_FORMAT_B8G8R8A8_UNORM);
+
+    D3D12_RESOURCE_BARRIER barrier = CD3DX12_RESOURCE_BARRIER::Transition(m_renderTargets[m_backBufferIndex].Get(),
+        D3D12_RESOURCE_STATE_RESOLVE_DEST, D3D12_RESOURCE_STATE_PRESENT);
+    m_commandList->ResourceBarrier(1, &barrier);
+
+    // Send the command list off to the GPU for processing.
+    DX::ThrowIfFailed(m_commandList->Close());
+    m_commandQueue->ExecuteCommandLists(1, CommandListCast(m_commandList.GetAddressOf()));
+
+    ....
 
 ### Technical Note
 The ability to create an MSAA DXGI swap chain is only supported for the older "bit-blt" style presentation modes, specifically ``DXGI_SWAP_EFFECT_DISCARD`` or ``DXGI_SWAP_EFFECT_SEQUENTIAL``. The newer "flip" style presentation modes ``DXGI_SWAP_EFFECT_FLIP_SEQUENTIAL`` or ``DXGI_SWAP_EFFECT_FLIP_DISCARD`` required for Universal Windows Platform (UWP) apps and Direct3D 12 don't support creating MSAA swap chains--attempts to create a swap chain with ``SampleDesc.Count`` > 1 will fail. Instead, you create your own MSAA render target and explicitly resolve to the DXGI back-buffer for presentation.
