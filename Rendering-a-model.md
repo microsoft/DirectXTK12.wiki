@@ -116,6 +116,8 @@ Build and run and you will see our cup model rendered with default lighting:
 
 > _Troubleshooting:_ If you get a runtime exception, then you may have the "cup.jpg" or "cup.sdkmesh" in the wrong folder, have modified the "Working Directory" in the "Debugging" configuration settings, or otherwise changed the expected paths at runtime of the application. You should set a break-point on ``Model::CreateFromSDKMESH`` and step into the code to find the exact problem.
 
+**Next lesson:** [[Using advanced shaders]]
+
 # Further reading
 
 DirectX Tool Kit docs [[EffectFactory]], [[EffectTextureFactory]], [[Effects]], [[Model]]
