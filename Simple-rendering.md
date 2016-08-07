@@ -231,8 +231,89 @@ Build and run to see the shimmering of the lines lessen, although they will appe
 ![Screenshot of the AA grid](https://github.com/Microsoft/DirectXTK/wiki/images/screenshotGridAA.PNG)
 
 ## Multisampling
+A second more general solution is to use [Multisample anti-aliasing](https://en.wikipedia.org/wiki/Multisample_anti-aliasing) (MSAA) which uses more video memory and pixel-fill performance to achieve higher quality rendering results. In this case, we will make use of 4x MSAA where the render target and the depth buffer will be 4 times larger. MSAA can be used with all primitives, not just lines.
 
 > **UNDER CONSTRUCTION**
+
+In the **Game.h** file, add the following variables to the bottom of the Game class's private declarations:
+
+    Microsoft::WRL::ComPtr<ID3D12Resource> m_offscreenRenderTarget;
+
+In **Game.cpp**, modify before the TODO section of **CreateDevice**:
+
+    // Create descriptor heaps for render target views and depth stencil views.
+    D3D12_DESCRIPTOR_HEAP_DESC rtvDescriptorHeapDesc = {};
+    rtvDescriptorHeapDesc.NumDescriptors = c_swapBufferCount + 1; //<--- Add one here!
+    rtvDescriptorHeapDesc.Type = D3D12_DESCRIPTOR_HEAP_TYPE_RTV;
+
+In **Game.cpp**, modify in the TODO section of **CreateDevice**:
+
+    CD3DX12_RASTERIZER_DESC rastDesc(D3D12_FILL_MODE_SOLID, D3D12_CULL_MODE_NONE, FALSE,
+        D3D12_DEFAULT_DEPTH_BIAS, D3D12_DEFAULT_DEPTH_BIAS_CLAMP,
+        D3D12_DEFAULT_SLOPE_SCALED_DEPTH_BIAS, TRUE, TRUE, FALSE,
+        0, D3D12_CONSERVATIVE_RASTERIZATION_MODE_OFF);
+
+    EffectPipelineStateDescription pd(
+        &VertexPositionColor::InputLayout,
+        CommonStates::Opaque,
+        CommonStates::DepthDefault,
+        rastDesc,
+        rtState,
+        D3D12_PRIMITIVE_TOPOLOGY_TYPE_LINE);
+
+> This creates a raster state that is the same as our standard ``CullNone`` which has ``MultisampleEnable`` set to TRUE.
+
+In **Game.cpp**, modify before the TODO section of **CreateResources**:
+
+    D3D12_RESOURCE_DESC depthStencilDesc = CD3DX12_RESOURCE_DESC::Tex2D(
+        depthBufferFormat,
+        backBufferWidth,
+        backBufferHeight,
+        1, // This depth stencil view has only one texture.
+        1, // Use a single mipmap level.
+        4  // <--- Use 4xMSAA 
+        );
+    depthStencilDesc.Flags |= D3D12_RESOURCE_FLAG_ALLOW_DEPTH_STENCIL;
+
+    ...
+
+    D3D12_DEPTH_STENCIL_VIEW_DESC dsvDesc = {};
+    dsvDesc.Format = depthBufferFormat;
+    dsvDesc.ViewDimension = D3D12_DSV_DIMENSION_TEXTURE2DMS; // <--- Use MSAA version
+
+In **Game.cpp**, add to the TODO section of **CreateResources**:
+
+    D3D12_RESOURCE_DESC msaaRTDesc = CD3DX12_RESOURCE_DESC::Tex2D(
+        backBufferFormat,
+        backBufferWidth,
+        backBufferHeight,
+        1, // This render target view has only one texture.
+        1, // Use a single mipmap level
+        4  // <--- Use 4xMSAA 
+    );
+    msaaRTDesc.Flags |= D3D12_RESOURCE_FLAG_ALLOW_RENDER_TARGET;
+
+    D3D12_CLEAR_VALUE msaaOptimizedClearValue = {};
+    msaaOptimizedClearValue.Format = backBufferFormat;
+    memcpy(msaaOptimizedClearValue.Color, Colors::CornflowerBlue, sizeof(float) * 4);
+
+    DX::ThrowIfFailed(m_d3dDevice->CreateCommittedResource(
+        &depthHeapProperties,
+        D3D12_HEAP_FLAG_NONE,
+        &msaaRTDesc,
+        D3D12_RESOURCE_STATE_RENDER_TARGET,
+        &msaaOptimizedClearValue,
+        IID_PPV_ARGS(m_offscreenRenderTarget.ReleaseAndGetAddressOf())
+    ));
+
+    CD3DX12_CPU_DESCRIPTOR_HANDLE rtvDescriptor(m_rtvDescriptorHeap->GetCPUDescriptorHandleForHeapStart(),
+        c_swapBufferCount, m_rtvDescriptorSize);
+    m_d3dDevice->CreateRenderTargetView(m_offscreenRenderTarget.Get(), nullptr, rtvDescriptor);
+    
+
+In **Game.cpp**, add to the TODO of **OnDeviceLost**:
+
+    m_offscreenRenderTarget.Reset();
 
 ### Technical Note
 The ability to create an MSAA DXGI swap chain is only supported for the older "bit-blt" style presentation modes, specifically ``DXGI_SWAP_EFFECT_DISCARD`` or ``DXGI_SWAP_EFFECT_SEQUENTIAL``. The newer "flip" style presentation modes ``DXGI_SWAP_EFFECT_FLIP_SEQUENTIAL`` or ``DXGI_SWAP_EFFECT_FLIP_DISCARD`` required for Universal Windows Platform (UWP) apps and Direct3D 12 don't support creating MSAA swap chains--attempts to create a swap chain with ``SampleDesc.Count`` > 1 will fail. Instead, you create your own MSAA render target and explicitly resolve to the DXGI back-buffer for presentation.
