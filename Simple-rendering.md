@@ -322,15 +322,18 @@ In **Game.cpp**, modify **Clear**:
 
     // Reset command list and allocator.
     DX::ThrowIfFailed(m_commandAllocators[m_backBufferIndex]->Reset());
-    DX::ThrowIfFailed(m_commandList->Reset(m_commandAllocators[m_backBufferIndex].Get(), nullptr));
+    DX::ThrowIfFailed(m_commandList->Reset(
+        m_commandAllocators[m_backBufferIndex].Get(), nullptr));
 
     // Transition the render target into the correct state to allow for drawing into it.
-    D3D12_RESOURCE_BARRIER barrier = CD3DX12_RESOURCE_BARRIER::Transition(m_offscreenRenderTarget.Get(),
+    D3D12_RESOURCE_BARRIER barrier = CD3DX12_RESOURCE_BARRIER::Transition(
+        m_offscreenRenderTarget.Get(),
         D3D12_RESOURCE_STATE_RESOLVE_SOURCE, D3D12_RESOURCE_STATE_RENDER_TARGET);
     m_commandList->ResourceBarrier(1, &barrier);
 
     // Clear the views.
-    CD3DX12_CPU_DESCRIPTOR_HANDLE rtvDescriptor(m_rtvDescriptorHeap->GetCPUDescriptorHandleForHeapStart(),
+    CD3DX12_CPU_DESCRIPTOR_HANDLE rtvDescriptor(
+        m_rtvDescriptorHeap->GetCPUDescriptorHandleForHeapStart(),
         c_swapBufferCount, m_rtvDescriptorSize);
     ...
 
@@ -338,9 +341,11 @@ In **Game.cpp**, modify **Present**:
 
     D3D12_RESOURCE_BARRIER barriers[2] =
     {
-        CD3DX12_RESOURCE_BARRIER::Transition(m_offscreenRenderTarget.Get(), D3D12_RESOURCE_STATE_RENDER_TARGET,
+        CD3DX12_RESOURCE_BARRIER::Transition(m_offscreenRenderTarget.Get(),
+            D3D12_RESOURCE_STATE_RENDER_TARGET,
             D3D12_RESOURCE_STATE_RESOLVE_SOURCE),
-        CD3DX12_RESOURCE_BARRIER::Transition(m_renderTargets[m_backBufferIndex].Get(), D3D12_RESOURCE_STATE_PRESENT,
+        CD3DX12_RESOURCE_BARRIER::Transition(m_renderTargets[m_backBufferIndex].Get(),
+            D3D12_RESOURCE_STATE_PRESENT,
             D3D12_RESOURCE_STATE_RESOLVE_DEST)
     };
     m_commandList->ResourceBarrier(2, barriers);
@@ -348,7 +353,8 @@ In **Game.cpp**, modify **Present**:
     m_commandList->ResolveSubresource(m_renderTargets[m_backBufferIndex].Get(), 0,
         m_offscreenRenderTarget.Get(), 0, DXGI_FORMAT_B8G8R8A8_UNORM);
 
-    D3D12_RESOURCE_BARRIER barrier = CD3DX12_RESOURCE_BARRIER::Transition(m_renderTargets[m_backBufferIndex].Get(),
+    D3D12_RESOURCE_BARRIER barrier = CD3DX12_RESOURCE_BARRIER::Transition(
+        m_renderTargets[m_backBufferIndex].Get(),
         D3D12_RESOURCE_STATE_RESOLVE_DEST, D3D12_RESOURCE_STATE_PRESENT);
     m_commandList->ResourceBarrier(1, &barrier);
 
