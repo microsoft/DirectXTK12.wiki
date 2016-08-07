@@ -364,7 +364,7 @@ In **Game.cpp**, modify **Present**:
 ### Technical Note
 The ability to create an MSAA DXGI swap chain is only supported for the older "bit-blt" style presentation modes, specifically ``DXGI_SWAP_EFFECT_DISCARD`` or ``DXGI_SWAP_EFFECT_SEQUENTIAL``. The newer "flip" style presentation modes ``DXGI_SWAP_EFFECT_FLIP_SEQUENTIAL`` or ``DXGI_SWAP_EFFECT_FLIP_DISCARD`` required for Universal Windows Platform (UWP) apps and Direct3D 12 don't support creating MSAA swap chains--attempts to create a swap chain with ``SampleDesc.Count`` > 1 will fail. Instead, you create your own MSAA render target and explicitly resolve to the DXGI back-buffer for presentation as shown here.
 
-For _gamma-correct rendering_, you can't resolve from an ``DXGI_FORMAT_*_UNORM_SRGB`` render target to a non-SRGB backbuffer, and you can't create an ``DXGI_FORMAT_*_UNORM_SRGB`` swap chain. Therefore, you must resolve from an sRGB MSAA render target to an sRGB render target. You then draw the sRGB render target as a texture using ``SpriteBatch`` to the standard non-sRGB backbuffer to perform the gamma-conversion.
+For _gamma-correct rendering_, you can't resolve from an ``DXGI_FORMAT_*_UNORM_SRGB`` render target to a non-sRGB backbuffer, and you can't create an ``DXGI_FORMAT_*_UNORM_SRGB`` swap chain. Therefore, you must resolve from an sRGB MSAA render target to another sRGB single-sample render target. You then draw that sRGB single-sample render target as a texture using ``SpriteBatch`` to the standard non-sRGB backbuffer to perform the gamma-conversion.
 
 **Next lesson:** [[3D shapes]]
 
