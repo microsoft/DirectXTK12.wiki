@@ -306,10 +306,10 @@ In **Game.cpp**, add to the TODO section of **CreateResources**:
         IID_PPV_ARGS(m_offscreenRenderTarget.ReleaseAndGetAddressOf())
     ));
 
-    CD3DX12_CPU_DESCRIPTOR_HANDLE rtvDescriptor(m_rtvDescriptorHeap->GetCPUDescriptorHandleForHeapStart(),
+    CD3DX12_CPU_DESCRIPTOR_HANDLE rtvDescriptor(
+        m_rtvDescriptorHeap->GetCPUDescriptorHandleForHeapStart(),
         c_swapBufferCount, m_rtvDescriptorSize);
     m_d3dDevice->CreateRenderTargetView(m_offscreenRenderTarget.Get(), nullptr, rtvDescriptor);
-    
 
 In **Game.cpp**, add to the TODO of **OnDeviceLost**:
 
