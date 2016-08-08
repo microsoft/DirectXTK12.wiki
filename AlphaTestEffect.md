@@ -47,3 +47,6 @@ This effect requires ``SV_Position`` and ``TEXCOORD0``. It requires ``COLOR`` if
 Does not support lighting (``EffectFlags::Lighting`` or ``EffectsFlags::PerPixelLighting``).
 
 The ``EffectFlags::Texture`` flag is always enabled for this effect, so use or absence of this flag is ignored for this effect.
+
+This effect is primarily used to implement techniques that relied on legacy Direct3D 9 alpha testing render state. This effect is independent of the depth/stencil tests set in ``D3D12_DEPTH_STENCIL_DESC.DepthFunc`` and ``StencilFunc``.
+
