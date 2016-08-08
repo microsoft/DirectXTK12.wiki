@@ -29,6 +29,8 @@ In the **Game.h** file, add the following variables to the bottom of the Game cl
 
 In **Game.cpp**, add to the TODO of **CreateDevice** after where you have created ``m_graphicsMemory``:
 
+    RenderTargetState rtState(DXGI_FORMAT_B8G8R8A8_UNORM, DXGI_FORMAT_D32_FLOAT);
+
     m_resourceDescriptors = std::make_unique<DescriptorHeap>(m_d3dDevice.Get(),
         D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV,
         D3D12_DESCRIPTOR_HEAP_FLAG_SHADER_VISIBLE,
@@ -40,22 +42,29 @@ In **Game.cpp**, add to the TODO of **CreateDevice** after where you have create
 
     DX::ThrowIfFailed(
         CreateDDSTextureFromFile(m_d3dDevice.Get(), resourceUpload, L"wood.dds",
-        m_texture.ReleaseAndGetAddressOf(), false));
+            m_texture.ReleaseAndGetAddressOf(), false));
 
     CreateShaderResourceView(m_d3dDevice.Get(), m_texture.Get(),
         m_resourceDescriptors->GetCpuHandle(Descriptors::Wood));
 
     bool isCubeMap = false;
     DX::ThrowIfFailed(
-        CreateDDSTextureFromFile(m_d3dDevice.Get(), resourceUpload, L"cubemap.dds", nullptr,
-            m_cubemap.ReleaseAndGetAddressOf(), 0, nullptr, &isCubeMap));
+        CreateDDSTextureFromFile(m_d3dDevice.Get(), resourceUpload, L"cubemap.dds",
+            m_cubemap.ReleaseAndGetAddressOf(), false, 0, nullptr, &isCubeMap));
 
     CreateShaderResourceView(m_d3dDevice.Get(), m_cubemap.Get(),
         m_resourceDescriptors->GetCpuHandle(Descriptors::EnvMap), isCubeMap);
 
     m_states = std::make_unique<CommonStates>(m_d3dDevice.Get());
 
-    m_effect = std::make_unique<EnvironmentMapEffect>(m_d3dDevice.Get());
+    EffectPipelineStateDescription pd(
+        &GeometricPrimitive::VertexType::InputLayout,
+        CommonStates::Opaque,
+        CommonStates::DepthDefault,
+        CommonStates::CullNone,
+        rtState);
+
+    m_effect = std::make_unique<EnvironmentMapEffect>(m_d3dDevice.Get(), EffectFlags::Lighting, pd);
     m_effect->EnableDefaultLighting();
 
     m_effect->SetTexture(m_resourceDescriptors->GetGpuHandle(Descriptors::Wood),
