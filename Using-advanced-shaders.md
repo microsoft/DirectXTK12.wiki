@@ -119,7 +119,7 @@ In **Game.cpp**, add to the TODO of **Update**:
 
 Build and run to see the teapot rendered with a fancy material.
 
-![Screenshot of teapot](https://github.com/Microsoft/DirectXTK12/wiki/images/screenshotTeapot.PNG)
+![Screenshot of teapot](https://github.com/Microsoft/DirectXTK/wiki/images/screenshotTeapot.PNG)
 
 In **Game.cpp** add the following to the TODO section of **Update**:
 
@@ -127,7 +127,7 @@ In **Game.cpp** add the following to the TODO section of **Update**:
 
 Build and run to see the effect of animating the Fresnel factor.
 
-![Screenshot of teapot](https://github.com/Microsoft/DirectXTK12/wiki/images/screenshotTeapot2.PNG)
+![Screenshot of teapot](https://github.com/Microsoft/DirectXTK/wiki/images/screenshotTeapot2.PNG)
 
 # More to explore
 
