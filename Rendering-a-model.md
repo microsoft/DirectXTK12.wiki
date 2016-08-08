@@ -174,6 +174,8 @@ Here we've made use to two C++ concepts:
 * The ``dynamic_cast`` operator allows us to safely determine if an effect in the model supports [[lighting|IEffectLights]] and/or [[fog|IEffectFog]] using the C++ run-time type checking. If the [[IEffect]] instance does not support the desired interface, the cast returns a nullptr and our code will skip those settings.
 * We used a [ranged-based for loop](http://en.cppreference.com/w/cpp/language/range-for) to run through the fog effects array.
 
+> In _DirectX Tool Kit for DirectX 11_ the effect would select the proper shaders to use when you called ``Apply``. With the Direct3D 12 _Pipeline State Object_, the shader configuration must be chosen when the effect is created. Therefore, we used ``EnableFogging`` and ``EnablePerPixelLighting`` on the effect factory to ensure the effects for ``m_modelFog`` were created with ``EffectFlags::PerPixelLighting |  EffectFlags::Fog``.
+
 **Next lesson:** [[Using advanced shaders]]
 
 # Further reading
