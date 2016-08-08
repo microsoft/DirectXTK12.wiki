@@ -116,6 +116,64 @@ Build and run and you will see our cup model rendered with default lighting:
 
 > _Troubleshooting:_ If you get a runtime exception, then you may have the "cup.jpg" or "cup.sdkmesh" in the wrong folder, have modified the "Working Directory" in the "Debugging" configuration settings, or otherwise changed the expected paths at runtime of the application. You should set a break-point on ``Model::CreateFromSDKMESH`` and step into the code to find the exact problem.
 
+# Updating effects settings in a model
+
+The Model class creates effects for the loaded materials which are set to default lighting parameters. Because the effects system is flexible, we must first enable [C++ Run-Time Type Information](https://msdn.microsoft.com/en-us/library/b2ay8610.aspx) (RTTI) in order to safely discover the various interfaces supported at runtime. From the drop-down menu, select **Project** / **Properties**. Set to "All Configurations" / "All Platforms". On the left-hand tree view select **``C/C++``** / **Language**. Then set "Enable Run-Time Type Information" to "Yes". Click "OK".
+
+![Screenshot C++ RTTI settings](https://github.com/Microsoft/DirectXTK/wiki/images/settingsRTTI.PNG)
+
+In the **Game.h** file, add the following variable to the bottom of the Game class's private declarations:
+
+    std::vector<std::shared_ptr<DirectX::IEffect>> m_modelFog;
+
+In **Game.cpp**, add to the TODO of **CreateDevice** after you create the ``m_modelNormal`` effect array:
+
+    m_fxFactory->EnableFogging(true);
+    m_fxFactory->EnablePerPixelLighting(true);
+    m_modelFog = m_model->CreateEffects(*m_fxFactory, pd, pdAlpha);
+
+    for (auto& effect : m_modelFog)
+    {
+        auto lights = dynamic_cast<IEffectLights*>(effect.get());
+        if (lights)
+        {
+            lights->SetLightEnabled(0, true);
+            lights->SetLightDiffuseColor(0, Colors::Gold);
+            lights->SetLightEnabled(1, false);
+            lights->SetLightEnabled(2, false);
+        }
+
+        auto fog = dynamic_cast<IEffectFog*>(effect.get());
+        if (fog)
+        {
+            fog->SetFogColor(Colors::CornflowerBlue);
+            fog->SetFogStart(3.f);
+            fog->SetFogEnd(4.f);
+        }
+    }
+
+In **Game.cpp**, add to the TODO of *OnDeviceLost**:
+
+    m_modelFog.clear();
+
+In **Game.cpp**, modify the TODO of **Render**:
+
+    ID3D12DescriptorHeap* heaps[] = { m_modelResources->Heap(), m_states->Heap() };
+    m_commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+
+    Model::UpdateEffectMatrices(m_modelFog, m_world, m_view, m_proj);
+
+    m_model->Draw(m_commandList.Get(), m_modelFog.cbegin());
+
+Build and run to get our cup with a colored light and fogging enabled.
+
+![Screenshot of fogged cup model](https://github.com/Microsoft/DirectXTK/wiki/images/screenshotCupFog.PNG)
+
+## Technical notes
+Here we've made use to two C++ concepts:
+* The ``dynamic_cast`` operator allows us to safely determine if an effect in the model supports [[lighting|IEffectLights]] and/or [[fog|IEffectFog]] using the C++ run-time type checking. If the [[IEffect]] instance does not support the desired interface, the cast returns a nullptr and our code will skip those settings.
+* We used a [ranged-based for loop](http://en.cppreference.com/w/cpp/language/range-for) to run through the fog effects array.
+
 **Next lesson:** [[Using advanced shaders]]
 
 # Further reading
