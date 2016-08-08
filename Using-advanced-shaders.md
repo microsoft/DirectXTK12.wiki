@@ -8,7 +8,113 @@ First create a new project using the instructions from the first two lessons: [[
 
 Start by saving [wood.dds](https://github.com/Microsoft/DirectXTK/wiki/wood.DDS) and [cubemap.dds](https://github.com/Microsoft/DirectXTK/wiki/cubemap.dds) into your new project's directory, and then from the top menu select **Project / Add Existing Item....** Select "wood.dds" and click "OK". Repeat for "cubemap.dds"
 
-> UNDER CONSTRUCTION
+In the **Game.h** file, add the following variables to the bottom of the Game class's private declarations (right after the ``m_graphicsMemory`` variable you already added as part of setup):
+
+    DirectX::SimpleMath::Matrix m_world;
+    DirectX::SimpleMath::Matrix m_view;
+    DirectX::SimpleMath::Matrix m_proj;
+    std::unique_ptr<DirectX::CommonStates> m_states;
+    std::unique_ptr<DirectX::GeometricPrimitive> m_shape;
+    std::unique_ptr<DirectX::EnvironmentMapEffect> m_effect;
+    std::unique_ptr<DirectX::DescriptorHeap> m_resourceDescriptors;
+    Microsoft::WRL::ComPtr<ID3D12Resource> m_texture;
+    Microsoft::WRL::ComPtr<ID3D12Resource> m_cubemap;
+
+    enum Descriptors
+    {
+        Wood,
+        EnvMap,
+        Count
+    };
+
+In **Game.cpp**, add to the TODO of **CreateDevice** after where you have created ``m_graphicsMemory``:
+
+    m_resourceDescriptors = std::make_unique<DescriptorHeap>(m_d3dDevice.Get(),
+        D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV,
+        D3D12_DESCRIPTOR_HEAP_FLAG_SHADER_VISIBLE,
+        Descriptors::Count);
+
+    ResourceUploadBatch resourceUpload(m_d3dDevice.Get());
+
+    resourceUpload.Begin();
+
+    DX::ThrowIfFailed(
+        CreateDDSTextureFromFile(m_d3dDevice.Get(), resourceUpload, L"wood.dds",
+        m_texture.ReleaseAndGetAddressOf(), false));
+
+    CreateShaderResourceView(m_d3dDevice.Get(), m_texture.Get(),
+        m_resourceDescriptors->GetCpuHandle(Descriptors::Wood));
+
+    bool isCubeMap = false;
+    DX::ThrowIfFailed(
+        CreateDDSTextureFromFile(m_d3dDevice.Get(), resourceUpload, L"cubemap.dds", nullptr,
+            m_cubemap.ReleaseAndGetAddressOf(), 0, nullptr, &isCubeMap));
+
+    CreateShaderResourceView(m_d3dDevice.Get(), m_cubemap.Get(),
+        m_resourceDescriptors->GetCpuHandle(Descriptors::EnvMap), isCubeMap);
+
+    m_states = std::make_unique<CommonStates>(m_d3dDevice.Get());
+
+    m_effect = std::make_unique<EnvironmentMapEffect>(m_d3dDevice.Get());
+    m_effect->EnableDefaultLighting();
+
+    m_effect->SetTexture(m_resourceDescriptors->GetGpuHandle(Descriptors::Wood),
+        m_states->LinearWrap());
+    m_effect->SetEnvironmentMap(m_resourceDescriptors->GetGpuHandle(Descriptors::EnvMap),
+        m_states->LinearWrap());
+
+    m_shape = GeometricPrimitive::CreateTeapot();
+
+    m_world = Matrix::Identity;
+
+    auto uploadResourcesFinished = resourceUpload.End(m_commandQueue.Get());
+
+    WaitForGpu();
+
+    uploadResourcesFinished.wait();
+
+In **Game.cpp**, add to the TODO of **CreateResources**:
+
+    m_view = Matrix::CreateLookAt(Vector3(2.f, 2.f, 2.f),
+        Vector3::Zero, Vector3::UnitY);
+    m_proj = Matrix::CreatePerspectiveFieldOfView(XM_PI / 4.f,
+        float(backBufferWidth) / float(backBufferHeight), 0.1f, 10.f);
+
+    m_effect->SetView(m_view);
+    m_effect->SetProjection(m_proj);
+
+In **Game.cpp**, add to the TODO of **OnDeviceLost**:
+
+    m_states.reset();
+    m_shape.reset();
+    m_effect.reset();
+    m_texture.Reset();
+    m_cubemap.Reset();
+    m_resourceDescriptors.reset();
+
+In **Game.cpp**, add to the TODO of **Render**:
+
+    m_effect->SetWorld(m_world);
+    m_effect->Apply(m_commandList.Get());
+    m_shape->Draw(m_commandList.Get());
+
+In **Game.cpp**, add to the TODO of **Update**:
+
+    float time = float(timer.GetTotalSeconds());
+
+    m_world = Matrix::CreateRotationZ(cosf(time) * 2.f);
+
+Build and run to see the teapot rendered with a fancy material.
+
+![Screenshot of teapot](https://github.com/Microsoft/DirectXTK12/wiki/images/screenshotTeapot.PNG)
+
+In **Game.cpp** add the following to the TODO section of **Update**:
+
+    m_effect->SetFresnelFactor(cosf(time * 2.f));
+
+Build and run to see the effect of animating the Fresnel factor.
+
+![Screenshot of teapot](https://github.com/Microsoft/DirectXTK12/wiki/images/screenshotTeapot2.PNG)
 
 # More to explore
 
