@@ -120,7 +120,7 @@ Build and run and you will see our cup model rendered with default lighting:
 
 The Model class creates effects for the loaded materials which are set to default lighting parameters. Because the effects system is flexible, we must first enable [C++ Run-Time Type Information](https://msdn.microsoft.com/en-us/library/b2ay8610.aspx) (RTTI) in order to safely discover the various interfaces supported at runtime. From the drop-down menu, select **Project** / **Properties**. Set to "All Configurations" / "All Platforms". On the left-hand tree view select **``C/C++``** / **Language**. Then set "Enable Run-Time Type Information" to "Yes". Click "OK".
 
-![Screenshot C++ RTTI settings](https://github.com/Microsoft/DirectXTK/wiki/images/settingsRTTI.PNG)
+![Screenshot C++ RTTI settings](https://github.com/Microsoft/DirectXTK12/wiki/images/settingsRTTI.PNG)
 
 In the **Game.h** file, add the following variable to the bottom of the Game class's private declarations:
 
