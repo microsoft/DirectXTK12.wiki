@@ -152,7 +152,7 @@ In **Game.cpp**, add to the TODO of **CreateDevice** after you create the ``m_mo
         }
     }
 
-In **Game.cpp**, add to the TODO of *OnDeviceLost**:
+In **Game.cpp**, add to the TODO of **OnDeviceLost**:
 
     m_modelFog.clear();
 
@@ -165,7 +165,7 @@ In **Game.cpp**, modify the TODO of **Render**:
 
     m_model->Draw(m_commandList.Get(), m_modelFog.cbegin());
 
-Build and run to get our cup with a colored light and fogging enabled.
+Build and run to get our cup with a colored light, per-pixel rather than vertex lighting, and fogging enabled.
 
 ![Screenshot of fogged cup model](https://github.com/Microsoft/DirectXTK/wiki/images/screenshotCupFog.PNG)
 
