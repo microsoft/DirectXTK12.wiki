@@ -45,10 +45,9 @@ If you already have created the required heaps, you can provide your own:
 For exception safety, it is recommended you make use of the C++ [RAII](http://en.wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
 
 # Creating textures
+Textures are usually created through the ``LoadTextures`` method of [[Model]], but the factory can also be used directly.
 
-> **UNDER CONSTRUCTION**
-
-    void __cdecl CreateTexture(_In_z_ const wchar_t* name, int descriptorIndex);
+    modelResources->CreateTextures( L"mytexture.dds", Descriptors::MyTexture );
 
 > **EnableForceSRGB** is used to determine if textures have _forceSRGB_ set to true for the loaders or not. This defaults to false.
 
