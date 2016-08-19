@@ -34,7 +34,16 @@ For exception safety, it is recommended you make use of the C++ [RAII](http://en
 > You create one ``SpriteFont`` instance per font style & point-size you want to use to render with. You can use the same ``SpriteBatch`` or use several ``SpriteBatch`` instances if desired.
 
 # Simple drawing
-See [[SpriteBatch]] for the details on setting up the sprite batch for drawing including calls to ``SetViewport`` and ``SetDescriptorHeaps``.
+The viewport needs to be set explicitly before drawing:
+
+    spriteBatch->SetViewport(viewPort);
+
+And the resource descriptor heap for the sprite textures need to be set (see [[DescriptorHeap]] for more information):
+
+    ID3D12DescriptorHeap* heaps[] = { resourceDescriptors->Heap() };
+    commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+
+Then use *DrawString* to output text:
 
     spriteBatch->Begin(commandList);
 
@@ -42,7 +51,7 @@ See [[SpriteBatch]] for the details on setting up the sprite batch for drawing i
 
     spriteBatch->End();
 
-The **DrawString** method has several overloads with parameters controlling color, rotation, origin point, scaling, horizontal or vertical mirroring, and layer depth. These work the same way as the equivalent ``SpriteBatch::Draw`` parameters.
+The **DrawString** method has several overloads with parameters controlling color, rotation, origin point, scaling, horizontal or vertical mirroring, and layer depth. These work the same way as the equivalent ``SpriteBatch::Draw`` parameters. See [[SpriteBatch]] for more details.
 
 # Constructors
 
