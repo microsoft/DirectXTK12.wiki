@@ -49,6 +49,60 @@ This effect requires ``SV_Position``, ``NORMAL`` if lighting is enabled (``Effec
 
 * **SetTexture**: Associates a texture and sampler descriptor with the effect. Must have used ``EffectFlags::Texture`` to enable texturing.
 
+> Remember the caller is responsible for setting the correct texture descriptor heap and sampler descriptor heap at render time when the effect is applied via ``SetDescriptorHeaps``. See [[Effects]] for more information.
+
+# Example
+Here is an example of creating and using a basic effect instance:
+
+        std::unique_ptr<DirectX::BasicEffect> basicEffect;
+
+When creating device-dependent resources:
+
+    RenderTargetState rtState(m_deviceResources->GetBackBufferFormat(),
+        m_deviceResources->GetDepthBufferFormat());
+
+    EffectPipelineStateDescription pd(
+        &Vertex::InputLayout,
+        CommonStates::AlphaBlend,
+        CommonStates::DepthDefault,
+        CommonStates::None,
+        rtState);
+
+    basicEffect = std::make_unique<BasicEffect>(device,
+        EffectFlags::Texture
+        | EffectFlags::Lighting
+        | EffectFlags::Fog, pd);
+
+    basicEffect->EnableDefaultLighting();
+    basicEffect->SetDiffuseColor(Colors::Red);
+    basicEffect->SetFogColor(Colors::CornflowerBlue);
+    basicEffect->SetFogStart(fogstart);
+    basicEffect->SetFogEnd(fogend);
+    basicEffect->SetTexture( resourceDescriptors->GetGpuHandle(Descriptors::MyTexture),
+        states->LinearWrap() );
+
+When the window size is changed is where you typically set the projection:
+
+    basicEffect->SetProjection(projection);
+
+A view matrix is computed based on user input and camera settings:
+
+    basicEffect->SetView(view);
+
+Then to render:
+
+    ID3D12DescriptorHeap* heaps[] = { resourceDescriptors->Heap(), states->Heap() };
+    commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+
+    basicEffect->SetWorld(world);
+    basicEffect->Apply(commandList);
+
+    commandList->DrawIndexedInstanced(...);
+
+When dealing with lost device:
+
+    basicEffect.reset();
+
 # Further reading
 
 [BasicEffect optimizations in XNA Game Studio 4.0](http://blogs.msdn.com/b/shawnhar/archive/2010/04/25/basiceffect-optimizations-in-xna-game-studio-4-0.aspx)  
