@@ -171,6 +171,8 @@ Build and you'll see planet earth spinning.
 
 ![Screenshot Earth](https://github.com/Microsoft/DirectXTK/wiki/images/screenshotEarth1.PNG)
 
+> Remember that setting the descriptor heap is left to the caller using ``SetDescriptorHeaps`` as part of your render function. This allows the application to use their own heaps instead of the ``DescriptorHeap`` class for where the textures are in memory. You can freely mix and match heaps in the application, but remember that you can have only a single texture descriptor heap and a single sampler descriptor heap active at any given time.
+
 # Using custom lighting and effects
 
 In **Game.cpp** modify the TODO of **CreateDevice**:
