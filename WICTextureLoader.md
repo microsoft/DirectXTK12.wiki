@@ -80,7 +80,9 @@ To automatically generate mipmaps, set the _generateMips_ parameter to true.
 For all these functions above, the _maxsize_ parameter provides an upper limit on the size of the resulting texture. If given a 0, the functions assume a maximum size of ``D3D12_REQ_TEXTURE2D_U_OR_V_DIMENSION`` (16384). If the bitmap file contains a larger image, it will be resized using WIC at load-time to provide scaling.
 
 # Example
-This loads a bitmap, and [[ResourceUploadBatch]] performs the upload as well as generates mipmaps using a compute shader.
+This loads a bitmap, and [[ResourceUploadBatch]] performs the upload as well as generates mipmaps using a compute shader--non-DDS file formats do not include mipmap chains.
+
+    ComPtr<ID3D12Resource> tex;
 
     ResourceUploadBatch resourceUpload(device);
 
@@ -132,6 +134,14 @@ If handling your own upload, use the ``Load`` functions:
 
     // Wait until assets have been uploaded to the GPU.
     m_deviceResources->WaitForGpu();
+
+In order to actually render with this texture, you must create a texture heap descriptor and associate it with the loaded resource. Often this is done using the [[DirectXHelpers]] function ``CreateShaderResourceView``:
+
+    CreateShaderResourceView(device, tex.Get(), resourceDescriptors->GetCpuHandle(Descriptors::MyTexture));
+
+Then to draw you use ``resourceDescriptors->GetGpuHandle(Descriptors::MyTexture)``.
+
+See [[DescriptorHeap]] for more information.
 
 # Remark
 
