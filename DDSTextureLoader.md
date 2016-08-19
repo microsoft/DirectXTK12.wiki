@@ -98,6 +98,8 @@ The last optional parameter _alphaMode_ is a pointer to return the _alpha mode_ 
 
 This loads a texture, and [[ResourceUploadBatch]] performs the upload.
 
+    ComPtr<ID3D12Resource> tex;
+
     ResourceUploadBatch resourceUpload(device);
 
     resourceUpload.Begin();
@@ -149,6 +151,14 @@ If handling your own upload, use the ``Load`` functions:
 
     // Wait until assets have been uploaded to the GPU.
     m_deviceResources->WaitForGpu();    
+
+In order to actually render with this texture, you must create a texture heap descriptor and associate it with the loaded resource. Often this is done using the [[DirectXHelpers]] function ``CreateShaderResourceView``:
+
+    CreateShaderResourceView(device, tex.Get(), resourceDescriptors->GetCpuHandle(Descriptors::MyTexture));
+
+Then to draw you use ``resourceDescriptors->GetGpuHandle(Descriptors::MyTexture)``.
+
+See [[DescriptorHeap]] for more information.
 
 # Remarks
 
