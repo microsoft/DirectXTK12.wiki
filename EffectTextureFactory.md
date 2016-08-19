@@ -67,6 +67,8 @@ Otherwise you need to use the usual method of setting a [[DescriptorHeap]]:
 
 > For most built-in [[Effects]] you make use of heap texture samplers, which this code assumes is coming from [[CommonStates]]. If using ``EffectTextureFactory`` with ``SpriteBatch`` and the default static sampler, you could omit setting the states heap.
 
+> To provide flexibility, setting the proper descriptor heaps to render with via ``SetDescriptorHeaps`` is left to the caller. You can create as many heaps as you wish in your application, but remember that you can have only a single texture descriptor heap and a single sampler descriptor heap active at a given time.
+
 # Directories
 The **CreateTexture** method assumes the name given is the filename. By default, this is a relative path to the current directory. To cause the factory to look in a specific directory path, use **SetDirectory**.
 
