@@ -64,7 +64,7 @@ PrimitiveBatch provides five drawing methods:
 * **Draw**(topology, vertices, vertexCount): Draws an array of vertices with the given topology
 * **DrawIndexed**(topology, indices, indexCount, vertices, vertexCount): Draws an indexed array of vertices with a given topology.
 
-> Note that if you are drawing using a textured effect, you would also need to call ``SetDescriptorHeaps`` before drawing.
+> Note that if you are drawing using a textured effect, you would also need to call ``SetDescriptorHeaps`` before applying the effect and drawing.
 
 # Topology
 Because of the way that Direct3D 12 Pipeline State Objects (PSOs) work, you must submit all the same 'topology type' items together that match the active PSO, end the batch, set a new PSO with a different topology type, and then start new batch.
