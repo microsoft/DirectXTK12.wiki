@@ -157,9 +157,7 @@ In order to actually render with this texture, you must create a texture heap de
     CreateShaderResourceView(device, tex.Get(),
         resourceDescriptors->GetCpuHandle(Descriptors::MyTexture));
 
-Then to draw you use ``resourceDescriptors->GetGpuHandle(Descriptors::MyTexture)``.
-
-See [[DescriptorHeap]] for more information.
+Then to draw you use ``resourceDescriptors->GetGpuHandle(Descriptors::MyTexture)`` and set the descriptor heap with ``SetDescriptorHeaps``. See [[DescriptorHeap]] for more information.
 
 # Remarks
 
