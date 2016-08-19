@@ -9,7 +9,7 @@ Be sure to read the [Implementation](https://github.com/Microsoft/DirectXTK/wiki
 # SAL annotation
 The _DirectX Toolkit_ library makes extensive use of SAL2 annotations (``_In_``, ``_Outptr_opt_``, etc.) which greatly improves the accuracy of the Visual C++ static code analysis (also known as PREFAST). The standard Windows headers ``#define`` them all to empty strings if not building with ``/analyze``, so they have no effect on code-generation.
 
-The main thing to note about Direct3D 12 is that the types ``D3D12_GPU_DESCRIPTOR_HANDLE`` and ``D3D12_GPU_DESCRIPTOR_HANDLE`` are actually implemented as structs, so SAL pointer-style annotation doesn't apply to them (``_In_``, ``_In_opt_``, etc.).
+The main thing to note about Direct3D 12 is that the types ``D3D12_GPU_DESCRIPTOR_HANDLE`` and ``D3D12_CPU_DESCRIPTOR_HANDLE`` are actually implemented as structs, so SAL pointer-style annotation doesn't apply to them (``_In_``, ``_In_opt_``, etc.).
 
 # Root Signatures
 Rather than trying to share a single root signature across all shaders in the _DirectX Tool Kit_, the ``IEffect::Apply`` will call both ``SetGraphicsRootSignature`` and ``SetPipelineState`` as well as other required parameters. The overhead of resetting the root signature is minimal for the greatly improved usability and maintainability of the library.
@@ -22,4 +22,5 @@ Another design decision here is to use distinct ``SetGraphicsRootDescriptorTable
 When creating root signatures you have the choice of using static samplers built into the signature, or you must provide a sampler descriptor and set the sampler heap at render time. For ``SpriteBatch`` we support both a static-sampler mode and a sampler heap descriptor mode for ease of use, and the fact that this feature only added a couple of shader combinations. For Effects generally, we require sampler heap descriptors which must be set in addition to the texture heap descriptor to render.
 
 # Further Reading
-[Dual-use Coding Techniques for Games](http://blogs.msdn.com/b/chuckw/archive/2012/09/17/dual-use-coding-techniques-for-games.aspx)
+[Dual-use Coding Techniques for Games](http://blogs.msdn.com/b/chuckw/archive/2012/09/17/dual-use-coding-techniques-for-games.aspx)  
+[DirectX Developer Blog](https://blogs.msdn.microsoft.com/directx/)  
