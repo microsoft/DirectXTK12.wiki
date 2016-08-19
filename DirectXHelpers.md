@@ -50,10 +50,13 @@ Note that ``d3dx12.h`` is not included in the Windows SDK. It is part of the Dir
 
 The ``DirectXHelpers.h`` header includes the following helpers in the **DirectX** namespace:
 
-* ``CreateShaderResourceView``
-* ``CreateRootSignature``
-* ``GetTextureSize``
-* ``TransitionResource``
+* **CreateShaderResourceView**: Simplifies creating a texture heap descriptor from a resource.
+
+* **CreateRootSignature**: Combines the ``D3D12SerializeRootSignature`` and ``CreateRootSignature`` which are typically used together.
+
+* **GetTextureSize**: Returns the width and height of the texture resource as a ``XMUINT2`` for simplified use with [[SpriteBatch]].
+
+* **TransitionResource**: Inserts a resource barrier into the command list if the before and after state parameters are not the same.
 
 # Debug object naming
 
