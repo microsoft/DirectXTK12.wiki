@@ -55,7 +55,8 @@ Before you can draw, you need an [[effect|Effects]] instance or provide your own
         EffectFlags::PerPixelLighting
         | EffectFlags::Texture, psd);
     effect->EnableDefaultLighting();
-    effect->SetTexture(m_resourceDescriptors->GetGpuHandle(Descriptors::MyTexture));
+    effect->SetTexture(resourceDescriptors->GetGpuHandle(Descriptors::MyTexture),
+        states->LinearWrap());
 
 The draw transformations are set on the effect before drawing:
 
@@ -65,10 +66,15 @@ The draw transformations are set on the effect before drawing:
 
 Then draw the shape using the effect:
 
+    ID3D12DescriptorHeap* heaps[] = { resourceDescriptors->Heap(), states->Heap() };
+    commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+
     effect->Apply(commandList);
     shape->Draw(commandList);
 
 > Note that ``GeometricPrimitive::VertexType`` is an alias for [[VertexPositionNormalTexture|VertexTypes]]
+
+> To provide flexibility, setting the proper descriptor heaps to render with via ``SetDescriptorHeaps`` is left to the caller. You can create as many heaps as you wish in your application, but remember that you can have only a single texture descriptor heap and a single sampler descriptor heap active at a given time.
 
 # Wireframe rendering
 
