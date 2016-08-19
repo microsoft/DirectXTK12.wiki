@@ -137,7 +137,8 @@ If handling your own upload, use the ``Load`` functions:
 
 In order to actually render with this texture, you must create a texture heap descriptor and associate it with the loaded resource. Often this is done using the [[DirectXHelpers]] function ``CreateShaderResourceView``:
 
-    CreateShaderResourceView(device, tex.Get(), resourceDescriptors->GetCpuHandle(Descriptors::MyTexture));
+    CreateShaderResourceView(device, tex.Get(),
+        resourceDescriptors->GetCpuHandle(Descriptors::MyTexture));
 
 Then to draw you use ``resourceDescriptors->GetGpuHandle(Descriptors::MyTexture)`` and set the descriptor heap with ``SetDescriptorHeaps``. See [[DescriptorHeap]] for more information.
 
