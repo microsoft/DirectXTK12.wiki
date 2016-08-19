@@ -143,10 +143,6 @@ Then to draw you use ``resourceDescriptors->GetGpuHandle(Descriptors::MyTexture)
 
 See [[DescriptorHeap]] for more information.
 
-# Remark
-
-If the format is unsupported for auto-gen mipmaps, then a C++ exception will be thrown.
-
 # Release Notes
 * WICTextureLoader cannot load ``.TGA`` files unless the system has a 3rd party WIC codec installed. You must use the [DirectXTex library](http://go.microsoft.com/fwlink/?LinkId=248926) for ``TGA`` file format support without relying on an add-on WIC codec.
 
