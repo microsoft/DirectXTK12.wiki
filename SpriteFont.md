@@ -38,7 +38,7 @@ The viewport needs to be set explicitly before drawing:
 
     spriteBatch->SetViewport(viewPort);
 
-And the resource descriptor heap for the sprite textures need to be set (see [[DescriptorHeap]] for more information):
+And the resource descriptor heap for the font texture(s) need to be set (see [[DescriptorHeap]] for more information):
 
     ID3D12DescriptorHeap* heaps[] = { resourceDescriptors->Heap() };
     commandList->SetDescriptorHeaps(_countof(heaps), heaps);
@@ -52,6 +52,8 @@ Then use *DrawString* to output text:
     spriteBatch->End();
 
 The **DrawString** method has several overloads with parameters controlling color, rotation, origin point, scaling, horizontal or vertical mirroring, and layer depth. These work the same way as the equivalent ``SpriteBatch::Draw`` parameters. See [[SpriteBatch]] for more details.
+
+> To provide flexibility, setting the proper descriptor heaps to render with via ``SetDescriptorHeaps`` is left to the caller. You can create as many heaps as you wish in your application, but remember that you can have only a single texture descriptor heap and a single sampler descriptor heap active at a given time.
 
 # Constructors
 
