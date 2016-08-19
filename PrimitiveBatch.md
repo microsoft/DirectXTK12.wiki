@@ -26,7 +26,7 @@ The default values assume that your maximum batch size is 4096 vertices arranged
 
 # Pipeline State Object (PSO)
 
-Setting up a suitable BasicEffect for the given input layout:
+Setting up a suitable [[BasicEffect]] for the given input layout:
 
     std::unique_ptr<BasicEffect> lineEffect;
 
@@ -63,6 +63,8 @@ PrimitiveBatch provides five drawing methods:
 * **DrawQuad**(v1, v2, v3, v4): draws a quad from four corner vertices (_submitted as two triangles_)
 * **Draw**(topology, vertices, vertexCount): Draws an array of vertices with the given topology
 * **DrawIndexed**(topology, indices, indexCount, vertices, vertexCount): Draws an indexed array of vertices with a given topology.
+
+> Note that if you are drawing using a textured effect, you would also need to call ``SetDescriptorHeaps`` before drawing.
 
 # Topology
 Because of the way that Direct3D 12 Pipeline State Objects (PSOs) work, you must submit all the same 'topology type' items together that match the active PSO, end the batch, set a new PSO with a different topology type, and then start new batch.
