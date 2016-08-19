@@ -134,6 +134,8 @@ You can also refer to these heap sampler descriptors by index using ``SamplerInd
 
 > Because ``SamplerIndex`` is strongly-named enum to avoid conflicts with the method names, to use it as an integer requires an explicit cast: ``static_cast<int>( SamplerIndex::AnisotropicWrap )``
 
+> To provide flexibility, setting the proper descriptor heaps to render with via ``SetDescriptorHeaps`` is left to the caller. You can create as many heaps as you wish in your application, but remember that you can have only a single texture descriptor heap and a single sampler descriptor heap active at a given time.
+
 # Remarks
 
 These common states are equivalent to using the following descriptors:
