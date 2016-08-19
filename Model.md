@@ -101,6 +101,8 @@ The **Model::Draw** functions provides a high-level, easy to use method for draw
 
     model->Draw(commandList, modelEffects.begin());
 
+> To provide flexibility, setting the proper descriptor heaps to render with via ``SetDescriptorHeaps`` is left to the caller. You can create as many heaps as you wish in your application, but remember that you can have only a single texture descriptor heap and a single sampler descriptor heap active at a given time.
+
 ## VBO drawing
 To draw a VBO where you are required to create your own effect (see above), you can pass a pointer to the single effect to draw:
 
