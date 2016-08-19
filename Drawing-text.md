@@ -128,6 +128,8 @@ Build and run to see our text string centered in the middle of the rendering win
 
 ![Screenshot Hello World](https://github.com/Microsoft/DirectXTK/wiki/images/screenshotHelloWorld.PNG)
 
+> Note that setting the descriptor heap is left to the caller. This allows the application to use their own heaps instead of the ``DescriptorHeap`` class for where the font texture is in memory. You can freely mix and match heaps in the application, but remember that you can have only a single texture descriptor heap and a single sampler descriptor heap active at any given time.
+
 # Using ``std::wstring`` for text
 
 In **Game.cpp**, modify the TODO section of **Render** to be:
