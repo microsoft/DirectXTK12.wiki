@@ -43,7 +43,11 @@ References to elements on the heap are made using the client identifiers:
 
 # Remark
 
+To provide flexibility, setting the proper descriptor heaps to render with via ``SetDescriptorHeaps`` is left to the caller.
+
 You can use ``DescriptorHeap`` to create your own sampler descriptor heap, but you can also make use of [[CommonStates]] which provides common combinations of sampler state. When used in conjunction with ``DescriptorHeap`` for the texture descriptors, the built-in effects expect drawing with the following heap settings:
 
     ID3D12DescriptorHeap* heaps[] = { resourceDescriptors->Heap(), states->Heap() };
     commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+
+> You can create as many heaps as you wish in your application, but remember that you can have only a single texture descriptor heap and a single sampler descriptor heap active at a given time.
