@@ -109,6 +109,8 @@ The **EnableDefaultLighting** method sets up a standard three light setup (key, 
 
 > Effects ``Apply`` method typically calls ``SetGraphicsRootSignature``, ``SetGraphicsRootDescriptorTable``, ``SetGraphicsRootConstantBufferView``, and ``SetPipelineState``.
 
+> To provide flexibility, setting the proper descriptor heaps to render with via ``SetDescriptorHeaps`` is left to the caller. You can create as many heaps as you wish in your application, but remember that you can have only a single texture descriptor heap and a single sampler descriptor heap active at a given time.
+
 # Interfaces
 
 The built-in effects support a number of different settings, some of which are organized into more 'generic' interfaces.
