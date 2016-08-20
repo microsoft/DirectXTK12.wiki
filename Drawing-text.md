@@ -40,6 +40,7 @@ In the **Game.h** file, add the following variable to the bottom of the Game cla
 
     std::unique_ptr<DirectX::DescriptorHeap> m_resourceDescriptors;
     std::unique_ptr<DirectX::SpriteBatch> m_spriteBatch;
+    std::unique_ptr<DirectX::SpriteFont> m_font;
 
     enum Descriptors
     {
