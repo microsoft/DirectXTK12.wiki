@@ -154,7 +154,7 @@ In **Game.cpp**, modify to the TODO of **Render**:
 
     m_effect->SetWorld(m_world);
 
-    m_effect->Apply(m_d3dContext.Get());
+    m_effect->Apply(m_commandList.Get());
 
     m_batch->Begin(m_commandList.Get());
 
