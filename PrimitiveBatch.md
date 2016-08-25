@@ -119,3 +119,6 @@ The PrimitiveBatch constructor allows you to specify what size index and vertex 
 
 Until ``End`` is called on PrimitiveBatch, the various ``Draw`` statements are likely still buffered. They are always drawn in the order of the individual ``Draw`` statements, but if mixing PrimitiveBatch drawing with other drawing, you need to call ``End`` before they will all be submitted to Direct3D.
 
+# Applications
+
+Primitive batch is best used for dynamic submission, which is commonly needed for things like drawing debug shapes. See [[DebugDraw]].
