@@ -121,4 +121,4 @@ Until ``End`` is called on PrimitiveBatch, the various ``Draw`` statements are l
 
 # Applications
 
-Primitive batch is best used for dynamic submission, which is commonly needed for things like drawing debug shapes. See [[DebugDraw]].
+Primitive batch is best used for dynamic submission, which is commonly needed for things like drawing debug shapes. See [DebugDraw](https://github.com/Microsoft/DirectXTK/wiki/DebugDraw).
