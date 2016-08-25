@@ -70,9 +70,11 @@ Otherwise you need to use the usual method of setting a [[DescriptorHeap]]:
 > To provide flexibility, setting the proper descriptor heaps to render with via ``SetDescriptorHeaps`` is left to the caller. You can create as many heaps as you wish in your application, but remember that you can have only a single texture descriptor heap and a single sampler descriptor heap active at a given time.
 
 # Directories
-The **CreateTexture** method assumes the name given is the filename. By default, this is a relative path to the current directory. To cause the factory to look in a specific directory path, use **SetDirectory**.
+The **CreateTexture** method assumes the name given is the filename. By default, this is a relative path to the current working directory ([CWD](https://msdn.microsoft.com/en-us/library/windows/desktop/aa363806.aspx)). To cause the factory to look in a specific directory path, use **SetDirectory**.
 
     modelResources->SetDirectory( L".\\Assets" );
+
+> It will first look in the current working directory for the file, and then look in the specified path given in ``SetDirectory`` if set.
 
 # Interfaces
 The _EffectTextureFactory_ is a concrete implementation of the _IEffectTextureFactory_ interface, and provides a default implementation and caching policy. This allows the developer to create their own custom version of the factory by deriving from _IEffectTextureFactory_, which can be used with Model loaders. This could be used for alternative caching policies, locating textures in packed archives, etc.
