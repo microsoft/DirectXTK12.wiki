@@ -30,8 +30,10 @@ The full parameter list is as follows:
         const D3D12_DEPTH_STENCIL_DESC& depthStencil,
         const D3D12_RASTERIZER_DESC& rasterizer,
         const RenderTargetState& renderTarget,
-        D3D12_PRIMITIVE_TOPOLOGY_TYPE primitiveTopology = D3D12_PRIMITIVE_TOPOLOGY_TYPE_TRIANGLE,
-        D3D12_INDEX_BUFFER_STRIP_CUT_VALUE stripCutValue = D3D12_INDEX_BUFFER_STRIP_CUT_VALUE_DISABLED)
+        D3D12_PRIMITIVE_TOPOLOGY_TYPE primitiveTopology
+            = D3D12_PRIMITIVE_TOPOLOGY_TYPE_TRIANGLE,
+        D3D12_INDEX_BUFFER_STRIP_CUT_VALUE stripCutValue
+            = D3D12_INDEX_BUFFER_STRIP_CUT_VALUE_DISABLED)
 
 # Creating 
 Pipeline State Objects
