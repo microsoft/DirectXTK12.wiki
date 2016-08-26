@@ -1,0 +1,63 @@
+When creating Pipeline State Objects (PSO), DirectX 12 requires the input layout, blend state, depth/stencil state, rasterizer state, and primitive topology along with the [[RenderTargetState]] that will be used for rendering. This information is wrapped up by this helper structure which is used by [[Effects]] or can be used directly providing your own shaders.
+
+**Related tutorial:** [[Simple rendering]], [[3D shapes]]
+
+# Header
+
+    #include "EffectPipelineStateDescription.h"
+
+# Initialization
+
+Typically used during resource creation such as the following, typically used with values from [[CommonStates]]:
+
+    RenderTargetState rtState(m_deviceResources->GetBackBufferFormat(),
+        m_deviceResources->GetDepthBufferFormat());
+
+    EffectPipelineStateDescription pd(
+        &InputLayout,
+        CommonStates::Opaque,
+        CommonStates::DepthDefault,
+        CommonStates::CullCounterClockwise,
+        rtState);
+
+The full parameter list is as follows:
+
+    EffectPipelineStateDescription(
+        const D3D12_INPUT_LAYOUT_DESC* inputLayout,
+        const D3D12_BLEND_DESC* blend,
+        const D3D12_DEPTH_STENCIL_DESC* depthStencil,
+        const D3D12_RASTERIZER_DESC* rasterizer,
+        const RenderTargetState* renderTarget,
+        D3D12_PRIMITIVE_TOPOLOGY_TYPE primitiveTopology
+            = D3D12_PRIMITIVE_TOPOLOGY_TYPE_TRIANGLE,
+        D3D12_INDEX_BUFFER_STRIP_CUT_VALUE stripCutValue
+            = D3D12_INDEX_BUFFER_STRIP_CUT_VALUE_DISABLED);
+
+# Creating Pipeline State Objects
+
+While generally used by [[Effects]] internally, you can use this public method to create your own PSO based on the state description:
+
+    ComPtr<ID3D12PipelineState> pso;
+
+    // You provide the required root signature for your shaders
+    ID3D12RootSignature* rootSignature = ...; 
+
+    D3D12_SHADER_BYTECODE vertexShader = { ... };
+    D3D12_SHADER_BYTECODE pixelShader= { ... };
+
+    pd.CreatePipelineState(
+        device,
+        rootSignature,
+        vertexShader,
+        pixelShader,
+        &pso);
+
+# Hash Function
+
+Since the pipeline state description is a large structure, the [[EffectFactory]] relies on a hashing function to see if two descriptions are the same.
+
+    uint32_t hash = pd.ComputeHash();
+
+> This hash is a simple CRC32, and is not cryptographically secure.
+
+**Note that the hash currently ignores the input layout.**
