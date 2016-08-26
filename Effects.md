@@ -51,7 +51,7 @@ Effects flags supported for built-in shaders:
 * ``EffectFlags::Texture``: Enables use of texturing which requires texture coordinates in the input layout.
 
 ## State
-The effect state description provides the following information including [[RenderTargetState]] and typically are used with values from [[CommonStates]]:
+The [[EffectPipelineStateDescription]] provides the following information including [[RenderTargetState]] and typically are used with values from [[CommonStates]]:
 
     EffectPipelineStateDescription(
         const D3D12_INPUT_LAYOUT_DESC* inputLayout,
