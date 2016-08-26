@@ -20,7 +20,7 @@ See also [[EffectFactory]], [[EffectTextureFactory]]
     #include <Effects.h>
 
 # Initialization
-The built-in effect constructors require a Direct3D 12 device, optional effect flags, and state description:
+The built-in effect constructors require a Direct3D 12 device, optional effect flags, and [[state description|EffectPipelineStateDescription]]:
 
     std::unique_ptr<BasicEffect> effect;
 
@@ -49,20 +49,6 @@ Effects flags supported for built-in shaders:
 * ``EffectFlags::PerPixelLighting``: Enables per-pixel lighting which requires a vertex normal in the input layout.
 * ``EffectFlags::VertexColor``: Enables use of a per-vertex color which requires a vertex color in the input layout.
 * ``EffectFlags::Texture``: Enables use of texturing which requires texture coordinates in the input layout.
-
-## State
-The [[EffectPipelineStateDescription]] provides the following information including [[RenderTargetState]] and typically are used with values from [[CommonStates]]:
-
-    EffectPipelineStateDescription(
-        const D3D12_INPUT_LAYOUT_DESC* inputLayout,
-        const D3D12_BLEND_DESC* blend,
-        const D3D12_DEPTH_STENCIL_DESC* depthStencil,
-        const D3D12_RASTERIZER_DESC* rasterizer,
-        const RenderTargetState* renderTarget,
-        D3D12_PRIMITIVE_TOPOLOGY_TYPE primitiveTopology
-            = D3D12_PRIMITIVE_TOPOLOGY_TYPE_TRIANGLE,
-        D3D12_INDEX_BUFFER_STRIP_CUT_VALUE stripCutValue
-            = D3D12_INDEX_BUFFER_STRIP_CUT_VALUE_DISABLED);
 
 ## Textures and samplers
 
