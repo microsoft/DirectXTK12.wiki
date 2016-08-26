@@ -354,7 +354,7 @@ Build and run to see our cat drawing over a sunset background.
 
 # Further reading
 
-DirectX Tool Kit docs [[CommonStates]], [[DescriptorHeap]], [[DDSTextureLoader]], [[ResourceUploadBatch]], [[SpriteBatch]], [[WICTextureLoader]]
+DirectX Tool Kit docs [[CommonStates]], [[DescriptorHeap]], [[DDSTextureLoader]], [[RenderTargetState]], [[ResourceUploadBatch]], [[SpriteBatch]], [[WICTextureLoader]]
 
 [Direc3D 11 Textures and Block Compression](http://blogs.msdn.com/b/chuckw/archive/2012/05/04/direct3d-11-textures-and-block-compression.aspx)  
 [ShawnHar on Premultiplied Alpha](http://blogs.msdn.com/b/shawnhar/archive/2009/11/06/premultiplied-alpha.aspx)  
