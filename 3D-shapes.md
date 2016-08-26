@@ -193,4 +193,4 @@ Build and run to see earth with more 'space-like' lighting.
 
 # Further reading
 
-DirectX Tool Kit docs [[Effects]], [[GeometricPrimitive]]
+DirectX Tool Kit docs [[Effects]], [[EffectPipelineStateDescription]], [[GeometricPrimitive]], [[RenderTargetState]]
