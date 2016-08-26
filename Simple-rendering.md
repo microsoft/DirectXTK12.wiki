@@ -370,7 +370,7 @@ For _gamma-correct rendering_, you can't resolve from an ``DXGI_FORMAT_*_UNORM_S
 
 # Further reading
 
-DirectX Tool Kit docs [[CommonStates]], [[Effects]], [[PrimitiveBatch]], [[VertexTypes]]  
+DirectX Tool Kit docs [[CommonStates]], [[Effects]], [[EffectPipelineStateDescription]], [[PrimitiveBatch]], [[RenderTargetState]], [[VertexTypes]]  
 [FXAA](https://en.wikipedia.org/wiki/Fast_approximate_anti-aliasing)  
 [SMAA](http://www.iryoku.com/smaa/)  
 [Spatial anti-alising](https://en.wikipedia.org/wiki/Spatial_anti-aliasing)
