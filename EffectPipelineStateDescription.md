@@ -20,20 +20,21 @@ Typically used during resource creation such as the following, typically used wi
         CommonStates::CullCounterClockwise,
         rtState);
 
+# Usage 
+
 The full parameter list is as follows:
 
     EffectPipelineStateDescription(
-        const D3D12_INPUT_LAYOUT_DESC* inputLayout,
-        const D3D12_BLEND_DESC* blend,
-        const D3D12_DEPTH_STENCIL_DESC* depthStencil,
-        const D3D12_RASTERIZER_DESC* rasterizer,
-        const RenderTargetState* renderTarget,
-        D3D12_PRIMITIVE_TOPOLOGY_TYPE primitiveTopology
-            = D3D12_PRIMITIVE_TOPOLOGY_TYPE_TRIANGLE,
-        D3D12_INDEX_BUFFER_STRIP_CUT_VALUE stripCutValue
-            = D3D12_INDEX_BUFFER_STRIP_CUT_VALUE_DISABLED);
+        _In_opt_ const D3D12_INPUT_LAYOUT_DESC* inputLayout,
+        const D3D12_BLEND_DESC& blend,
+        const D3D12_DEPTH_STENCIL_DESC& depthStencil,
+        const D3D12_RASTERIZER_DESC& rasterizer,
+        const RenderTargetState& renderTarget,
+        D3D12_PRIMITIVE_TOPOLOGY_TYPE primitiveTopology = D3D12_PRIMITIVE_TOPOLOGY_TYPE_TRIANGLE,
+        D3D12_INDEX_BUFFER_STRIP_CUT_VALUE stripCutValue = D3D12_INDEX_BUFFER_STRIP_CUT_VALUE_DISABLED)
 
-# Creating Pipeline State Objects
+# Creating 
+Pipeline State Objects
 
 While generally used by [[Effects]] internally, you can use this public method to create your own PSO based on the state description:
 
