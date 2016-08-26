@@ -182,4 +182,4 @@ Here we've made use to two C++ concepts:
 
 # Further reading
 
-DirectX Tool Kit docs [[EffectFactory]], [[EffectTextureFactory]], [[Effects]], [[Model]]
+DirectX Tool Kit docs [[EffectFactory]], [[EffectTextureFactory]], [[Effects]], [[EffectPipelineStateDescription]], [[Model]], [[RenderTargetState]]
