@@ -140,4 +140,4 @@ Build and run to see the effect of animating the Fresnel factor.
 
 # Further reading 
 
-DirectX Tool Kit docs [[Effects]]
+DirectX Tool Kit docs [[Effects]], [[EffectPipelineStateDescription]], [[RenderTargetState]]
