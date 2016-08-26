@@ -19,6 +19,7 @@ _Note: The Xbox One exclusive application XBoxDDSTextureLoader functions are in 
  * [[IEffect]], [[IEffectMatrices]], [[IEffectLights]], [[IEffectFog]], [[IEffectSkinning]] 
  * [[AlphaTestEffect]], [[BasicEffect]], [[DualTextureEffect]], [[EnvironmentMapEffect]], [[SkinnedEffect]]
  * [[NormalMapEffect]]
+* [[EffectPipelineStateDescription]] - helper for creating PSOs
 * [GamePad*](https://github.com/Microsoft/DirectXTK/wiki/GamePad) - gamepad controller helper using XInput 
 * [[GeometricPrimitive]] - draws basic shapes such as cubes and spheres 
 * [[GraphicsMemory]] - helper for managing graphics memory allocation
