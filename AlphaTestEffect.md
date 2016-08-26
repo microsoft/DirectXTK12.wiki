@@ -6,7 +6,7 @@ See also [[Effects]]
     #include <Effects.h>
 
 # Initialization
-Construction requires a Direct3D 12 device, optional effect flags, and state description:
+Construction requires a Direct3D 12 device, optional effect flags, and [[state description|EffectPipelineStateDescription]]:
 
     std::unique_ptr<AlphaTestEffect> effect;
 
