@@ -1,6 +1,6 @@
 In this lesson, we will cover the basics of creating a texture from a bitmap file, and then rendering it using a 2D sprite with various drawing options.
 
-> If you are planning to write a 2D game, you should be using [DirectX 11](https://github.com/Microsoft/DirectXTK/wiki/Getting-Started) rather than DirectX 12. SpriteBatch for DirectX 12 is intended to support HUDs, menus, and font rendering over complex 3D scenes. It certainly can be used for 'sprites' but the additional complexities required to develop, debug, and managed DirectX 12 provides little value in exchange for a 2D only application.
+> If you are planning to write a 2D game, you should be using [DirectX 11](https://github.com/Microsoft/DirectXTK/wiki/Getting-Started) rather than DirectX 12. SpriteBatch for DirectX 12 is intended to support HUDs, menus, and font rendering over complex 3D scenes. It certainly can be used for 'sprites' but the additional complexities required to develop, debug, and manage DirectX 12 provides little value in exchange for a 2D only application.
 
 # Setup
 First create a new project using the instructions from the first two lessons: [[The basic game loop]] and
