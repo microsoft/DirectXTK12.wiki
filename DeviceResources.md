@@ -357,5 +357,5 @@ When asked to use ``backBufferCount``, use ``m_deviceResources->GetBackBufferCou
 [Anatomy of Direct3D 12 Create Device](https://blogs.msdn.microsoft.com/chuckw/2016/08/16/anatomy-of-direct3d-12-create-device/)
 
 [Gamma-correct rendering](https://blog.molecular-matters.com/2011/11/21/gamma-correct-rendering/)   
-[The Importance of Being Linear](http://http.developer.nvidia.com/GPUGems3/gpugems3_ch24.html)  
+[Chapter 24. The Importance of Being Linear](http://http.developer.nvidia.com/GPUGems3/gpugems3_ch24.html), GPU Gems 3  
 [Linear-Space Lighting (i.e. Gamma)](http://filmicgames.com/archives/299)
