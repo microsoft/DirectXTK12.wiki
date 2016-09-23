@@ -82,7 +82,7 @@ These functions create the texture resource and return the initialization data i
 # Parameters
 For cubemaps, this is indicated by the return value of _isCubeMap_.
 
-For auto-gen mipmaps for missing or partial mipchains, set the _generateMipsIfMissing_ parameter to true.
+For auto-gen mipmaps for missing or partial mipchains, set the _generateMipsIfMissing_ parameter to true or _loadFlags_ to ``DDS_LOADER_MIP_AUTOGEN``.
 
 If _maxsize_ parameter non-zero, then all mipmap levels larger than the maxsize are ignored before creating the Direct3D 12 resource. This allows for load-time scaling. If '0', then if the attempt to create the Direct3D 12 resource fails and there are mipmaps present, it will retry assuming a maxsize of ``D3D12_REQ_TEXTURE2D_U_OR_V_DIMENSION`` (16384).
 
