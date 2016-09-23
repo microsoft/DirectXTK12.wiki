@@ -40,7 +40,7 @@ Loads a ``.DDS`` file from disk and creates a Direct3D 12 resource.
 ## CreateDDSTextureFromMemoryEx, CreateDDSTextureFromFileEx
 These versions provide explicit control over the created resource's flags (the standard version default to ``D3D12_RESOURCE_FLAG_NONE``).
 
-There is a _forceSRGB_ option for working around gamma issues with content that is in the sRGB or similar color space but is not encoded explicitly as an SRGB format.
+There is also a _loadFlags_ parameter. The flags are ``DDS_LOADER_DEFAULT``, ``DDS_LOADER_FORCE_SRGB``, ``DDS_LOADER_MIP_AUTOGEN``, and ``DDS_LOADER_MIP_RESERVE``.
 
     HRESULT CreateDDSTextureFromMemoryEx(
         ID3D12Device* device,
@@ -48,9 +48,8 @@ There is a _forceSRGB_ option for working around gamma issues with content that 
         const uint8_t* ddsData,
         size_t ddsDataSize,
         size_t maxsize,
-        D3D12_RESOURCE_FLAGS flags,
-        bool forceSRGB,
-        bool generateMipsIfMissing,
+        D3D12_RESOURCE_FLAGS resFlags,
+        unsigned int loadFlags,
         ID3D12Resource** texture,
         DDS_ALPHA_MODE* alphaMode = nullptr,
         bool* isCubeMap = nullptr);
@@ -60,12 +59,13 @@ There is a _forceSRGB_ option for working around gamma issues with content that 
         ResourceUploadBatch& resourceUpload,
         const wchar_t* szFileName,
         size_t maxsize,
-        D3D12_RESOURCE_FLAGS flags,
-        bool forceSRGB,
-        bool generateMipsIfMissing,
+        D3D12_RESOURCE_FLAGS resFlags,
+        unsigned int loadFlags,
         ID3D12Resource** texture,
         DDS_ALPHA_MODE* alphaMode = nullptr,
         bool* isCubeMap = nullptr);
+
+> The ``loadFlags`` parameter was previously ``bool forceSRGB`` and ``bool generateMipsIfMissing``.
 
 # Non-upload versions
 The ``Create`` loaders rely on the [[ResourceUploadBatch]] class to manage the GPU upload. For applications where you want to handle the upload directly, you can make use of:

@@ -39,7 +39,7 @@ Loads a WIC-supported bitmap file from disk, creates a Direct3D 12 resource from
 ## CreateWICTextureFromMemoryEx, CreateWICTextureFromFileEx
 These versions provide explicit control over the created resource's flags (the standard version default to ``D3D12_RESOURCE_FLAG_NONE``).
 
-There is a _forceSRGB_ option for working around gamma issues with content that is in the sRGB or similar color space but is not encoded explicitly as an SRGB format.
+There is also a _loadFlags_ parameter. The flags are ``WIC_LOADER_DEFAULT``, ``WIC_LOADER_FORCE_SRGB``, and ``WIC_LOADER_IGNORE_SRGB``, ``WIC_LOADER_MIP_AUTOGEN``, and ``WIC_LOADER_MIP_RESERVE``.
 
     HRESULT CreateWICTextureFromMemoryEx(
         ID3D12Device* d3dDevice,
@@ -47,9 +47,8 @@ There is a _forceSRGB_ option for working around gamma issues with content that 
         const uint8_t* wicData,
         size_t wicDataSize,
         size_t maxsize,
-        D3D12_RESOURCE_FLAGS flags,
-        bool forceSRGB,
-        bool generateMips,
+        D3D12_RESOURCE_FLAGS resFlags,
+        unsigned int loadFlags,
         ID3D12Resource** texture);
 
     HRESULT CreateWICTextureFromFileEx(
@@ -57,10 +56,11 @@ There is a _forceSRGB_ option for working around gamma issues with content that 
         ResourceUploadBatch& resourceUpload,
         const wchar_t* szFileName,
         size_t maxsize,
-        D3D12_RESOURCE_FLAGS flags,
-        bool forceSRGB,
-        bool generateMips,
+        D3D12_RESOURCE_FLAGS resFlags,
+        unsigned int loadFlags,
         ID3D12Resource** texture);
+
+> The ``loadFlags`` parameter was previously ``bool forceSRGB`` and ``bool generateMips``.
 
 # Non-upload versions
 The ``Create`` functions rely on the [[ResourceUploadBatch]] class to manage the GPU upload. For applications where you want to handle the upload directly, you can make use of:
@@ -145,7 +145,7 @@ Then to draw you use ``resourceDescriptors->GetGpuHandle(Descriptors::MyTexture)
 # Release Notes
 * WICTextureLoader cannot load ``.TGA``/``.HDR`` files unless the system has a 3rd party WIC codec installed. You must use the [DirectXTex library](http://go.microsoft.com/fwlink/?LinkId=248926) for ``TGA``/``HDR`` file format support without relying on an add-on WIC codec.
 
-* While there is no explicit 'sRGB' pixel format defined for WIC, the load function will check for known metadata tags and may return ``DXGI_FORMAT_*_SRGB`` formats if there are equivalents of the same size and channel configuration available. For PNG, this is indicated by ``/sRGB/RenderingIntent`` set to 1. For JPG this is ``/app1/ifd/exif/{ushort=40961}`` set to 1. For TIFF this is ``/ifd/exif/{ushort=40961}`` set to 1.
+* While there is no explicit 'sRGB' pixel format defined for WIC, the load function will check for known metadata tags and may return ``DXGI_FORMAT_*_SRGB`` formats if there are equivalents of the same size and channel configuration available. For PNG, this is indicated by ``/sRGB/RenderingIntent`` set to 1. For JPG this is ``/app1/ifd/exif/{ushort=40961}`` set to 1. For TIFF this is ``/ifd/exif/{ushort=40961}`` set to 1. Setting _loadFlags_ to ``WIC_LOADER_IGNORE_SRGB`` will ignore this metadata.
 
 # Implementation Details
 * The conversion tables are designed so that they prefer to convert to RGB if a conversion is required as a general preferance for DXGI 1.0 supporting formats supported by WDDM 1.0 drivers. The majority of Direct3D 11 devices actually support BGR DXGI 1.1 formats so we use them when they are the best match. For example, ``GUID_WICPixelFormat32bppBGRA`` loads directly as ``DXGI_FORMAT_B8G8R8A8_UNORM``, but ``GUID_WICPixelFormat32bppPBGRA`` converts to ``DXGI_FORMAT_R8G8B8A8_UNORM``.
