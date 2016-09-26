@@ -127,7 +127,7 @@ Primitive batch is best used for dynamic submission, which is commonly needed fo
 
 PrimitiveBatch sets the Primitive Topology, Vertex Buffer in slot 0, and Index Buffer to use. See above for related restrictions based on the Pipeline State Object (PSO).
 
-The PrimitiveBatch class assumes you've already set the Render Target view, Depth Stencil view, Viewport, ScissorRects, root signature, and PSO to the command-list provided to ``Begin``.
+The PrimitiveBatch class assumes you've already set the Render Target view, Depth Stencil view, Viewport, ScissorRects, Descriptor Heaps (for textures and samplers), root signature, and PSO to the command-list provided to ``Begin``.
 
 # Further reading
 
