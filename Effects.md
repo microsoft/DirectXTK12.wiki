@@ -114,6 +114,10 @@ The built-in effects work equally well for both right-handed and left-handed coo
 # Remarks
 Because DirectX 12 Pipeline State Objects (PSOs) are immutable, all options must be provided to the effect constructor. Any change to state, input layout, or combination of options that would result in different shader being used requires creating a new effect instance.
 
+# State management
+
+When ``Apply`` is called on an effect, it will set the states needed to render including the root signature and the Pipeline State Object (PSO).
+
 # Further reading
 
 [New built-in effects in XNA Game Studio 4.0](http://blogs.msdn.com/b/shawnhar/archive/2010/04/28/new-built-in-effects-in-xna-game-studio-4-0.aspx)  
