@@ -233,7 +233,7 @@ The DirectX 12 version of Model explicit separates the creation of the geometry 
 
 When ``Draw`` is called, it will set the states needed to render with the effect. This includes the root signature, the Pipeline State Object (PSO), and Primitive Topology.
 
-The Model class assumes you've already set the Render Target view, Depth Stencil view, Viewport, and ScissorRects to the command-list provided to ``Draw``.
+The Model class assumes you've already set the Render Target view, Depth Stencil view, Viewport, ScissorRects, and Descriptor Heaps (for textures and samplers) to the command-list provided to ``Draw``.
 
 # Further reading
 [Models, meshes, parts, and bones](https://blogs.msdn.microsoft.com/shawnhar/2006/11/20/models-meshes-parts-and-bones/)  
