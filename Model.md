@@ -224,18 +224,17 @@ The ``.SDKMESH`` [Samples Content Exporter](http://go.microsoft.com/fwlink/?Link
 ## VBO
 A ``.VBO`` file does not contain any material or attribute information.
 
+# State management
+
+When ``Draw`` is called, it will set the states needed to render with the Model's effect. This includes the root signature, the Pipeline State Object (PSO), and Primitive Topology.
+
+The Model class assumes you've already set the Render Target view, Depth Stencil view, Viewport, ScissorRects, and Descriptor Heaps (for textures and samplers) to the command-list provided to ``Draw``.
+
 # Remark
 _DirectX Tool Kit for DirectX 12_ does not implement support for the Visual Studio mesh content pipeline ``CMO`` models or Directed Graph Shader Language (DGSL) effects.
 
 The DirectX 12 version of Model explicit separates the creation of the geometry rendering resources from the material setup, and the material setup takes places in two distinct steps. In the DirectX 11 version, this is all done as part of one loading operation. The requirements for the vertex layout were also less strict than in DirectX 12 due to the Pipeline State Object (PSO) design.
 
-# State management
-
-When ``Draw`` is called, it will set the states needed to render with the effect. This includes the root signature, the Pipeline State Object (PSO), and Primitive Topology.
-
-The Model class assumes you've already set the Render Target view, Depth Stencil view, Viewport, ScissorRects, and Descriptor Heaps (for textures and samplers) to the command-list provided to ``Draw``.
-
 # Further reading
 [Models, meshes, parts, and bones](https://blogs.msdn.microsoft.com/shawnhar/2006/11/20/models-meshes-parts-and-bones/)  
-
 
