@@ -122,3 +122,13 @@ Until ``End`` is called on PrimitiveBatch, the various ``Draw`` statements are l
 # Applications
 
 Primitive batch is best used for dynamic submission, which is commonly needed for things like drawing debug shapes. See [DebugDraw](https://github.com/Microsoft/DirectXTK/wiki/DebugDraw).
+
+# State management
+
+PrimitiveBatch sets the Primitive Topology. See above for related restrictions based on the Pipeline State Object (PSO).
+
+The PrimitiveBatch class assumes you've already set the Render Target view, Depth Stencil view, Viewport, ScissorRects, root signature, and PSO to the command-list provided to ``Begin``.
+
+# Further reading
+
+[Work Submission in Direct3D 12](https://msdn.microsoft.com/en-us/library/windows/desktop/dn859354.aspx)
