@@ -179,6 +179,11 @@ Using the DirectX starting template for Universal Windows Platform (UWP) apps, y
 
 _In ``Common\DeviceResources.h``, you need to make ``ComputeDisplayRotation`` a public function instead of being private._
 
+# State management
+
+SpriteBatch set it's own root signature and Pipeline State Object (PSO). 
+
+
 # Further reading
 [ShawnHar's blog on SpriteBatch](http://www.shawnhargreaves.com/blogindex.html#spritebatch)  
 [ShawnHar's blog on Premultiplied Alpha](http://www.shawnhargreaves.com/blogindex.html#premultipliedalpha)    
