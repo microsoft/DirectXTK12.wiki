@@ -188,6 +188,11 @@ There are equivalent static methods for each of the factory methods that return 
 
     customBox = GeometricPrimitive::CreateCustom( vertices, indices ) );
 
+# State management
+When ``Draw`` is called, it sets the Primitive Topology, Vertex Buffer in slot 0, and Index Buffer to use. See above for related restrictions based on the Pipeline State Object (PSO).
+
+The GeometricPrimitive class assumes you've already set the Render Target view, Depth Stencil view, Viewport, ScissorRects, Descriptor Heaps (for textures and samplers), root signature, and Pipeline State Object (PSO) to the command-list provided to ``Draw``.
+
 # Remark
 In the DirectX 11 version of _DirectX Tool Kit_, the geometric primitive automatically creates a BasicEffect to simplify usage. With DirectX 12, you must always provide the effect yourself.
 
