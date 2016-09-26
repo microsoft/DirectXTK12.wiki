@@ -183,7 +183,7 @@ _In ``Common\DeviceResources.h``, you need to make ``ComputeDisplayRotation`` a 
 
 SpriteBatch set it's own root signature and Pipeline State Object (PSO). 
 
-The SpriteBatch class assumes you've already set the Render Target view, Depth Stencil view, Viewport, and ScissorRects to the command-list provided to ``Begin``. It is also critical that you explicitly call ``SetViewport`` to provide the viewport as it cannot be 'read' from the Direct3D 12 API.
+The SpriteBatch class assumes you've already set the Render Target view, Depth Stencil view, Viewport, ScissorRects, and Descriptor Heaps to the command-list provided to ``Begin``. It is also critical that you explicitly call ``SetViewport`` to provide the viewport as it cannot be 'read' from the Direct3D 12 API.
 
 # Further reading
 [ShawnHar's blog on SpriteBatch](http://www.shawnhargreaves.com/blogindex.html#spritebatch)  
