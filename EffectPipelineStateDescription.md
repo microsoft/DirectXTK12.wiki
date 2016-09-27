@@ -25,7 +25,7 @@ Typically used during resource creation such as the following, typically used wi
 The full parameter list is as follows:
 
     EffectPipelineStateDescription(
-        _In_opt_ const D3D12_INPUT_LAYOUT_DESC* inputLayout,
+        const D3D12_INPUT_LAYOUT_DESC* inputLayout,
         const D3D12_BLEND_DESC& blend,
         const D3D12_DEPTH_STENCIL_DESC& depthStencil,
         const D3D12_RASTERIZER_DESC& rasterizer,
@@ -34,6 +34,8 @@ The full parameter list is as follows:
             = D3D12_PRIMITIVE_TOPOLOGY_TYPE_TRIANGLE,
         D3D12_INDEX_BUFFER_STRIP_CUT_VALUE stripCutValue
             = D3D12_INDEX_BUFFER_STRIP_CUT_VALUE_DISABLED)
+
+You can set _inputLayout_ to nullptr when the input layout comes from another source (see [[EffectFactory]] and [[Model]]) or if there's no vertex buffer being bound for rendering.
 
 # Creating 
 Pipeline State Objects
