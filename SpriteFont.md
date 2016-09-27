@@ -139,6 +139,10 @@ For example, here is a C++ Unicode string with the full extended ASCII IBM PC ch
 
 _The Xbox One exclusive apps version of MultiByteToWideChar does not support code page 437._
 
+# Threading model
+
+Creation is fully asynchronous, so you can instantiate multiple SpriteFont instances at the same time on different threads. Most SpriteFont methods are thread-safe with the exception of ``SetLineSpacing`` and ``SetDefaultCharacter``. Be sure to read the _Threading model_ notes for [[SpriteBatch]] as well.
+
 # Further reading
 
 [Bitmap fonts in XNA](http://blogs.msdn.com/b/shawnhar/archive/2007/04/26/bitmap-fonts-in-xna.aspx)  
