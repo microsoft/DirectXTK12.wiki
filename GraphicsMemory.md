@@ -29,6 +29,11 @@ Generally memory is reclaimed on subsequent calls to ``Commit``, but an applicat
 
 > Since GraphicsMemory is a singleton, you can make use of the static method **Get** if desired: ``GraphicsMemory::Get().GarbageCollect()``
 
+# Threading model
+
+Allocation of memory resources is fully asynchronous, but should be sync'd once-per-frame to ensure the proper ``Commit`` semantics.
+
 # Remark
 
 The **Allocate** method takes an _alignment_ optional parameter that defaults to 16-byte (paragraph) alignment. Graphics memory allocations should always use 4-byte (DWORD) alignment or greater.
+
