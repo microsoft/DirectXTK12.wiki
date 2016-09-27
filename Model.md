@@ -250,7 +250,7 @@ The ``.SDKMESH`` [Samples Content Exporter](http://go.microsoft.com/fwlink/?Link
 A ``.VBO`` file does not contain any material or attribute information.
 
 # Threading model
-The ModelMeshPart is tied to a device, but not a command-list. This means that Model creation/loading is ‘free threaded’. Drawing can be done on any command-list, but keep in mind command lists are not ‘free threaded’. See [[EffectTextureFactory]] for some additional notes.
+The ModelMeshPart is tied to a device, but not a command-list. This means that Model creation/loading is ‘free threaded’. Drawing can be done on any command-list, but keep in mind command lists are not ‘free threaded’. See [[EffectTextureFactory]] for threading restrictions on texture upload.
 
 [Work Submission in Direct3D 12](https://msdn.microsoft.com/en-us/library/windows/desktop/dn859354.aspx)
 
