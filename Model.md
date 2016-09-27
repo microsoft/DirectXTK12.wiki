@@ -110,8 +110,33 @@ To draw a VBO where you are required to create your own effect (see above), you 
     ship->Draw(commandList, shipEffect.get());
 
 # Advanced drawing
+The standard Draw method invokes the ``DrawOpaque`` and ``DrawAlpha`` template function, which in turn calls the ``DrawOpaque`` and ``DrawAlpha`` methods of ModelMesh for each instance in the _meshes`` collection. One use here would be to draw all models opaque parts first, then draw all alpha parts which should typically be done in back-to-front order.
 
-> **UNDER CONSTRUCTION**
+    // Rather than draw each model's opaque and then alpha parts in turn, this version
+    // draws all the models' opaque parts first then all the alpha parts second which
+    // can be important for some complex scenes.
+
+    std::list<std::unique_ptr<Model>> models;
+
+    // Draw opaque parts
+    for( auto mit = models.cbegin(); mit != models.cend(); ++mit )
+    {
+        auto model = mit->get();
+        assert( model != 0 );
+
+        model->DrawOpaque(commandList, /*effect array for this model*/);
+    }
+
+    // Draw alpha parts
+    for( auto mit = models.cbegin(); mit != models.cend(); ++mit )
+    {
+        auto model = mit->get();
+        assert( model != 0 );
+
+        model->DrawAlpha(commandList, /*effect array for this model*/);
+    }
+
+For more details see [[ModelMesh]].
 
 # Effects control
 
