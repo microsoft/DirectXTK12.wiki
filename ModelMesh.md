@@ -19,7 +19,7 @@ You can directly submit the geometry using the following methods, which assumes 
     void DrawOpaque(ID3D12GraphicsCommandList* commandList) const;
     void DrawAlpha(ID3D12GraphicsCommandList* commandList) const;
 
-You can use the following methods to submit the geometry using the supplied effects array (which is indexed by the ``ModelMeshPart::partIndex``:
+You can use the following methods to submit the geometry using a specific effect. This effect must have the proper state to match your geometry, but can be used for "material override" rendering such as doing a shadow pass:
 
     void DrawOpaque(ID3D12GraphicsCommandList* commandList, IEffect* effect) const;
     void DrawAlpha(ID3D12GraphicsCommandList* commandList, IEffect* effect) const;
