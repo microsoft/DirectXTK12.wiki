@@ -183,13 +183,15 @@ This function loads both traditional and FourCC "DX10" variant ``.DDS`` files.
 [DDS on MSDN](http://msdn.microsoft.com/en-us/library/windows/desktop/bb943990.aspx)
 
 # Threading model
-The ``Create`` functions require a [[ResourceUploadBatch]] so they only supports submitting content from one thread at a time. You can load on multiple threads if you create a separate ResourceUploadBatch instance per command-list.
+The ``Create`` functions require a [[ResourceUploadBatch]] so they only support submitting content from one thread at a time. You can load on multiple threads if you create a separate ResourceUploadBatch instance per command-list.
 
 The ``Load`` functions are fully asynchronous.
 
 [Work Submission in Direct3D 12](https://msdn.microsoft.com/en-us/library/windows/desktop/dn859354.aspx)
 
 # Further Reading
+[Uploading Texture Data Through Buffers](https://msdn.microsoft.com/en-us/library/windows/desktop/dn899215.aspx)
+
 [The DDS File Format Lives](http://blogs.msdn.com/b/chuckw/archive/2010/02/05/the-dds-file-format-lives.aspx)
 
 [Linear-Space Lighting (i.e. Gamma)](http://filmicgames.com/archives/299)
