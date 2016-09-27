@@ -35,6 +35,8 @@ The _opaquePipelineState_ and _alphaPipelineState_ pipeline states are selected 
 
 The _textureDescriptorOffset_ and _samplerDescriptorOffset_ values are used as base values when computing the proper descriptor index from ``info.samplerIndex`` and ``info.samplerIndex2``.
 
+The standard factory will create instances of [[BasicEffect]]. If _info.enableSkinning_ is true, it returns [[SkinnedEffect]] instances instead. If _info.enableDualTexture_ is true, it returns a [[DualTextureEffect]] instance. If _info.enableNormalMaps_ is true, then it returns a [[NormalMapEffect]] instance. They are kept in distinct 'sharing' lists since they have different input layout requirements.
+
 # Interfaces
 The _EffectFactory_ is a concrete implementation of the _IEffectFactory_ interface, and provides a default implementation and caching policy. This allows the developer to create their own custom version of the Effect Factory by deriving from _IEffectFactory_, which can be used with Model loaders. This could be used for alternative caching policies, substituting special [[Effects]] triggered material name, etc.
 
