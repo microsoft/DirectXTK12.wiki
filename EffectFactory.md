@@ -31,7 +31,7 @@ Typical usage for EffectFactory is via a [[Model]] loader, but you can also use 
         int textureDescriptorOffset = 0,
         int samplerDescriptorOffset = 0);
 
-The _opaquePipelineState_ and _alphaPipelineState_ pipeline states are selected based on the value of ``info.alphaValue`` by comparing to 1.0. See [[EffectPipelineStateDescription]] for more details.
+The _opaquePipelineState_ and _alphaPipelineState_ pipeline states are selected based on the value of ``info.alphaValue`` by comparing to 1.0. These can both point to the same pipeline state description if desired. The ``inputLayout`` of these pipeline state descriptions should be nullptr. See [[EffectPipelineStateDescription]] for more details.
 
 The _textureDescriptorOffset_ and _samplerDescriptorOffset_ values are used as base values when computing the proper descriptor index from ``info.samplerIndex`` and ``info.samplerIndex2``.
 
