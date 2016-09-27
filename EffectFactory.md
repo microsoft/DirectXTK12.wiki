@@ -21,16 +21,19 @@ To use textures in your effects, you need to provide your resource heaps typical
 For exception safety, it is recommended you make use of the C++ [RAII](http://en.wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
 
 # Creating effects
+Typical usage for EffectFactory is via a [[Model]] loader, but you can also use it directly by calling the ``CreateEffect`` method.
 
-> **UNDER CONSTRUCTION**
-
-    std::shared_ptr<IEffect> __cdecl CreateEffect(
+    std::shared_ptr<IEffect> CreateEffect(
         const EffectInfo& info, 
         const EffectPipelineStateDescription& opaquePipelineState,
         const EffectPipelineStateDescription& alphaPipelineState,
         const D3D12_INPUT_LAYOUT_DESC& inputLayout,
-        textureDescriptorOffset = 0,
+        int textureDescriptorOffset = 0,
         int samplerDescriptorOffset = 0);
+
+The _opaquePipelineState_ and _alphaPipelineState_ pipeline states are selected based on the value of ``info.alphaValue`` by comparing to 1.0. See [[EffectPipelineStateDescription]] for more details.
+
+The _textureDescriptorOffset_ and _samplerDescriptorOffset_ values are used as base values when computing the proper descriptor index from ``info.samplerIndex`` and ``info.samplerIndex2``.
 
 # Interfaces
 The _EffectFactory_ is a concrete implementation of the _IEffectFactory_ interface, and provides a default implementation and caching policy. This allows the developer to create their own custom version of the Effect Factory by deriving from _IEffectFactory_, which can be used with Model loaders. This could be used for alternative caching policies, substituting special [[Effects]] triggered material name, etc.
