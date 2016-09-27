@@ -51,3 +51,10 @@ You can use ``DescriptorHeap`` to create your own sampler descriptor heap, but y
     commandList->SetDescriptorHeaps(_countof(heaps), heaps);
 
 > You can create as many heaps as you wish in your application, but remember that you can have only a single texture descriptor heap and a single sampler descriptor heap active at a given time.
+
+# Threading model
+Creation of resources is fully asynchronous, so you can create many heaps at the same time.
+
+# Further reading
+
+[Resource Binding in Direct3D 12](https://msdn.microsoft.com/en-us/library/windows/desktop/dn899206.aspx)

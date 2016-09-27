@@ -91,5 +91,6 @@ This method clears the sharing cache, which might not release all the instances 
     modelResources->ReleaseCache();
 
 # Threading model
-
 Each EffectTextureFactory requires a [[ResourceUploadBatch]] so it only supports submitting content from one thread at a time. You can load on multiple threads if you create a separate EffectTextureFactory instance per command-list.
+
+[Work Submission in Direct3D 12](https://msdn.microsoft.com/en-us/library/windows/desktop/dn859354.aspx)

@@ -124,11 +124,9 @@ Until ``End`` is called on PrimitiveBatch, the various ``Draw`` statements are l
 Primitive batch is best used for dynamic submission, which is commonly needed for things like drawing debug shapes. See [DebugDraw](https://github.com/Microsoft/DirectXTK/wiki/DebugDraw).
 
 # Threading model
-
 Each PrimitiveBatch instance only supports drawing from one thread at a time, but you can simultaneously submit primitives on multiple threads if you create a separate PrimitiveBatch instance per command-list.
 
 # State management
-
 PrimitiveBatch sets the Primitive Topology, Vertex Buffer in slot 0, and Index Buffer to use. See above for related restrictions based on the Pipeline State Object (PSO).
 
 The PrimitiveBatch class assumes you've already set the Render Target view, Depth Stencil view, Viewport, ScissorRects, Descriptor Heaps (for textures and samplers), root signature, and PSO to the command-list provided to ``Begin``.

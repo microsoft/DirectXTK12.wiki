@@ -182,6 +182,8 @@ _In ``Common\DeviceResources.h``, you need to make ``ComputeDisplayRotation`` a 
 # Threading model
 Creation is fully asynchronous, so you can instantiate multiple SpriteBatch instances at the same time on different threads. Each SpriteBatch instance only supports drawing from one thread at a time, but you can simultaneously submit sprites on multiple threads if you create a separate SpriteBatch instance per command-list.
 
+[Work Submission in Direct3D 12](https://msdn.microsoft.com/en-us/library/windows/desktop/dn859354.aspx)
+
 # State management
 SpriteBatch set it's own root signature and Pipeline State Object (PSO). 
 

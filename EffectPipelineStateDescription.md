@@ -64,3 +64,15 @@ Since the pipeline state description is a large structure, the [[EffectFactory]]
 > This hash is a simple CRC32, and is not cryptographically secure.
 
 **Note that the hash currently ignores the input layout.**
+
+# Threading model
+Creation of resources is fully asynchronous, so you can create many PSOs at the same time.
+
+# Further reading
+[Managing Graphics Pipeline State in Direct3D 12](https://msdn.microsoft.com/en-us/library/windows/desktop/dn899196.aspx)
+
+[Root Signatures](https://msdn.microsoft.com/en-us/library/windows/desktop/dn899208.aspx)
+
+
+
+

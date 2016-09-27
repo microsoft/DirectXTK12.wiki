@@ -37,3 +37,6 @@ Allocation of memory resources is fully asynchronous, but should be sync'd once-
 
 The **Allocate** method takes an _alignment_ optional parameter that defaults to 16-byte (paragraph) alignment. Graphics memory allocations should always use 4-byte (DWORD) alignment or greater.
 
+# Further reading
+
+[Memory Management in Direct3D 12](https://msdn.microsoft.com/en-us/library/windows/desktop/dn899198.aspx)

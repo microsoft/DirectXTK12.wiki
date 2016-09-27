@@ -1,4 +1,4 @@
-This is a helper for drawing simple geometric shapes including texture coordinates and surface normals.
+﻿This is a helper for drawing simple geometric shapes including texture coordinates and surface normals.
 
 * Box/Cube
 * Cone
@@ -190,6 +190,8 @@ There are equivalent static methods for each of the factory methods that return 
 
 # Threading model
 The GeometricPrimitive is tied to a device, but not a command-list. This means that creation/loading is ‘free threaded’. Drawing can be done on any command-list, but keep in mind command-lists are not ‘free threaded’.
+
+[Work Submission in Direct3D 12](https://msdn.microsoft.com/en-us/library/windows/desktop/dn859354.aspx)
 
 # State management
 When ``Draw`` is called, it sets the Primitive Topology, Vertex Buffer in slot 0, and Index Buffer to use.
