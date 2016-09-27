@@ -188,6 +188,9 @@ There are equivalent static methods for each of the factory methods that return 
 
     customBox = GeometricPrimitive::CreateCustom( vertices, indices ) );
 
+# Threading model
+The GeometricPrimitive is tied to a device, but not a command-list. This means that creation/loading is ‘free threaded’. Drawing can be done on any command-list, but keep in mind command-lists are not ‘free threaded’.
+
 # State management
 When ``Draw`` is called, it sets the Primitive Topology, Vertex Buffer in slot 0, and Index Buffer to use.
 
