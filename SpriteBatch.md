@@ -179,8 +179,10 @@ Using the DirectX starting template for Universal Windows Platform (UWP) apps, y
 
 _In ``Common\DeviceResources.h``, you need to make ``ComputeDisplayRotation`` a public function instead of being private._
 
-# State management
+# Threading model
+Creation is fully asynchronous, so you can instantiate multiple SpriteBatch instances at the same time on different threads. Each SpriteBatch instance only supports drawing from one thread at a time, but you can simultaneously submit sprites on multiple threads if you create a separate SpriteBatch instance per command-list.
 
+# State management
 SpriteBatch set it's own root signature and Pipeline State Object (PSO). 
 
 The SpriteBatch class assumes you've already set the Render Target view, Depth Stencil view, Viewport, ScissorRects, and Descriptor Heaps (for textures and/or custom samplers), to the command-list provided to ``Begin``. It is also critical that you explicitly call ``SetViewport`` to provide the viewport as it cannot be 'read' from the Direct3D 12 API.
