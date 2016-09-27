@@ -162,12 +162,14 @@ Since WIC2 is available on Windows 10, it is always used by DirectX Tool Kit for
 See [Windows Imaging Component and Windows 8](http://blogs.msdn.com/b/chuckw/archive/2012/11/19/windows-imaging-component-and-windows-8.aspx)
 
 # Threading model
-The ``Create`` functions require a [[ResourceUploadBatch]] so they only supports submitting content from one thread at a time. You can load on multiple threads if you create a separate ResourceUploadBatch instance per command-list.
+The ``Create`` functions require a [[ResourceUploadBatch]] so they only support submitting content from one thread at a time. You can load on multiple threads if you create a separate ResourceUploadBatch instance per command-list.
 
 The ``Load`` functions are fully asynchronous.
 
 [Work Submission in Direct3D 12](https://msdn.microsoft.com/en-us/library/windows/desktop/dn859354.aspx)
+
 # Further reading
+[Uploading Texture Data Through Buffers](https://msdn.microsoft.com/en-us/library/windows/desktop/dn899215.aspx)
 
 [Linear-Space Lighting (i.e. Gamma)](http://filmicgames.com/archives/299)
 
