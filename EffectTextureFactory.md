@@ -49,10 +49,6 @@ Textures are usually created through the ``LoadTextures`` method of [[Model]], b
 
     modelResources->CreateTextures( L"mytexture.dds", Descriptors::MyTexture );
 
-> **EnableForceSRGB** is used to determine if textures have _forceSRGB_ set to true for the loaders or not. This defaults to false.
-
-> **EnableAutoGenMips** is used to determine if textures have _generateMipsIfMissing_ / _generateMips_ set to true for the loaders or not. This defaults to false. Keep in mind generating mipmaps at runtime will increase load times.
-
 # Drawing
 
 When drawing with texture resources, if you used the first constructor that create it's own heap, you must set it:
@@ -89,6 +85,12 @@ This method sets the sharing mode which defaults to true. By setting it to false
 This method clears the sharing cache, which might not release all the instances if they are referenced by other objects.
 
     modelResources->ReleaseCache();
+
+# Texture options
+
+* **EnableForceSRGB** is used to determine if textures have "force SRGB" set to true for the loaders or not. This defaults to false.
+
+* **EnableAutoGenMips** is used to determine if textures have _generateMipsIfMissing_ / _generateMips_ set to true for the loaders or not. This defaults to false. Keep in mind generating mipmaps at runtime will increase load times.
 
 # Threading model
 Each EffectTextureFactory requires a [[ResourceUploadBatch]] so it only supports submitting content from one thread at a time. You can load on multiple threads if you create a separate EffectTextureFactory instance per command-list.
