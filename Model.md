@@ -108,7 +108,7 @@ To draw a VBO where you are required to create your own effect (see above), you 
     ship->Draw(commandList, shipEffect.get());
 
 # Advanced drawing
-The standard Draw method invokes the ``DrawOpaque`` and ``DrawAlpha`` template function, which in turn calls the ``DrawOpaque`` and ``DrawAlpha`` methods of ModelMesh for each instance in the _meshes_ collection. One use here would be to draw all models opaque parts first.
+The standard Draw method invokes the ``DrawOpaque`` and ``DrawAlpha`` template function, which in turn calls the ``DrawOpaque`` and ``DrawAlpha`` methods of ModelMesh for each instance in the _meshes_ collection. One use would be to draw all the opaque parts of models, then draw all the alpha parts to get proper blending between models.
 
     // Rather than draw each model's opaque and then alpha parts in turn, this version
     // draws all the models' opaque parts first then all the alpha parts second which
