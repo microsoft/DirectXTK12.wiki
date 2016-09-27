@@ -54,3 +54,6 @@ Because of the DirectX 12 Pipeline State Object (PSO) model, all effect options 
 * **EnableNormalMapEffect** is used to determine of [[NormalMapEffect]] is used for models containing tangents and normal-map textures. This defaults to true. If set to false, it will use [[BasicEffect]] instead for these materials.
 
 * **EnableFogging** is used to determine if ``EffectFlags::Fog`` will be used. This defaults to false.
+
+# Threading model
+Creation of resources is fully asynchronous, so you can create many effects at the same time.
