@@ -25,8 +25,6 @@ The ``.VBO`` file format is a very simple geometry format containing a index buf
 
     auto ship = Model::CreateFromVBO( L"ship.vbo" );
 
-A Model instance also contains a name (a wide-character string) for tracking and application logic. Model can be copied to create a new Model instance which will have shared references to the same set of ModelMesh instances (i.e. a 'shallow' copy).
-
 # Materials
 
 In order to draw a loaded model, you must provide the effects and textures required to render. First, loading textures described in the model requires the use of [[ResourceUploadBatch]] and makes use of either a default or explicit [[EffectTextureFactory]]:
@@ -237,6 +235,8 @@ You can also choose to render with back-face culling disabled, but this generall
         rtState);
 
 # Metadata
+A Model instance contains a name (a wide-character string) for tracking and application logic. Model can be copied to create a new Model instance which will have shared references to the same set of ModelMesh instances (i.e. a 'shallow' copy).
+
 The ModelMeshPart class provides a _material index_ for each submesh which describes the effect to render with. This indexes the information in Model for _materials_ which consists of [[EffectInfo|Effects]] data. The _textureNames_ is a list of the texture filenames indexed by the ``EffectInfo``.
 
 # Content Notes
