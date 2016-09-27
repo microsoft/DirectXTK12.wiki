@@ -224,6 +224,9 @@ The ``.SDKMESH`` [Samples Content Exporter](http://go.microsoft.com/fwlink/?Link
 ## VBO
 A ``.VBO`` file does not contain any material or attribute information.
 
+# Threading model
+The ModelMeshPart is tied to a device, but not a command-list. This means that Model creation/loading is ‘free threaded’. Drawing can be done on any command-list, but keep in mind command lists are not ‘free threaded’. See [[EffectFactory]] and [[EffectTextureFactory]] for some additional notes.
+
 # State management
 
 When ``Draw`` is called, it will set the states needed to render with the Model's effect. This includes the root signature, the Pipeline State Object (PSO), and Primitive Topology.
