@@ -26,8 +26,10 @@ You can use the following methods to submit the geometry using a specific effect
 
 You can also use the following methods to get a call-back for setting up the proper state for each ModelMeshPart:
 
-    void DrawOpaque(ID3D12GraphicsCommandList* commandList, ModelMeshPart::DrawCallback callback) const;
-    void cdecl DrawAlpha(ID3D12GraphicsCommandList* commandList, ModelMeshPart::DrawCallback callback) const;
+    void DrawOpaque(ID3D12GraphicsCommandList* commandList,
+        ModelMeshPart::DrawCallback callback) const;
+    void DrawAlpha(ID3D12GraphicsCommandList* commandList,
+        ModelMeshPart::DrawCallback callback) const;
 
 # Metadata
 In addition to the list of ModelMeshPart instances that make up the mesh, a ModelMesh also includes a _name_ (a wide-character string) for tracking and application logic.
