@@ -292,6 +292,8 @@ These common states are equivalent to using the following descriptors:
 
 # Further reading
 
+[Managing Graphics Pipeline State in Direct3D 12](https://msdn.microsoft.com/en-us/library/windows/desktop/dn899196.aspx)
+
 [State objects in XNA Game Studio 4.0](http://blogs.msdn.com/b/shawnhar/archive/2010/04/02/state-objects-in-xna-game-studio-4-0.aspx)
 
 [Premultiplied Alpha](http://www.shawnhargreaves.com/blogindex.html#premultipliedalpha)
