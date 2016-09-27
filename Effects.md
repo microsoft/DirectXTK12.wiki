@@ -114,6 +114,10 @@ The built-in effects work equally well for both right-handed and left-handed coo
 # Remarks
 Because DirectX 12 Pipeline State Objects (PSOs) are immutable, all options must be provided to the effect constructor. Any change to state, input layout, or combination of options that would result in different shader being used requires creating a new effect instance.
 
+# Threading model
+
+Creation is fully asynchronous, so you can instantiate multiple effect instances at the same time on different threads. Each instance only supports drawing from one thread at a time, but you can simultaneously draw on multiple threads if you create a separate effect instance per command list.
+
 # State management
 
 When ``Apply`` is called on an effect, it will set the states needed to render including the root signature and the Pipeline State Object (PSO).
