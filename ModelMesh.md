@@ -9,11 +9,25 @@ Note that Model uses a collection of ``std::shared_ptr`` instances to ModelMesh 
 ModelMesh instances are typically created by a Model loader along with the ModelMeshPart instances that make up the mesh.
 
 # Simple drawing
-Use the ``Model::Draw`` function which will call **ModelMesh::Draw** on all the meshes it contains. See [[Model]] for an example.
+Use the ``Model::Draw`` template function which will call **ModelMesh::DrawOpaque** and **ModelMesh::DrawAlpha** on all the meshes it contains. See [[Model]] for an example.
 
 # Advanced drawing
+The [[Model]] class provides a ``DrawOpaque`` and ``DrawAlpha`` template function which should be used to invoke the **ModelMesh::DrawOpaque** and **ModelMesh::DrawAlpha** methods, but you can also choose to invoke them directly.
 
-> ** UNDER CONSTRUCTION **
+You can directly submit the geometry using the following methods, which assumes you have set up the required render state:
+
+    void DrawOpaque(ID3D12GraphicsCommandList* commandList) const;
+    void DrawAlpha(ID3D12GraphicsCommandList* commandList) const;
+
+You can use the following methods to submit the geometry using the supplied effects array (which is indexed by the ``ModelMeshPart::partIndex``:
+
+    void DrawOpaque(ID3D12GraphicsCommandList* commandList, IEffect* effect) const;
+    void DrawAlpha(ID3D12GraphicsCommandList* commandList, IEffect* effect) const;
+
+You can also use the following methods to get a call-back for setting up the proper state for each ModelMeshPart:
+
+    void DrawOpaque(ID3D12GraphicsCommandList* commandList, ModelMeshPart::DrawCallback callback) const;
+    void cdecl DrawAlpha(ID3D12GraphicsCommandList* commandList, ModelMeshPart::DrawCallback callback) const;
 
 # Metadata
 In addition to the list of ModelMeshPart instances that make up the mesh, a ModelMesh also includes a _name_ (a wide-character string) for tracking and application logic.
