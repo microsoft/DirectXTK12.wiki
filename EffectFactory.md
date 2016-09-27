@@ -21,7 +21,7 @@ To use textures in your effects, you need to provide your resource heaps typical
 For exception safety, it is recommended you make use of the C++ [RAII](http://en.wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
 
 # Creating effects
-Typical usage for EffectFactory is via a [[Model]] loader, but you can also use it directly by calling the ``CreateEffect`` method.
+Fill out the EffectInfo structure, then call **CreateEffect** to obtain an [[Effects]] instance. If the _info.name_ string is provided then any already created effect from the factory that has the same name will be returned as a shared instance rather than a new instance created. If there is a name match, then all the other parameters in the EffectInfo are ignored.  Otherwise a new effect is created from the provided EffectInfo parameters.
 
     std::shared_ptr<IEffect> CreateEffect(
         const EffectInfo& info, 
