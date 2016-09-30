@@ -12,6 +12,8 @@ This tutorial assumes the reader is familiar with the basics of C++ programming 
 
 The tutorial assumes the reader is already familiar with the DirectX 12 API, and is an expert in graphics programming. If you are already an expert in Direct3D 11 but are new to the DirectX 12 API, then you should start by reviewing the _Direct3D 12 Programming Guide_ on [MSDN](https://msdn.microsoft.com/en-us/library/windows/desktop/dn899121.aspx) as well as the official samples on [GitHub](https://github.com/Microsoft/DirectX-Graphics-Samples/).
 
+* [Getting Started with Direct3D 12](https://blogs.msdn.microsoft.com/chuckw/2016/09/15/getting-started-with-direct3d-12/)
+
 > Note that Direct3D 12 and _DirectX Tool Kit_ are not Windows Runtime (aka "WinRT") components, so we do not make use of the C++/CX language extensions or the ``/ZW`` switch. _DirectX Tool Kit_ is a 'pure' C++ library, which is why it's not directly usable by Visual Basic, C# or HTML+JavaScript applications.
 
 # Error handling
