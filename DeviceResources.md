@@ -287,6 +287,10 @@ The **DeviceResources** class also includes a number of useful assessors not alr
 * **GetBackBufferCount**: Returns the number of back-buffers in the swap chain.
 * **GetRenderTarget**, **GetDepthStencil**: Returns the resource objects for the swap chain & depth/stencil buffer.
 
+# Threading model
+
+The DeviceResources class methods are intended to be called from the main presenting thread, and not from other threads. The command-queue and command-list associated with DeviceResources is intended for use by this 'main' thread.
+
 # Platform notes
 
 ## Universal Windows Platform apps
