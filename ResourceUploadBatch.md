@@ -20,9 +20,6 @@ This helper is typically used during load and setup as follows which ends with a
     // Upload the resources to the GPU.
     auto uploadResourcesFinished = resourceUpload.End(commandQueue);
 
-    // Wait for the command list to finish executing
-    m_deviceResources->WaitForGpu();
-
     // Wait for the upload thread to terminate
     uploadResourcesFinished.wait();
 

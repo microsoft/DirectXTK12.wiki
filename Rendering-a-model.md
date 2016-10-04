@@ -56,8 +56,6 @@ In **Game.cpp**, add to the TODO of **CreateDevice** right after you create ``m_
 
     auto uploadResourcesFinished = resourceUpload.End(m_commandQueue.Get());
 
-    WaitForGpu();
-
     uploadResourcesFinished.wait();
 
     RenderTargetState rtState(DXGI_FORMAT_B8G8R8A8_UNORM, DXGI_FORMAT_D32_FLOAT);

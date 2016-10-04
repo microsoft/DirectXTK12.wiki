@@ -23,9 +23,6 @@ The SpriteFont class requires a [[SpriteBatch]] instance, a ``.spritefont`` bitm
     // Upload the resources to the GPU.
     auto uploadResourcesFinished = resourceUpload.End(m_deviceResources->GetCommandQueue());
 
-    // Wait for the command list to finish executing
-    m_deviceResources->WaitForGpu();
-
     // Wait for the upload thread to terminate
     uploadResourcesFinished.wait();
 

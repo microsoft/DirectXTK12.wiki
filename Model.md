@@ -37,8 +37,6 @@ In order to draw a loaded model, you must provide the effects and textures requi
 
     auto uploadResourcesFinished = resourceUpload.End(m_deviceResources->GetCommandQueue());
 
-    m_deviceResources->WaitForGpu();
-
     uploadResourcesFinished.wait();
 
 Creation of the effects requires providing all state description and either a default or explicit [[EffectFactory]]:

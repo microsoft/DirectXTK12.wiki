@@ -23,9 +23,6 @@ The **EffectTextureFactory** constructor requires a Direct3D 12 device, a [[Reso
 
     auto uploadResourcesFinished = resourceUpload.End(m_deviceResources->GetCommandQueue());
 
-    // Wait for the command list to finish executing
-    m_deviceResources->WaitForGpu();
-
     // Wait for the upload thread to terminate
     uploadResourcesFinished.wait();
 

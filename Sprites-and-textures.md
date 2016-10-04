@@ -40,8 +40,6 @@ In **Game.cpp**, add to the TODO of **CreateDevice** after where you have create
 
     auto uploadResourcesFinished = resourceUpload.End(m_commandQueue.Get());
 
-    WaitForGpu();
-
     uploadResourcesFinished.wait();
 
 In **Game.cpp**, add to the TODO of **OnDeviceLost**:

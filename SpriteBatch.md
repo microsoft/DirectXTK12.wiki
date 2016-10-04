@@ -22,9 +22,6 @@ To create the Pipeline State Object (PSO) used internally, the SpriteBatch class
     // Upload the resources to the GPU.
     auto uploadResourcesFinished = resourceUpload.End(m_deviceResources->GetCommandQueue());
 
-    // Wait for the command list to finish executing
-    m_deviceResources->WaitForGpu();
-
     // Wait for the upload thread to terminate
     uploadResourcesFinished.wait();
 

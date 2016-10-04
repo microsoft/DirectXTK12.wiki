@@ -112,9 +112,6 @@ This loads a texture, and [[ResourceUploadBatch]] performs the upload.
     // Upload the resources to the GPU.
     auto uploadResourcesFinished = resourceUpload.End(m_deviceResources->GetCommandQueue());
 
-    // Wait for the command list to finish executing
-    m_deviceResources->WaitForGpu();
-
     // Wait for the upload thread to terminate
     uploadResourcesFinished.wait();
 
@@ -148,9 +145,6 @@ If handling your own upload, use the ``Load`` functions:
     DX::ThrowIfFailed(commandList->Close());
     m_deviceResources->GetCommandQueue()->ExecuteCommandLists(1,
         CommandListCast(&commandList));
-
-    // Wait until assets have been uploaded to the GPU.
-    m_deviceResources->WaitForGpu();    
 
 In order to actually render with this texture, you must create a texture heap descriptor and associate it with the loaded resource. Often this is done using the [[DirectXHelpers]] function ``CreateShaderResourceView``:
 
