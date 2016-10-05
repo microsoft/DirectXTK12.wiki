@@ -44,7 +44,7 @@ This effect requires ``SV_Position`` and ``TEXCOORD0``. It requires ``COLOR`` if
 * **SetReferenceAlpha**: Sets the alpha reference value for the test.
 
 # Remarks
-Does not support lighting (``EffectFlags::Lighting`` or ``EffectsFlags::PerPixelLighting``).
+Does not support lighting (``EffectFlags::Lighting`` or ``EffectsFlags::PerPixelLighting``). The ``EffectFlags::BiasedVertexNormals`` is flag ignored by this effect.
 
 The ``EffectFlags::Texture`` flag is always enabled for this effect, so use or absence of this flag is ignored for this effect.
 
