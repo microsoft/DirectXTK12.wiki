@@ -44,7 +44,7 @@ This effect requires ``SV_Position``, ``TEXCOORD0``, and  ``TEXCOORD1``. It requ
 * **SetTexture2**: Associates a texture and sampler descriptor with the effect for the 'second' texture.
 
 # Remarks
-Does not support lighting (``EffectFlags::Lighting`` or ``EffectsFlags::PerPixelLighting``) as it is assumed to be 'baked' into one of the two textures. The ``EffectFlags::BiasedVertexNormals`` is flag ignored by this effect.
+Does not support lighting (``EffectFlags::Lighting`` or ``EffectsFlags::PerPixelLighting``) as it is assumed to be 'baked' into one of the two textures. The ``EffectFlags::BiasedVertexNormals`` flag is ignored by this effect.
 
 The ``EffectFlags::Texture`` flag is always enabled for this effect, so use or absence of this flag is ignored for this effect.
 
