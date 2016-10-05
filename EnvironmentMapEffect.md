@@ -60,6 +60,8 @@ This effect requires ``SV_Position``, ``NORMAL`` and ``TEXCOORD``.
 # Remarks
 EnvironmentMapEffect computes all specular effects using the cubemap and specular factor, and always performs vertex (``EffectFlags::Lighting``) or per-pixel lighting (``EffectFlags::PerPixelLighting``).
 
+The ``EffectFlags::BiasedVertexNormals`` is supported by this effect. This flag should be used if the vertex data contains normals encoded as biased data such as ``DXGI_FORMAT_R10G10B10A2_UNORM``.
+
 This effect always performs texturing, so if 'untextured' rendering is desired you must provide texture coordinates, and a 1x1 texture with white (1,1,1,1).
 
 Both ``EffectFlags::Lighting`` and ``EffectFlags::Texture`` are always enabled for this effect, so use or absence of these flags are ignored for this effect.
