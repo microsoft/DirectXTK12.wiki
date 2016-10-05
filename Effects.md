@@ -49,6 +49,7 @@ Effects flags supported for built-in shaders:
 * ``EffectFlags::PerPixelLighting``: Enables per-pixel lighting which requires a vertex normal in the input layout.
 * ``EffectFlags::VertexColor``: Enables use of a per-vertex color which requires a vertex color in the input layout.
 * ``EffectFlags::Texture``: Enables use of texturing which requires texture coordinates in the input layout.
+* ``EffectFlags::BiasedVertexNormals``: Enables support for compressed vertex normals and tangents which require *2 - 1 biasing at runtime.
 
 ## Textures and samplers
 
