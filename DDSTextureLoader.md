@@ -171,6 +171,10 @@ Auto-gen mipmaps are only supported for 2D non-array textures. If the format is 
 
 * Partial cubemaps (i.e. ``.DDS`` files without all six faces defined) are not supported by Direct3D 12.
 
+# Remarks
+
+When applying _maxsize_ and 'stripping' mipmaps on a BC compressed texture, the function may fail if the appropriately sized mipchain is not a muliple-of-4 in width & height as required by Direct3D. The only way to ensure that any given mip meets this requirement is if the top-most level is both a multiple-of-4 and a power-of-2.
+
 # DDS Files
 This function loads both traditional and FourCC "DX10" variant ``.DDS`` files.
 
