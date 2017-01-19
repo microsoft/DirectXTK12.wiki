@@ -151,25 +151,25 @@ These common states are equivalent to using the following descriptors:
     CD3DX12_BLEND_DESC desc(def);
     desc.RenderTarget[0].BlendEnable = TRUE;
     desc.RenderTarget[0].SrcBlend =
-    desc.RenderTarget[0].SrcBlendAlpha = D3D11_BLEND_ONE;
+    desc.RenderTarget[0].SrcBlendAlpha = D3D12_BLEND_ONE;
     desc.RenderTarget[0].DestBlend =
-    desc.RenderTarget[0].DestBlendAlpha = D3D11_BLEND_INV_SRC_ALPHA;
+    desc.RenderTarget[0].DestBlendAlpha = D3D12_BLEND_INV_SRC_ALPHA;
 
     // Additive
     CD3DX12_BLEND_DESC desc(def);
     desc.RenderTarget[0].BlendEnable = TRUE;
     desc.RenderTarget[0].SrcBlend =
-    desc.RenderTarget[0].SrcBlendAlpha = D3D11_BLEND_SRC_ALPHA;
+    desc.RenderTarget[0].SrcBlendAlpha = D3D12_BLEND_SRC_ALPHA;
     desc.RenderTarget[0].DestBlend =
-    desc.RenderTarget[0].DestBlendAlpha = D3D11_BLEND_ONE;
+    desc.RenderTarget[0].DestBlendAlpha = D3D12_BLEND_ONE;
 
     // NonPremultiplied
     CD3DX12_BLEND_DESC desc(def);
     desc.RenderTarget[0].BlendEnable = TRUE;
     desc.RenderTarget[0].SrcBlend =
-    desc.RenderTarget[0].SrcBlendAlpha = D3D11_BLEND_SRC_ALPHA;
+    desc.RenderTarget[0].SrcBlendAlpha = D3D12_BLEND_SRC_ALPHA;
     desc.RenderTarget[0].DestBlend =
-    desc.RenderTarget[0].DestBlendAlpha = D3D11_BLEND_INV_SRC_ALPHA;
+    desc.RenderTarget[0].DestBlendAlpha = D3D12_BLEND_INV_SRC_ALPHA;
 
 ## Depth/Stencil states
 
@@ -195,9 +195,9 @@ These common states are equivalent to using the following descriptors:
     // CullNone
     CD3DX12_RASTERIZER_DESC desc(D3D12_FILL_MODE_SOLID, D3D12_CULL_MODE_NONE,
         FALSE /* FrontCounterClockwise */,
-        D3D11_DEFAULT_DEPTH_BIAS,
-        D3D11_DEFAULT_DEPTH_BIAS_CLAMP,
-        D3D11_DEFAULT_SLOPE_SCALED_DEPTH_BIAS,
+        D3D12_DEFAULT_DEPTH_BIAS,
+        D3D12_DEFAULT_DEPTH_BIAS_CLAMP,
+        D3D12_DEFAULT_SLOPE_SCALED_DEPTH_BIAS,
         TRUE /* DepthClipEnable */,
         TRUE /* MultisampleEnable */,
         FALSE /* AntialiasedLineEnable */,
@@ -207,9 +207,9 @@ These common states are equivalent to using the following descriptors:
     // CullClockwise
     CD3DX12_RASTERIZER_DESC desc(D3D12_FILL_MODE_SOLID, D3D12_CULL_MODE_FRONT,
         FALSE /* FrontCounterClockwise */,
-        D3D11_DEFAULT_DEPTH_BIAS,
-        D3D11_DEFAULT_DEPTH_BIAS_CLAMP,
-        D3D11_DEFAULT_SLOPE_SCALED_DEPTH_BIAS,
+        D3D12_DEFAULT_DEPTH_BIAS,
+        D3D12_DEFAULT_DEPTH_BIAS_CLAMP,
+        D3D12_DEFAULT_SLOPE_SCALED_DEPTH_BIAS,
         TRUE /* DepthClipEnable */,
         TRUE /* MultisampleEnable */,
         FALSE /* AntialiasedLineEnable */,
@@ -219,9 +219,9 @@ These common states are equivalent to using the following descriptors:
     // CullCounterClockwise
     CD3DX12_RASTERIZER_DESC desc(D3D12_FILL_MODE_SOLID, D3D12_CULL_MODE_BACK,
         FALSE /* FrontCounterClockwise */,
-        D3D11_DEFAULT_DEPTH_BIAS,
-        D3D11_DEFAULT_DEPTH_BIAS_CLAMP,
-        D3D11_DEFAULT_SLOPE_SCALED_DEPTH_BIAS,
+        D3D12_DEFAULT_DEPTH_BIAS,
+        D3D12_DEFAULT_DEPTH_BIAS_CLAMP,
+        D3D12_DEFAULT_SLOPE_SCALED_DEPTH_BIAS,
         TRUE /* DepthClipEnable */,
         TRUE /* MultisampleEnable */,
         FALSE /* AntialiasedLineEnable */,
@@ -231,9 +231,9 @@ These common states are equivalent to using the following descriptors:
     // Wireframe
     CD3DX12_RASTERIZER_DESC desc(D3D12_FILL_MODE_WIREFRAME, D3D12_CULL_MODE_NONE,
         FALSE /* FrontCounterClockwise */,
-        D3D11_DEFAULT_DEPTH_BIAS,
-        D3D11_DEFAULT_DEPTH_BIAS_CLAMP,
-        D3D11_DEFAULT_SLOPE_SCALED_DEPTH_BIAS,
+        D3D12_DEFAULT_DEPTH_BIAS,
+        D3D12_DEFAULT_DEPTH_BIAS_CLAMP,
+        D3D12_DEFAULT_SLOPE_SCALED_DEPTH_BIAS,
         TRUE /* DepthClipEnable */,
         TRUE /* MultisampleEnable */,
         FALSE /* AntialiasedLineEnable */,
