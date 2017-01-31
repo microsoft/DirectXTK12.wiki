@@ -72,6 +72,8 @@ The ``pSource`` resource must be put into the ``COPY_SOURCE`` state before calli
 
 This function is blocking as it waits for a fence for the copy to finish. Be sure that you've submitted the command list for drawing the render target to the same command-queue that you use for the screengrab.
 
+Does not support capture of planar formats such as video textures or depth/stencil formats.
+
 # Release Notes
 * JPEG-XR / HD Photo supports nearly all WIC pixel formats including floating-point for both encoding and decoding.
 
