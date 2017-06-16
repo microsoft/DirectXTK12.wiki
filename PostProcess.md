@@ -90,4 +90,3 @@ When ``Process`` is called for post-processing  it will set the states needed to
 # Further reading
 
 [Video post-processing](https://en.wikipedia.org/wiki/Video_post-processing)  
-[Tone mapping](https://en.wikipedia.org/wiki/Tone_mapping) 
