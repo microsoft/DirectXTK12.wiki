@@ -7,7 +7,7 @@ See also [[PostProcess]]
     #include "PostProcess.h"
 
 # Initialization
-Construction requires a Direct3D 12 device, a shader selection parameter, and [[state description|EffectPipelineStateDescription]]:
+Construction requires a Direct3D 12 device, shader selection parameters, and [[state description|EffectPipelineStateDescription]]:
 
     std::unique_ptr<ToneMapPostProcess> postProcess;
 
