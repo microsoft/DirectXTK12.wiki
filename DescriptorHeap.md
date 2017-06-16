@@ -28,6 +28,8 @@ You can then use this to create shader resource view as a resource descriptor:
         resourceDescriptors->GetCpuHandle(Descriptors::WindowsLogo)); 
 
 # Usage
+
+## Shader Resource Views
 To render, the descriptor heap must be made active on the current command list:
 
     ID3D12DescriptorHeap* heaps[] = { resourceDescriptors->Heap() };
@@ -42,6 +44,29 @@ References to elements on the heap are made using the client identifiers:
     resourceDescriptors->GetCpuHandle(Descriptors::WindowsLogo)
 
 > To provide flexibility, setting the proper descriptor heaps to render with via ``SetDescriptorHeaps`` is left to the caller.
+
+## Render Target Views and Depth/Stencil Views
+DescriptorHeap can also be used for creating Render Target View Descriptors or Depth/Stencil View Descriptors:
+
+    enum RTDescriptors
+    {
+        SceneRT,
+        Blur1RT,
+        Blur2RT,
+        RTCount
+    };
+
+    rtvDescriptors = std::make_unique<DescriptorHeap>(device,
+        D3D12_DESCRIPTOR_HEAP_TYPE_RTV,
+        D3D12_DESCRIPTOR_HEAP_FLAG_NONE,
+        RTDescriptors::RTCount);
+
+    device->CreateRenderTargetView(sceneTex.Get(),
+        nullptr,
+        rtvDescriptors->GetCpuHandle(RTDescriptors::SceneRT));
+
+    auto rtvDescriptor = m_rtvDescriptors->GetCpuHandle(RTDescriptors::SceneRT);
+    commandList->OMSetRenderTargets(1, &rtvDescriptor, FALSE, &dsvDescriptor);
 
 # Remark
 
