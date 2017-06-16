@@ -24,11 +24,15 @@ For exception safety, it is recommended you make use of the C++ [RAII](http://en
 
 The shader selection is based on the combination of the tonemap operator and the electro-optical transfer function when creating the instance.
 
+The tonemap operator can be:
+
 * **None**: No tonemap operator is applied, and the input is passed through the shader to the render target unchanged.
 * **Saturate**: A simple clamp to the range 0 to 1 is applied after multiplying by the exposure level.
 * **Reinhard**: The classic Reinhard local tonemap operator is applied after multiplying by the exposure level.
 * **ACESFilmic**: A tonemap operator consistent with the recommended curve for use by the [
 Academy Color Encoding System](https://github.com/ampas/aces-dev).
+
+The electro-optical transfer function can be:
 
 * **Linear**: A simple linear transfer function is applied.
 * **SRGB**: The approximate sRGB display curve (Gamma 2.2) is applied.
