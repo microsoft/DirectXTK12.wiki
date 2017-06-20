@@ -56,16 +56,16 @@ DescriptorHeap can also be used for creating Render Target View Descriptors or D
         RTCount
     };
 
-    rtvDescriptors = std::make_unique<DescriptorHeap>(device,
+    renderDescriptors = std::make_unique<DescriptorHeap>(device,
         D3D12_DESCRIPTOR_HEAP_TYPE_RTV,
         D3D12_DESCRIPTOR_HEAP_FLAG_NONE,
         RTDescriptors::RTCount);
 
     device->CreateRenderTargetView(sceneTex.Get(),
         nullptr,
-        rtvDescriptors->GetCpuHandle(RTDescriptors::SceneRT));
+        renderDescriptors->GetCpuHandle(RTDescriptors::SceneRT));
 
-    auto rtvDescriptor = m_rtvDescriptors->GetCpuHandle(RTDescriptors::SceneRT);
+    auto rtvDescriptor = m_renderDescriptors->GetCpuHandle(RTDescriptors::SceneRT);
     commandList->OMSetRenderTargets(1, &rtvDescriptor, FALSE, &dsvDescriptor);
 
 # Remark
