@@ -31,7 +31,8 @@ You can then use this to create shader resource view as a resource descriptor:
 
     D3D12_SHADER_RESOURCE_VIEW_DESC desc = {};
     ...
-    device->CreateShaderResourceView(tex, &desc, resourceDescriptors->GetCpuHandle(Descriptors::WindowsLogo)); 
+    device->CreateShaderResourceView(tex, &desc,
+        resourceDescriptors->GetCpuHandle(Descriptors::WindowsLogo)); 
 
 Then to reference the same texture for rendering, you get the GPU handle using the same index identifier:
 
