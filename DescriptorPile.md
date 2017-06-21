@@ -45,6 +45,9 @@ In addition to the methods and properties on a ``DescriptorHeap``, a descriptor 
 
 Here is an example of using the descriptor pile with model loading:
 
+    car = Model::CreateFrom*(...);
+    ship = Model::CreateFrom*(...);
+
     modelResources = std::make_unique<EffectTextureFactory>(device,
         resourceUpload, srvPile->Heap());
 
@@ -58,7 +61,16 @@ Here is an example of using the descriptor pile with model loading:
         resourceDescriptors->AllocateRange(car->textureNames.size(), start, end);
         txtOffset = static_cast<int>(start);
     }
-    car->LoadTextures(*m_modelResources, txtOffset);
+    car->LoadTextures(*modelResources, txtOffset);
 
-    carEffects = car->CreateEffects(*m_fxFactory, pdOpaque, pdAlpha, txtOffset);
+    carFX = car->CreateEffects(*fxFactory, pdOpaque, pdAlpha, txtOffset);
+
+    {
+        size_t start, end;
+        m_resourceDescriptors->AllocateRange(ship->textureNames.size(), start, end);
+        txtOffset = static_cast<int>(start);
+    }
+    ship->LoadTextures(*m_modelResources, txtOffset);
+
+    shipFX = car->CreateEffects(*fxFactory, pdOpaque, pdAlpha, txtOffset);
 
