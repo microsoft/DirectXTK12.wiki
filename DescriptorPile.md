@@ -45,16 +45,20 @@ In addition to the methods and properties on a ``DescriptorHeap``, a descriptor 
 
 Here is an example of using the descriptor pile with model loading:
 
+    // Load models.
     car = Model::CreateFrom*(...);
     ship = Model::CreateFrom*(...);
 
+    // Create sampler heap.
+    states = std::make_unique<CommonStates>(device);
+
+    // Create factories.
     modelResources = std::make_unique<EffectTextureFactory>(device,
         resourceUpload, srvPile->Heap());
 
-    states = std::make_unique<CommonStates>(device);
-
     fxFactory = std::make_unique<EffectFactory>(srvPile->Heap(), states->Heap());
 
+    // Load materials for first model.
     int txtOffset = 0;
     {
         size_t start, end;
@@ -63,8 +67,10 @@ Here is an example of using the descriptor pile with model loading:
     }
     car->LoadTextures(*modelResources, txtOffset);
 
+    // Create effects instances for first model (use the same offset as above).
     carFX = car->CreateEffects(*fxFactory, pdOpaque, pdAlpha, txtOffset);
 
+    // Load materials for second model.
     {
         size_t start, end;
         m_resourceDescriptors->AllocateRange(ship->textureNames.size(), start, end);
@@ -72,5 +78,6 @@ Here is an example of using the descriptor pile with model loading:
     }
     ship->LoadTextures(*m_modelResources, txtOffset);
 
+    // Create effects instances for second model (use the same offset as above).
     shipFX = car->CreateEffects(*fxFactory, pdOpaque, pdAlpha, txtOffset);
 
