@@ -34,7 +34,7 @@ You can then use this to create shader resource view as a resource descriptor:
     device->CreateShaderResourceView(tex, &desc,
         resourceDescriptors->GetCpuHandle(Descriptors::WindowsLogo)); 
 
-Then to reference the same texture for rendering, you get the GPU handle using the same index identifier:
+Then to reference the SRV for rendering, you get the GPU handle using the same index identifier:
 
     effect->SetTexture(resourceDescriptors->GetGpuHandle(Descriptors::WindowsLogo)); 
 
