@@ -85,7 +85,7 @@ DescriptorHeap can also be used for creating Render Target View Descriptors or D
     auto rtvDescriptor = m_renderDescriptors->GetCpuHandle(RTDescriptors::SceneRT);
     commandList->OMSetRenderTargets(1, &rtvDescriptor, FALSE, &dsvDescriptor);
 
-> Strongly typed enums (a.k.a. ``enum class``) are not recommended here as this requires adding a ``static_cast<int>`` when using ``GetCpuHandle`` or ``GetGpuHandle``.
+> Strongly typed enums (a.k.a. ``enum class``) are not recommended here as this requires adding a ``static_cast<int>`` when using the enum as a parameter to ``GetCpuHandle`` or ``GetGpuHandle``.
 
 # Remark
 
