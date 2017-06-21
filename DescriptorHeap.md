@@ -100,7 +100,7 @@ Texture samplers can be statically defined within the DirectX 12 root signature,
 
 # Copy descriptors
 
-In addition to operations that utilize the CPU or GPU handle to a descriptor, the **WriteDescriptors** method can be used to write data directly into a descriptor or range of descriptors.
+In addition to operations that utilize the CPU or GPU handle to a descriptor, the **WriteDescriptors** method can be used to write data directly into a descriptor or range of descriptors, typically copying from a existing set of descriptors.
 
     D3D12_GPU_DESCRIPTOR_HANDLE WriteDescriptors(ID3D12Device* device,
         uint32_t offsetIntoHeap, uint32_t totalDescriptorCount,
