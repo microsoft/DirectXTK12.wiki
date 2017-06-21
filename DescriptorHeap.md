@@ -14,7 +14,7 @@ The client application maintains a list of identifiers for each resource, such a
     enum Descriptors
     {
         WindowsLogo,
-        Count = 256
+        Count
     };
 
     resourceDescriptors = std::make_unique<DescriptorHeap>(device,
@@ -28,6 +28,21 @@ You can then use this to create shader resource view as a resource descriptor:
     ...
     device->CreateShaderResourceView(tex, &desc,
         resourceDescriptors->GetCpuHandle(Descriptors::WindowsLogo)); 
+
+There are two alternative ways to construct a DescriptorHeap. The first takes ownership of an existing heap:
+
+    DescriptorHeap(ID3D12DescriptorHeap* pExistingHeap);
+
+The second takes a [D3D12_DESCRIPTOR_HEAP_DESC](https://msdn.microsoft.com/en-us/library/windows/desktop/dn770359.aspx) description:
+
+    DescriptorHeap(ID3D12Device* device, const D3D12_DESCRIPTOR_HEAP_DESC* pDesc);
+
+There are four types of descriptor heaps in DirectX 12:
+
+* ``D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV`` - A heap of constant buffer views, shader resource reviews, and/or unordered-access views.
+* ``D3D12_DESCRIPTOR_HEAP_TYPE_SAMPLER`` - A heap of (non-static) samplers. Note that [[CommonStates]] is itself a sampler descriptor heap.
+* ``D3D12_DESCRIPTOR_HEAP_TYPE_RTV`` - A heap of render target views.
+* ``D3D12_DESCRIPTOR_HEAP_TYPE_DSV`` - A heap of depth/stencil views.
 
 # Usage
 
@@ -79,11 +94,12 @@ You can use ``DescriptorHeap`` to create your own sampler descriptor heap, but y
     ID3D12DescriptorHeap* heaps[] = { resourceDescriptors->Heap(), states->Heap() };
     commandList->SetDescriptorHeaps(_countof(heaps), heaps);
 
-> You can create as many heaps as you wish in your application, but remember that you can have only a single texture descriptor heap and a single sampler descriptor heap active at a given time.
+> You can create as many heaps as you wish in your application, but remember that you can have only a single CBV/SRV/UAV descriptor heap and a single sampler descriptor heap active at a given time.
 
 # Threading model
 Creation of resources is fully asynchronous, so you can create many heaps at the same time.
 
 # Further reading
 
-[Resource Binding in Direct3D 12](https://msdn.microsoft.com/en-us/library/windows/desktop/dn899206.aspx)
+[Resource Binding in Direct3D 12](https://msdn.microsoft.com/en-us/library/windows/desktop/dn899206.aspx)  
+[Descriptor Heaps](https://msdn.microsoft.com/en-us/library/windows/desktop/dn899110.aspx)
