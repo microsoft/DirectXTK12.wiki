@@ -46,9 +46,9 @@ The second takes a [D3D12_DESCRIPTOR_HEAP_DESC](https://msdn.microsoft.com/en-us
 There are four types of descriptor heaps in DirectX 12:
 
 * ``D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV`` - A heap of constant buffer views, shader resource reviews, and/or unordered-access views.
-* ``D3D12_DESCRIPTOR_HEAP_TYPE_SAMPLER`` - A heap of (non-static) samplers.
 * ``D3D12_DESCRIPTOR_HEAP_TYPE_RTV`` - A heap of render target views.
 * ``D3D12_DESCRIPTOR_HEAP_TYPE_DSV`` - A heap of depth/stencil views.
+* ``D3D12_DESCRIPTOR_HEAP_TYPE_SAMPLER`` - A heap of (non-static) samplers.
 
 ## Shader Resource Views, Constant Buffer Views, and/or Unordered Access Views
 To render, the descriptor heap must be made active on the current command list:
