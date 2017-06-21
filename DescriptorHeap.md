@@ -31,8 +31,15 @@ You can then use this to create shader resource view as a resource descriptor:
 
     D3D12_SHADER_RESOURCE_VIEW_DESC desc = {};
     ...
-    device->CreateShaderResourceView(tex, &desc,
-        resourceDescriptors->GetCpuHandle(Descriptors::WindowsLogo)); 
+    device->CreateShaderResourceView(tex, &desc, resourceDescriptors->GetCpuHandle(Descriptors::WindowsLogo)); 
+
+Then to reference the same texture for rendering, you get the GPU handle:
+
+    effect->SetTexture(resourceDescriptors->GetGpuHandle(Descriptors::WindowsLogo)); 
+
+> Strongly typed enums (a.k.a. ``enum class``) are not recommended here as this requires adding a ``static_cast<int>`` when using the enum as a parameter to ``GetCpuHandle`` or ``GetGpuHandle``.
+
+## Additional constructors
 
 There are two alternative ways to construct a DescriptorHeap. The first takes ownership of an existing heap:
 
@@ -41,8 +48,6 @@ There are two alternative ways to construct a DescriptorHeap. The first takes ow
 The second takes a [D3D12_DESCRIPTOR_HEAP_DESC](https://msdn.microsoft.com/en-us/library/windows/desktop/dn770359.aspx) description:
 
     DescriptorHeap(ID3D12Device* device, const D3D12_DESCRIPTOR_HEAP_DESC* pDesc);
-
-> Strongly typed enums (a.k.a. ``enum class``) are not recommended here as this requires adding a ``static_cast<int>`` when using the enum as a parameter to ``GetCpuHandle`` or ``GetGpuHandle``.
 
 # Usage
 
