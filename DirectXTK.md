@@ -13,6 +13,7 @@ _Note: The Xbox One exclusive application XBoxDDSTextureLoader functions are in 
 * [[CommonStates]] - common D3D state combinations
 * [[DDSTextureLoader]] - light-weight DDS file texture loader 
 * [[DescriptorHeap]] - helper for managing DX12 descriptor heaps
+    * [[DescriptorPile]
 * [[DirectXHelpers]] - misc C++ helpers for D3D programming 
 * [[EffectPipelineStateDescription]] - helper for creating PSOs
 * [[Effects]] - set of built-in shaders for common rendering tasks 
