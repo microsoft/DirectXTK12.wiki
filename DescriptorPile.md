@@ -1,0 +1,35 @@
+The [[DescriptorHeap]] manages heaps of metadata descriptors, but is generally used with static indices (typically in the form of an enumeration). This is useful for many scenarios, but is difficult to use when descriptors usage is data-driven (such as when loading models). To help with this, the DescriptorPile class extends the basic ``DescriptorHeap`` with dynamic index allocation.
+
+# Header
+
+    #include "DescriptorHeap.h"
+
+# Initialization
+
+Creation of a descriptor pile is identical to ``DescriptorHeap``, but typically with a large maximum capability. For example, this is a pile that can have up to 128 descriptors.
+
+    srvPile = std::make_unique<DescriptorPile>(device,
+        D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV,
+        D3D12_DESCRIPTOR_HEAP_FLAG_SHADER_VISIBLE,
+        128);
+
+It's often useful to mix static descriptor indices with dynamically allocated descriptors, so you can provide an optional parameter to reserve part of the range for use with static descriptors:
+
+    enum StaticDescriptors
+    {
+        Font,
+        CtrlFont,
+        SceneTex,
+        RadianceTex,
+        IrradianceTex,
+        Reserve
+    };
+
+    srvPile = std::make_unique<DescriptorPile>(device,
+        D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV,
+        D3D12_DESCRIPTOR_HEAP_FLAG_SHADER_VISIBLE,
+        128,
+        StaticDescriptors::Reserve);
+
+> If more descriptors are reserved or allocated than the capacity, then an exception is thrown.
+
