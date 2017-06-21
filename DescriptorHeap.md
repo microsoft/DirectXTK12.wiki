@@ -9,11 +9,14 @@ See also [[DescriptorPile]]
 
 # Initialization
 
-The client application maintains a list of identifiers for each resource, such as:
+The client application maintains a list of identifiers for indices for each resource, such as:
 
     enum Descriptors
     {
         WindowsLogo,
+        CourierFont,
+        ControllerFont,
+        GamerPic,
         Count
     };
 
