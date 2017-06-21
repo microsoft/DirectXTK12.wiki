@@ -45,7 +45,8 @@ In addition to the methods and properties on a ``DescriptorHeap``, a descriptor 
 
 Here is an example of using the pile with model loading:
 
-    modelResources = std::make_unique<EffectTextureFactory>(device, resourceUpload, srvPile->Heap());
+    modelResources = std::make_unique<EffectTextureFactory>(device,
+        resourceUpload, srvPile->Heap());
 
     fxFactory = std::make_unique<EffectFactory>(srvPile->Heap(), states->Heap());
 
