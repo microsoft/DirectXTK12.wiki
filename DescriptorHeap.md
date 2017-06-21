@@ -96,6 +96,39 @@ You can use ``DescriptorHeap`` to create your own sampler descriptor heap, but y
 
 > You can create as many heaps as you wish in your application, but remember that you can have only a single CBV/SRV/UAV descriptor heap and a single sampler descriptor heap active at a given time.
 
+# Copy descriptors
+
+In addition to operations that utilize the CPU or GPU handle to a descriptor, the **WriteDescriptors** method can be used to write data directly into a descriptor or range of descriptors.
+
+    D3D12_GPU_DESCRIPTOR_HANDLE WriteDescriptors(ID3D12Device* device,
+        uint32_t offsetIntoHeap, uint32_t totalDescriptorCount,
+        const D3D12_CPU_DESCRIPTOR_HANDLE* pDescriptorRangeStarts,
+        const uint32_t* pDescriptorRangeSizes,
+        uint32_t descriptorRangeCount);
+
+    D3D12_GPU_DESCRIPTOR_HANDLE WriteDescriptors(ID3D12Device* device,
+        uint32_t offsetIntoHeap, const D3D12_CPU_DESCRIPTOR_HANDLE* pDescriptorRangeStarts,
+        const uint32_t* pDescriptorRangeSizes, uint32_t descriptorRangeCount);
+
+    D3D12_GPU_DESCRIPTOR_HANDLE WriteDescriptors(ID3D12Device* device,
+        uint32_t offsetIntoHeap,
+        const D3D12_CPU_DESCRIPTOR_HANDLE* pDescriptors,
+        uint32_t descriptorCount);
+
+# Properties
+
+In addition to the methods above, a descriptor heap has the following properties:
+
+* **GetFirstGpuHandle**: Returns the first GPU handle in the heap
+* **GetFirstCpuHandle**: Returns the first CPU handle in the heap
+* **GetGpuHandle**: Returns a GPU handle given an index.
+* **GetCpuHandle**: Returns a CPU handle given an index.
+* **Count**: Returns the capacity of the heap.
+* **Flags**: Returns the flags used to create the heap.
+* **Type**: Returns the heap type.
+* **Increment**: Returns the increment needed for computing handles.
+* **Heap**: Returns a pointer to the underlying DirectX 12 heap object.
+
 # Threading model
 Creation of resources is fully asynchronous, so you can create many heaps at the same time.
 
