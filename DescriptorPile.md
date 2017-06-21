@@ -41,6 +41,15 @@ In addition to the methods and properties on a ``DescriptorHeap``, a descriptor 
 
 * **AllocateRange**: Allocates 1 or more descriptors from the pile.
 
+# Example
 
+Here is an example of using the pile with model loading:
 
+    int txtOffset = 0;
+    {
+        size_t start, end;
+        resourceDescriptors->AllocateRange(cup->textureNames.size(), start, end);
+        txtOffset = static_cast<int>(start);
+    }
+    cup->LoadTextures(*m_modelResources, txtOffset);
 
