@@ -27,7 +27,7 @@ Then creates the heap to hold them:
         D3D12_DESCRIPTOR_HEAP_FLAG_SHADER_VISIBLE,
         Descriptors::Count);
 
-You can then use this to create shader resource view as a resource descriptor:
+You can then use this to create shader resource view as a resource descriptor with the CPU handle:
 
     D3D12_SHADER_RESOURCE_VIEW_DESC desc = {};
     ...
