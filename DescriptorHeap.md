@@ -17,6 +17,8 @@ The client application maintains a list of identifiers for each resource, such a
         Count
     };
 
+Then creates the heap to hold them:
+
     resourceDescriptors = std::make_unique<DescriptorHeap>(device,
         D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV,
         D3D12_DESCRIPTOR_HEAP_FLAG_SHADER_VISIBLE,
