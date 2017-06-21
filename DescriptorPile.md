@@ -48,6 +48,8 @@ Here is an example of using the descriptor pile with model loading:
     modelResources = std::make_unique<EffectTextureFactory>(device,
         resourceUpload, srvPile->Heap());
 
+    states = std::make_unique<CommonStates>(device);
+
     fxFactory = std::make_unique<EffectFactory>(srvPile->Heap(), states->Heap());
 
     int txtOffset = 0;
