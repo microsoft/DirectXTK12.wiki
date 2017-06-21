@@ -39,16 +39,18 @@ The second takes a [D3D12_DESCRIPTOR_HEAP_DESC](https://msdn.microsoft.com/en-us
 
     DescriptorHeap(ID3D12Device* device, const D3D12_DESCRIPTOR_HEAP_DESC* pDesc);
 
-There are four types of descriptor heaps in DirectX 12:
-
-* ``D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV`` - A heap of constant buffer views, shader resource reviews, and/or unordered-access views.
-* ``D3D12_DESCRIPTOR_HEAP_TYPE_SAMPLER`` - A heap of (non-static) samplers. Note that [[CommonStates]] is itself a sampler descriptor heap.
-* ``D3D12_DESCRIPTOR_HEAP_TYPE_RTV`` - A heap of render target views.
-* ``D3D12_DESCRIPTOR_HEAP_TYPE_DSV`` - A heap of depth/stencil views.
+> Strongly typed enums (a.k.a. ``enum class``) are not recommended here as this requires adding a ``static_cast<int>`` when using the enum as a parameter to ``GetCpuHandle`` or ``GetGpuHandle``.
 
 # Usage
 
-## Shader Resource Views
+There are four types of descriptor heaps in DirectX 12:
+
+* ``D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV`` - A heap of constant buffer views, shader resource reviews, and/or unordered-access views.
+* ``D3D12_DESCRIPTOR_HEAP_TYPE_SAMPLER`` - A heap of (non-static) samplers.
+* ``D3D12_DESCRIPTOR_HEAP_TYPE_RTV`` - A heap of render target views.
+* ``D3D12_DESCRIPTOR_HEAP_TYPE_DSV`` - A heap of depth/stencil views.
+
+## Shader Resource Views, Constant Buffer Views, and/or Unordered Access Views
 To render, the descriptor heap must be made active on the current command list:
 
     ID3D12DescriptorHeap* heaps[] = { resourceDescriptors->Heap() };
@@ -87,11 +89,9 @@ DescriptorHeap can also be used for creating Render Target View Descriptors or D
     auto rtvDescriptor = m_renderDescriptors->GetCpuHandle(RTDescriptors::SceneRT);
     commandList->OMSetRenderTargets(1, &rtvDescriptor, FALSE, &dsvDescriptor);
 
-> Strongly typed enums (a.k.a. ``enum class``) are not recommended here as this requires adding a ``static_cast<int>`` when using the enum as a parameter to ``GetCpuHandle`` or ``GetGpuHandle``.
+## Samplers
 
-# Remark
-
-You can use ``DescriptorHeap`` to create your own sampler descriptor heap, but you can also make use of [[CommonStates]] which provides common combinations of sampler state. When used in conjunction with ``DescriptorHeap`` for the texture descriptors, the built-in effects expect drawing with the following heap settings:
+Texture samplers can be statically defined within the DirectX 12 root signature, or provided on a descriptor heap. You can use ``DescriptorHeap`` to create your own sampler descriptor heap, but you can also make use of [[CommonStates]] which provides common combinations of sampler state. When used in conjunction with ``DescriptorHeap`` for the texture descriptors, the built-in effects expect drawing with the following heap settings:
 
     ID3D12DescriptorHeap* heaps[] = { resourceDescriptors->Heap(), states->Heap() };
     commandList->SetDescriptorHeaps(_countof(heaps), heaps);
