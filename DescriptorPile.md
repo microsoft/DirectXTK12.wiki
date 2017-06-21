@@ -33,3 +33,14 @@ It's often useful to mix static descriptor indices with dynamically allocated de
 
 > If more descriptors are reserved or allocated than the capacity, then an exception is thrown.
 
+# Usage
+
+In addition to the methods and properties on a ``DescriptorHeap``, a descriptor pile supports the following methods:
+
+* **Allocate**: Allocates a single descriptor from the pile.
+
+* **AllocateRange**: Allocates 1 or more descriptors from the pile.
+
+
+
+
