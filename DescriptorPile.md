@@ -58,5 +58,5 @@ Here is an example of using the pile with model loading:
     }
     car->LoadTextures(*m_modelResources, txtOffset);
 
-    carEffects = car->CreateEffects(*m_fxFactory, pd, pd, txtOffset);
+    carEffects = car->CreateEffects(*m_fxFactory, pdOpaque, pdAlpha, txtOffset);
 
