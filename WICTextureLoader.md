@@ -175,6 +175,9 @@ The ``Load`` functions are fully asynchronous.
 
 [Work Submission in Direct3D 12](https://msdn.microsoft.com/en-us/library/windows/desktop/dn859354.aspx)
 
+# Windows Store apps
+For information on using WICTextureLoader from a Windows Store app or a Universal Windows Platform (UWP) app, see [here](https://github.com/Microsoft/DirectXTK/wiki/WICTextureLoader#windows-store-apps)
+
 # Further reading
 [Uploading Texture Data Through Buffers](https://msdn.microsoft.com/en-us/library/windows/desktop/dn899215.aspx)
 
