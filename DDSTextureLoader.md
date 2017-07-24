@@ -175,6 +175,9 @@ Does not support loading depth/stencil formats which are planar for DirectX 12, 
 
 * Partial cubemaps (i.e. ``.DDS`` files without all six faces defined) are not supported by Direct3D 12.
 
+# Windows Store apps
+For information on using DDSTextureLoader from a Windows Store app or a Universal Windows Platform (UWP) app, see [here](https://github.com/Microsoft/DirectXTK/wiki/DDSTextureLoader#windows-store-apps)
+
 # DDS Files
 This function loads both traditional and FourCC "DX10" variant ``.DDS`` files.
 
