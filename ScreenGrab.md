@@ -87,4 +87,4 @@ Since WIC2 is available on Windows 10, it is always used by DirectX Tool Kit for
 See [Windows Imaging Component and Windows 8](http://blogs.msdn.com/b/chuckw/archive/2012/11/19/windows-imaging-component-and-windows-8.aspx)
 
 # Windows Store apps
-For information on using *Save*TextureToFile* from a Windows Store app or a Universal Windows Platform (UWP) app, see [here](https://github.com/Microsoft/DirectXTK/wiki/ScreenGrab#windows-store-apps)
+For information on using _Save*TextureToFile_ from a Windows Store app or a Universal Windows Platform (UWP) app, see [here](https://github.com/Microsoft/DirectXTK/wiki/ScreenGrab#windows-store-apps)
