@@ -100,7 +100,7 @@ In **Game.cpp**, add to the TODO of **CreateDevice**:
 
 In **Game.cpp**, in **Render** add a call to [[GraphicsMemory]] ``Commit`` right after the present:
 
-    void Sample::Render()
+    void Game::Render()
     {
         // Don't try to render anything before the first Update.
         if (m_timer.GetFrameCount() == 0)
@@ -121,6 +121,22 @@ In **Game.cpp**, in **Render** add a call to [[GraphicsMemory]] ``Commit`` right
 In **Game.cpp**, add to the TODO of **OnDeviceLost**:
 
     m_graphicsMemory.reset();
+
+## DeviceResources variant
+If using the [[DeviceResources]] variant of the template, the code above would be:
+
+    auto device = m_deviceResources->GetD3DDevice();
+    m_graphicsMemory = std::make_unique<GraphicsMemory>(device);
+
+...
+
+    void Game::Render()
+    {
+    ...
+        // Show the new frame.
+        m_deviceResources->Present();
+        m_graphicsMemory->Commit(m_deviceResources->GetCommandQueue());
+    }
 
 # Platform notes
 
