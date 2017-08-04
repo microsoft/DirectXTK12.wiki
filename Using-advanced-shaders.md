@@ -136,6 +136,8 @@ Build and run to see the effect of animating the Fresnel factor.
 
 * The [[AlphaTestEffect]] is used to perform pixel rejection based on an alpha reference value and function selection. It's primarily to implement techniques that relied on legacy Direct3D 9 alpha testing render state. This effect is independent of the depth/stencil tests set in ``D3D12_DEPTH_STENCIL_DESC.DepthFunc`` and ``StencilFunc``.
 
+**Next lessons:** [[Using HDR rendering]]
+
 # Further reading 
 
 DirectX Tool Kit docs [[Effects]], [[EffectPipelineStateDescription]], [[RenderTargetState]]
