@@ -14,6 +14,8 @@ The easiest way to achieve this is to use the [NuGet package manager](https://ww
 
 You can check for updates to the NuGet package by selecting "Updates" in the top tab.
 
+> Note both **directxtk12_desktop_2015** and **directxtk12_uwp** support VS 2017 as well.
+
 # Project-to-project references
 Another option rather than using NuGet is to use Visual Studio's [project-to-project references](http://blogs.msdn.com/b/vcblog/archive/2010/05/03/flexible-project-to-project-references.aspx). This approach is a little more setup, but it does ensure that you are building the full DirectX Tool Kit library as part of your solution, and allows you to make changes directly to the tool kit if desired as well.
 
