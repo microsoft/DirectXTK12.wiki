@@ -50,7 +50,6 @@ General advice for C++ projects is that you should only add the headers you actu
 
     ...
 
-    #include "Audio.h"
     #include "CommonStates.h"
     #include "DDSTextureLoader.h"
     #include "DescriptorHeap.h"
@@ -73,6 +72,8 @@ General advice for C++ projects is that you should only add the headers you actu
     #include "SpriteFont.h"
     #include "VertexTypes.h"
     #include "WICTextureLoader.h"
+
+> This does not include the _DirectX Tool Kit for Audio_ header ``Audio.h`` which is covered by another [tutorial](https://github.com/Microsoft/DirectXTK/wiki/Adding-the-DirectX-Tool-Kit-for-Audio). 
 
 Next, adding a C++ namespace using statement to your **Game.cpp** file will make it a bit easier to use the SimpleMath types:
 
