@@ -126,12 +126,12 @@ In **Game.cpp**, add to the TODO of **OnDeviceLost**:
     m_graphicsMemory.reset();
 
 ## DeviceResources variant
-If using the [[DeviceResources]] variant of the template, the code above would be:
+If using the [[DeviceResources]] variant of the template, the code above would be for **CreateDeviceDependentResources** instead of **CreateDevice**:
 
     auto device = m_deviceResources->GetD3DDevice();
     m_graphicsMemory = std::make_unique<GraphicsMemory>(device);
 
-...
+... and for **Render**:
 
     void Game::Render()
     {
