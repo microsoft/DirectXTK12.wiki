@@ -68,6 +68,7 @@ You also need to select the "Tools and Windows 10 SDK" feature under "Universal 
 * [[3D shapes]]
 * [[Rendering a model]]
 * [[Using advanced shaders]]
+* [[Using HDR rendering]]
 
 ## Input, Math, Audio
 For materials on using DirectX Tool Kit's Input, Math, and Audio support, see the DirectX Tool Kit for DirectX 11 [tutorials](https://github.com/Microsoft/DirectXTK/wiki/Getting-Started) as all those types and classes are identical.
