@@ -65,7 +65,7 @@ In **Game.cpp**, add to the TODO of **CreateDeviceDependentResources**:
     // Set tone-mapper as 'pass-through' for now...
     m_toneMap = std::make_unique<ToneMapPostProcess>(device,
         rtState,
-        ToneMapPostProcess::None, ToneMapPostProcess::Linear);
+        ToneMapPostProcess::None, ToneMapPostProcess::SRGB);
 
 In **Game.cpp**, add to the TODO of **CreateWindowSizeDependentResources**:
 
@@ -80,6 +80,8 @@ In **Game.cpp**, add to the TODO of **OnDeviceLost**:
     m_toneMap.reset();
     m_resourceDescriptors.reset();
     m_renderDescriptors.reset();
+
+Build and run, and the result will be the original 'cornflower blue' screen.
 
 # Rendering a test scene
 
