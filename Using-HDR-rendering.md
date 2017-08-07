@@ -81,6 +81,22 @@ In **Game.cpp**, add to the TODO of **OnDeviceLost**:
     m_resourceDescriptors.reset();
     m_renderDescriptors.reset();
 
+In **Game.cpp**, modify **Clear** as follows:
+
+    // Clear the views.
+    auto rtvDescriptor = m_renderDescriptors->GetCpuHandle(RTDescriptors::HDRScene);
+    auto dsvDescriptor = m_deviceResources->GetDepthStencilView();
+
+    commandList->OMSetRenderTargets(1, &rtvDescriptor, FALSE, &dsvDescriptor);
+
+    XMVECTORF32 color;
+    color.v = XMColorSRGBToRGB(Colors::CornflowerBlue);
+    commandList->ClearRenderTargetView(rtvDescriptor, color, 0, nullptr);
+    ...
+
+In **Game.cpp**, add to the TODO of **Render**:
+
+
 Build and run, and the result will be the original 'cornflower blue' screen.
 
 # Rendering a test scene
