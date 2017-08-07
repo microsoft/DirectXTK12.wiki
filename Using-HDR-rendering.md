@@ -141,7 +141,8 @@ In the **Game.h** file, add the following variables to the bottom of the Game cl
 
 In **Game.cpp**, add to the TODO of **CreateDeviceDependentResources** after where you have created ``m_graphicsMemory``:
 
-    RenderTargetState hdrState(m_hdrScene->GetFormat(), m_deviceResources->GetDepthBufferFormat());
+    RenderTargetState hdrState(m_hdrScene->GetFormat(),
+        m_deviceResources->GetDepthBufferFormat());
 
     EffectPipelineStateDescription pd(
         &GeometricPrimitive::VertexType::InputLayout,
