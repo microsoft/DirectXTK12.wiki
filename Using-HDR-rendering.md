@@ -94,8 +94,37 @@ In **Game.cpp**, modify **Clear** as follows:
     commandList->ClearRenderTargetView(rtvDescriptor, color, 0, nullptr);
     ...
 
-In **Game.cpp**, add to the TODO of **Render**:
+In **Game.cpp**, modify **Render** as follows:
 
+    // Don't try to render anything before the first Update.
+    if (m_timer.GetFrameCount() == 0)
+    {
+        return;
+    }
+
+    // Prepare the command list to render a new frame.
+    m_deviceResources->Prepare();
+    
+    auto commandList = m_deviceResources->GetCommandList();
+    m_hdrScene->BeginScene(commandList);
+
+    Clear();
+
+    // TODO: Add your rendering code here.
+
+    m_hdrScene->EndScene(commandList);
+
+    auto rtvDescriptor = m_deviceResources->GetRenderTargetView();
+    commandList->OMSetRenderTargets(1, &rtvDescriptor, FALSE, nullptr);
+
+    ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap() };
+    commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+
+    m_toneMap->Process(commandList);
+
+    // Show the new frame.
+    m_deviceResources->Present();
+    m_graphicsMemory->Commit(m_deviceResources->GetCommandQueue());
 
 Build and run, and the result will be the original 'cornflower blue' screen.
 
