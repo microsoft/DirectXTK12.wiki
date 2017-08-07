@@ -30,6 +30,43 @@ In the **Game.h** file, add the following variable to the bottom of the Game cla
         RTCount
     };
 
+In the **Game.cpp** file, modify the Game class constructor:
+
+    m_deviceResources = std::make_unique<DX::DeviceResources>(DXGI_FORMAT_R10G10B10A2_UNORM);
+    m_deviceResources->RegisterDeviceNotify(this);
+
+    m_hdrScene = std::make_unique<DX::RenderTexture>(DXGI_FORMAT_R16G16B16A16_FLOAT);
+
+    XMVECTORF32 color;
+    color.v = XMColorSRGBToRGB(Colors::CornflowerBlue);
+    m_hdrScene->SetClearColor(color);
+
+> We are using ``DXGI_FORMAT_R16G16B16A16_FLOAT`` for the HDR render target. Other reasonable options (depending on your Direct3D hardware feature level) including ``DXGI_FORMAT_R32G32B32A32_FLOAT``, or ``DXGI_FORMAT_R11G1B10_FLOAT``. ``DXGI_FORMAT_R32G32B32_FLOAT`` (a 96 bits-per-pixel format) support is often optional for various rendering operations. The ``DXGI_FORMAT_R9G9B9E5_SHAREDEXP`` is not typically supported for render targets.
+
+In **Game.cpp**, add to the TODO of **CreateDeviceDependentResources**:
+
+    m_resourceDescriptors = std::make_unique<DescriptorHeap>(device,
+        D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV,
+        D3D12_DESCRIPTOR_HEAP_FLAG_SHADER_VISIBLE,
+        Descriptors::Count);
+
+    m_renderDescriptors = std::make_unique<DescriptorHeap>(device,
+        D3D12_DESCRIPTOR_HEAP_TYPE_RTV,
+        D3D12_DESCRIPTOR_HEAP_FLAG_NONE,
+        RTDescriptors::RTCount);
+
+    m_hdrScene->SetDevice(device,
+        m_resourceDescriptors->GetCpuHandle(Descriptors::SceneTex),
+        m_renderDescriptors->GetCpuHandle(RTDescriptors::HDRScene));
+
+    RenderTargetState rtState(m_deviceResources->GetBackBufferFormat(),
+        DXGI_FORMAT_UNKNOWN);
+
+    // Set tone-mapper as 'pass-through' for now...
+    m_toneMap = std::make_unique<ToneMapPostProcess>(device,
+        rtState,
+        ToneMapPostProcess::None, ToneMapPostProcess::Linear);
+
 *UNDER DEVELOPMENT*
 
 # Rendering a test scene
