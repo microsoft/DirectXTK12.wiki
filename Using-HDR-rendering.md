@@ -67,7 +67,19 @@ In **Game.cpp**, add to the TODO of **CreateDeviceDependentResources**:
         rtState,
         ToneMapPostProcess::None, ToneMapPostProcess::Linear);
 
-*UNDER DEVELOPMENT*
+In **Game.cpp**, add to the TODO of **CreateWindowSizeDependentResources**:
+
+    auto size = m_deviceResources->GetOutputSize();
+    m_hdrScene->SetWindow(size);
+
+    m_toneMap->SetHDRSourceTexture(m_resourceDescriptors->GetGpuHandle(Descriptors::SceneTex));
+
+In **Game.cpp**, add to the TODO of **OnDeviceLost**:
+
+    m_hdrScene->ReleaseDevice();
+    m_toneMap.reset();
+    m_resourceDescriptors.reset();
+    m_renderDescriptors.reset();
 
 # Rendering a test scene
 
