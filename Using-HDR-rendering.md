@@ -191,7 +191,23 @@ Build and run to see the scene with a teapot. The color scales between black and
 
 # Adding tone mapping
 
-*UNDER DEVELOPMENT*
+In the previous render, the color values range from 0 to 2, so the teapot over saturates for half the time. To resolve this, we use tone-mapping. In the first case, this uses a [Reinhard local operator](http://www.cs.utah.edu/~reinhard/cdrom/tonemap.pdf) as follows. In **Game.cpp**, modify the **CreateDeviceDependentResources**:
+
+    // Set the tone-mapper to use Reinhard
+    m_toneMap = std::make_unique<ToneMapPostProcess>(device,
+        rtState,
+        ToneMapPostProcess::Reinhard, ToneMapPostProcess::SRGB);
+
+Build and run to see the colors less intense white.
+
+For a better overall color treatment, you may want to use an [ACES](https://github.com/ampas/aces-dev) [Filmic operator](https://knarkowicz.wordpress.com/2016/01/06/aces-filmic-tone-mapping-curve/) instead. In **Game.cpp**, modify the **CreateDeviceDependentResources**:
+
+    // Set the tone-mapper to ACES Filmic
+    m_toneMap = std::make_unique<ToneMapPostProcess>(device,
+        rtState,
+        ToneMapPostProcess::ACESFilmic, ToneMapPostProcess::SRGB);
+
+Build and run to see a slightly different handling.
 
 # Using HDR10 display output
 
