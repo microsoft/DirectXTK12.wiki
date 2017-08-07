@@ -130,7 +130,63 @@ Build and run, and the result will be the original 'cornflower blue' screen.
 
 # Rendering a test scene
 
-*UNDER DEVELOPMENT*
+In the **Game.h** file, add the following variables to the bottom of the Game class's private declarations:
+
+    DirectX::SimpleMath::Matrix m_world;
+    DirectX::SimpleMath::Matrix m_view;
+    DirectX::SimpleMath::Matrix m_proj;
+
+    std::unique_ptr<DirectX::GeometricPrimitive> m_shape;
+    std::unique_ptr<DirectX::BasicEffect> m_effect;
+
+In **Game.cpp**, add to the TODO of **CreateDeviceDependentResources** after where you have created ``m_graphicsMemory``:
+
+    RenderTargetState hdrState(m_hdrScene->GetFormat(), m_deviceResources->GetDepthBufferFormat());
+
+    EffectPipelineStateDescription pd(
+        &GeometricPrimitive::VertexType::InputLayout,
+        CommonStates::Opaque,
+        CommonStates::DepthDefault,
+        CommonStates::CullNone,
+        hdrState);
+
+    m_effect = std::make_unique<BasicEffect>(device, EffectFlags::Lighting, pd);
+    m_effect->EnableDefaultLighting();
+
+    m_shape = GeometricPrimitive::CreateTeapot();
+    
+    m_world = Matrix::Identity;
+
+In **Game.cpp**, add to the TODO of **CreateWindowSizeDependentResources**:
+
+    m_view = Matrix::CreateLookAt(Vector3(2.f, 2.f, 2.f),
+        Vector3::Zero, Vector3::UnitY);
+    m_proj = Matrix::CreatePerspectiveFieldOfView(XM_PI / 4.f,
+        float(size.right) / float(size.bottom), 0.1f, 10.f);
+
+In **Game.cpp**, add to the TODO of **OnDeviceLost** (before the reset of ``m_graphicsMemory``):
+
+    m_shape.reset();
+    m_effect.reset();
+
+In **Game.cpp**, add to the TODO of **Render** (before calling `` m_hdrScene->EndScene(commandList)``):
+
+    m_effect->SetMatrices(m_world, m_view, m_proj);
+
+    m_effect->Apply(commandList);
+
+    m_shape->Draw(commandList);
+
+In **Game.cpp**, add to the TODO of **Update**:
+
+    float time = float(timer.GetTotalSeconds());
+    
+    m_world = Matrix::CreateRotationZ(cosf(time) * 2.f);
+
+    float colorScale = 1.f + cosf(time);
+    m_effect->SetDiffuseColor(XMVectorSetW(Colors::White * colorScale, 1.f));
+
+Build and run to see the scene with a teapot. The color scales between black and white which for now is full saturated.
 
 # Adding tone mapping
 
