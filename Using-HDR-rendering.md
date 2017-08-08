@@ -41,7 +41,7 @@ In the **Game.cpp** file, modify the Game class constructor:
     color.v = XMColorSRGBToRGB(Colors::CornflowerBlue);
     m_hdrScene->SetClearColor(color);
 
-> We are using ``DXGI_FORMAT_R16G16B16A16_FLOAT`` for the HDR render target. Other reasonable options (depending on your Direct3D hardware feature level) include ``DXGI_FORMAT_R32G32B32A32_FLOAT``, or ``DXGI_FORMAT_R11G1B10_FLOAT``. ``DXGI_FORMAT_R32G32B32_FLOAT`` (a 96 bits-per-pixel format) support is often optional for various rendering operations, so might not be supported by your GPU. The ``DXGI_FORMAT_R9G9B9E5_SHAREDEXP`` is not typically supported for render targets.
+> We are using ``DXGI_FORMAT_R16G16B16A16_FLOAT`` for the HDR render target. Other reasonable options (depending on your Direct3D hardware feature level) include ``DXGI_FORMAT_R32G32B32A32_FLOAT``, or ``DXGI_FORMAT_R11G1B10_FLOAT``. ``DXGI_FORMAT_R32G32B32_FLOAT`` (a 96 bits-per-pixel format) support is often optional for various rendering operations, so might not be supported by your GPU. ``DXGI_FORMAT_R9G9B9E5_SHAREDEXP`` is not typically supported for render targets.
 
 In **Game.cpp**, add to the TODO of **CreateDeviceDependentResources**:
 
