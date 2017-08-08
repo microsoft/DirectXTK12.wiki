@@ -72,7 +72,8 @@ In **Game.cpp**, add to the TODO of **CreateWindowSizeDependentResources**:
     auto size = m_deviceResources->GetOutputSize();
     m_hdrScene->SetWindow(size);
 
-    m_toneMap->SetHDRSourceTexture(m_resourceDescriptors->GetGpuHandle(Descriptors::SceneTex));
+    auto sceneTex = m_resourceDescriptors->GetGpuHandle(Descriptors::SceneTex);
+    m_toneMap->SetHDRSourceTexture(sceneTex);
 
 In **Game.cpp**, add to the TODO of **OnDeviceLost**:
 
@@ -217,7 +218,82 @@ Build and run to see a slightly different handling.
 
 # Using HDR10 display output
 
-*UNDER DEVELOPMENT*
+Next we'll add support for HDR10 wide color gamut rendering.
+
+> HDR10 display output requires a 4k UHD monitor connected with HDMI 2.0 to a PC running Windows 10 Creators Update. The code has to be built with the Windows 10 Creators Update SDK (15063) which itself requires VS 2017.
+
+In the **Game.cpp** constructor, modify it as follows to use the ``c_EnableHDR`` option of [[DeviceResources]]:
+
+    m_deviceResources = std::make_unique<DX::DeviceResources>(DXGI_FORMAT_R10G10B10A2_UNORM,
+        DXGI_FORMAT_D32_FLOAT, 2, D3D_FEATURE_LEVEL_11_0,
+        DX::DeviceResources::c_EnableHDR);
+
+> You can also use ``DXGI_FORMAT_R16G16B16A16_FLOAT`` instead which means your rendering is always in linear colors, leaving the system to deal with the HDR10 colorspace conversions. This is 'easier' but most games are likely to want to generate the HDR10 signal directly for better control.
+
+In the **Game.h** file, add the following variable to the bottom of the Game class's private declarations:
+
+    std::unique_ptr<DirectX::ToneMapPostProcess> m_toneMapHDR10;
+    std::unique_ptr<DirectX::ToneMapPostProcess> m_toneMapLinear;
+
+In **Game.cpp**, modify **CreateDeviceDependentResources** as follows:
+
+    m_toneMap = std::make_unique<ToneMapPostProcess>(device,
+        rtState,
+        ToneMapPostProcess::ACESFilmic,
+        (m_deviceResources->GetBackBufferFormat() == DXGI_FORMAT_R16G16B16A16_FLOAT)
+        ? ToneMapPostProcess::Linear : ToneMapPostProcess::SRGB);
+
+    m_toneMapHDR10 = std::make_unique<ToneMapPostProcess>(device,
+        rtState,
+        ToneMapPostProcess::None, ToneMapPostProcess::ST2084);
+
+    m_toneMapLinear = std::make_unique<ToneMapPostProcess>(device,
+        rtState,
+        ToneMapPostProcess::None, ToneMapPostProcess::Linear);
+    ...
+
+In **Game.cpp**, modify **CreateWindowSizeDependentResources** as follows:
+
+    auto sceneTex = m_resourceDescriptors->GetGpuHandle(Descriptors::SceneTex);
+    m_toneMap->SetHDRSourceTexture(sceneTex);
+    m_toneMapHDR10->SetHDRSourceTexture(sceneTex);
+    m_toneMapLinear->SetHDRSourceTexture(sceneTex);
+    ...
+
+In **Game.cpp**, add to the TODO of **OnDeviceLost**:
+
+    m_toneMapHDR10.reset();
+    m_toneMapLinear.reset();
+
+In the **Game.cpp** file in the **Render** function, modify the tone-mapping as follows:
+
+    auto rtvDescriptor = m_deviceResources->GetRenderTargetView();
+    commandList->OMSetRenderTargets(1, &rtvDescriptor, FALSE, nullptr);
+
+    ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap() };
+    commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+
+    switch (m_deviceResources->GetColorSpace())
+    {
+    default:
+        m_toneMap->Process(commandList);
+        break;
+
+    case DXGI_COLOR_SPACE_RGB_FULL_G2084_NONE_P2020:
+        m_toneMapHDR10->Process(commandList);
+        break;
+
+    case DXGI_COLOR_SPACE_RGB_FULL_G10_NONE_P709:
+        // Required if R16G16B16A16_FLOAT is used as display format
+        // (otherwise you can omit this case)
+        m_toneMapLinear->Process(commandList);
+        break;
+    }
+    ...
+
+Build and run. If the window is on an HDR display, the output will use the ``DXGI_COLOR_SPACE_RGB_FULL_G2084_NONE_P2020`` HDR10 path or the ``DXGI_COLOR_SPACE_RGB_FULL_G10_NONE_P709`` FP16 path. Otherwise it will use the same ACESFilmic sRGB tone-mapping above.
+
+If you don't use ``DXGI_FORMAT_R16G16B16A16_FLOAT`` you can simplify the code a bit by removing the ``m_toneMapLinear`` variable and it's use, as well as removing the ``DXGI_COLOR_SPACE_RGB_FULL_G10_NONE_P709`` case in **Render**.
 
 **Next lessons:** [Game controller input](https://github.com/Microsoft/DirectXTK/wiki/Game-controller-input), [Using the SimpleMath library](https://github.com/Microsoft/DirectXTK/wiki/Using-the-SimpleMath-library), [Adding the DirectX Tool Kit for Audio](https://github.com/Microsoft/DirectXTK/wiki/Adding-the-DirectX-Tool-Kit-for-Audio)
 
