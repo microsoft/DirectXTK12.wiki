@@ -9,7 +9,11 @@ See also [DirectXTK Model Viewer](https://github.com/walbourn/directxtk12modelvi
 
 # Universal Windows Platform apps
 
-[DirectXTK Simple Sample 12](https://github.com/Microsoft/Xbox-ATG-Samples/tree/master/Samples/IntroGraphics/DirectXTKSimpleSampleUWP12)
+[DirectXTK Simple Sample](https://github.com/Microsoft/Xbox-ATG-Samples/tree/master/UWPSamples/IntroGraphics/DirectXTKSimpleSampleUWP12)
+
+# Windows desktop apps
+
+[DirectXTK Simple Sample](https://github.com/Microsoft/Xbox-ATG-Samples/tree/master/PCSamples/IntroGraphics/DirectXTKSimpleSamplePC12)
 
 # Xbox One
-[DirectXTKSimpleSample12 for the Xbox One XDK](https://developer.xboxlive.com/en-us/platform/development/education/Pages/Samples.aspx) (login required)
+[DirectXTKSimpleSample12 for the Xbox One XDK](https://aka.ms/atgspldirectxtksimplesample12)
