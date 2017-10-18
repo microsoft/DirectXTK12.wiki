@@ -55,6 +55,18 @@ You also need to select the "Tools and Windows 10 SDK" feature under "Universal 
 
 > There is no need to install the legacy DirectX SDK to use _DirectX Tool Kit_. The DirectX SDK is [deprecated](https://msdn.microsoft.com/en-us/library/windows/desktop/ee663275.aspx), and has no DirectX 12 material. Since the DirectX Tool Kit for DirectX 12 projects are built with ``_WIN32_WINNT`` set to ``0x0A00``, _DirectX Tool Kit for Audio_ will make use of XAudio 2.9 which is included with Windows 10 and the Windows 10 SDK.
 
+# Samples
+
+For a quick introduction to DirectX 12 programming, take a look at the [Introductory Graphics](https://github.com/Microsoft/Xbox-ATG-Samples#introductory-graphics) samples on [Xbox-ATG-Samples](https://github.com/Microsoft/Xbox-ATG-Samples).
+
+* Basic drawing: SimpleTriangle12
+* Basic texturing: SimpleTexture12
+* Basic lighting: SimpleLighting12
+* DirectCompute: SimpleCompute12
+* Tessellation: SimpleBezier12
+* Instancing: SimpleInstancing12
+* Multisample Antialiasing: SimpleMSAA12
+
 # Tutorials
 
 * [[The basic game loop]]
