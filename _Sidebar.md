@@ -4,6 +4,7 @@
 * Xbox One
 
 # For Development
+* Visual Studio 2017
 * Visual Studio 2015
 * Xbox One XDK
 
