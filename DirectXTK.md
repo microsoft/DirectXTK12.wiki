@@ -78,9 +78,39 @@ Then build the Xbox One XDK version of the DirectXTK library.
 ## Using project-to-project references
 In your application's solution, right-click on the Solution and use **Add \ Existing Project...** to add the appropriate ``.vcxproj`` file to your solution.
 
-* _DirectXTK_Windows10_ is for Universal Windows Platform (UWP) apps building with VS 2015 and the Windows 10 Tools targeting Windows 10
-* _DirectXTK_Desktop_2015_Win10_ is for Windows desktop C++ applications for Windows 10 building with VS 2015 Express for Desktop, VS 2015 Community, or VS 2015 Professional and the Windows 10 Tools
-* _DirectXTK_XboxOneXDK_2015_ is for Xbox One exclusive C++ applications building with VS 2015 using the Xbox One XDK
+<table>
+ <tr>
+  <td>DirectXTK_Desktop_2017_Win10</td>
+  <td>Windows desktop applications for Windows 10 building with VS 2017 Community, Professional or higher with the Windows 10 SDK (15063).</td>
+ </tr>
+ <tr>
+  <td>DirectXTK_Windows10</td>
+  <td>Universal Windows Platform (UWP) apps building with VS 2017 with the Windows 10 SDK (15063).<br /><I>The Windows SDK (14393) is also required unless you modify the minimum supported OS setting</I>.</td>
+ </tr>
+ <tr>
+  <td>DirectXTK_XboxOneXDK_2017</td>
+  <td>Xbox One exclusive apps building with VS 2017 using the Xbox One XDK (<I>March 2017 or later</I>).</td>
+ </tr>
+</table>
+
+> For VS 2017, use of the [15.3 update](https://blogs.msdn.microsoft.com/chuckw/2017/08/14/visual-studio-2017-15-3-update/) or later is recommended.
+
+<table>
+ <tr>
+  <td>DirectXTK_Desktop_2015_Win10</td>
+  <td>Windows desktop applications for Windows 10 building with VS 2015 Express for Desktop, VS 2015 Community, VS 2015 Professional or higher.</td>
+ </tr>
+ <tr>
+  <td>DirectXTK_Windows10_2015</td>
+  <td>Universal Windows Platform (UWP) apps building with VS 2015 with the Windows 10 SDK (14393).<br /></td>
+ </tr>
+ <tr>
+  <td>DirectXTK_XboxOneXDK_2015</td>
+  <td>Xbox One exclusive apps building with VS 2015 using the Xbox One XDK.</td>
+ </tr>
+</table>
+
+> For VS 2015, use of the [Update 3](https://blogs.msdn.microsoft.com/chuckw/2016/06/27/visual-studio-2015-update-3/) is recommended.
 
 In your application's project, right-click on the **Project** and use "References...", then "Add New Reference...", and then check the DirectXTK12 project name and click OK.
 
@@ -95,8 +125,8 @@ See also the [Visual C+ Team Blog](http://blogs.msdn.com/b/vcblog/archive/2010/0
 ## Using NuGet package manager
 Alternatively you can use NuGet to install one of the DirectX Tool Kit packages. Use *Project / Manage NuGet Packages...* then select "Browse", make sure the _Package source_ is set to "nuget.org", and search for "DirectXTK12".
 
-* Use Id: [directxtk12_desktop_2015](https://www.nuget.org/packages/directxtk12_desktop_2015/) for Windows desktop C++ applications building for Windows 10 with VS 2015 Community, VS 2015 Professional or higher.
-* Use id: [directxtk12_uwp](https://www.nuget.org/packages/directxtk12_uwp/) for Universal Windows Platform apps for Windows 10 building with VS 2015 Community, VS 2015 Professional or higher.
+* Use Id: [directxtk12_desktop_2015](https://www.nuget.org/packages/directxtk12_desktop_2015/) for Windows desktop C++ applications building for Windows 10 with VS 2015 or VS 2017 Community, VS 2015 or VS 2017 Professional or higher.
+* Use id: [directxtk12_uwp](https://www.nuget.org/packages/directxtk12_uwp/) for Universal Windows Platform apps for Windows 10 building with VS 2015 or VS 2017 Community, VS 2015 or VS 2017 Professional or higher.
 
 You should use the NuGet interface to check for updates if you have an older version installed.
 
