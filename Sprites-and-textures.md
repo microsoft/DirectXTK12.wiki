@@ -33,7 +33,7 @@ In **Game.cpp**, add to the TODO of **CreateDevice** after where you have create
 
     DX::ThrowIfFailed(
         CreateWICTextureFromFile(m_d3dDevice.Get(), resourceUpload, L"cat.png",
-        m_texture.ReleaseAndGetAddressOf(), false));
+        m_texture.ReleaseAndGetAddressOf()));
 
     CreateShaderResourceView(m_d3dDevice.Get(), m_texture.Get(),
         m_resourceDescriptors->GetCpuHandle(Descriptors::Cat));
@@ -308,7 +308,7 @@ In **Game.cpp**, add to the TODO of **CreateDevice** to include after ``resource
 
     DX::ThrowIfFailed(
         CreateWICTextureFromFile(m_d3dDevice.Get(), resourceUpload, L"sunset.jpg",
-            m_background.ReleaseAndGetAddressOf(), false));
+            m_background.ReleaseAndGetAddressOf()));
 
     CreateShaderResourceView(m_d3dDevice.Get(), m_background.Get(),
         m_resourceDescriptors->GetCpuHandle(Descriptors::Background));
