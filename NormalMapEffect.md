@@ -32,7 +32,7 @@ The constructor takes one additional optional parameter that controls use of a s
 
 # Interfaces
 
-NormalMapEffect supports [[IEffect]], [[IEffectMatrices]], and [[IEffectLights]], and [[IEffectFog]]. ``EffectFlags::Fog`` is required to enable fogging.
+NormalMapEffect supports [[IEffect]], [[IEffectMatrices]], [[IEffectLights]], and [[IEffectFog]]. ``EffectFlags::Fog`` is required to enable fogging.
 
 # Input layout
 This effect requires ``SV_Position``, ``NORMAL``, ``TEXCOORD0``, and ``TANGENT``. If per-vertex colors are enabled (``EffectFlags::VertexColor``)., it also requires ``COLOR``.
@@ -53,7 +53,7 @@ This effect requires ``SV_Position``, ``NORMAL``, ``TEXCOORD0``, and ``TANGENT``
 
 * **SetColorAndAlpha**: Sets the diffuse color of the effect and the alpha (transparency).
 
-* **SetTexture**: Associates a diffuse/albeto texture and sampler descriptor with the effect.
+* **SetTexture**: Associates a diffuse/albedo texture and sampler descriptor with the effect.
 
 * **SetNormalTexture**: Associates a normal map texture for the effect. Uses the same sampler as **SetTexture**.
 
