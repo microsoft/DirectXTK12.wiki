@@ -35,7 +35,7 @@ The constructor takes one additional optional parameter that controls use of a s
 NormalMapEffect supports [[IEffect]], [[IEffectMatrices]], [[IEffectLights]], and [[IEffectFog]]. ``EffectFlags::Fog`` is required to enable fogging.
 
 # Input layout
-This effect requires ``SV_Position``, ``NORMAL``, ``TEXCOORD0``, and ``TANGENT``. If per-vertex colors are enabled (``EffectFlags::VertexColor``)., it also requires ``COLOR``.
+This effect requires ``SV_Position``, ``NORMAL``, ``TEXCOORD0``, and ``TANGENT``. If per-vertex colors are enabled (``EffectFlags::VertexColor``), it also requires ``COLOR``.
 
 # Properties
 
