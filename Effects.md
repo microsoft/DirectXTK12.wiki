@@ -9,6 +9,7 @@ This is a native Direct3D 12 implementation of the five built-in effects from XN
 
 DirectX Tool Kit also includes the following built-in effects:
 * [[NormalMapEffect]] which extends ``BasicEffect`` to support normal maps and optional specular map.
+* [[PBREffect]] which implements a Disney-style (Roughness/Metalness) Physically-Based Renderer effect using image-based lighting.
 
 > DirectX Tool Kit for DirectX 12 does not support the Visual Studio Shader Designer (DGSL) content pipeline (i.e. ``DGSLEffect``) that is supported by the DirectX 11 version.
 
