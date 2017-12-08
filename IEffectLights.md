@@ -56,7 +56,7 @@ This effect always implements vertex or per-pixel lighting with no specular high
 This effect always implements per-pixel lighting.
 
 ## PBREffect
-This effect always implements per-pixel lighting, and implements up to three directional lights as well as using Imaged-Based Lighting (IBL). The **SetAmbientLightColor** and **SetLightSpecularColor** methods are not supported for this effect.
+This effect always implements per-pixel lighting, and implements up to three directional lights combined with Imaged-Based Lighting (IBL). The **SetAmbientLightColor** and **SetLightSpecularColor** methods are not supported for this effect.
 
 ## SkinnedEffect
 This shader always implements lighting with 3 directional lights.
