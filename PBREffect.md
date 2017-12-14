@@ -34,7 +34,7 @@ The constructor takes two additional optional parameters that control use of an 
 PBREffect supports [[IEffect]], [[IEffectMatrices]], and [[IEffectLights]].
 
 # Input layout
-This effect requires ``SV_Position``, ``NORMAL``, ``TEXCOORD0``, and ``TANGENT``.
+This effect requires ``SV_Position``, ``NORMAL``, and ``TEXCOORD0``.
 
 # Properties
 
@@ -75,3 +75,5 @@ SIGGRAPH Course: [2012](http://blog.selfshadow.com/publications/s2012-shading-co
 Pharr, Jakob, and Humphreys, _Physically Based Rendering: From Theory to Implementation_, Morgan Kaufmann, [website](http://pbrt.org/) [code](https://github.com/mmp/pbrt-v3/)
 
 _The Comprehensive PBR Guide_, Allegorithmic [website](https://www.allegorithmic.com/pbr-guide)
+
+Christian Schüler, "Normal Mapping without Precomputed Tangents", *ShaderX 5*, Chapter 2.6, pp. 131 – 140 and [this blog post](http://www.thetenthplanet.de/archives/1180)
