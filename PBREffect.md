@@ -59,7 +59,7 @@ If ``EffectFlags::Texture`` is not provided, then the effect uses the constant a
 
 The ``EffectFlags::Lighting`` and ``EffectsFlags::PerPixelLighting`` are always enabled for this effect, so use or absence of these flag is ignored for this effect.
 
-The ``EffectFlags::BiasedVertexNormals`` is supported by this effect. This flag should be used if the vertex data contains normals and tangents encoded as biased data such as ``DXGI_FORMAT_R10G10B10A2_UNORM``.
+The ``EffectFlags::BiasedVertexNormals`` is supported by this effect. This flag should be used if the vertex data contains normals encoded as biased data such as ``DXGI_FORMAT_R10G10B10A2_UNORM``.
 
 ``EffectFlags::Fog`` and ``EffectFlags::VertexColor`` are not supported by this effect.
 
