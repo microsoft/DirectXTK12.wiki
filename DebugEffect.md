@@ -49,7 +49,7 @@ The constructor takes an additional defaulted parameter which controls the speci
 PBREffect supports [[IEffect]] and [[IEffectMatrices]].
 
 # Input layout
-This effect requires ``SV_Position``, ``NORMAL``, and ``TEXCOORD0``.
+This effect requires ``SV_Position``, ``NORMAL``, and ``TEXCOORD0``. If per-vertex colors are enabled (``EffectFlags::VertexColor``), it also requires ``COLOR``.
 
 # Properties
 
