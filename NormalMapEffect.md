@@ -35,7 +35,7 @@ The constructor takes one additional optional parameter that controls use of a s
 NormalMapEffect supports [[IEffect]], [[IEffectMatrices]], [[IEffectLights]], and [[IEffectFog]]. ``EffectFlags::Fog`` is required to enable fogging.
 
 # Input layout
-This effect requires ``SV_Position``, ``NORMAL``, ``TEXCOORD0``, and ``TANGENT``. If per-vertex colors are enabled (``EffectFlags::VertexColor``), it also requires ``COLOR``.
+This effect requires ``SV_Position``, ``NORMAL``, and ``TEXCOORD0``. If per-vertex colors are enabled (``EffectFlags::VertexColor``), it also requires ``COLOR``.
 
 # Properties
 
@@ -65,3 +65,6 @@ The ``EffectFlags::Texture``, ``EffectFlags::Lighting`` and ``EffectsFlags::PerP
 The ``EffectFlags::BiasedVertexNormals`` is supported by this effect. This flag should be used if the vertex data contains normals and tangents encoded as biased data such as ``DXGI_FORMAT_R10G10B10A2_UNORM``.
 
 This effect always performs texturing, so if 'untextured' diffuse rendering is desired you must provide a 1x1 texture with white (1,1,1,1).
+
+# Further reading
+Christian Schüler, "Normal Mapping without Precomputed Tangents", *ShaderX 5*, Chapter 2.6, pp. 131 – 140 and [this blog post](http://www.thetenthplanet.de/archives/1180)
