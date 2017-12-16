@@ -37,7 +37,7 @@ These tutorials are written with game development in mind as the target applicat
 # Software Setup
 For learning purposes, these instructions are going to focus on the following setup:
 
-* Visual Studio 2015 [Update 3](https://blogs.msdn.microsoft.com/chuckw/2016/06/27/visual-studio-2015-update-3/) or Visual Studio 2017 ([15.3 update](https://blogs.msdn.microsoft.com/chuckw/2017/08/14/visual-studio-2017-15-3-update/)) Community, Professional, Premium, or Ultimate
+* Visual Studio 2015 [Update 3](https://blogs.msdn.microsoft.com/chuckw/2016/06/27/visual-studio-2015-update-3/) or Visual Studio 2017 ([15.5 update](https://blogs.msdn.microsoft.com/chuckw/2017/12/05/vs-2017-15-5-update/)) Community, Professional, Premium, or Ultimate
 * Windows 10 SDK (14393, 15063, or 16299)
 * Windows 10
 
