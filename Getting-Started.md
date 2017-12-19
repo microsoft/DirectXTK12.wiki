@@ -62,7 +62,7 @@ When using the [new lightweight installer](https://blogs.msdn.microsoft.com/vcbl
 * Workload: _Game development with C++_
 * Workload: _Desktop development with C++_
 * Workload: _Universal Windows Platform development_
-* Optional component: _C++ Tools for UWP_
+* Optional component: _C++ Universal Windows Platform tools_
 
 # Samples
 
