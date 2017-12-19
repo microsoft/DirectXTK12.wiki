@@ -43,6 +43,9 @@ For learning purposes, these instructions are going to focus on the following se
 
 We will be using a Win32 desktop application project template, but all these techniques and APIs apply to Universal Windows Platform (UWP) apps and Xbox One XDK apps as well.
 
+> There is no need to install the legacy DirectX SDK to use _DirectX Tool Kit_. The DirectX SDK is [deprecated](https://msdn.microsoft.com/en-us/library/windows/desktop/ee663275.aspx), and has no DirectX 12 material. Since the DirectX Tool Kit for DirectX 12 projects are built with ``_WIN32_WINNT`` set to ``0x0A00``, _DirectX Tool Kit for Audio_ will make use of XAudio 2.9 which is included with Windows 10 and the Windows 10 SDK.
+
+## Visual Studio 2015
 Be sure to install Visual C++ which requires using the _Custom_ install as it's not part of the _Typical_ install.
 
 ![VS C++ Tools](https://github.com/Microsoft/DirectXTK12/wiki/images/VSCppToolsInstall.png)
@@ -53,7 +56,13 @@ You also need to select the "Tools and Windows 10 SDK" feature under "Universal 
 
  See the Visual C++ Team Blog posts on the [toolset](http://blogs.msdn.com/b/vcblog/archive/2015/07/24/setup-changes-in-visual-studio-2015-affecting-c-developers.aspx) and [Windows 10 SDK](https://blogs.msdn.microsoft.com/vcblog/2015/07/29/developing-for-windows-10-with-visual-c-2015/) for further details.
 
-> There is no need to install the legacy DirectX SDK to use _DirectX Tool Kit_. The DirectX SDK is [deprecated](https://msdn.microsoft.com/en-us/library/windows/desktop/ee663275.aspx), and has no DirectX 12 material. Since the DirectX Tool Kit for DirectX 12 projects are built with ``_WIN32_WINNT`` set to ``0x0A00``, _DirectX Tool Kit for Audio_ will make use of XAudio 2.9 which is included with Windows 10 and the Windows 10 SDK.
+## Visual Studio 2017
+When using the [new VS 2017 installer](https://blogs.msdn.microsoft.com/vcblog/2016/08/22/the-lightweight-visual-studio-15-installer/) be sure to select the appropriate workloads. Here are the recommended options to select:
+
+* Workload: _Game development with C++_
+* Workload: _Desktop development with C++_
+* Workload: _Universal Windows Platform development_
+* Optional component: _C++ Tools for UWP_
 
 # Samples
 
