@@ -57,7 +57,7 @@ You also need to select the "Tools and Windows 10 SDK" feature under "Universal 
  See the Visual C++ Team Blog posts on the [toolset](http://blogs.msdn.com/b/vcblog/archive/2015/07/24/setup-changes-in-visual-studio-2015-affecting-c-developers.aspx) and [Windows 10 SDK](https://blogs.msdn.microsoft.com/vcblog/2015/07/29/developing-for-windows-10-with-visual-c-2015/) for further details.
 
 ## Visual Studio 2017
-When using the [new VS 2017 installer](https://blogs.msdn.microsoft.com/vcblog/2016/08/22/the-lightweight-visual-studio-15-installer/) be sure to select the appropriate workloads. Here are the recommended options to select:
+When using the [new lightweight installer](https://blogs.msdn.microsoft.com/vcblog/2016/08/22/the-lightweight-visual-studio-15-installer/) be sure to select the appropriate workloads. Here are the recommended options to select:
 
 * Workload: _Game development with C++_
 * Workload: _Desktop development with C++_
