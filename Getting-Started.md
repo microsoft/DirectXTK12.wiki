@@ -64,6 +64,8 @@ When using the [new lightweight installer](https://blogs.msdn.microsoft.com/vcbl
 * Workload: _Universal Windows Platform development_
 * Optional component: _C++ Universal Windows Platform tools_
 
+> Note that Xbox One XDK developers also need to include the optional component _Windows 8. SDK and UCRT SDK_
+ 
 # Samples
 
 For a quick introduction to DirectX 12 programming, take a look at the [Introductory Graphics](https://github.com/Microsoft/Xbox-ATG-Samples#introductory-graphics) samples on [Xbox-ATG-Samples](https://github.com/Microsoft/Xbox-ATG-Samples).
