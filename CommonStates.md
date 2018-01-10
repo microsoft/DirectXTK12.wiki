@@ -1,4 +1,4 @@
-CommonStates is a class which defines the most common combinations of Direct3D rendering states.
+CommonStates is a class which defines the most common combinations of Direct3D rendering states. This is simliar to the XNA Game Studio 4 (``Microsoft.Xna.Framework.Graphics.BlendState``, ``DepthStencilState``, ``RasterizerState``, ``SamplerState``) design.
 
 **Related tutorials:** [[Sprites and textures]]
 
@@ -42,7 +42,6 @@ They are typically used with [[EffectPipelineStateDescription|Effects]]:
         rtState);
 
 # Blending State
-[XNA Game Studio](http://msdn.microsoft.com/en-us/library/microsoft.xna.framework.graphics.blendstate_fields.aspx)  
 
 * static const D3D12_BLEND_DESC **Opaque**;
 * static const D3D12_BLEND_DESC **AlphaBlend**;
@@ -59,7 +58,6 @@ For drawing alpha-blended objects, you should use ``AlphaBlend`` if using premul
 For multipass rendering, you'd typically use ``Additive``.
 
 # Depth/Stencil State
-[XNA Game Studio](http://msdn.microsoft.com/en-us/library/microsoft.xna.framework.graphics.depthstencilstate_fields.aspx)  
 
 * static const D3D12_DEPTH_STENCIL_DESC **DepthNone**;
 * static const D3D12_DEPTH_STENCIL_DESC **DepthDefault**;
@@ -74,7 +72,6 @@ For drawing alpha blended objects (which is typically done after all opaque obje
 For drawing objects without any depth-sort at all, use ``DepthNone``.
 
 # Rasterizer State
-[XNA Game Studio](http://msdn.microsoft.com/en-us/library/microsoft.xna.framework.graphics.rasterizerstate_fields.aspx)  
 
 * static const D3D12_RASTERIZER_DESC **CullNone**;
 * static const D3D12_RASTERIZER_DESC **CullClockwise**;
@@ -90,7 +87,6 @@ For "double-sided" geometry, use ``CullNone``. Keep in mind this is a potentiall
 ``Wireframe`` is a wireframe rendering mode and shows both sides of the geometry.
 
 # Static Sampler State
-[XNA Game Studio](http://msdn.microsoft.com/en-us/library/microsoft.xna.framework.graphics.samplerstate_fields.aspx)  
 
 Each of these takes a ``shaderRegister``, a ``shaderVisibility `` which defaults to ``D3D12_SHADER_VISIBILITY_ALL``, and ``registerSpace`` which defaults to 0.
 

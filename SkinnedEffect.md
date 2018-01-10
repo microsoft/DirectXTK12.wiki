@@ -1,4 +1,4 @@
-This is a native Direct3D 12 implementation of the built-in SkinnedEffect from [XNA Game Studio 4](https://msdn.microsoft.com/en-us/library/microsoft.xna.framework.graphics.skinnedeffect.aspx) which supports skinned animation with up to 72 bones and 1, 2, or 4 bone influences per vertex. It supports texture mapping, directional vertex lighting, directional per-pixel lighting, and fog.
+This is a native Direct3D 12 implementation of the built-in SkinnedEffect from XNA Game Studio 4 (``Microsoft.Xna.Framework.Graphics.SkinnedEffect``) which supports skinned animation with up to 72 bones and 1, 2, or 4 bone influences per vertex. It supports texture mapping, directional vertex lighting, directional per-pixel lighting, and fog.
 
 See also [[Effects]]
 
