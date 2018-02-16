@@ -58,6 +58,9 @@ The ``DirectXHelpers.h`` header includes the following helpers in the **DirectX*
 
 * **TransitionResource**: Inserts a resource barrier into the command list if the before and after state parameters are not the same.
 
+* **AlignDown**: Aligns a value down to the next power of 2.
+* **AlignUp**: Aligns a value up to the next power of 2.
+
 # Debug object naming
 
 To help track down resource leaks, the Direct3D 12 debug layer allows you to provide debug names to Direct3D 12 objects. The ``SetDebugObjectName`` template simplifies this for static debug name strings.
