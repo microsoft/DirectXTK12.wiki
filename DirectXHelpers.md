@@ -58,6 +58,8 @@ The ``DirectXHelpers.h`` header includes the following helpers in the **DirectX*
 
 * **TransitionResource**: Inserts a resource barrier into the command list if the before and after state parameters are not the same.
 
+* **ScopedBarrier**: RAII-style class for applying resource barriers to a graphics command list, and then reversing them.
+
 * **AlignDown**: Aligns a value down to the next power of 2.
 * **AlignUp**: Aligns a value up to the next power of 2.
 
