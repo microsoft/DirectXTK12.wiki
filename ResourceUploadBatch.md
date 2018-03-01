@@ -6,7 +6,7 @@ This provides a helper for uploading resources such as textures to GPU memory. T
     #include "ResourceUploadBatch.h"
 
 # Usage
-This helper is typically used during load and setup as follows which ends with a wait to ensure the GPU is ready before rendering is started.
+This helper is typically used during load and setup as follows which ends with a wait to ensure the GPU is ready before rendering is started. You start with a call to **Begin**, and then queue one or more upload operations. The **End** method returns a C++11 ``std::future`` which you use to complete the upload asynchronously.
 
     ResourceUploadBatch upload(device);
 
@@ -32,7 +32,7 @@ This helper is typically used during load and setup as follows which ends with a
     // Wait for the upload thread to terminate
     finish.wait();
 
-You can also use the class to upload data to your own manually created resources which need to be in the ``D3D12_RESOURCE_STATE_COPY_DEST`` state.
+You can also use the class to upload data to your own manually created resources which need to be in the ``D3D12_RESOURCE_STATE_COPY_DEST`` state. The helper supports queuing a resource barrier to transition the state after uploading using the **Transition **method.
 
     ResourceUploadBatch upload(device);
 
