@@ -23,7 +23,7 @@ Most use of ``GraphicsMemory`` is internal to the library, but it can be used di
 
 > The ``GraphicsResource`` class is a smart-pointer with ``std::unique_ptr`` semantics that manages the GPU address, CPU address, and fencing for a particular memory allocation. The ``SharedGraphicsResource`` class is a similar smart-pointer with ``std::shared_ptr`` semantics that's typically used for shared 'static' vertex buffers / index buffers.
 
-Here is an example of using ``GraphicsMemory`` to allocate a constant buffer:
+Here is an example of using ``GraphicsMemory`` to allocate and render with a constant buffer:
 
     __declspec(align(16)) struct ConstantBufferParams
     {
@@ -44,7 +44,7 @@ Here is an example of using ``GraphicsMemory`` to allocate a constant buffer:
 
 > Note that for constant buffers in particular, you generally allocate one buffer per frame.
 
-Here is an example of allocating a vertex buffer:
+Here is an example of allocating and rendering with a vertex buffer:
 
     GraphicsResource vertexBuffer;
 
