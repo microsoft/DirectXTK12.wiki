@@ -8,20 +8,62 @@ This provides a helper for uploading resources such as textures to GPU memory. T
 # Usage
 This helper is typically used during load and setup as follows which ends with a wait to ensure the GPU is ready before rendering is started.
 
-    ResourceUploadBatch resourceUpload(device);
+    ResourceUploadBatch upload(device);
 
-    resourceUpload.Begin();
+    upload.Begin();
 
     DX::ThrowIfFailed(
-        CreateDDSTextureFromFile(device, resourceUpload, L"mytexture.dds",
+        CreateDDSTextureFromFile(device, upload, L"mytexture.dds",
             tex.ReleaseAndGetAddressOf())
     );
 
+    spriteBatch = std::make_unique<SpriteBatch>(device, upload, pd);
+
+    spriteFont = std::make_unique<SpriteFont>(device, upload,
+        L"myfont.spritefont",
+        m_resourceDescriptors->GetCpuHandle(Descriptors::TextFont),
+        m_resourceDescriptors->GetGpuHandle(Descriptors::TextFont));    
+
     // Upload the resources to the GPU.
-    auto uploadResourcesFinished = resourceUpload.End(commandQueue);
+    auto finish = upload.End(commandQueue);
 
     // Wait for the upload thread to terminate
-    uploadResourcesFinished.wait();
+    finish.wait();
+
+You can also use the class to upload data to your own manually created resources.
+
+    ResourceUploadBatch upload(device);
+
+    upload.Begin();
+
+    auto desc = CD3DX12_RESOURCE_DESC(
+        D3D12_RESOURCE_DIMENSION_TEXTURE2D,
+        D3D12_DEFAULT_RESOURCE_PLACEMENT_ALIGNMENT,
+        c_texture_size, c_texture_size, 1, 1,
+        DXGI_FORMAT_R8G8_SNORM,
+        1, 0,
+        D3D12_TEXTURE_LAYOUT_UNKNOWN, D3D12_RESOURCE_FLAG_NONE);
+
+    CD3DX12_HEAP_PROPERTIES defaultHeapProperties(D3D12_HEAP_TYPE_DEFAULT);
+
+    DX::ThrowIfFailed(device->CreateCommittedResource(
+        &defaultHeapProperties,
+        D3D12_HEAP_FLAG_NONE,
+        &desc,
+        D3D12_RESOURCE_STATE_COPY_DEST,
+        nullptr,
+        IID_GRAPHICS_PPV_ARGS(tex)));
+
+    D3D12_SUBRESOURCE_DATA initData = { mydata, c_texture_size * 2, 0 };
+    upload.Upload(tex, 0, &initData, 1);
+
+    upload.Transition(tex, D3D12_RESOURCE_STATE_COPY_DEST, D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE);
+
+    // Upload the resources to the GPU.
+    auto finish = upload.End(commandQueue);
+
+    // Wait for the upload thread to terminate
+    finish.wait();
 
 # Threading model
 Each ResourceUploadBatch instance only supports submitting content from one thread at a time, but you can simultaneously submit content on multiple threads if you create a separate ResourceUploadBatch instance per command-list.
