@@ -1,4 +1,4 @@
-This class is used to manage video memory allocations.
+This class is used to manage video memory allocations for constants, vertex buffers, index buffers, etc.
 
 # Header
     #include <GraphicsMemory.h>
