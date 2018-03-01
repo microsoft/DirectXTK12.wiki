@@ -53,6 +53,14 @@ Here is an example of allocating a vertex buffer:
     vertexBuffer = graphicsMemory->Allocate(sizeof(Vertex) * c_number_of_verts);
     memcpy(vertexBuffer.Memory(), s_vertices, sizeof(Vertex) * c_number_of_verts);
 
+    ...
+
+    D3D12_VERTEX_BUFFER_VIEW vbv;
+    vbv.BufferLocation = vertexBuffer.GpuAddress();
+    vbv.StrideInBytes = sizeof(Vertex);
+    vbv.SizeInBytes = static_cast<UINT>(vertexBuffer.Size());
+    commandList->IASetVertexBuffers(0, 1, &vbv);
+
 # Garbage collection
 Generally memory is reclaimed on subsequent calls to ``Commit``, but an application can explicitly call **GarbageCollect** as well to force a cleanup (typically switching between game levels). If you idle the GPU, the maximum amount of memory will be reclaimed.
 
