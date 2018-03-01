@@ -21,8 +21,8 @@ This helper is typically used during load and setup as follows which ends with a
 
     spriteFont = std::make_unique<SpriteFont>(device, upload,
         L"myfont.spritefont",
-        m_resourceDescriptors->GetCpuHandle(Descriptors::TextFont),
-        m_resourceDescriptors->GetGpuHandle(Descriptors::TextFont));
+        resourceDescriptors->GetCpuHandle(Descriptors::TextFont),
+        resourceDescriptors->GetGpuHandle(Descriptors::TextFont));
 
     ...
 
