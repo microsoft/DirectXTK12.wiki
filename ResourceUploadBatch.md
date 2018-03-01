@@ -71,9 +71,11 @@ You can also use the class to upload data to your own manually created resources
     // Wait for the upload thread to terminate
     finish.wait();
 
+> Note: High-quality mipmap generation is best done offline, stored in ``DDS`` files, and then loaded in full at a runtime.
+
 # Generating mipmaps
 
-DirectX 11 supported auto-generation of mipmaps for specific formats. Quality mipmap generation is best done offline, stored in ``DDS`` files, and then loaded in full at a runtime. This feature relied entirely on the driver, so the quality of auto-generated mipmaps was highly variable. DirectX 12 does not implement this feature, leaving it as an "exercise to the implementer". DirectX Tool Kit does this with ``ResourceUploadBatch``.
+DirectX 11 supported auto-generation of mipmaps for specific formats. This feature relied entirely on the driver, so the quality of auto-generated mipmaps was highly variable. DirectX 12 does not implement this feature, leaving it as an "exercise to the implementer". DirectX Tool Kit does this with ``ResourceUploadBatch``.
 
     ResourceUploadBatch upload(device);
 
