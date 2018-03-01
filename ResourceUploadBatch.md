@@ -71,7 +71,7 @@ You can also use the class to upload data to your own manually created resources
     // Wait for the upload thread to terminate
     finish.wait();
 
-> The data submitted to **Upload** is copied to a temporary ``D3D12_HEAP_TYPE_UPLOAD`` resource which is released when the upload is complete.
+> The data submitted to **Upload** is copied to a temporary ``D3D12_HEAP_TYPE_UPLOAD`` resource which is released when the upload is complete, so you don't need to keep the source buffer active beyond the call to ``Upload``.
 
 # Generating mipmaps
 
