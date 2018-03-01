@@ -71,6 +71,8 @@ You can also use the class to upload data to your own manually created resources
     // Wait for the upload thread to terminate
     finish.wait();
 
+> The data submitted to **Upload** is copied to a temporary ``D3D12_HEAP_TYPE_UPLOAD`` resource which is released when the upload is complete.
+
 # Generating mipmaps
 
 DirectX 11 supported auto-generation of mipmaps for specific formats. This feature relied entirely on the driver, so the quality of auto-generated mipmaps was highly variable. DirectX 12 does not implement this feature, leaving it as an "exercise to the implementer". DirectX Tool Kit does this with ``ResourceUploadBatch``. To use it, you must create the texture with reserved mipmaps, load the image data into top-level mip, transition the resource, and then queue the mipmap generation as follows:
