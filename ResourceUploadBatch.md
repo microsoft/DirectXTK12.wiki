@@ -114,7 +114,7 @@ DirectX 11 supported auto-generation of mipmaps for specific formats. This featu
     // Wait for the upload thread to terminate
     finish.wait();
 
-The _GenerateMips_ function uses a DirectCompute shader to perform the mip-generation. The resource format must be UAV compatible (RGBA, F16, F32, etc.), BGRX, BGRA, RGBA SRGB, or BGRA SRGB. Otherwise a C++ exception is generated.
+The _GenerateMips_ function uses a DirectCompute shader to perform the mip-generation using bi-linear interpolation. The resource format must be UAV compatible (RGBA, F16, F32, etc.), BGRX, BGRA, RGBA SRGB, or BGRA SRGB. Otherwise a C++ exception is generated.
 
 > Note: High-quality mipmap generation is best done offline, stored in ``DDS`` files, and then loaded in full at a runtime.
 
