@@ -73,7 +73,7 @@ You can also use the class to upload data to your own manually created resources
 
 # Generating mipmaps
 
-DirectX 11 supported auto-generation of mipmaps for specific formats. This feature relied entirely on the driver, so the quality of auto-generated mipmaps was highly variable. DirectX 12 does not implement this feature, leaving it as an "exercise to the implementer". DirectX Tool Kit does this with ``ResourceUploadBatch``.
+DirectX 11 supported auto-generation of mipmaps for specific formats. This feature relied entirely on the driver, so the quality of auto-generated mipmaps was highly variable. DirectX 12 does not implement this feature, leaving it as an "exercise to the implementer". DirectX Tool Kit does this with ``ResourceUploadBatch``. To use it, you must create the texture with reserved mipmaps, load the image data into top-level mip, transition the resource, and then queue the mipmap generation as follows:
 
     ResourceUploadBatch upload(device);
 
@@ -113,6 +113,8 @@ DirectX 11 supported auto-generation of mipmaps for specific formats. This featu
 
     // Wait for the upload thread to terminate
     finish.wait();
+
+The _GenerateMips_ function uses a DirectCompute shader to perform the mip-generation. The resource format must be UAV compatible (RGBA, F16, F32, etc.), BGRX, BGRA, RGBA SRGB, or BGRA SRGB. Otherwise a C++ exception is generated.
 
 > Note: High-quality mipmap generation is best done offline, stored in ``DDS`` files, and then loaded in full at a runtime.
 
