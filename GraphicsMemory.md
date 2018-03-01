@@ -62,7 +62,7 @@ Here is an example of allocating and rendering with a vertex buffer:
     commandList->IASetVertexBuffers(0, 1, &vbv);
 
 # Garbage collection
-Allocated buffers have a lifetime determined by a ``GraphicsResource`` smart-pointer referencing it, or a reference count managed by one or more ``SharedGraphicsResource`` smart-pointers.
+Allocated buffers have a lifetime determined by a ``GraphicsResource`` smart-pointer referencing it, or a reference count managed by one or more ``SharedGraphicsResource`` smart-pointers. You can clear a reference by either assigning a different value to the same smart-pointer, or call **Reset**.
 
 Generally memory is reclaimed on subsequent calls to ``Commit`` (i.e. once per frame), but an application can explicitly call **GarbageCollect** as well to force a cleanup (typically switching between game levels). If you idle the GPU, the maximum amount of memory will be reclaimed.
 
