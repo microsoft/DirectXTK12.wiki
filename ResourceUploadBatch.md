@@ -22,7 +22,9 @@ This helper is typically used during load and setup as follows which ends with a
     spriteFont = std::make_unique<SpriteFont>(device, upload,
         L"myfont.spritefont",
         m_resourceDescriptors->GetCpuHandle(Descriptors::TextFont),
-        m_resourceDescriptors->GetGpuHandle(Descriptors::TextFont));    
+        m_resourceDescriptors->GetGpuHandle(Descriptors::TextFont));
+
+    ...
 
     // Upload the resources to the GPU.
     auto finish = upload.End(commandQueue);
@@ -52,12 +54,59 @@ You can also use the class to upload data to your own manually created resources
         &desc,
         D3D12_RESOURCE_STATE_COPY_DEST,
         nullptr,
-        IID_GRAPHICS_PPV_ARGS(tex)));
+        IID_GRAPHICS_PPV_ARGS(tex.ReleaseAndGetAddressOf())));
 
     D3D12_SUBRESOURCE_DATA initData = { mydata, c_texture_size * 2, 0 };
-    upload.Upload(tex, 0, &initData, 1);
+    upload.Upload(tex.Get(), 0, &initData, 1);
 
-    upload.Transition(tex, D3D12_RESOURCE_STATE_COPY_DEST, D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE);
+    upload.Transition(tex.Get(),
+        D3D12_RESOURCE_STATE_COPY_DEST,
+        D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE);
+
+    ...
+
+    // Upload the resources to the GPU.
+    auto finish = upload.End(commandQueue);
+
+    // Wait for the upload thread to terminate
+    finish.wait();
+
+# Generating mipmaps
+
+DirectX 11 supported auto-generation of mipmaps for specific formats. Quality mipmap generation is best done offline, stored in ``DDS`` files, and then loaded in full at a runtime. This feature relied entirely on the driver, so the quality of auto-generated mipmaps was highly variable. DirectX 12 does not implement this feature, leaving it as an "exercise to the implementer". DirectX Tool Kit does this with ``ResourceUploadBatch``.
+
+    ResourceUploadBatch upload(device);
+
+    upload.Begin();
+
+    auto desc = CD3DX12_RESOURCE_DESC(
+        D3D12_RESOURCE_DIMENSION_TEXTURE2D,
+        D3D12_DEFAULT_RESOURCE_PLACEMENT_ALIGNMENT,
+        c_texture_size, c_texture_size, 1, c_mipmap_count,
+        DXGI_FORMAT_R8G8B8A8_UNORM,
+        1, 0,
+        D3D12_TEXTURE_LAYOUT_UNKNOWN, D3D12_RESOURCE_FLAG_NONE);
+
+    CD3DX12_HEAP_PROPERTIES defaultHeapProperties(D3D12_HEAP_TYPE_DEFAULT);
+
+    DX::ThrowIfFailed(device->CreateCommittedResource(
+        &defaultHeapProperties,
+        D3D12_HEAP_FLAG_NONE,
+        &desc,
+        D3D12_RESOURCE_STATE_COPY_DEST,
+        nullptr,
+        IID_GRAPHICS_PPV_ARGS(tex.ReleaseAndGetAddressOf())));
+
+    D3D12_SUBRESOURCE_DATA initData = { mydata, c_texture_size * 4, 0 };
+    upload.Upload(tex.Get(), 0, &initData, 1);
+
+    upload.Transition(tex.Get(),
+        D3D12_RESOURCE_STATE_COPY_DEST,
+        D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE);
+
+    upload.GenerateMips(tex.Get());
+
+    ...
 
     // Upload the resources to the GPU.
     auto finish = upload.End(commandQueue);
