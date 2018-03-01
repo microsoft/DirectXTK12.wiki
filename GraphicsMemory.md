@@ -64,7 +64,7 @@ Here is an example of allocating and rendering with a vertex buffer:
 # Garbage collection
 Allocated buffers have a lifetime determined by a ``GraphicsResource`` smart-pointer referencing it, or a reference count managed by one or more ``SharedGraphicsResource`` smart-pointers.
 
-Generally memory is reclaimed on subsequent calls to ``Commit``, but an application can explicitly call **GarbageCollect** as well to force a cleanup (typically switching between game levels). If you idle the GPU, the maximum amount of memory will be reclaimed.
+Generally memory is reclaimed on subsequent calls to ``Commit`` (i.e. once per frame), but an application can explicitly call **GarbageCollect** as well to force a cleanup (typically switching between game levels). If you idle the GPU, the maximum amount of memory will be reclaimed.
 
     m_deviceResources->WaitForGpu();
 
