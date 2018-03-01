@@ -42,7 +42,7 @@ Here is an example of using ``GraphicsMemory`` to allocate and render with a con
 
     commandList->SetComputeRootConstantBufferView(ROOT_SIGNATURE_CB_INDEX, myCB.GpuAddress());
 
-> Note that for constant buffers in particular, you generally allocate one buffer per frame.
+> Note that for constant buffers in particular, you generally allocate one buffer per frame since they change and you need to maintain several in flight depending on the number of render targets in your swap chain.
 
 Here is an example of allocating and rendering with a vertex buffer:
 
