@@ -32,7 +32,7 @@ This helper is typically used during load and setup as follows which ends with a
     // Wait for the upload thread to terminate
     finish.wait();
 
-You can also use the class to upload data to your own manually created resources which need to be in the ``D3D12_RESOURCE_STATE_COPY_DEST`` state. The helper supports queuing a resource barrier to transition the state after uploading using the **Transition **method.
+You can also use the class to upload data to your own manually created resources which need to be in the ``D3D12_RESOURCE_STATE_COPY_DEST`` state. The helper supports queuing a resource barrier to transition the state after uploading using the **Transition** method.
 
     ResourceUploadBatch upload(device);
 
