@@ -121,7 +121,17 @@ When creating the SpriteBatch, you can control the PSO settings via ``SpriteBatc
         const D3D12_GPU_DESCRIPTOR_HANDLE* samplerDescriptor = nullptr)
 
 # Custom shaders
-You can provide your own shaders when creating the SpriteBatch by overridding defaults for ``SpriteBatchPipelineStateDescription.customRootSignature``, ``customVertexShader``, and ``customPixelShader``.
+You can provide your own shaders when creating the SpriteBatch by overridding defaults for ``SpriteBatchPipelineStateDescription.customRootSignature``, ``customVertexShader``, and ``customPixelShader``. Your custom root signature should have the following entries at root parameter index 0 & 1 which are bound by ``SpriteBatch``.
+
+    DescriptorTable ( SRV(t0), visibility = SHADER_VISIBILITY_PIXEL ),
+    CBV(b0)
+
+The format of the constant buffer at b0 is as follows:
+
+    cbuffer Parameters : register(b0)
+    {
+        row_major float4x4 MatrixTransform;
+    };
 
 To write a custom sprite batch shader in HLSL, make sure it makes the following signature:
 
