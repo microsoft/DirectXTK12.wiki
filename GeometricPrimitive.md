@@ -198,6 +198,13 @@ When ``Draw`` is called, it sets the Primitive Topology, Vertex Buffer in slot 0
 
 The GeometricPrimitive class assumes you've already set the Render Target view, Depth Stencil view, Viewport, ScissorRects, Descriptor Heaps (for textures and samplers), root signature, and Pipeline State Object (PSO) to the command-list provided to ``Draw``.
 
+# Multi-GPU
+The ``GeometricPrimitive`` class allocates a vertex buffer and an index buffer using the [[GraphicsMemory]] class. To support DirectX 12 multiple GPU scenarios, the creation functions take an optional parameter used to allocate from a specific device.
+
+    std::unique_ptr<GeometricPrimitive> shape0, shape1;
+    shape0 = GeometricPrimitive::CreateTeapot(1, 8, true, device1);
+    shape1 = GeometricPrimitive::CreateTeapot(1, 8, true, device1);
+
 # Remark
 In the DirectX 11 version of _DirectX Tool Kit_, the geometric primitive automatically creates a BasicEffect to simplify usage. With DirectX 12, you must always provide the effect yourself.
 
