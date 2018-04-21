@@ -72,9 +72,14 @@ Generally memory is reclaimed on subsequent calls to ``Commit`` (i.e. once per f
 
 > Since GraphicsMemory is a singleton, you can make use of the static method **Get** if desired: ``GraphicsMemory::Get().GarbageCollect()``
 
+# Multi-GPU
+
+With DirectX 12, multi-GPU is implemented explicitly through multiple devices. See [MSDN](https://msdn.microsoft.com/en-us/library/windows/desktop/dn933253.aspx). DirectX Tool Kit supports creating one ``GraphicsMemory`` singleton per device for mGPU scenarios. Each instance hosts GPU-accessible memory on a specific device.
+
 # Threading model
 
-Allocation of memory resources is fully asynchronous, but should be sync'd once-per-frame to ensure the proper ``Commit`` semantics.
+Allocation of memory resources is fully asynchronous, but should be sync'd once-per-frame to ensure the proper ``Commit`` 
+semantics.
 
 # Remark
 
