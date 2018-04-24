@@ -2,19 +2,19 @@ In order to render using DirectX 12, the complete description of the render stat
 
 # Creating root signatures
 
-**UNDER DEVELOPMENT**
+*UNDER DEVELOPMENT*
 
 # Compile shaders
 
-**UNDER DEVELOPMENT**
+*UNDER DEVELOPMENT*
 
 # Create pipeline state objects
 
-**UNDER DEVELOPMENT**
+*UNDER DEVELOPMENT*
 
 # Binding
 
-**UNDER DEVELOPMENT**
+*UNDER DEVELOPMENT*
 
 # Using Effects
 
