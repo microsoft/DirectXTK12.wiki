@@ -4,7 +4,7 @@ For the _DirectX Tool Kit for DirectX 12_ this is primarily handled through two 
 
 # Constant buffers
 
-*UNDER DEVELOPMENT*
+The primary use of the [[GraphicsMemory]] class is to allocate constant buffers from a ``D3D12_HEAP_TYPE_UPLOAD`` heap. CBs can persist for many frames, or be used for a single frame, but they must remain unchanged until their usage is completed. ``GraphicsMemory`` tracks this using a per-frame fence which is reclaimed each frame as they complete during the ``Present`` loop. CBs are in memory shared between the CPU and GPU as they are used for communication between CPU code and GPU shaders.
 
 # Index/Vertex buffers
 
