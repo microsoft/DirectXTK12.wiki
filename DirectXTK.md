@@ -169,5 +169,7 @@ _DirectX Tool Kit for DirectX 12_ requires Windows 10. If you want support for W
 
 [[Memory Management]]
 
+[[Multi-GPU]]
+
 [[Implementation]]
 
