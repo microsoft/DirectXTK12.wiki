@@ -92,5 +92,8 @@ From there, the final step is to use the appropriate descriptor index for your r
 
 [[Sprites and textures]]
 
+SimpleTexture12 sample for [PC](https://aka.ms/atgsplsimpletexturepc12), [UWP](https://aka.ms/atgsplsimpletextureuwp12), [Xbox One XDK](https://aka.ms/atgsplsimpletexture12)
+
+
 [MSDN: Resource Binding](https://msdn.microsoft.com/en-us/library/windows/desktop/dn899206.aspx)
 
