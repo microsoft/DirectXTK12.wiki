@@ -72,7 +72,10 @@ Once the resource has been created and the data uploaded to the GPU, binding to 
 
 You can use the [[DirectXHelpers]] or create the descriptor itself manually.
 
-    CreateShaderResourceView(device, texture.Get(), m_resourceDescriptors->GetCpuHandle(Descriptors::Texture));
+    CreateShaderResourceView(
+        device,
+        texture.Get(),
+        m_resourceDescriptors->GetCpuHandle(Descriptors::Texture));
 
 > For more dynamic scenarios like complex models, etc. you can make use of the [[DescriptorPile]] class.
 
