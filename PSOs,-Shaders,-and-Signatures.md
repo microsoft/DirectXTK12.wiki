@@ -88,7 +88,7 @@ The detail on how data in a vertex buffer is organized is described in the input
            D3D12_INPUT_CLASSIFICATION_PER_VERTEX_DATA, 0 },
     };
 
-    D3D12_INPUT_LAYOUT inputLayout = { s_inputElementDesc, _countof(s_inputElementDesc) };
+    D3D12_INPUT_LAYOUT_DESC inputLayout = { s_inputElementDesc, _countof(s_inputElementDesc) };
 
 > The [[VertexTypes]] header contains many common vertex formats with their associated ``D3D12_INPUT_LAYOUT_DESC``
 
@@ -113,7 +113,24 @@ Once you have both a root signature and the required shaders, you are ready to c
 
 # Binding
 
-*UNDER DEVELOPMENT*
+Now for the payoff. Since almost all the state information was captured in the PSO, rendering with it is quite simple:
+
+    // Need to bind descriptor heaps for the texture and samplers
+    ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap(), m_states->Heap() };
+    commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+
+    // Bind the root signature we are using
+    commandList->SetGraphicsRootSignature(rootSignature.Get());
+
+    // Set the parameters into our root signature
+    commandList->SetGraphicsRootDescriptorTable(RootParameterIndex::TextureSRV, /* texture index */);
+    commandList->SetGraphicsRootDescriptorTable(RootParameterIndex::TextureSampler, /* sampler index */);
+    commandList->SetGraphicsRootConstantBufferView(RootParameterIndex::ConstantBuffer, /* CB GPU address */);
+
+    // Set the PSO we are using
+    commandList->SetPipelineState(pso.Get());
+
+    // Draw here...
 
 # Using Effects
 
