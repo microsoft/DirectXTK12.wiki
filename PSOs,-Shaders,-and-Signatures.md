@@ -94,7 +94,7 @@ The detail on how data in a vertex buffer is organized is described in the input
 
 # Create pipeline state objects
 
-Once you have both a root signature and the required shaders, you are ready to create a Pipline State Object (PSO). This can be done manually with DirectX 12 APIs, but here we use the [[EffectPipelineStateDescription]] helper class along with the [[RenderTargetState]] and [[CommonStates]] classes.
+Once you have both a root signature, the required shaders, and the input layout, you are ready to create a Pipline State Object (PSO). This can be done manually with DirectX 12 APIs, but here we use the [[EffectPipelineStateDescription]] helper class along with the [[RenderTargetState]] and [[CommonStates]] classes.
 
     RenderTargetState rtState(m_deviceResources->GetBackBufferFormat(),
         m_deviceResources->GetDepthBufferFormat());
