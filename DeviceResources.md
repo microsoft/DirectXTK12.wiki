@@ -32,7 +32,7 @@ The newly created project contains the following files:
   * DeviceResources.cpp
 * Timer helper class
   * StepTimer.h
-* D3DX12 Utility Header
+* [[D3DX12]] Utility Header
   * d3dx12.h
 * The Game class
   * Game.h
@@ -41,16 +41,16 @@ The newly created project contains the following files:
 The Win32 version will have the following files as well:
 
 * Resources
- * directx.ico
- * resource.rc
- * settings.manifest
+  * directx.ico
+  * resource.rc
+  * settings.manifest
 
 While the UWP version will have:
 
 * Package.appxmanifest
 * Name_TemporaryKey.pfx
 * Assets
- * logo PNG files
+  * logo PNG files
 
 # Running the application
 
