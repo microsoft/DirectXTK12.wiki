@@ -107,7 +107,8 @@ Once you have a root signature, the required shaders, and the input layout, you 
         rtState);
 
     Microsoft::WRL::ComPtr<ID3D12PipelineState> pso;
-    pd.CreatePipelineState(device, rootSignature.Get(), vertexShader, pixelShader, pso.GetAddressOf());
+    pd.CreatePipelineState(device, rootSignature.Get(), vertexShader, pixelShader,
+        pso.GetAddressOf());
 
 > Note that the state captured in a PSO includes details about the render target configuration and format you will be using to render in addition to standard rasterizer state, blend state, and depth/stencil state. The specific input layout of the vertex buffer(s) is also required at creation time. Because all of this is 'baked' into PSOs, you may have to create a number of them to cover all the different state combinations used throughout your scene rendering.
 
