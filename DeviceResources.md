@@ -30,7 +30,7 @@ The newly created project contains the following files:
 * Device resources abstraction
   * DeviceResources.h
   * DeviceResources.cpp
-* Timer helper class
+* [Timer](https://github.com/Microsoft/DirectXTK/wiki/StepTimer) helper class
   * StepTimer.h
 * [[D3DX12]] Utility Header
   * d3dx12.h
