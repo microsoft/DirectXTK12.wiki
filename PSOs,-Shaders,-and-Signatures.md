@@ -43,7 +43,7 @@ Here's a basic root signature we use for ``BasicEffect`` when texturing using th
         DX::ThrowIfFailed(CreateRootSignature(device, &rsigDesc, rootSig.GetAddressOf()));
     }
 
-In addition to programmatically building root signatures, they can also be declared in HLSL. The root signature above is described as:
+In addition to programmatically building root signatures, they can also be [declared in HLSL](https://msdn.microsoft.com/en-us/library/windows/desktop/dn913202.aspx). The root signature above is described as:
 
     #define RootSig \
     "RootFlags ( ALLOW_INPUT_ASSEMBLER_INPUT_LAYOUT |" \
