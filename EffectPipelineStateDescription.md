@@ -37,8 +37,7 @@ The full parameter list is as follows:
 
 You can set _inputLayout_ to nullptr when the input layout comes from another source (see [[EffectFactory]] and [[Model]]) or if there's no vertex buffer being bound for rendering.
 
-# Creating 
-Pipeline State Objects
+# Creating Pipeline State Objects
 
 While generally used by [[Effects]] internally, you can use this public method to create your own PSO based on the state description:
 
@@ -56,6 +55,8 @@ While generally used by [[Effects]] internally, you can use this public method t
         vertexShader,
         pixelShader,
         &pso);
+
+> The interface only supports providing the VS and PS stages as these are the most common ones used by the tool kit. If you need to use other stages like the Geometry Shader, Hull Shader, etc. then use can use ``ID3D12Device::CreateGraphicsPipelineState`` directly.
 
 # Hash Function
 
