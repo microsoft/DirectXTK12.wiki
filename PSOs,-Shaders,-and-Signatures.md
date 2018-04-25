@@ -19,7 +19,7 @@ Here's a basic root signature we use for ``BasicEffect`` when texturing using th
         CD3DX12_ROOT_PARAMETER rootParameters[RootParameterIndex::RootParameterCount] = {};
         rootParameters[RootParameterIndex::ConstantBuffer].InitAsConstantBufferView(0, 0, D3D12_SHADER_VISIBILITY_ALL);
 
-        // Root parameter descriptor - conditionally initialized
+        // Root parameter descriptor
         CD3DX12_ROOT_SIGNATURE_DESC rsigDesc = {};
 
         // Include texture and srv
