@@ -69,14 +69,45 @@ Shaders are typically built offline at build time and loaded as binary blobs, or
 Using the [ReadData.h](https://raw.githubusercontent.com/wiki/Microsoft/DirectXTK/ReadData.h) helper, we can load these blobs at runtime:
 
     auto vertexShaderBlob = DX::ReadData(L"VertexShader.cso");
+    D3D12_SHADER_BYTECODE vertexShader = { vertexShaderBlob.data(), vertexShaderBlob.size() };
 
     auto pixelShaderBlob = DX::ReadData(L"PixelShader.cso");
+    D3D12_SHADER_BYTECODE pixelShader = { pixelShaderBlob.data(), pixelShaderBlob.size() };
 
-> The built-in shaders used by _DirectX Tool Kit_ are included as headers containing C++ arrays to avoid the need to ship binary blobs as individual files.
+> The built-in shaders used by _DirectX Tool Kit_ are included as headers containing const C++ arrays to avoid the need to ship binary blobs as individual files.
+
+# Declaring the input layout
+
+The detail on how data in a vertex buffer is organized is described in the input layout.
+
+    static const D3D12_INPUT_ELEMENT_DESC s_inputElementDesc[] =
+    {
+        { "SV_Position", 0, DXGI_FORMAT_R32G32B32A32_FLOAT, 0, 0,  D3D12_INPUT_CLASSIFICATION_PER_VERTEX_DATA,  0 },
+        { "TEXCOORD",    0, DXGI_FORMAT_R32G32_FLOAT,       0, D3D12_APPEND_ALIGNED_ELEMENT, D3D12_INPUT_CLASSIFICATION_PER_VERTEX_DATA, 0 },
+    };
+
+    D3D12_INPUT_LAYOUT inputLayout = { s_inputElementDesc, _countof(s_inputElementDesc) };
+
+> The [[VertexTypes]] header contains many common vertex formats with their associated ``D3D12_INPUT_LAYOUT_DESC``
 
 # Create pipeline state objects
 
-*UNDER DEVELOPMENT*
+Once you have both a root signature and the required shaders, you are ready to create a Pipline State Object (PSO). This can be done manually with DirectX 12 APIs, but here we use the [[EffectPipelineStateDescription]] helper class along with the [[RenderTargetState]] and [[CommonStates]] classes.
+
+    RenderTargetState rtState(m_deviceResources->GetBackBufferFormat(),
+        m_deviceResources->GetDepthBufferFormat());
+
+    EffectPipelineStateDescription pd(
+        &inputLayout,
+        CommonStates::Opaque,
+        CommonStates::DepthDefault,
+        CommonStates::CullCounterClockwise,
+        rtState);
+
+    Microsoft::WRL::ComPtr<ID3D12PipelineState> pso;
+    pd.CreatePipelineState(device, rootSignature.Get(), vertexShader, pixelShader, pso.GetAddressOf());
+
+> Note that the state captured in a PSO includes details about the render target configuration and format you will be using to render in addition to standard rasterizer state, blend state, and depth/stencil state. The specific input layout of the vertex buffer(s) is also required at creation time. Because all of this is 'baked' into PSOs, you may have to create a number of them to cover all the different state combinations used throughout your scene rendering.
 
 # Binding
 
