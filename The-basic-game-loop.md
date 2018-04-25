@@ -30,7 +30,7 @@ The newly created project contains the following files:
   * Main.cpp
 * [Timer](https://github.com/Microsoft/DirectXTK/wiki/StepTimer) helper class
   * StepTimer.h
-* [[D3DX12]] Utility Header
+* [[D3DX12|DirectXHelpers#direct3d-12-core-helpers]] Utility Header
   * d3dx12.h
 * The Game class
   * Game.h
