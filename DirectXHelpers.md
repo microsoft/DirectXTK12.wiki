@@ -5,8 +5,9 @@ Contains various C++ utilities that simplify Direct3D 12 programming.
 The ``d3dx12.h`` header provides a number of helper classes intended to simplify the usage of the API when working with C++. These are all in the global C++ namespace, and are documented on [MSDN](https://msdn.microsoft.com/en-us/library/windows/desktop/dn708058.aspx).
 
 * ``CD3DX12_RECT``
+* ``CD3DX12_VIEWPORT``
 * ``CD3DX12_BOX``
-* ``CD3DX12_DEPTH_STENCIL_DESC``
+* ``CD3DX12_DEPTH_STENCIL_DESC`` / ``CD3DX12_DEPTH_STENCIL_DESC1``
 * ``CD3DX12_BLEND_DESC``
 * ``CD3DX12_RASTERIZER_DESC``
 * ``CD3DX12_RESOURCE_ALLOCATION_INFO``
@@ -14,6 +15,8 @@ The ``d3dx12.h`` header provides a number of helper classes intended to simplify
 * ``CD3DX12_HEAP_DESC``
 * ``CD3DX12_CLEAR_VALUE``
 * ``CD3DX12_RANGE``
+* ``CD3DX12_RANGE_UINT64``
+* ``CD3DX12_SUBRESOURCE_RANGE_UINT64``
 * ``CD3DX12_SHADER_BYTECODE``
 * ``CD3DX12_TILED_RESOURCE_COORDINATE``
 * ``CD3DX12_TILE_REGION_SIZE``
@@ -23,16 +26,21 @@ The ``d3dx12.h`` header provides a number of helper classes intended to simplify
 * ``CD3DX12_PACKED_MIP_INFO``
 * ``CD3DX12_SUBRESOURCE_FOOTPRINT``
 * ``CD3DX12_TEXTURE_COPY_LOCATION``
-* ``CD3DX12_DESCRIPTOR_RANGE``
-* ``CD3DX12_ROOT_DESCRIPTOR_TABLE``
+* ``CD3DX12_DESCRIPTOR_RANGE`` / ``CD3DX12_DESCRIPTOR_RANGE1``
+* ``CD3DX12_ROOT_DESCRIPTOR_TABLE`` / ``CD3DX12_ROOT_DESCRIPTOR_TABLE1``
 * ``CD3DX12_ROOT_CONSTANTS``
-* ``CD3DX12_ROOT_DESCRIPTOR``
-* ``CD3DX12_ROOT_PARAMETER``
+* ``CD3DX12_ROOT_DESCRIPTOR``/ ``CD3DX12_ROOT_DESCRIPTOR1``
+* ``CD3DX12_ROOT_PARAMETER`` / ``CD3DX12_ROOT_PARAMETER1``
 * ``CD3DX12_STATIC_SAMPLER_DESC``
 * ``CD3DX12_ROOT_SIGNATURE_DESC``
+* ``CD3DX12_VERSIONED_ROOT_SIGNATURE_DESC``
 * ``CD3DX12_CPU_DESCRIPTOR_HANDLE``
 * ``CD3DX12_GPU_DESCRIPTOR_HANDLE``
 * ``CD3DX12_RESOURCE_DESC``
+* ``CD3DX12_VIEW_INSTANCING_DESC``
+* ``CD3DX12_RT_FORMAT_ARRAY``
+* ``CD3DX12_PIPELINE_STATE_STREAM_SUBOBJECT``
+* ``CD3DX12_PIPELINE_STATE_STREAM`` / ``CD3DX12_PIPELINE_STATE_STREAM1``
 * ``D3D12CalcSubresource``
 * ``D3D12DecomposeSubresource``
 * ``D3D12GetFormatPlaneCount``
@@ -41,6 +49,8 @@ The ``d3dx12.h`` header provides a number of helper classes intended to simplify
 * ``UpdateSubresources``
 * ``D3D12IsLayoutOpaque``
 * ``CommandListCast``
+* ``D3DX12SerializeVersionedRootSignature``
+* ``D3DX12ParsePipelineStream``
 
 Note that ``d3dx12.h`` is not included in the Windows SDK. It is part of the DirectX project templates built into Visual Studio and in the [Direct3D Game VS Templates](https://github.com/walbourn/directx-vs-templates). You can find the latest version on [GitHub](https://github.com/Microsoft/DirectX-Graphics-Samples/blob/master/Templates/DirectX12App/Common/d3dx12.h).
 
