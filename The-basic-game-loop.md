@@ -24,17 +24,17 @@ The newly created project contains the following files:
 ![Open Game Cpp](https://github.com/Microsoft/DirectXTK12/wiki/images/OpenGameCpp.png)
 
 * Precompiled header files
- * pch.h 
- * pch.cpp
+  * pch.h 
+  * pch.cpp
 * Main application entry-point and classic Windows procedure function or CoreWindow class
- * Main.cpp
+  * Main.cpp
 * Timer helper class
- * StepTimer.h
-* D3DX12 Utility Header
- * d3dx12.h
+  * StepTimer.h
+* [[D3DX12]] Utility Header
+  * d3dx12.h
 * The Game class
- * Game.h
- * Game.cpp
+  * Game.h
+  * Game.cpp
 
 The Win32 version will have the following files as well:
 
