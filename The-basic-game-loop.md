@@ -39,16 +39,16 @@ The newly created project contains the following files:
 The Win32 version will have the following files as well:
 
 * Resources
- * directx.ico
- * resource.rc
- * settings.manifest
+  * directx.ico
+  * resource.rc
+  * settings.manifest
 
 While the UWP version will have:
 
 * Package.appxmanifest
 * Name_TemporaryKey.pfx
 * Assets
- * logo PNG files
+  * logo PNG files
 
 # Running the application
 
