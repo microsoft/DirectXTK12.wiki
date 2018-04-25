@@ -56,7 +56,7 @@ While generally used by [[Effects]] internally, you can use this public method t
         pixelShader,
         &pso);
 
-> The interface only supports providing the VS and PS stages as these are the most common ones used by the tool kit. If you need to use other stages like the Geometry Shader, Hull Shader, etc. then use can use ``ID3D12Device::CreateGraphicsPipelineState`` directly.
+> The interface only supports providing the Vertex Shader and Pixel Shader stages as these are the most common ones used by the tool kit. If you need to use other stages like the Geometry Shader, Hull Shader, etc. then use can use ``ID3D12Device::CreateGraphicsPipelineState`` directly.
 
 # Hash Function
 
