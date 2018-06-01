@@ -38,8 +38,8 @@ These tutorials are written with game development in mind as the target applicat
 For learning purposes, these instructions are going to focus on the following setup:
 
 * Visual Studio 2015 [Update 3](https://blogs.msdn.microsoft.com/chuckw/2016/06/27/visual-studio-2015-update-3/) or Visual Studio 2017 ([15.6 update](https://blogs.msdn.microsoft.com/chuckw/2018/03/06/vs-2017-15-6-update/)) Community, Professional, Premium, or Ultimate
-* Windows 10 SDK (14393 or 16299)
-* Windows 10 (Fall Creators Update (16299) is recommended)
+* Windows 10 SDK (14393 or 17134)
+* Windows 10 (April 2018 Update (17134) is recommended)
 
 We will be using a Win32 desktop application project template, but all these techniques and APIs apply to Universal Windows Platform (UWP) apps and Xbox One XDK apps as well.
 
