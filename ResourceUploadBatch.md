@@ -131,7 +131,7 @@ In addition to the texture functionality, you can also use this class to upload 
     upload.Begin();
 
     // Copy data into the upload heap
-    SharedGraphicsResource vbUpload = m_graphicsMemory->Allocate(vertexBufferSize);
+    SharedGraphicsResource vbUpload = graphicsMemory->Allocate(vertexBufferSize);
     memcpy(vbUpload.Memory(), /* source data */, vertexBufferSize);
 
     auto desc = CD3DX12_RESOURCE_DESC::Buffer(vertexBufferSize);
