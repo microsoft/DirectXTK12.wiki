@@ -53,5 +53,7 @@ Use the ``Model::Draw`` function which will call ``ModelMesh::DrawMeshParts`` on
 # Advanced drawing
 The **ModelMeshPart::Draw** method is used to draw each individual submesh. **ModelMeshPart::Draw** can be used to implement complex 'scene graph' policies (such as sorting all ModelMeshPart instance in a scene by [[Effects]] to minimize draw overhead or rough-sorting by bounding volume front-to-back for opaque parts and back-to-front for alpha blended parts), or can be used to temporarily override the effect instance being used to draw the mesh (for example when drawing shadows).
 
+    void Draw(ID3D12GraphicsCommandList* commandList) const;
+
 # Metadata
 The _ModelMeshPart::vbDecl_ contains the input layout element descriptor needed for creating input layouts that match this submeshes vertex buffer and effect instance.
