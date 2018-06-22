@@ -55,5 +55,10 @@ The **ModelMeshPart::Draw** method is used to draw each individual submesh. **Mo
 
     void Draw(ID3D12GraphicsCommandList* commandList) const;
 
+You can also perform instanced drawing, although this scenario requires custom shader state to get interesting results:
+
+    void DrawInstanced(ID3D12GraphicsCommandList* commandList,
+        uint32_t instanceCount, uint32_t startInstanceLocation = 0) const;
+
 # Metadata
 The _ModelMeshPart::vbDecl_ contains the input layout element descriptor needed for creating input layouts that match this submeshes vertex buffer and effect instance.
