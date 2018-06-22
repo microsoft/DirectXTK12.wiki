@@ -122,6 +122,43 @@ The _GenerateMips_ function uses a DirectCompute shader to perform the mip-gener
 
 > Note: High-quality mipmap generation is best done offline, stored in ``DDS`` files, and then loaded in full at a runtime using [[DDSTextureLoader]].
 
+# Loading buffers
+
+In addition to the texture functionality, you can also use this class to upload buffer data from [[GraphicsMemory]] allocated upload heap memory.
+
+    ResourceUploadBatch upload(device);
+
+    upload.Begin();
+
+    // Copy data into the upload heap
+    SharedGraphicsResource vbUpload = m_graphicsMemory->Allocate(vertexBufferSize);
+    memcpy(vbUpload.Memory(), /* source data */, vertexBufferSize);
+
+    auto desc = CD3DX12_RESOURCE_DESC::Buffer(vertexBufferSize);
+
+    CD3DX12_HEAP_PROPERTIES heapProperties(D3D12_HEAP_TYPE_DEFAULT);
+    DX::ThrowIfFailed(device->CreateCommittedResource(
+        &heapProperties,
+        D3D12_HEAP_FLAG_NONE,
+        &desc,
+        D3D12_RESOURCE_STATE_COPY_DEST,
+        nullptr,
+        IID_PPV_ARGS(vertexBuffer.GetAddressOf())
+    ));
+
+    upload.Upload(vertexBuffer.Get(), vbUpload);
+
+    upload.Transition(vertexBuffer.Get(),
+        D3D12_RESOURCE_STATE_COPY_DEST, D3D12_RESOURCE_STATE_VERTEX_AND_CONSTANT_BUFFER);
+
+    ...
+
+    // Upload the resources to the GPU.
+    auto finish = upload.End(commandQueue);
+
+    // Wait for the upload thread to terminate
+    finish.wait();
+
 # Threading model
 Each ResourceUploadBatch instance only supports submitting content from one thread at a time, but you can simultaneously submit content on multiple threads if you create a separate ResourceUploadBatch instance per command-list.
 
