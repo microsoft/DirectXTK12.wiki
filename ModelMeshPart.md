@@ -19,17 +19,25 @@ All members of ModelMeshPart are public to facilitate writing custom model loade
 
 * _startIndex_ - The index to start drawing with for this submesh. This facilitates sharing index buffers between multiple submeshes. This is used as the third parameter to Direct3D12's ``DrawIndexedInstanced`` method.
 
-* _indexFormat_ - Format of the index buffer. For 16-bit index buffers, this is set to ``DXGI_FORMAT_R16_UINT``. For 32-bit index buffers, this is set to ``DXGI_FORMAT_R32_UINT``. This is used when calling Direct3D11's ``IASetIndexBuffer`` method.
+* _indexFormat_ - Format of the index buffer. For 16-bit index buffers, this is set to ``DXGI_FORMAT_R16_UINT``. For 32-bit index buffers, this is set to ``DXGI_FORMAT_R32_UINT``. This is used when calling Direct3D12's ``IASetIndexBuffer`` method.
 
-* _indexBuffer_ - [[GraphicsMemory]] shared smart-pointer to the index buffer associated with this submesh. This is used when calling Direct3D 12's ``IASetIndexBuffer`` method. This index buffer can be shared by multiple submeshes or even other meshes.
+* _indexBufferSize_ - Size of the index buffer. This is used when calling Direct3D12's ``IASetIndexBuffer`` method.
 
-* _vertexOffset_ - base vertex location which is added to each index in the index buffer before referencing the vertex buffer. This facilitates sharing of vertex buffers between multiple submeshes. This is used as the fourth parameter to Direct3D12's ``DrawIndexedInstanced`` method.
+* _indexBuffer_ - [[GraphicsMemory]] shared smart-pointer to the index buffer associated with this submesh. This is used when calling Direct3D 12's ``IASetIndexBuffer`` method. This index buffer can be shared by multiple submeshes or even other meshes. ``indexBuffer.Size()`` should match ``indexBufferSize``.
+
+* _staticIndexBuffer_ - This is a Direct3D 12 resource object for the index buffer associated with this submesh. If set, then this should be used when calling Direct3D12's ``IASetIndexBuffer`` method instead of ``indexBuffer``.
+
+* _vertexOffset_ - base vertex location which is added to each index in the index buffer before referencing the vertex buffer. This facilitates sharing of vertex buffers between multiple submeshes. This is used as the fourth parameter to Direct3D12's ``DrawIndexedInstanced`` method. ``vertexBuffer.Size()`` should match ``vertexBufferSize``.
 
 * _vertexStride_ - Stride in bytes for each vertex in the vertex buffer associated with this submesh. This is used when calling Direct3D 12's ``IASetVertexBuffers`` method.
 
 * _vertexCount_ - Number of vertices in the vertex buffer associated with this submesh.
 
-* _vertexBuffer_ - [[GraphicsMemory]] shared smart-pointer to the vertex buffer memory associated with this submesh. This is used when calling Direct3D 12's ``IASetVertexBuffers`` method. This vertex buffer can be shared by multiple submeshes or even other meshes.
+* _vertexBufferSize_ - Size of the vertex buffer. This is used when calling Direct3D12's ``IASetVertexBuffers`` method.
+
+* _vertexBuffer_ - [[GraphicsMemory]] shared smart-pointer to the vertex buffer memory associated with this submesh. This is used when calling Direct3D 12's ``IASetVertexBuffers`` method. This vertex buffer can be shared by multiple submeshes or even other meshes. ``vertexBuffer.Size()`` should match ``vertexBufferSize``.
+
+* _staticVerexBuffer_ - This is a Direct3D 12 resource object for the vertex buffer associated with this submesh. If set, then this should be used when calling Direct3D12's ``IASetVertexBuffers`` method instead of ``vertexBuffer``.
 
 * _primitiveType_ - Topology for the primitives in the submesh. It is usually set to ``D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST`` with each three indices in the index buffer forming a triangle. This is used when calling Direct3D 12's ``IASetPrimitiveTopology`` method.
 
