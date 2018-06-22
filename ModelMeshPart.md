@@ -47,5 +47,11 @@ All members of ModelMeshPart are public to facilitate writing custom model loade
 
 > Note that if you need the size in bytes for the index buffer, use ``indexBuffer->Size()``. For the vertex buffer, use ``vertexBuffer->Size()``.
 
+# Simple drawing
+Use the ``Model::Draw`` function which will call ``ModelMesh::DrawMeshParts`` on all the meshes it contains, which in turn will call **ModelMeshPart::Draw** on each submesh part. There are also ``Model::DrawOpaque`` and ``Model::DrawAlpha`` functions will also call **ModelMeshPart::Draw**.
+
+# Advanced drawing
+The **ModelMeshPart::Draw** method is used to draw each individual submesh. **ModelMeshPart::Draw** can be used to implement complex 'scene graph' policies (such as sorting all ModelMeshPart instance in a scene by [[Effects]] to minimize draw overhead or rough-sorting by bounding volume front-to-back for opaque parts and back-to-front for alpha blended parts), or can be used to temporarily override the effect instance being used to draw the mesh (for example when drawing shadows).
+
 # Metadata
 The _ModelMeshPart::vbDecl_ contains the input layout element descriptor needed for creating input layouts that match this submeshes vertex buffer and effect instance.
