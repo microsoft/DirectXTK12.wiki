@@ -27,6 +27,8 @@ All members of ModelMeshPart are public to facilitate writing custom model loade
 
 * _staticIndexBuffer_ - This is a Direct3D 12 resource object for the index buffer associated with this submesh. If set, then this should be used when calling Direct3D12's ``IASetIndexBuffer`` method instead of ``indexBuffer``.
 
+> Either _indexBuffer_ or _staticIndexBuffer_ must be set. Model loaders typically load _indexBuffer_. You can use [[Model]] ``LoadStaticBuffers`` to create the static version.
+
 * _vertexOffset_ - base vertex location which is added to each index in the index buffer before referencing the vertex buffer. This facilitates sharing of vertex buffers between multiple submeshes. This is used as the fourth parameter to Direct3D12's ``DrawIndexedInstanced`` method. ``vertexBuffer.Size()`` should match ``vertexBufferSize``.
 
 * _vertexStride_ - Stride in bytes for each vertex in the vertex buffer associated with this submesh. This is used when calling Direct3D 12's ``IASetVertexBuffers`` method.
@@ -37,7 +39,9 @@ All members of ModelMeshPart are public to facilitate writing custom model loade
 
 * _vertexBuffer_ - [[GraphicsMemory]] shared smart-pointer to the vertex buffer memory associated with this submesh. This is used when calling Direct3D 12's ``IASetVertexBuffers`` method. This vertex buffer can be shared by multiple submeshes or even other meshes. ``vertexBuffer.Size()`` should match ``vertexBufferSize``.
 
-* _staticVerexBuffer_ - This is a Direct3D 12 resource object for the vertex buffer associated with this submesh. If set, then this should be used when calling Direct3D12's ``IASetVertexBuffers`` method instead of ``vertexBuffer``.
+* _staticVertexBuffer_ - This is a Direct3D 12 resource object for the vertex buffer associated with this submesh. If set, then this should be used when calling Direct3D12's ``IASetVertexBuffers`` method instead of ``vertexBuffer``.
+
+> Either _vertexBuffer_ or _staticVertexBuffer_ must be set. Model loaders typically load _vertexBuffer_. You can use [[Model]] ``LoadStaticBuffers`` to create the static version.
 
 * _primitiveType_ - Topology for the primitives in the submesh. It is usually set to ``D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST`` with each three indices in the index buffer forming a triangle. This is used when calling Direct3D 12's ``IASetPrimitiveTopology`` method.
 
