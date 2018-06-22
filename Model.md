@@ -87,6 +87,22 @@ Note that VBO files do not contain any material information, just a single index
     shipEffect = std::make_unique<BasicEffect>(device, EffectFlags::Lighting, pd);
     shipEffect->EnableDefaultLighting();
 
+# Vertex and index buffers
+
+Model loaders place the vertex and index buffer data needed to render into an upload heap managed by [[GraphicsMemory]] which can be used to render directly. This is equivalent to having the VBs/IBs in ``D3D11_USAGE_DYNAMIC`` memory. For better rendering performance, you can also use this upload heap memory to initialize VB/IB resources that are equivalent to ``D3D11_USAGE_DEFAULT`` memory using [[ResourceUploadBatch]]:
+
+    resourceUpload.Begin();
+
+    model->LoadStaticBuffers(device, resourceUpload);
+
+    // Can be combined into a single batch with other uploads of textures or resources from other models
+
+    auto uploadResourcesFinished = resourceUpload.End(m_deviceResources->GetCommandQueue());
+
+    uploadResourcesFinished.wait();
+
+> By default ``LoadStaticBuffers`` will remove references to the ``GraphicsMemory`` copy of vertex buffer and index buffer data as it won't be needed for rendering after the upload. You can keep the references for other purposes (such loading the same data into other kinds of resources or CPU access for processing) by passing _true_ for the ``keepMemory`` parameter: ``model->LoadStaticBuffers(device, resourceUpload, true);``
+
 # Simple drawing
 The **Model::Draw** functions provides a high-level, easy to use method for drawing models.
 
