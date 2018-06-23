@@ -31,6 +31,8 @@ You can also use the following methods to get a call-back for setting up the pro
     void DrawAlpha(ID3D12GraphicsCommandList* commandList,
         ModelMeshPart::DrawCallback callback) const;
 
+You can also manage you rendering by drawing individual submeshes. See [[ModelMeshPart]] for more information.
+
 # Metadata
 In addition to the list of ModelMeshPart instances that make up the mesh, a ModelMesh also includes a _name_ (a wide-character string) for tracking and application logic.
 
