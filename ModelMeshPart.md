@@ -74,9 +74,6 @@ Here's an example of custom drawing for a Model:
 
             auto effect = modelEffects[part->partIndex].get();
 
-            auto imatrices = dynamic_cast<IEffectMatrices*>(effect);
-            if (imatrices) imatrices->SetWorld(local);
-
             effect->Apply(commandList);
             part->Draw(commandList);
         }
