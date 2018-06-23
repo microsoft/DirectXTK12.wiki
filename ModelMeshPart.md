@@ -60,5 +60,30 @@ You can also perform instanced drawing, although this scenario requires custom s
     void DrawInstanced(ID3D12GraphicsCommandList* commandList,
         uint32_t instanceCount, uint32_t startInstanceLocation = 0) const;
 
+Here's an example of custom drawing for a Model:
+
+    for (auto mit = model->meshes.cbegin(); mit != model->meshes.cend(); ++mit)
+    {
+        auto mesh = mit->get();
+        assert(mesh != 0);
+
+        for (auto it = mesh->opaqueMeshParts.cbegin(); it != mesh->opaqueMeshParts.cend(); ++it)
+        {
+            auto part = it->get();
+            assert(part != 0);
+
+            auto effect = modelEffects[part->partIndex].get();
+
+            auto imatrices = dynamic_cast<IEffectMatrices*>(effect);
+            if (imatrices) imatrices->SetWorld(local);
+
+            effect->Apply(commandList);
+            part->Draw(commandList);
+        }
+    }
+
+    // Need to repeat for mesh->alphaMeshParts if there is transparent geometry, which should be
+    // drawn after all opaque geometry and ideally sorted back to front.
+
 # Metadata
 The _ModelMeshPart::vbDecl_ contains the input layout element descriptor needed for creating input layouts that match this submeshes vertex buffer and effect instance.
