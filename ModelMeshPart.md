@@ -45,8 +45,6 @@ All members of ModelMeshPart are public to facilitate writing custom model loade
 
 * _primitiveType_ - Topology for the primitives in the submesh. It is usually set to ``D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST`` with each three indices in the index buffer forming a triangle. This is used when calling Direct3D 12's ``IASetPrimitiveTopology`` method.
 
-> Note that if you need the size in bytes for the index buffer, use ``indexBuffer->Size()``. For the vertex buffer, use ``vertexBuffer->Size()``.
-
 # Simple drawing
 Use the ``Model::Draw`` function which will call ``ModelMesh::DrawMeshParts`` on all the meshes it contains, which in turn will call **ModelMeshPart::Draw** on each submesh part. There are also ``Model::DrawOpaque`` and ``Model::DrawAlpha`` functions will also call **ModelMeshPart::Draw**.
 
