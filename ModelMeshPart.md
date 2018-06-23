@@ -79,8 +79,8 @@ Here's an example of custom drawing for a Model:
         }
     }
 
-    // Need to repeat for mesh->alphaMeshParts if there is transparent geometry, which should be
-    // drawn after all opaque geometry and ideally sorted back to front.
+    // Need to repeat for mesh->alphaMeshParts if there is transparent geometry,
+    // which should be drawn after all opaque geometry and sorted back to front.
 
 # Metadata
 The _ModelMeshPart::vbDecl_ contains the input layout element descriptor needed for creating input layouts that match this submeshes vertex buffer and effect instance.
