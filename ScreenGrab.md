@@ -81,6 +81,8 @@ Does not support capture of planar formats such as video textures or depth/stenc
 
 * Paletted WIC formats are not supported for writing by the ``SaveWICTextureToFile`` function.
 
+* When writing PNG files, if the input image format is ``DXGI_FORMAT_*_SRGB``, then the resulting file will have the ``sRGB`` rendering intent chunk. Otherwise, it will not have the ``sRGB`` chunk and instead will have an explicit ``gAMA`` chunk of 1.0.
+
 # WIC2
 Since WIC2 is available on Windows 10, it is always used by DirectX Tool Kit for DirectX 12.
 
