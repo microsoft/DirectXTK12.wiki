@@ -83,7 +83,7 @@ Here's an example of custom drawing for a Model:
 # Metadata
 The _ModelMeshPart::vbDecl_ contains the input layout element descriptor needed for creating input layouts that match this submeshes vertex buffer and effect instance.
 
-# Remarks
+# Release notes
 
 For the July 2018 release, ``ModelMeshPart`` was updated. Existing code needs to be updated as follows:
 
