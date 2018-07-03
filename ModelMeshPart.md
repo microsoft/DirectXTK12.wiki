@@ -91,6 +91,6 @@ For the July 2018 release, ``ModelMeshPart`` was updated. Existing code needs to
 
 * Instead of using ``vertexBuffer.Size()``, use the ``vertexBufferSize`` value for rendering. Custom Model loaders should be sure to set ``vertexBufferSize``.
 
-* Custom Model loaders should continue to populate ``indexBuffer`` and ``vertexBuffer``, but custom rendering should handle optimized meshes by checking first for ``staticIndexBuffer`` and ``staticVertexBuffer`` being non-null.
+* Custom Model loaders should continue to populate ``indexBuffer`` and ``vertexBuffer``, but custom rendering should handle optimized meshes by checking first for ``staticIndexBuffer`` and ``staticVertexBuffer`` being non-null--typically caused by calling ``LoadStaticBuffers`` to optimize the models VBs/IBs.
 
 
