@@ -82,3 +82,15 @@ Here's an example of custom drawing for a Model:
 
 # Metadata
 The _ModelMeshPart::vbDecl_ contains the input layout element descriptor needed for creating input layouts that match this submeshes vertex buffer and effect instance.
+
+# Remarks
+
+For the July 2018 release, ``ModelMeshPart`` was updated. Existing code needs to be updated as follows:
+
+* Instead of using ``indexBuffer.Size()``, use the ``indexBufferSize`` value for rendering. Custom ``Model`` loaders should be sure to set ``indexBufferSize``.
+
+* Instead of using ``vertexBuffer.Size()``, use the ``vertexBufferSize`` value for rendering. Custom Model loaders should be sure to set ``vertexBufferSize``.
+
+* Custom Model loaders should continue to populate ``indexBuffer`` and ``vertexBuffer``, but custom rendering should handle optimized meshes by checking first for ``staticIndexBuffer`` and ``staticVertexBuffer`` being non-null.
+
+
