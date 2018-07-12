@@ -23,4 +23,5 @@ When creating root signatures you have the choice of using static samplers built
 
 # Further Reading
 [Dual-use Coding Techniques for Games](http://blogs.msdn.com/b/chuckw/archive/2012/09/17/dual-use-coding-techniques-for-games.aspx)  
+[C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)  
 [DirectX Developer Blog](https://blogs.msdn.microsoft.com/directx/)  
