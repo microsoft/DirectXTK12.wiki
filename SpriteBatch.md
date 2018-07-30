@@ -111,14 +111,16 @@ When drawing with this sprite batch:
     spriteBatch->End();
 
 # Custom render states
-When creating the SpriteBatch, you can control the PSO settings via ``SpriteBatchPipelineStateDescription``
+By default SpriteBatch uses premultiplied alpha blending, no depth buffer, counter clockwise culling, and linear filtering with clamp texture addressing. When creating the SpriteBatch, you can control the PSO settings via ``SpriteBatchPipelineStateDescription``
 
     SpriteBatchPipelineStateDescription(
         const RenderTargetState& renderTarget,
-        const D3D12_BLEND_DESC* blend = nullptr,
-        const D3D12_DEPTH_STENCIL_DESC* depthStencil = nullptr,
-        const D3D12_RASTERIZER_DESC* rasterizer = nullptr,
-        const D3D12_GPU_DESCRIPTOR_HANDLE* samplerDescriptor = nullptr)
+        const D3D12_BLEND_DESC* blend,
+        const D3D12_DEPTH_STENCIL_DESC* depthStencil,
+        const D3D12_RASTERIZER_DESC* rasterizer,
+        const D3D12_GPU_DESCRIPTOR_HANDLE* samplerDescriptor)
+
+Pass null for any parameters that should use their default value.
 
 # Custom shaders
 You can provide your own shaders when creating the SpriteBatch by overridding defaults for ``SpriteBatchPipelineStateDescription.customRootSignature``, ``customVertexShader``, and ``customPixelShader``. Your custom root signature should have the following entries at root parameter index 0 & 1 which are bound by ``SpriteBatch``.
