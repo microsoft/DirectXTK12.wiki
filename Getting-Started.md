@@ -37,13 +37,13 @@ These tutorials are written with game development in mind as the target applicat
 # Software Setup
 For learning purposes, these instructions are going to focus on the following setup:
 
-* Visual Studio 2015 [Update 3](https://blogs.msdn.microsoft.com/chuckw/2016/06/27/visual-studio-2015-update-3/) or Visual Studio 2017 ([15.7 update](https://blogs.msdn.microsoft.com/chuckw/2018/05/07/vs-2017-15-7-update/)) Community, Professional, Premium, or Ultimate
+* Visual Studio 2015 [Update 3](https://blogs.msdn.microsoft.com/chuckw/2016/06/27/visual-studio-2015-update-3/) or Visual Studio 2017 ([15.7 update](https://blogs.msdn.microsoft.com/chuckw/2018/05/07/vs-2017-15-7-update/) or [15.8 update](https://blogs.msdn.microsoft.com/chuckw/2018/08/16/vs-2017-15-8-update/)) Community, Professional, Premium, or Ultimate
 * Windows 10 SDK (14393 or 17134)
 * Windows 10 (April 2018 Update a.k.a. Version 1803 is recommended)
 
 We will be using a Win32 desktop application project template, but all these techniques and APIs apply to Universal Windows Platform (UWP) apps and Xbox One XDK apps as well.
 
-> There is no need to install the legacy DirectX SDK to use _DirectX Tool Kit_. The DirectX SDK is [deprecated](https://msdn.microsoft.com/en-us/library/windows/desktop/ee663275.aspx), and has no DirectX 12 material. Since the DirectX Tool Kit for DirectX 12 projects are built with ``_WIN32_WINNT`` set to ``0x0A00``, _DirectX Tool Kit for Audio_ will make use of XAudio 2.9 which is included with Windows 10 and the Windows 10 SDK.
+> There is no need to install the legacy DirectX SDK to use _DirectX Tool Kit_. The DirectX SDK is [deprecated](https://msdn.microsoft.com/en-us/library/windows/desktop/ee663275.aspx), and has no DirectX 12 material. Since the DirectX Tool Kit for DirectX 12 projects are built with ``_WIN32_WINNT`` set to ``0x0A00``, _DirectX Tool Kit for Audio_ will make use of XAudio 2.9 which is included with Windows 10 and the Windows 10 SDK. There is also no need to use the ``DXSDK_DIR`` environment variable. This was only used by the legacy DirectX SDK and by an early DirectX 12 SDK Beta. The DirectX 12 headers & libraries are part of the standard Windows 10 SDK.
 
 ## Visual Studio 2015
 Be sure to install Visual C++ which requires using the _Custom_ install as it's not part of the _Typical_ install.
@@ -65,7 +65,11 @@ When using the [new lightweight installer](https://blogs.msdn.microsoft.com/vcbl
 * Optional component: _C++ Universal Windows Platform tools_
 
 > Note that Xbox One XDK developers also need to include the optional component _Windows 8.1 SDK and UCRT SDK_
- 
+
+# Utility Header
+
+The ``D3DX12.H`` utility header is not part of the Windows 10 SDK. It's commonly used in DirectX 12 C++ programming, and is included as part of a number of templates including the [Direct3D Game Visual Studio templates](https://github.com/walbourn/directx-vs-templates/wiki) used for this tutorial. It's not actually required for DirectX 12 development, but it does contain useful helper code. You can obtain the latest version of this utility header from [GitHub](https://github.com/Microsoft/DirectX-Graphics-Samples/tree/master/Libraries/D3DX12). See [D3DX12](https://github.com/Microsoft/DirectXTK12/wiki/DirectXHelpers#direct3d-12-core-helpers) for more details.
+
 # Samples
 
 For a quick introduction to DirectX 12 programming, take a look at the [Introductory Graphics](https://github.com/Microsoft/Xbox-ATG-Samples#introductory-graphics) samples on [Xbox-ATG-Samples](https://github.com/Microsoft/Xbox-ATG-Samples).
