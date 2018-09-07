@@ -360,3 +360,4 @@ DirectX Tool Kit docs [[CommonStates]], [[DescriptorHeap]], [[DDSTextureLoader]]
 [ShawnHar on Premultiplied Alpha](http://blogs.msdn.com/b/shawnhar/archive/2009/11/06/premultiplied-alpha.aspx)  
 [Tom Forsyth on Premultiplied Alpha](http://home.comcast.net/~tom_forsyth/blog.wiki.html#%5B%5BPremultiplied%20alpha%5D%5D)
 
+[DirectX Tool Kit for DX11 tutorial: More tricks with sprites](https://github.com/Microsoft/DirectXTK/wiki/More-tricks-with-sprites)
