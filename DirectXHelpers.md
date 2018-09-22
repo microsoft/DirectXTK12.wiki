@@ -60,7 +60,7 @@ Note that ``d3dx12.h`` is not included in the Windows SDK. It is part of the Dir
 
 The ``DirectXHelpers.h`` header includes the following helpers in the **DirectX** namespace:
 
-* **CreateShaderResourceView**: Simplifies creating a texture heap descriptor from a resource. See [[DDSTextureLoader]] and [[WICTextureLoader]] for example usage.
+* **CreateShaderResourceView**: Simplifies creating a texture heap descriptor from a resource. See [[DDSTextureLoader]] and [[WICTextureLoader]] for example usage. The main difference between this and providing a ``nullptr`` description is that this helper supports cubemaps.
 
 * **CreateRootSignature**: Combines the ``D3D12SerializeRootSignature`` and ``CreateRootSignature`` calls which are typically used together.
 
