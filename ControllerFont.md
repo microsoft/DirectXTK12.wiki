@@ -2,7 +2,7 @@ This is a C++ implementation of a helper that will composite Xbox controller art
 
 ![Controller font test](https://github.com/Microsoft/DirectXTK/wiki/images/ControllerFontExample.PNG)
 
-For details on creating the ``xboxController.spritefont`` file, see [[MakeSpriteFont]].
+For details on creating the ``xboxController.spritefont`` file, see [MakeSpriteFont](https://github.com/Microsoft/DirectXTK/wiki/MakeSpriteFont).
 
 [ControllerFont.h](https://github.com/Microsoft/DirectXTK/wiki/ControllerFont.h)
 
