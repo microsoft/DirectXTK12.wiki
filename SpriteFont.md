@@ -136,6 +136,12 @@ For example, here is a C++ Unicode string with the full extended ASCII IBM PC ch
 
 _The Xbox One exclusive apps version of MultiByteToWideChar does not support code page 437._
 
+# Applications
+
+For code for rendering text in a classic-style scrolling console, see [[TextConsole]].
+
+Code for rendering text mixed with the Xbox controller button spritefont, see [[ControllerFont]].
+
 # Threading model
 
 Creation is fully asynchronous, so you can instantiate multiple SpriteFont instances at the same time on different threads. Most SpriteFont methods are thread-safe with the exception of ``SetLineSpacing`` and ``SetDefaultCharacter``. Be sure to read the _Threading model_ notes for [[SpriteBatch]] as well.
