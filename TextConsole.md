@@ -342,7 +342,7 @@ If you want to empty the console text, call ``Clear``.
 
 # Threading model
 
-The text console class is thread-safe using a built-in mutex so that you can call ``Write``, ``WriteLine``, ``Format``, or ``Clear`` from other threads. Since it uses a ``SpriteBatch`` to render, the ``Render`` function itself must be run on the same thread that is using the ``context`` you provided.
+The text console class is thread-safe using a built-in mutex so that you can call ``Write``, ``WriteLine``, ``Format``, or ``Clear`` from other threads. Since it uses a ``SpriteBatch`` to render, the ``Render`` function itself must be run on one thread at a time.
 
 # Xbox One
 Since Xbox One XDK apps do not have 'lost device' scenarios, you can avoid using ``RestoreDevice`` and ``ReleaseDevice``, and just use the alternate constructor in ``CreateDeviceDependentResources``:
