@@ -15,7 +15,7 @@ This is a C++ implementation of a simple console for displaying text. As more te
             const wchar_t* fontName,
             D3D12_CPU_DESCRIPTOR_HANDLE cpuDescriptor, D3D12_GPU_DESCRIPTOR_HANDLE gpuDescriptor);
 
-        void Render(_In_ ID3D12GraphicsCommandList* commandList);
+        void Render(ID3D12GraphicsCommandList* commandList);
 
         void Clear();
 
@@ -129,7 +129,7 @@ This is a C++ implementation of a simple console for displaying text. As more te
         m_currentColumn = m_currentLine = 0;
     }
 
-    void TextConsole::Write(_In_z_ const wchar_t *str)
+    void TextConsole::Write(const wchar_t *str)
     {
         std::lock_guard<std::mutex> lock(m_mutex);
 
