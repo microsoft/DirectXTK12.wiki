@@ -235,6 +235,11 @@ Build and run to see our text string centered in the middle of the rendering win
 
 ![Screenshot Hello World with outline](https://github.com/Microsoft/DirectXTK/wiki/images/screenshotHelloWorld3.PNG)
 
+# More to explore
+
+* If you are wanting to render text similar to how a classic 'console' application does, see [[TextConsole]].
+* If you want to render Xbox controller button artwork composed with standard text, see [[ControllerFont]].
+
 **Next lesson:** [[Simple rendering]]
 
 # Further reading
