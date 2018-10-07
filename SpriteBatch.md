@@ -86,6 +86,8 @@ Alpha blending defaults to using premultiplied alpha. To make use of 'straight' 
 
     spriteBatch = std::make_unique<SpriteBatch>(device, resourceUpload, pd);
 
+> [[SpriteFont]] is designed to work with premultiplied alpha, so if you need to draw both text and straight-alpha content you should have at least two instances of ``SpriteBatch``. Be sure to ``End`` one before starting another one or your sort order will be incorrect.
+
 # Texture sampler
 
 If you do not provide a ``samplerDescriptor``, the default is to use a static sampler set to linear filtering with clamp u/v addressing. If you do provide a ``samplerDescriptor``, be sure to set the heap to the command-list when drawing. [[CommonStates]] provides heap sampler descriptors which can be used for this purpose:
