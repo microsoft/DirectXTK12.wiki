@@ -1,6 +1,7 @@
 # For Use
 * Universal Windows Platform apps
-* Windows desktop apps on Windows 10
+* Windows desktop apps
+* Windows 10
 * Xbox One
 
 # For Development
