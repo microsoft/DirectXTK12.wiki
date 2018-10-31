@@ -89,6 +89,10 @@ This method clears the sharing cache, which might not release all the instances 
 
 * **EnableAutoGenMips** is used to determine if textures have _generateMipsIfMissing_ / _generateMips_ set to true for the loaders or not. This defaults to false. Keep in mind generating mipmaps at runtime will increase load times.
 
+# Resource access
+
+The method **GetResource** on _EffectTextureFactory_ can be used to obtain the ``ID3D12Resource`` object that's created internally by the texture factory. **GetResourceCount** returns the total number of ``ID3D12Resource`` objects within the factory.
+
 # Threading model
 Each EffectTextureFactory requires a [[ResourceUploadBatch]] so it only supports submitting content from one thread at a time. You can load on multiple threads if you create a separate EffectTextureFactory instance per command-list.
 
