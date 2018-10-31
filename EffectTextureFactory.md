@@ -19,7 +19,7 @@ The **EffectTextureFactory** constructor requires a Direct3D 12 device, a [[Reso
         numberOfDescriptors,
         D3D12_DESCRIPTOR_HEAP_FLAG_NONE);
 
-    CreateTexture(...);
+    modelResources->CreateTexture(...);
 
     auto uploadResourcesFinished = resourceUpload.End(m_deviceResources->GetCommandQueue());
 
@@ -44,7 +44,7 @@ For exception safety, it is recommended you make use of the C++ [RAII](http://en
 # Creating textures
 Textures are usually created through the ``LoadTextures`` method of [[Model]], but the factory can also be used directly.
 
-    modelResources->CreateTextures( L"mytexture.dds", Descriptors::MyTexture );
+    modelResources->CreateTexture( L"mytexture.dds", Descriptors::MyTexture );
 
 # Drawing
 
@@ -92,6 +92,12 @@ This method clears the sharing cache, which might not release all the instances 
 # Resource access
 
 The method **GetResource** on _EffectTextureFactory_ can be used to obtain the ``ID3D12Resource`` object that's created internally by the texture factory. **GetResourceCount** returns the total number of ``ID3D12Resource`` objects within the factory.
+
+    size_t slot = modelResources->CreateTexture(...);
+
+    ComPtr<ID3D12Resource> res;
+    bool isCubeMap;
+    modelResources->GetResource(slot, res.GetAddressOf(), &isCubeMap);
 
 # Threading model
 Each EffectTextureFactory requires a [[ResourceUploadBatch]] so it only supports submitting content from one thread at a time. You can load on multiple threads if you create a separate EffectTextureFactory instance per command-list.
