@@ -86,7 +86,7 @@ Alpha blending defaults to using premultiplied alpha. To make use of 'straight' 
 
     spriteBatch = std::make_unique<SpriteBatch>(device, resourceUpload, pd);
 
-> [[SpriteFont]] is designed to work with premultiplied alpha, so if you need to draw both text and straight-alpha content you should have at least two instances of ``SpriteBatch``. Be sure to ``End`` one before starting another one using the same command-list or your sort order will be incorrect. Alternatively, you can use [[MakeSpriteFont]] to generate 'straight-alpha' ``.spritefont`` files using the ``/NoPremultiply`` switch.
+> [[SpriteFont]] is designed to work with premultiplied alpha, so if you need to draw both text and straight-alpha content you should have at least two instances of ``SpriteBatch``. Be sure to ``End`` one before starting another one using the same command-list or your sort order will be incorrect. Alternatively, you can use [MakeSpriteFont](https://github.com/Microsoft/DirectXTK/wiki/MakeSpriteFont) to generate 'straight-alpha' ``.spritefont`` files using the ``/NoPremultiply`` switch.
 
 # Texture sampler
 
