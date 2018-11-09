@@ -4,6 +4,8 @@ There is therefore a "DR" variant of each of the Direct3D Game VS template in th
 
 > The standard Universal Windows Platform app ``DirectX12App`` VS templates make use of a similar ``DeviceResources`` abstraction.
 
+For the DirectX 11 version, see [DeviceResources](https://github.com/Microsoft/DirectXTK/wiki/DeviceResources)
+
 # Creating a new project
 * From the drop-down menu, select **File** and then **New** -> **Project...**
 * Select "Visual C++" on the left-hand tree-view.
