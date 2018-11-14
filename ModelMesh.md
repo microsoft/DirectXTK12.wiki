@@ -3,7 +3,9 @@ This class is part of the [[Model]] hierarchy. The primary purpose of this class
 Note that Model uses a collection of ``std::shared_ptr`` instances to ModelMesh since meshes can be shared by multiple instances of Model.
 
 # Header
-    #include <Model.h>
+```cpp
+#include <Model.h>
+```
 
 # Initialization
 ModelMesh instances are typically created by a Model loader along with the ModelMeshPart instances that make up the mesh.
@@ -16,26 +18,32 @@ The [[Model]] class provides a ``DrawOpaque`` and ``DrawAlpha`` template functio
 
 You can directly submit the geometry using the following methods, which assumes you have set up the required render state:
 
-    void DrawOpaque(ID3D12GraphicsCommandList* commandList) const;
-    void DrawAlpha(ID3D12GraphicsCommandList* commandList) const;
+```cpp
+void DrawOpaque(ID3D12GraphicsCommandList* commandList) const;
+void DrawAlpha(ID3D12GraphicsCommandList* commandList) const;
+```
 
 You can use the following methods to submit the geometry using a specific effect. This effect must have the proper state to match your geometry, but can be used for "material override" rendering such as doing a shadow pass:
 
-    void DrawOpaque(ID3D12GraphicsCommandList* commandList, IEffect* effect) const;
-    void DrawAlpha(ID3D12GraphicsCommandList* commandList, IEffect* effect) const;
+```cpp
+void DrawOpaque(ID3D12GraphicsCommandList* commandList, IEffect* effect) const;
+void DrawAlpha(ID3D12GraphicsCommandList* commandList, IEffect* effect) const;
+```
 
 You can also use the following methods to get a call-back for setting up the proper state for each ModelMeshPart:
 
-    void DrawOpaque(ID3D12GraphicsCommandList* commandList,
-        ModelMeshPart::DrawCallback callback) const;
-    void DrawAlpha(ID3D12GraphicsCommandList* commandList,
-        ModelMeshPart::DrawCallback callback) const;
+```cpp
+void DrawOpaque(ID3D12GraphicsCommandList* commandList,
+    ModelMeshPart::DrawCallback callback) const;
+void DrawAlpha(ID3D12GraphicsCommandList* commandList,
+    ModelMeshPart::DrawCallback callback) const;
+```
 
 You can also manage you rendering by drawing individual submeshes. See [[ModelMeshPart]] for more information.
 
 # Metadata
 In addition to the list of ModelMeshPart instances that make up the mesh, a ModelMesh also includes a _name_ (a wide-character string) for tracking and application logic.
 
-A ModelMesh also includes bounding information for culling & collision detection in the form of a [BoundingSphere](http://msdn.microsoft.com/en-us/library/windows/desktop/microsoft.directx_sdk.directxcollision.boundingsphere.aspx) and a [BoundingBox](http://msdn.microsoft.com/en-us/library/windows/desktop/microsoft.directx_sdk.directxcollision.boundingbox.aspx).
+A ModelMesh also includes bounding information for culling & collision detection in the form of a [BoundingSphere](https://msdn.microsoft.com/en-us/library/windows/desktop/microsoft.directx_sdk.directxcollision.boundingsphere.aspx) and a [BoundingBox](https://docs.microsoft.com/en-us/windows/desktop/api/directxcollision/ns-directxcollision-boundingbox).
 
 The choice of frame-of-reference for these bounding volumes is up to the Model loader, but is typically in 'local' coordinates.

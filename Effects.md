@@ -6,7 +6,6 @@ This is a native Direct3D 12 implementation of the five built-in effects from XN
 * [[EnvironmentMapEffect]] supports cubic environment mapping
 * [[SkinnedEffect]] supports skinned animation with up to 72 bones and 1, 2, or 4 bone influences per vertex.
 
-
 DirectX Tool Kit also includes the following built-in effects:
 * [[NormalMapEffect]] which extends ``BasicEffect`` to support normal maps and optional specular map.
 * [[PBREffect]] which implements a Disney-style (Roughness/Metalness workflow) Physically-Based Renderer effect using image-based lighting.
@@ -19,26 +18,30 @@ See also [[EffectFactory]], [[EffectTextureFactory]]
 **Related tutorials:** [[Simple rendering]], [[3D shapes]], [[Rendering a model]], [[Using advanced shaders]]
 
 # Header
-    #include <Effects.h>
+```cpp
+#include <Effects.h>
+```
 
 # Initialization
 The built-in effect constructors require a Direct3D 12 device, optional effect flags, and [[state description|EffectPipelineStateDescription]]:
 
-    std::unique_ptr<BasicEffect> effect;
+```cpp
+std::unique_ptr<BasicEffect> effect;
 
-    RenderTargetState rtState(m_deviceResources->GetBackBufferFormat(),
-        m_deviceResources->GetDepthBufferFormat());
+RenderTargetState rtState(m_deviceResources->GetBackBufferFormat(),
+    m_deviceResources->GetDepthBufferFormat());
 
-    EffectPipelineStateDescription pd(
-        &VertexPositionNormalTexture::InputLayout,
-        CommonStates::Opaque,
-        CommonStates::DepthDefault,
-        CommonStates::CullNone,
-        rtState);
+EffectPipelineStateDescription pd(
+    &VertexPositionNormalTexture::InputLayout,
+    CommonStates::Opaque,
+    CommonStates::DepthDefault,
+    CommonStates::CullNone,
+    rtState);
 
-    effect = std::make_unique<BasicEffect>(device,
-        EffectFlags::Lighting,
-        pd);
+effect = std::make_unique<BasicEffect>(device,
+    EffectFlags::Lighting,
+    pd);
+```
 
 For exception safety, it is recommended you make use of the C++ [RAII](http://en.wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
 
@@ -57,19 +60,22 @@ Effects flags supported for built-in shaders:
 
 When you set a texture for an effect, you provide a texture descriptor and a sampler descriptor. Typically you make use of a [[DescriptorHeap]] for the texture descriptors and [[CommonStates]] for the sampler descriptors.
 
-    // Effect had to be created with EffectFlags::Texture
-    effect->SetTexture(resourceDescriptors->GetGpuHandle(Descriptors::MyTexture),
-        states->AnisotropicWrap());
-
+```cpp
+// Effect had to be created with EffectFlags::Texture
+effect->SetTexture(resourceDescriptors->GetGpuHandle(Descriptors::MyTexture),
+    states->AnisotropicWrap());
+```
 
 # Set effect parameters
 
-    effect->SetWorld(world);
-    effect->SetView(view);
-    effect->SetProjection(projection);
+```cpp
+effect->SetWorld(world);
+effect->SetView(view);
+effect->SetProjection(projection);
 
-    // Effect had to be created with EffectFlags::Lighting or ::PerPixelLighting
-    effect->EnableDefaultLighting();
+// Effect had to be created with EffectFlags::Lighting or ::PerPixelLighting
+effect->EnableDefaultLighting();
+```
 
 The built-in effects default to a standard lighting and color set
 
@@ -83,18 +89,20 @@ The **EnableDefaultLighting** method sets up a standard three light setup (key, 
 
 # Draw using the effect
 
-    ID3D12DescriptorHeap* heaps[] = { resourceDescriptors->Heap(), states->Heap() };
-    commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+```cpp
+ID3D12DescriptorHeap* heaps[] = { resourceDescriptors->Heap(), states->Heap() };
+commandList->SetDescriptorHeaps(_countof(heaps), heaps);
 
-    effect->Apply(commandList);
+effect->Apply(commandList);
 
-    commandList->IASetVertexBuffers(...);
-    commandList->IASetIndexBuffer(...);
-    commandList->IASetPrimitiveTopology(...);
-    commandList->OMSetBlendFactor(...);
-    commandList->OMSetStencilRef(...);
+commandList->IASetVertexBuffers(...);
+commandList->IASetIndexBuffer(...);
+commandList->IASetPrimitiveTopology(...);
+commandList->OMSetBlendFactor(...);
+commandList->OMSetStencilRef(...);
 
-    commandList->DrawIndexedInstanced(...);
+commandList->DrawIndexedInstanced(...);
+```
 
 > Effects ``Apply`` method typically calls ``SetGraphicsRootSignature``, ``SetGraphicsRootDescriptorTable``, ``SetGraphicsRootConstantBufferView``, and ``SetPipelineState``.
 
@@ -120,7 +128,7 @@ Because DirectX 12 Pipeline State Objects (PSOs) are immutable, all options must
 # Threading model
 Creation is fully asynchronous, so you can instantiate multiple effect instances at the same time on different threads. Each instance only supports drawing from one thread at a time, but you can simultaneously draw on multiple threads if you create a separate effect instance per command list.
 
-[Work Submission in Direct3D 12](https://msdn.microsoft.com/en-us/library/windows/desktop/dn859354.aspx)
+[Work Submission in Direct3D 12](https://docs.microsoft.com/en-us/windows/desktop/direct3d12/command-queues-and-command-lists)
 
 # State management
 When ``Apply`` is called on an effect, it will set the states needed to render including the root signature and the Pipeline State Object (PSO).

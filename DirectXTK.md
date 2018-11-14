@@ -4,44 +4,45 @@ Public headers are in the **Inc** folder of the distribution package.
 # Namespace
 All the functions in the library are in the **DirectX** C++ namespace.
 
-    using namespace DirectX;
-
-_Note: The Xbox One exclusive application XBoxDDSTextureLoader functions are in the **Xbox** C++ namespace_
+```cpp
+using namespace DirectX;
+```
+> The Xbox One exclusive application XBoxDDSTextureLoader functions are in the **Xbox** C++ namespace.
 
 # Modules
 * [Audio*](https://github.com/Microsoft/DirectXTK/wiki/Audio) - low-level audio API using XAudio2
 * [[CommonStates]] - common D3D state combinations
-* [[DDSTextureLoader]] - light-weight DDS file texture loader 
+* [[DDSTextureLoader]] - light-weight DDS file texture loader
 * [[DescriptorHeap]] - helper for managing DX12 descriptor heaps
     * [[DescriptorPile]]
-* [[DirectXHelpers]] - misc C++ helpers for D3D programming 
+* [[DirectXHelpers]] - misc C++ helpers for D3D programming
 * [[EffectPipelineStateDescription]] - helper for creating PSOs
-* [[Effects]] - set of built-in shaders for common rendering tasks 
+* [[Effects]] - set of built-in shaders for common rendering tasks
     * [[IEffectFactory|EffectFactory]], [[IEffectTextureFactory|EffectTextureFactory]]
-    * [[IEffect]], [[IEffectMatrices]], [[IEffectLights]], [[IEffectFog]], [[IEffectSkinning]] 
+    * [[IEffect]], [[IEffectMatrices]], [[IEffectLights]], [[IEffectFog]], [[IEffectSkinning]]
     * [[AlphaTestEffect]], [[BasicEffect]], [[DualTextureEffect]], [[EnvironmentMapEffect]], [[SkinnedEffect]]
     * [[NormalMapEffect]], [[PBREffect]], [[DebugEffect]]
-* [GamePad*](https://github.com/Microsoft/DirectXTK/wiki/GamePad) - gamepad controller helper using XInput 
-* [[GeometricPrimitive]] - draws basic shapes such as cubes and spheres 
+* [GamePad*](https://github.com/Microsoft/DirectXTK/wiki/GamePad) - gamepad controller helper using XInput
+* [[GeometricPrimitive]] - draws basic shapes such as cubes and spheres
 * [[GraphicsMemory]] - helper for managing graphics memory allocation
 * [Keyboard*](https://github.com/Microsoft/DirectXTK/wiki/Keyboard) - keyboard state tracking helper
-* [[Model]] - draws simple meshes loaded from .SDKMESH or .VBO files 
+* [[Model]] - draws simple meshes loaded from .SDKMESH or .VBO files
     * [[ModelMesh]], [[ModelMeshPart]]
 * [Mouse*](https://github.com/Microsoft/DirectXTK/wiki/Mouse) - mouse helper
 * [[PostProcess]] - set of built-in shaders for common post-processing operations
      * [[BasicPostProcess]], [[DualPostProcess]], [[ToneMapPostProcess]]
-* [[PrimitiveBatch]] - simple and efficient way to draw user primitives 
+* [[PrimitiveBatch]] - simple and efficient way to draw user primitives
 * [[RenderTargetState]] - helper for communicating render target requirements when creating PSOs
 * [[ResourceUploadBatch]] - helper for managing texture resource upload to the GPU
-* [[ScreenGrab]] - light-weight screen shot saver 
-* [SimpleMath*](https://github.com/Microsoft/DirectXTK/wiki/SimpleMath) - simplified C++ wrapper for DirectXMath 
-* [[SpriteBatch]] - simple & efficient 2D sprite rendering 
-* [[SpriteFont]] - bitmap based text rendering 
-* [[VertexTypes]] - structures for commonly used vertex data formats 
-* [[WICTextureLoader]] - WIC-based image file texture loader 
+* [[ScreenGrab]] - light-weight screen shot saver
+* [SimpleMath*](https://github.com/Microsoft/DirectXTK/wiki/SimpleMath) - simplified C++ wrapper for DirectXMath
+* [[SpriteBatch]] - simple & efficient 2D sprite rendering
+* [[SpriteFont]] - bitmap based text rendering
+* [[VertexTypes]] - structures for commonly used vertex data formats
+* [[WICTextureLoader]] - WIC-based image file texture loader
 * [[XboxDDSTextureLoader]] - DDSTextureLoader variant for Xbox One exclusive app developers
 
-> * = Audio, GamePad, Keyboard, Mouse, and SimpleMath are identical to the original [DirectX Tool Kit](https://github.com/Microsoft/DirectXTK) implementation.
+> &ast; = Audio, GamePad, Keyboard, Mouse, and SimpleMath are identical to the original [DirectX Tool Kit](https://github.com/Microsoft/DirectXTK) implementation.
 
 # Tools
 * [MakeSpriteFont](https://github.com/Microsoft/DirectXTK/wiki/MakeSpriteFont) - builds ``.spritefont`` data files for use with SpriteFont class
@@ -50,7 +51,7 @@ _Note: The Xbox One exclusive application XBoxDDSTextureLoader functions are in 
 > Note that the tools are hosted on the original [DirectX Tool Kit](https://github.com/Microsoft/DirectXTK) site since they are unchanged for DirectX 12.
 
 # Building
-This code is designed to build with Visual Studio 2015. It requires the Windows 10 SDK, and makes no use of the legacy DirectX SDK. The expectation is that you are building with ``_WIN32_WINNT`` set to ``0x0A00``. See [Using the Windows Headers](https://msdn.microsoft.com/en-us/library/windows/desktop/aa383745.aspx)
+This code is designed to build with Visual Studio 2015 or later. It requires the Windows 10 SDK, and makes no use of the legacy DirectX SDK. The expectation is that you are building with ``_WIN32_WINNT`` set to ``0x0A00``. See [Using the Windows Headers](https://docs.microsoft.com/en-us/windows/desktop/WinProg/using-the-windows-headers)
 
 ## HLSL shaders
 The distribution package comes with a set of `Src\Shader\*.inc` files containing the compiled HLSL shaders which are included into the DirectXTK static library. They can be rebuilt if using a newer HLSL ``FXC.EXE`` or if the ``.fx`` or ``.hlsl`` files in the library are modified.
@@ -85,7 +86,7 @@ In your application's solution, right-click on the Solution and use **Add \ Exis
  </tr>
  <tr>
   <td>DirectXTK_Windows10</td>
-  <td>Universal Windows Platform (UWP) apps building with VS 2017 with the Windows 10 SDK (17134).<br /><I>The Windows SDK (14393) is also required unless you modify the minimum supported OS setting</I>.</td>
+  <td>Universal Windows Platform (UWP) apps building with VS 2017 with the Windows 10 SDK (17134).</td>
  </tr>
  <tr>
   <td>DirectXTK_XboxOneXDK_2017</td>
@@ -131,15 +132,15 @@ Alternatively you can use NuGet to install one of the DirectX Tool Kit packages.
 You should use the NuGet interface to check for updates if you have an older version installed.
 
 # Content pipeline
-To use the Visual Studio 2015 graphics assets tools in the build system, be sure to [add them to your project](http://msdn.microsoft.com/en-us/library/hh972446.aspx). 
+To use the Visual Studio 2015 graphics assets tools in the build system, be sure to [add them to your project](https://docs.microsoft.com/en-us/visualstudio/designers/using-3-d-assets-in-your-game-or-app).
 
 **Note:** When adding ``.spritefont``, ``.sdkmesh``, or ``.xwb`` files to your Universal Windows Platform (UWP) app or Xbox One app project, you need to manually set the file properties to "Content: Yes" for all configurations to have these files included in your AppX package. ``.dds`` files, other image file formats, and ``.wav`` files are automatically detected as a media file and are included as content by default.
 
 # Error handling
 DirectXTK makes use of C++ exception handling which should be enabled by the application via the `/EHsc` compiler switch. In Visual Studio, this is set in the project settings under "C++ / Code Generation" with Enable C++ Exceptions set to "Yes (/EHsc)" for all configurations.
 
-* [C++ Exception Handling](http://msdn.microsoft.com/en-us/library/4t3saedz.aspx)
-* [How to: Break When an Exception is Thrown](http://msdn.microsoft.com/en-us/library/d14azbfh.aspx)
+* [C++ Exception Handling](https://docs.microsoft.com/en-us/cpp/cpp/cpp-exception-handling)
+* [How to: Break When an Exception is Thrown](https://docs.microsoft.com/en-us/visualstudio/debugger/managing-exceptions-with-the-debugger)
 * [Dual-use Coding Techniques for Games](http://blogs.msdn.com/b/chuckw/archive/2012/09/17/dual-use-coding-techniques-for-games.aspx)
 * [Resource Acquisition Is Initialization](http://en.wikipedia.org/wiki/Resource_Acquisition_Is_Initialization)
 * [ThrowIfFailed](https://github.com/Microsoft/DirectXTK/wiki/ThrowIfFailed)
@@ -151,13 +152,13 @@ DirectXTK encourages and makes use of a number of smart-pointers to simplify res
 * ``std::shared_ptr`` - A smart-pointer that tracks memory use with reference counting
 * ``Microsoft::WRL::ComPtr`` - A [COM smart-pointer](https://github.com/Microsoft/DirectXTK/wiki/ComPtr) for reference count management very similar to ATL's CComPtr
 
-* [Smart Pointers (Modern C++)](http://msdn.microsoft.com/en-us/library/hh279674.aspx)
-* [Managing the Lifetime of an Object](http://msdn.microsoft.com/en-us/library/windows/desktop/ff485846.aspx)
-* [COM Coding Practices](http://msdn.microsoft.com/en-us/library/windows/desktop/ff485839.aspx#smartptr)
-* [Reference Counting (Direct3D 10)](http://msdn.microsoft.com/en-us/library/windows/desktop/bb205070.aspx)
+* [Smart Pointers (Modern C++)](https://docs.microsoft.com/en-us/cpp/cpp/smart-pointers-modern-cpp)
+* [Managing the Lifetime of an Object](https://docs.microsoft.com/en-us/windows/desktop/LearnWin32/managing-the-lifetime-of-an-object)
+* [COM Coding Practices](https://docs.microsoft.com/en-us/windows/desktop/LearnWin32/com-coding-practices#smartptr)
+* [Reference Counting (Direct3D 10)](https://docs.microsoft.com/en-us/windows/desktop/direct3d10/d3d10-graphics-programming-guide-api-features-reference-counting)
 
 # Feature Level Notes
-The minimum [Direct3D Hardware Feature Level](https://blogs.msdn.microsoft.com/chuckw/2012/06/20/direct3d-feature-levels/) supported for DirectX 12 is Feature Level 11.0 (i.e. there are no WDDM 2.0 drivers planned to support DirectX 12 on 9.x or 10.x feature levels). The _DirectX Tool Kit for DirectX 12_ therefore assumes the hardware features and resource size limitations defined for [Direct3D Feature Level 11.0](https://msdn.microsoft.com/en-us/library/windows/desktop/ff476876.aspx)
+The minimum [Direct3D Hardware Feature Level](https://blogs.msdn.microsoft.com/chuckw/2012/06/20/direct3d-feature-levels/) supported for DirectX 12 is Feature Level 11.0 (i.e. there are no WDDM 2.0 drivers planned to support DirectX 12 on 9.x or 10.x feature levels). The _DirectX Tool Kit for DirectX 12_ therefore assumes the hardware features and resource size limitations defined for [Direct3D Feature Level 11.0](https://docs.microsoft.com/en-us/windows/desktop/direct3d11/overviews-direct3d-11-devices-downlevel-intro)
 
 # Platform support
 _DirectX Tool Kit for DirectX 12_ requires Windows 10. If you want support for Windows 8.x or Windows 7, you should use [DirectX Tool Kit for DirectX 11](https://github.com/Microsoft/DirectXTK). You cannot use both versions of the DirectX Tool Kit in the same application EXE/DLL as many of the names conflict. You are expected to use one or the other.
@@ -172,4 +173,3 @@ _DirectX Tool Kit for DirectX 12_ requires Windows 10. If you want support for W
 [[Multi-GPU]]
 
 [[Implementation]]
-

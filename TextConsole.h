@@ -36,6 +36,12 @@ namespace DX
             _In_z_ const wchar_t* fontName,
             D3D12_CPU_DESCRIPTOR_HANDLE cpuDescriptor, D3D12_GPU_DESCRIPTOR_HANDLE gpuDescriptor);
 
+        TextConsole(TextConsole&&) = default;
+        TextConsole& operator= (TextConsole&&) = default;
+
+        TextConsole(TextConsole const&) = delete;
+        TextConsole& operator= (TextConsole const&) = delete;
+
         void Render(_In_ ID3D12GraphicsCommandList* commandList);
 
         void Clear();

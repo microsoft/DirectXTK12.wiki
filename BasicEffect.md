@@ -3,24 +3,28 @@ This is a native Direct3D 12 implementation of the built-in BasicEffect from XNA
 See also [[Effects]]
 
 # Header
-    #include <Effects.h>
+```cpp
+#include <Effects.h>
+```
 
 # Initialization
 Construction requires a Direct3D 12 device, optional effect flags, and [[state description|EffectPipelineStateDescription]]:
 
-    std::unique_ptr<BasicEffect> effect;
+```cpp
+std::unique_ptr<BasicEffect> effect;
 
-    RenderTargetState rtState(m_deviceResources->GetBackBufferFormat(),
-        m_deviceResources->GetDepthBufferFormat());
+RenderTargetState rtState(m_deviceResources->GetBackBufferFormat(),
+    m_deviceResources->GetDepthBufferFormat());
 
-    EffectPipelineStateDescription pd(
-        &InputLayout,
-        CommonStates::Opaque,
-        CommonStates::DepthDefault,
-        CommonStates::CullCounterClockwise,
-        rtState);
+EffectPipelineStateDescription pd(
+    &InputLayout,
+    CommonStates::Opaque,
+    CommonStates::DepthDefault,
+    CommonStates::CullCounterClockwise,
+    rtState);
 
-    effect = std::make_unique<BasicEffect>(device, EffectFlags::Lighting, pd);
+effect = std::make_unique<BasicEffect>(device, EffectFlags::Lighting, pd);
+```
 
 For exception safety, it is recommended you make use of the C++ [RAII](http://en.wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
 
@@ -54,54 +58,66 @@ This effect requires ``SV_Position``, ``NORMAL`` if lighting is enabled (``Effec
 # Example
 Here is an example of creating and using a basic effect instance:
 
-        std::unique_ptr<DirectX::BasicEffect> basicEffect;
+```cpp
+std::unique_ptr<DirectX::BasicEffect> basicEffect;
+```
 
 When creating device-dependent resources:
 
-    RenderTargetState rtState(m_deviceResources->GetBackBufferFormat(),
-        m_deviceResources->GetDepthBufferFormat());
+```cpp
+RenderTargetState rtState(m_deviceResources->GetBackBufferFormat(),
+    m_deviceResources->GetDepthBufferFormat());
 
-    EffectPipelineStateDescription pd(
-        &Vertex::InputLayout,
-        CommonStates::AlphaBlend,
-        CommonStates::DepthDefault,
-        CommonStates::None,
-        rtState);
+EffectPipelineStateDescription pd(
+    &Vertex::InputLayout,
+    CommonStates::AlphaBlend,
+    CommonStates::DepthDefault,
+    CommonStates::None,
+    rtState);
 
-    basicEffect = std::make_unique<BasicEffect>(device,
-        EffectFlags::Texture
-        | EffectFlags::Lighting
-        | EffectFlags::Fog, pd);
+basicEffect = std::make_unique<BasicEffect>(device,
+    EffectFlags::Texture
+    | EffectFlags::Lighting
+    | EffectFlags::Fog, pd);
 
-    basicEffect->EnableDefaultLighting();
-    basicEffect->SetDiffuseColor(Colors::Red);
-    basicEffect->SetFogColor(Colors::CornflowerBlue);
-    basicEffect->SetFogStart(fogstart);
-    basicEffect->SetFogEnd(fogend);
-    basicEffect->SetTexture( resourceDescriptors->GetGpuHandle(Descriptors::MyTexture),
-        states->LinearWrap() );
+basicEffect->EnableDefaultLighting();
+basicEffect->SetDiffuseColor(Colors::Red);
+basicEffect->SetFogColor(Colors::CornflowerBlue);
+basicEffect->SetFogStart(fogstart);
+basicEffect->SetFogEnd(fogend);
+basicEffect->SetTexture( resourceDescriptors->GetGpuHandle(Descriptors::MyTexture),
+    states->LinearWrap() );
+```
 
 When the window size is changed is where you typically set the projection:
 
-    basicEffect->SetProjection(projection);
+```cpp
+basicEffect->SetProjection(projection);
+```
 
 A view matrix is computed based on user input and camera settings:
 
-    basicEffect->SetView(view);
+```cpp
+basicEffect->SetView(view);
+```
 
 Then to render:
 
-    ID3D12DescriptorHeap* heaps[] = { resourceDescriptors->Heap(), states->Heap() };
-    commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+```cpp
+ID3D12DescriptorHeap* heaps[] = { resourceDescriptors->Heap(), states->Heap() };
+commandList->SetDescriptorHeaps(_countof(heaps), heaps);
 
-    basicEffect->SetWorld(world);
-    basicEffect->Apply(commandList);
+basicEffect->SetWorld(world);
+basicEffect->Apply(commandList);
 
-    commandList->DrawIndexedInstanced(...);
+commandList->DrawIndexedInstanced(...);
+```
 
 When dealing with lost device:
 
-    basicEffect.reset();
+```cpp
+basicEffect.reset();
+```
 
 # Remarks
 

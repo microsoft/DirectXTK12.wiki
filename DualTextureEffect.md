@@ -3,24 +3,28 @@ This is a native Direct3D 12 implementation of the built-in DualTextureEffect fr
 See also [[Effects]]
 
 # Header
-    #include <Effects.h>
+```cpp
+#include <Effects.h>
+```
 
 # Initialization
 Construction requires a Direct3D 12 device, optional effect flags, and [[state description|EffectPipelineStateDescription]]:
 
-    std::unique_ptr<DualTextureEffect> effect;
+```cpp
+std::unique_ptr<DualTextureEffect> effect;
 
-    RenderTargetState rtState(m_deviceResources->GetBackBufferFormat(),
-        m_deviceResources->GetDepthBufferFormat());
+RenderTargetState rtState(m_deviceResources->GetBackBufferFormat(),
+    m_deviceResources->GetDepthBufferFormat());
 
-    EffectPipelineStateDescription pd(
-        &InputLayout,
-        CommonStates::Opaque,
-        CommonStates::DepthDefault,
-        CommonStates::CullCounterClockwise,
-        rtState);
+EffectPipelineStateDescription pd(
+    &InputLayout,
+    CommonStates::Opaque,
+    CommonStates::DepthDefault,
+    CommonStates::CullCounterClockwise,
+    rtState);
 
-    effect = std::make_unique<DualTextureEffect>(device, EffectFlags::None, pd);
+effect = std::make_unique<DualTextureEffect>(device, EffectFlags::None, pd);
+```
 
 For exception safety, it is recommended you make use of the C++ [RAII](http://en.wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
 

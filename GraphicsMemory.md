@@ -1,22 +1,28 @@
-This class is used to manage video memory allocations for constants, vertex buffers, index buffers, etc.
+This class is used to manage video memory allocations for constants, dynamic vertex buffers, dynamic index buffers, etc.
 
 # Header
-    #include <GraphicsMemory.h>
+```cpp
+#include <GraphicsMemory.h>
+```
 
 # Initialization
 The graphics memory helper is a singleton. It needs explicit initialization because it requires the device.
 
-    std::unique_ptr<GraphicsMemory> graphicsMemory;
-    graphicsMemory = std::make_unique<GraphicsMemory>(device);
+```cpp
+std::unique_ptr<GraphicsMemory> graphicsMemory;
+graphicsMemory = std::make_unique<GraphicsMemory>(device);
+```
 
 For exception safety, it is recommended you make use of the C++ [RAII](http://en.wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr``.
 
 # Present
 The graphics memory helper manages memory allocation for 'in-flight' data shared between the CPU and GPU. After each frame is rendered, the application needs to call ``Present`` and then **Commit** to let the manager know that a frame's worth of video memory has been sent to the GPU. This allows the manager to check to see if a previous frame's data is complete and can be released.
 
-    swapChain->Present(...);
+```cpp
+swapChain->Present(...);
 
-    graphicsMemory->Commit(m_deviceResources->GetCommandQueue());
+graphicsMemory->Commit(m_deviceResources->GetCommandQueue());
+```
 
 # Usage
 Most use of ``GraphicsMemory`` is internal to the library, but it can be used directly for allocating video memory via **Allocate** and **AllocateConstant**.
@@ -25,60 +31,66 @@ The ``GraphicsResource`` class is a smart-pointer with ``std::unique_ptr`` seman
 
 Here is an example of using ``GraphicsMemory`` to allocate and render with a constant buffer. Here we use a template version of ``AllocateConstant`` that takes a structure of data to use for the size and source data to copy into the newly allocated graphics memory.
 
-    __declspec(align(16)) struct ConstantBufferParams
-    {
-        XMVECTOR lightDir;
-    };
+```cpp
+__declspec(align(16)) struct ConstantBufferParams
+{
+    XMVECTOR lightDir;
+};
 
-    static_assert((sizeof(ConstantBufferParams) % 16) == 0, "CB size not padded correctly");
+static_assert((sizeof(ConstantBufferParams) % 16) == 0, "CB size not padded correctly");
 
-    ...
+...
 
-    ConstantBufferParams cbData;
-    XMStoreFloat3(&cbData.lightDir, lightDir);
-    GraphicsResource myCB = graphicsMemory->AllocateConstant(cbData);
+ConstantBufferParams cbData;
+XMStoreFloat3(&cbData.lightDir, lightDir);
+GraphicsResource myCB = graphicsMemory->AllocateConstant(cbData);
 
-    ...
+...
 
-    commandList->SetComputeRootConstantBufferView(ROOT_SIGNATURE_CB_INDEX, myCB.GpuAddress());
+commandList->SetComputeRootConstantBufferView(ROOT_SIGNATURE_CB_INDEX, myCB.GpuAddress());
+```
 
 > Note that for constant buffers in particular, you generally allocate one buffer per frame since they change and you need to maintain several in flight depending on the number of render targets in your swap chain.
 
 Here is an example of allocating and rendering with a vertex buffer:
 
-    GraphicsResource vertexBuffer;
+```cpp
+GraphicsResource vertexBuffer;
 
-    ...
+...
 
-    vertexBuffer = graphicsMemory->Allocate(sizeof(Vertex) * c_number_of_verts);
-    memcpy(vertexBuffer.Memory(), s_vertices, sizeof(Vertex) * c_number_of_verts);
+vertexBuffer = graphicsMemory->Allocate(sizeof(Vertex) * c_number_of_verts);
+memcpy(vertexBuffer.Memory(), s_vertices, sizeof(Vertex) * c_number_of_verts);
 
-    ...
+...
 
-    D3D12_VERTEX_BUFFER_VIEW vbv;
-    vbv.BufferLocation = vertexBuffer.GpuAddress();
-    vbv.StrideInBytes = sizeof(Vertex);
-    vbv.SizeInBytes = static_cast<UINT>(vertexBuffer.Size());
-    commandList->IASetVertexBuffers(0, 1, &vbv);
+D3D12_VERTEX_BUFFER_VIEW vbv;
+vbv.BufferLocation = vertexBuffer.GpuAddress();
+vbv.StrideInBytes = sizeof(Vertex);
+vbv.SizeInBytes = static_cast<UINT>(vertexBuffer.Size());
+commandList->IASetVertexBuffers(0, 1, &vbv);
+```
 
 # Garbage collection
 Allocated buffers have a lifetime determined by a ``GraphicsResource`` smart-pointer referencing it, or a reference count managed by one or more ``SharedGraphicsResource`` smart-pointers. You can clear a reference by either assigning a different value to the same smart-pointer, or call **Reset**.
 
 Generally memory is reclaimed on subsequent calls to ``Commit`` (i.e. once per frame), but an application can explicitly call **GarbageCollect** as well to force a cleanup (typically switching between game levels). If you idle the GPU, the maximum amount of memory will be reclaimed.
 
-    m_deviceResources->WaitForGpu();
+```cpp
+m_deviceResources->WaitForGpu();
 
-    graphicsMemory->GarbageCollect();
+graphicsMemory->GarbageCollect();
+```
 
 > Since GraphicsMemory is a singleton, you can make use of the static method **Get** if desired: ``GraphicsMemory::Get().GarbageCollect()``
 
 # Multi-GPU
 
-With DirectX 12, multi-GPU is implemented explicitly through multiple devices. See [MSDN](https://msdn.microsoft.com/en-us/library/windows/desktop/dn933253.aspx). DirectX Tool Kit supports creating one ``GraphicsMemory`` singleton per device for mGPU scenarios. Each instance hosts GPU-accessible memory on a specific device.
+With DirectX 12, multi-GPU is implemented explicitly through multiple devices. See [Micrsoft Docs](https://docs.microsoft.com/en-us/windows/desktop/direct3d12/mulit-engine). DirectX Tool Kit supports creating one ``GraphicsMemory`` singleton per device for mGPU scenarios. Each instance hosts GPU-accessible memory on a specific device.
 
 # Threading model
 
-Allocation of memory resources is fully asynchronous, but should be sync'd once-per-frame to ensure the proper ``Commit`` 
+Allocation of memory resources is fully asynchronous, but should be sync'd once-per-frame to ensure the proper ``Commit``
 semantics.
 
 # Remark
@@ -89,4 +101,4 @@ The **Allocate** method takes an _alignment_ optional parameter that defaults to
 
 # Further reading
 
-[Memory Management in Direct3D 12](https://msdn.microsoft.com/en-us/library/windows/desktop/dn899198.aspx)
+[Memory Management in Direct3D 12](https://docs.microsoft.com/en-us/windows/desktop/direct3d12/memory-management)

@@ -10,7 +10,7 @@ This tutorial assumes the reader is familiar with the basics of C++ programming 
 * [Smart Pointers](https://docs.microsoft.com/en-us/cpp/cpp/smart-pointers-modern-cpp)
 * [ComPtr](https://github.com/Microsoft/DirectXTK/wiki/ComPtr)
 
-The tutorial assumes the reader is already familiar with the DirectX 12 API, and is an expert in graphics programming. If you are already an expert in Direct3D 11 but are new to the DirectX 12 API, then you should start by reviewing the _Direct3D 12 Programming Guide_ on [MSDN](https://msdn.microsoft.com/en-us/library/windows/desktop/dn899121.aspx) as well as the official samples on [GitHub](https://github.com/Microsoft/DirectX-Graphics-Samples/).
+The tutorial assumes the reader is already familiar with the DirectX 12 API, and is an expert in graphics programming. If you are already an expert in Direct3D 11 but are new to the DirectX 12 API, then you should start by reviewing the _Direct3D 12 Programming Guide_ on [Microsoft Docs](https://docs.microsoft.com/en-us/windows/desktop/direct3d12/directx-12-programming-guide) as well as the official samples on [GitHub](https://github.com/Microsoft/DirectX-Graphics-Samples/).
 
 * [Getting Started with Direct3D 12](https://blogs.msdn.microsoft.com/chuckw/2016/09/15/getting-started-with-direct3d-12/)
 * [DirectX 12: DirectX 11 to DirectX 12 porting guide ](https://www.youtube.com/watch?v=BV64mdOCgZo) (YouTube video)
@@ -43,14 +43,14 @@ For learning purposes, these instructions are going to focus on the following se
 
 We will be using a Win32 desktop application project template, but all these techniques and APIs apply to Universal Windows Platform (UWP) apps and Xbox One XDK apps as well.
 
-> There is no need to install the legacy DirectX SDK to use _DirectX Tool Kit_. The DirectX SDK is [deprecated](https://msdn.microsoft.com/en-us/library/windows/desktop/ee663275.aspx), and has no DirectX 12 material. Since the DirectX Tool Kit for DirectX 12 projects are built with ``_WIN32_WINNT`` set to ``0x0A00``, _DirectX Tool Kit for Audio_ will make use of XAudio 2.9 which is included with Windows 10 and the Windows 10 SDK. There is also no need to use the ``DXSDK_DIR`` environment variable. This was only used by the legacy DirectX SDK and by an early DirectX 12 SDK Beta. The DirectX 12 headers & libraries are part of the standard Windows 10 SDK.
+> There is no need to install the legacy DirectX SDK to use _DirectX Tool Kit_. The DirectX SDK is [deprecated](https://docs.microsoft.com/en-us/windows/desktop/directx-sdk--august-2009-), and has no DirectX 12 material. Since the DirectX Tool Kit for DirectX 12 projects are built with ``_WIN32_WINNT`` set to ``0x0A00``, _DirectX Tool Kit for Audio_ will make use of XAudio 2.9 which is included with Windows 10 and the Windows 10 SDK. There is also no need to use the ``DXSDK_DIR`` environment variable. This was only used by the legacy DirectX SDK and by an early DirectX 12 SDK Beta. The DirectX 12 headers & libraries are part of the standard Windows 10 SDK.
 
 ## Visual Studio 2015
 Be sure to install Visual C++ which requires using the _Custom_ install as it's not part of the _Typical_ install.
 
 ![VS C++ Tools](https://github.com/Microsoft/DirectXTK12/wiki/images/VSCppToolsInstall.png)
 
-You also need to select the "Tools and Windows 10 SDK" feature under "Universal Windows App Development Tools" even if you are just planning to build Win32 desktop apps. 
+You also need to select the "Tools and Windows 10 SDK" feature under "Universal Windows App Development Tools" even if you are just planning to build Win32 desktop apps.
 
 ![VS Windows 10 Tools](https://github.com/Microsoft/DirectXTK12/wiki/images/VSWindows10ToolsInstall.png)
 

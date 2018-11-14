@@ -3,29 +3,35 @@ This is a native Direct3D 12 implementation of the built-in SkinnedEffect from X
 See also [[Effects]]
 
 # Header
-    #include <Effects.h>
+```cpp
+#include <Effects.h>
+```
 
 # Initialization
 Construction requires a Direct3D 12 device, optional effect flags, and [[state description|EffectPipelineStateDescription]]:
 
-    std::unique_ptr<SkinnedEffect> effect;
+```cpp
+std::unique_ptr<SkinnedEffect> effect;
 
-    RenderTargetState rtState(m_deviceResources->GetBackBufferFormat(),
-        m_deviceResources->GetDepthBufferFormat());
+RenderTargetState rtState(m_deviceResources->GetBackBufferFormat(),
+    m_deviceResources->GetDepthBufferFormat());
 
-    EffectPipelineStateDescription pd(
-        &InputLayout,
-        CommonStates::Opaque,
-        CommonStates::DepthDefault,
-        CommonStates::CullCounterClockwise,
-        rtState);
+EffectPipelineStateDescription pd(
+    &InputLayout,
+    CommonStates::Opaque,
+    CommonStates::DepthDefault,
+    CommonStates::CullCounterClockwise,
+    rtState);
 
-    effect = std::make_unique<SkinnedEffect>(device, Effects::None, pd);
+effect = std::make_unique<SkinnedEffect>(device, Effects::None, pd);
+```
 
 The constructor takes one additional optional parameter to optimize the shader (see below):
 
-    SkinnedEffect(ID3D12Device* device, int effectFlags,
-        const EffectPipelineStateDescription& pipelineDescription, int weightsPerVertex = 4);
+```cpp
+SkinnedEffect(ID3D12Device* device, int effectFlags,
+    const EffectPipelineStateDescription& pipelineDescription, int weightsPerVertex = 4);
+```
 
 For exception safety, it is recommended you make use of the C++ [RAII](http://en.wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
 
@@ -65,4 +71,3 @@ The ``EffectFlags::BiasedVertexNormals`` is supported by this effect. This flag 
 This effect always performs texturing, so if 'untextured' rendering is desired you must provide texture coordinates, and a 1x1 texture with white (1,1,1,1).
 
 Both ``EffectFlags::Lighting`` and ``EffectFlags::Texture`` are always enabled for this effect, so use or absence of these flags is ignored for this effect.
-

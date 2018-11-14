@@ -1,7 +1,9 @@
 DirectX 12 requires the application explicitly support multi-GPU scenarios through multiple devices.
 
-*UNDER DEVELOPMENT*
+To support multi-GPUs, you need to create more than one Direct3D 12 device and create a [[GraphicsMemory]] instance for each one.
+
+When creating resources or _DirectX Tool Kit_ rendering objects, you need to create one for each device and submit the draw for each. When creating [[GeometricPrimitive]] shapes or using [[Model]] loader functions, there is a defaulted ``ID3D12Device*`` parameter that is used to control which instance of [[GraphicsMemory]] is used.
 
 # Further reading
 
-[MSDN: Multi-Engine and Multi-Adapter Synchronization](https://msdn.microsoft.com/en-us/library/windows/desktop/dn933254.aspx)
+[Multi-Engine and Multi-Adapter Synchronization](https://docs.microsoft.com/en-us/windows/desktop/direct3d12/mulit-engine-and-multi-gpu-synchronization)

@@ -14,14 +14,14 @@ The easiest way to achieve this is to use the [NuGet package manager](https://ww
 
 You can check for updates to the NuGet package by selecting "Updates" in the top tab.
 
-> Note both **directxtk12_desktop_2015** and **directxtk12_uwp** support VS 2017 as well.
+> Both **directxtk12_desktop_2015** and **directxtk12_uwp** support VS 2017 as well.
 
 # Project-to-project references
 Another option rather than using NuGet is to use Visual Studio's [project-to-project references](http://blogs.msdn.com/b/vcblog/archive/2010/05/03/flexible-project-to-project-references.aspx). This approach is a little more setup, but it does ensure that you are building the full DirectX Tool Kit library as part of your solution, and allows you to make changes directly to the tool kit if desired as well.
 
 * Extract the [release .zip file](https://github.com/Microsoft/DirectXTK12/releases) into a directory relative to the new project you created. For this tutorial, we will assume the ``DirectXTK12`` folder is in the same folder as your new project's Visual Studio Solution (``.sln``) file.
 * Right-click on your solution in the Solution Explorer, and select **Add** / **Existing Project...**
-* Browse into the "DirectXTK12" folder and select ``DirectXTK_Desktop_2015_Win10.vcxproj`` for Win32 or ``DirectXTK_Windows10.vcxproj`` for UWP, click "Open"
+* Browse into the "DirectXTK12" folder and select ``DirectXTK_Desktop_2015_Win10.vcxproj`` / ``DirectXTK_Desktop_2017_Win10.vcxproj`` for Win32 -or- ``DirectXTK_Windows10.vcxproj`` for UWP, click "Open"
 * If Visual Studio presents a "Security Warning", select "OK". Optional: Uncheck "Ask me for every project in this solution" first.
 * Right-click on your project in the Solution Explorer, and select **Add** / **References...**
 * Check ``DirectXTK12`` and select "OK"
@@ -36,110 +36,128 @@ Another option rather than using NuGet is to use Visual Studio's [project-to-pro
 
 For more information see [[DirectXTK]] under _Adding to a VS solution_.
 
+> For Xbox One XDK apps, you have to use project-to-project references instead of NuGet to ensure the built library matches the XDK edition specific headers and shader generation.
+
 # Adding the headers
 Now that we have the _DirectX Tool Kit_ usable in your project, the next step is to include the library headers into your project.
 
 General advice for C++ projects is that you should only add the headers you actually use to your project, but to simplify the tutorial we will go ahead and add them all to your new project's **pch.h** header:
 
-    //
-    // pch.h
-    // Header for standard system include files.
-    //
+```cpp
+//
+// pch.h
+// Header for standard system include files.
+//
 
-    #pragma once
+#pragma once
 
-    ...
+...
 
-    #include "CommonStates.h"
-    #include "DDSTextureLoader.h"
-    #include "DescriptorHeap.h"
-    #include "DirectXHelpers.h"
-    #include "EffectPipelineStateDescription.h"
-    #include "Effects.h"
-    #include "GamePad.h"
-    #include "GeometricPrimitive.h"
-    #include "GraphicsMemory.h"
-    #include "Keyboard.h"
-    #include "Model.h"
-    #include "Mouse.h"
-    #include "PostProcess.h"
-    #include "PrimitiveBatch.h"
-    #include "RenderTargetState.h"
-    #include "ResourceUploadBatch.h"
-    #include "ScreenGrab.h"
-    #include "SimpleMath.h"
-    #include "SpriteBatch.h"
-    #include "SpriteFont.h"
-    #include "VertexTypes.h"
-    #include "WICTextureLoader.h"
+#include "CommonStates.h"
+#include "DDSTextureLoader.h"
+#include "DescriptorHeap.h"
+#include "DirectXHelpers.h"
+#include "EffectPipelineStateDescription.h"
+#include "Effects.h"
+#include "GamePad.h"
+#include "GeometricPrimitive.h"
+#include "GraphicsMemory.h"
+#include "Keyboard.h"
+#include "Model.h"
+#include "Mouse.h"
+#include "PostProcess.h"
+#include "PrimitiveBatch.h"
+#include "RenderTargetState.h"
+#include "ResourceUploadBatch.h"
+#include "ScreenGrab.h"
+#include "SimpleMath.h"
+#include "SpriteBatch.h"
+#include "SpriteFont.h"
+#include "VertexTypes.h"
+#include "WICTextureLoader.h"
+```
 
-> This does not include the _DirectX Tool Kit for Audio_ header ``Audio.h`` which is covered by another [tutorial](https://github.com/Microsoft/DirectXTK/wiki/Adding-the-DirectX-Tool-Kit-for-Audio). 
+> This does not include the _DirectX Tool Kit for Audio_ header ``Audio.h`` which is covered by another [tutorial](https://github.com/Microsoft/DirectXTK/wiki/Adding-the-DirectX-Tool-Kit-for-Audio).
 
 Next, adding a C++ namespace using statement to your **Game.cpp** file will make it a bit easier to use the SimpleMath types:
 
-    //
-    // Game.cpp -
-    //
+```cpp
+//
+// Game.cpp -
+//
 
-    #include "pch.h"
-    #include "Game.h"
+#include "pch.h"
+#include "Game.h"
 
-    using namespace DirectX;
-    using namespace DirectX::SimpleMath;
+using namespace DirectX;
+using namespace DirectX::SimpleMath;
 
-    using Microsoft::WRL::ComPtr;
+using Microsoft::WRL::ComPtr;
 
-    ...
+...
+```
 
 # Graphics memory
 
 To finish off setup, in the **Game.h** file, add the following variable to the bottom of the Game class's private declarations:
 
-    std::unique_ptr<DirectX::GraphicsMemory> m_graphicsMemory;
+```cpp
+std::unique_ptr<DirectX::GraphicsMemory> m_graphicsMemory;
+```
 
 In **Game.cpp**, add to the TODO of **CreateDevice**:
 
-    m_graphicsMemory = std::make_unique<GraphicsMemory>(m_d3dDevice.Get());
+```cpp
+m_graphicsMemory = std::make_unique<GraphicsMemory>(m_d3dDevice.Get());
+```
 
 In **Game.cpp**, in **Render** add a call to [[GraphicsMemory]] ``Commit`` right after the present:
 
-    void Game::Render()
+```cpp
+void Game::Render()
+{
+    // Don't try to render anything before the first Update.
+    if (m_timer.GetFrameCount() == 0)
     {
-        // Don't try to render anything before the first Update.
-        if (m_timer.GetFrameCount() == 0)
-        {
-            return;
-        }
-
-        // Prepare the command list to render a new frame.
-        Clear();
-
-        // TODO: Add your rendering code here.
-
-        // Show the new frame.
-        Present();
-        m_graphicsMemory->Commit(m_commandQueue.Get());
+        return;
     }
+
+    // Prepare the command list to render a new frame.
+    Clear();
+
+    // TODO: Add your rendering code here.
+
+    // Show the new frame.
+    Present();
+    m_graphicsMemory->Commit(m_commandQueue.Get());
+}
+```
 
 In **Game.cpp**, add to the TODO of **OnDeviceLost**:
 
-    m_graphicsMemory.reset();
+```cpp
+m_graphicsMemory.reset();
+```
 
 ## DeviceResources variant
 If using the [[DeviceResources]] variant of the template, the code above would be for **CreateDeviceDependentResources** instead of **CreateDevice**:
 
-    auto device = m_deviceResources->GetD3DDevice();
-    m_graphicsMemory = std::make_unique<GraphicsMemory>(device);
+```cpp
+auto device = m_deviceResources->GetD3DDevice();
+m_graphicsMemory = std::make_unique<GraphicsMemory>(device);
+```
 
-... and for **Render**:
+and for **Render**:
 
-    void Game::Render()
-    {
-    ...
-        // Show the new frame.
-        m_deviceResources->Present();
-        m_graphicsMemory->Commit(m_deviceResources->GetCommandQueue());
-    }
+```cpp
+void Game::Render()
+{
+...
+    // Show the new frame.
+    m_deviceResources->Present();
+    m_graphicsMemory->Commit(m_deviceResources->GetCommandQueue());
+}
+```
 
 # Platform notes
 

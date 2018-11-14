@@ -3,69 +3,83 @@
 It uses a simple case-sensitive string-based (wide-character) map for finding effect instances that have already been created by the factory, which avoid duplication of resources in complex models and scenes.
 
 # Header
-    #include <Effects.h>
+```cpp
+#include <Effects.h>
+```
 
 # Initialization
 The **EffectTextureFactory** constructor requires a Direct3D 12 device, a [[ResourceUploadBatch]], and will create the required resource heap automatically.
 
-    std::unique_ptr<EffectTextureFactory> modelResources;
+```cpp
+std::unique_ptr<EffectTextureFactory> modelResources;
 
-    ResourceUploadBatch resourceUpload(device);
+ResourceUploadBatch resourceUpload(device);
 
-    resourceUpload.Begin();
+resourceUpload.Begin();
 
-    modelResources = std::make_unique<EffectTextureFactory>( device,
-        resourceUploadBatch,
-        numberOfDescriptors,
-        D3D12_DESCRIPTOR_HEAP_FLAG_NONE);
+modelResources = std::make_unique<EffectTextureFactory>( device,
+    resourceUploadBatch,
+    numberOfDescriptors,
+    D3D12_DESCRIPTOR_HEAP_FLAG_NONE);
 
-    modelResources->CreateTexture(...);
+modelResources->CreateTexture(...);
 
-    auto uploadResourcesFinished = resourceUpload.End(m_deviceResources->GetCommandQueue());
+auto uploadResourcesFinished = resourceUpload.End(m_deviceResources->GetCommandQueue());
 
-    // Wait for the upload thread to terminate
-    uploadResourcesFinished.wait();
+// Wait for the upload thread to terminate
+uploadResourcesFinished.wait();
+```
 
 If you already have created the required heaps, you can provide your own:
 
-    states = std::make_unique<CommonStates>(device);
+```cpp
+states = std::make_unique<CommonStates>(device);
 
-    resourceDescriptors = std::make_unique<DescriptorHeap>(device,
-        D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV,
-        D3D12_DESCRIPTOR_HEAP_FLAG_SHADER_VISIBLE,
-        Descriptors::Count);
+resourceDescriptors = std::make_unique<DescriptorHeap>(device,
+    D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV,
+    D3D12_DESCRIPTOR_HEAP_FLAG_SHADER_VISIBLE,
+    Descriptors::Count);
 
-    modelResources = std::make_unique<EffectFactory>( device,
-        resourceUploadBatch,
-        resourceDescriptors->Heap() );
+modelResources = std::make_unique<EffectFactory>( device,
+    resourceUploadBatch,
+    resourceDescriptors->Heap() );
+```
 
 For exception safety, it is recommended you make use of the C++ [RAII](http://en.wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
 
 # Creating textures
 Textures are usually created through the ``LoadTextures`` method of [[Model]], but the factory can also be used directly.
 
-    modelResources->CreateTexture( L"mytexture.dds", Descriptors::MyTexture );
+```cpp
+modelResources->CreateTexture( L"mytexture.dds", Descriptors::MyTexture );
+```
 
 # Drawing
 
 When drawing with texture resources, if you used the first constructor that create it's own heap, you must set it:
 
-    ID3D12DescriptorHeap* heaps[] = { modelResources->Heap(), states->Heap() };
-    commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+```cpp
+ID3D12DescriptorHeap* heaps[] = { modelResources->Heap(), states->Heap() };
+commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+```
 
 Otherwise you need to use the usual method of setting a [[DescriptorHeap]]:
 
-    ID3D12DescriptorHeap* heaps[] = { resourceDescriptors->Heap(), states->Heap() };
-    commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+```cpp
+ID3D12DescriptorHeap* heaps[] = { resourceDescriptors->Heap(), states->Heap() };
+commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+```
 
 > For most built-in [[Effects]] you make use of heap texture samplers, which this code assumes is coming from [[CommonStates]]. If using ``EffectTextureFactory`` with ``SpriteBatch`` and the default static sampler, you could omit setting the states heap.
 
 > To provide flexibility, setting the proper descriptor heaps to render with via ``SetDescriptorHeaps`` is left to the caller. You can create as many heaps as you wish in your application, but remember that you can have only a single texture descriptor heap and a single sampler descriptor heap active at a given time.
 
 # Directories
-The **CreateTexture** method assumes the name given is the filename. By default, this is a relative path to the current working directory ([CWD](https://msdn.microsoft.com/en-us/library/windows/desktop/aa363806.aspx)). To cause the factory to look in a specific directory path, use **SetDirectory**.
+The **CreateTexture** method assumes the name given is the filename. By default, this is a relative path to the current working directory ([CWD](https://docs.microsoft.com/en-us/windows/desktop/FileIO/changing-the-current-directory)). To cause the factory to look in a specific directory path, use **SetDirectory**.
 
-    modelResources->SetDirectory( L".\\Assets" );
+```cpp
+modelResources->SetDirectory( L".\\Assets" );
+```
 
 > It will first look in the current working directory for the file, and then look in the specified path given in ``SetDirectory`` if set.
 
@@ -77,11 +91,15 @@ You can control the sharing cache with two methods that are implemented for _Eff
 
 This method sets the sharing mode which defaults to true. By setting it to false, **CreateTexture** will always return a new instance rather than returning a cached instance.
 
-    modelResources->SetSharing( false );
+```cpp
+modelResources->SetSharing( false );
+```
 
 This method clears the sharing cache, which might not release all the instances if they are referenced by other objects.
 
-    modelResources->ReleaseCache();
+```cpp
+modelResources->ReleaseCache();
+```
 
 # Texture options
 
@@ -93,13 +111,15 @@ This method clears the sharing cache, which might not release all the instances 
 
 The method **GetResource** on _EffectTextureFactory_ can be used to obtain the ``ID3D12Resource`` object that's created internally by the texture factory. **GetResourceCount** returns the total number of ``ID3D12Resource`` objects within the factory.
 
-    size_t slot = modelResources->CreateTexture(...);
+```cpp
+size_t slot = modelResources->CreateTexture(...);
 
-    ComPtr<ID3D12Resource> res;
-    bool isCubeMap;
-    modelResources->GetResource(slot, res.GetAddressOf(), &isCubeMap);
+ComPtr<ID3D12Resource> res;
+bool isCubeMap;
+modelResources->GetResource(slot, res.GetAddressOf(), &isCubeMap);
+```
 
 # Threading model
 Each EffectTextureFactory requires a [[ResourceUploadBatch]] so it only supports submitting content from one thread at a time. You can load on multiple threads if you create a separate EffectTextureFactory instance per command-list.
 
-[Work Submission in Direct3D 12](https://msdn.microsoft.com/en-us/library/windows/desktop/dn859354.aspx)
+[Work Submission in Direct3D 12](https://docs.microsoft.com/en-us/windows/desktop/direct3d12/command-queues-and-command-lists)

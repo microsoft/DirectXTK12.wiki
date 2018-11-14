@@ -3,18 +3,21 @@ Performs basic post-processing with a built-in set of shaders which operate usin
 See also [[PostProcess]]
 
 # Header
-
-    #include "PostProcess.h"
+```cpp
+#include "PostProcess.h"
+```
 
 # Initialization
 Construction requires a Direct3D 12 device, a shader selection parameter, and [[state description|EffectPipelineStateDescription]]:
 
-    std::unique_ptr<BasicPostProcess> postProcess;
+```cpp
+std::unique_ptr<BasicPostProcess> postProcess;
 
-    RenderTargetState rtState(m_deviceResources->GetBackBufferFormat(),
-        m_deviceResources->GetDepthBufferFormat());
+RenderTargetState rtState(m_deviceResources->GetBackBufferFormat(),
+    m_deviceResources->GetDepthBufferFormat());
 
-    postProcess = std::make_unique<BasicPostProcess>(device, rtState, BasicPostProcess::Sepia);
+postProcess = std::make_unique<BasicPostProcess>(device, rtState, BasicPostProcess::Sepia);
+```
 
 For exception safety, it is recommended you make use of the C++ [RAII](http://en.wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
 
@@ -30,7 +33,7 @@ BasicPostProcess can be configured to use various pixel shaders when creating th
 * **GaussianBlur_5x5**: Performs a Gaussian blur with a 5x5 kernel
 * **BloomExtract**: Performs a bloom extract, which is the first pass in implementing a bloom effect
 * **BloomBlur**: Performs a horizontal or vertical blur which is typically the second and third passes of implementing a bloom effect.
-    
+
 # Properties
 
 * ``SetSourceTexture`` is used to set the input texture as a Shader Resource View Descriptor. Because some internal parameters are based on the resource size, a the resource should be provided as well.
@@ -40,4 +43,3 @@ BasicPostProcess can be configured to use various pixel shaders when creating th
 * ``SetBloomExtractParameter`` sets the extract parameter for the _BloomExtract_ shader.
 
 * ``SetBloomBlurParameters`` sets the horizontal vs. vertical mode as well as the size and brightness factors for the _BloomBlur_ shader.
-

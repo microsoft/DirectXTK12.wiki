@@ -3,20 +3,23 @@ These built-in post-processing shaders are designed to perform tone-mapping of H
 See also [[PostProcess]]
 
 # Header
-
-    #include "PostProcess.h"
+```cpp
+#include "PostProcess.h"
+```
 
 # Initialization
 Construction requires a Direct3D 12 device, shader selection parameters, and [[state description|EffectPipelineStateDescription]]:
 
-    std::unique_ptr<ToneMapPostProcess> postProcess;
+```cpp
+std::unique_ptr<ToneMapPostProcess> postProcess;
 
-    RenderTargetState rtState(m_deviceResources->GetBackBufferFormat(),
-        m_deviceResources->GetDepthBufferFormat());
+RenderTargetState rtState(m_deviceResources->GetBackBufferFormat(),
+    m_deviceResources->GetDepthBufferFormat());
 
-    postProcess = std::make_unique<ToneMapPostProcess>(device, rtState,
-        ToneMapPostProcess::ACESFilmic,
-        ToneMapPostProcess::SRGB);
+postProcess = std::make_unique<ToneMapPostProcess>(device, rtState,
+    ToneMapPostProcess::ACESFilmic,
+    ToneMapPostProcess::SRGB);
+```
 
 For exception safety, it is recommended you make use of the C++ [RAII](http://en.wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
 
@@ -39,7 +42,7 @@ The electro-optical transfer function can be:
 * **ST2084**: A Rec.709 to Rec.2020 color primary rotation and ST.2084 display curve is applied for HDR10 output.
 
 > For Xbox One, there is also a ``mrt`` boolean for selecting special shaders that generate both the HDR10 output for display as well as a tone-mapped GameDVR signal using Multiple Render Targets.
-    
+
 # Properties
 
 * ``SetHDRSourceTexture`` is used to set the linear texture Shader Resource View Descriptor that provides the original High Dynamic Range (HDR) signal, which is typically in a floating-point format.

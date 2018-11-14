@@ -1,9 +1,11 @@
 This class is part of the [[Model]] hierarchy. The purpose of this class is to be container for a 'submesh' which is referenced by an instance of the [[ModelMesh]] class. A 'submesh' is a portion of a mesh that is all drawn using the same 'material' settings. A submesh is drawn in a single Direct3D 12 ``Draw`` call using a single effect.
 
-_Note that ModelMesh uses a collection of ``std::unique_ptr`` instances to ModelMeshPart since submeshes are not typically shared between mesh instances. Submeshes can easily share Direct3D 12 resources (index buffers and vertex buffers)._
+> Note that ModelMesh uses a collection of ``std::unique_ptr`` instances to ModelMeshPart since submeshes are not typically shared between mesh instances. Submeshes can easily share Direct3D 12 resources (index buffers and vertex buffers).
 
 # Header
-    #include <Model.h>
+```cpp
+#include <Model.h>
+```
 
 # Initialization
 ModelMeshPart instances are typically created by a Model loader along with the ModelMesh instances that contain the submeshes.
@@ -51,34 +53,41 @@ Use the ``Model::Draw`` function which will call ``ModelMesh::DrawMeshParts`` on
 # Advanced drawing
 The **ModelMeshPart::Draw** method is used to draw each individual submesh. **ModelMeshPart::Draw** can be used to implement complex 'scene graph' policies (such as sorting all ModelMeshPart instance in a scene by [[Effects]] to minimize draw overhead or rough-sorting by bounding volume front-to-back for opaque parts and back-to-front for alpha blended parts), or can be used to temporarily override the effect instance being used to draw the mesh (for example when drawing shadows).
 
-    void Draw(ID3D12GraphicsCommandList* commandList) const;
+```cpp
+void Draw(ID3D12GraphicsCommandList* commandList) const;
+```
 
 You can also perform instanced drawing, although this scenario requires custom shader state to get interesting results:
 
-    void DrawInstanced(ID3D12GraphicsCommandList* commandList,
-        uint32_t instanceCount, uint32_t startInstanceLocation = 0) const;
+```cpp
+void DrawInstanced(ID3D12GraphicsCommandList* commandList,
+    uint32_t instanceCount,
+    uint32_t startInstanceLocation = 0) const;
+```
 
 Here's an example of custom drawing for a Model:
 
-    for (auto mit = model->meshes.cbegin(); mit != model->meshes.cend(); ++mit)
+```cpp
+for (auto mit = model->meshes.cbegin(); mit != model->meshes.cend(); ++mit)
+{
+    auto mesh = mit->get();
+    assert(mesh != 0);
+
+    for (auto it = mesh->opaqueMeshParts.cbegin(); it != mesh->opaqueMeshParts.cend(); ++it)
     {
-        auto mesh = mit->get();
-        assert(mesh != 0);
+        auto part = it->get();
+        assert(part != 0);
 
-        for (auto it = mesh->opaqueMeshParts.cbegin(); it != mesh->opaqueMeshParts.cend(); ++it)
-        {
-            auto part = it->get();
-            assert(part != 0);
+        auto effect = modelEffects[part->partIndex].get();
 
-            auto effect = modelEffects[part->partIndex].get();
-
-            effect->Apply(commandList);
-            part->Draw(commandList);
-        }
+        effect->Apply(commandList);
+        part->Draw(commandList);
     }
+}
 
-    // Need to repeat for mesh->alphaMeshParts if there is transparent geometry,
-    // which should be drawn after all opaque geometry and sorted back to front.
+// Need to repeat for mesh->alphaMeshParts if there is transparent geometry,
+// which should be drawn after all opaque geometry and sorted back to front.
+```
 
 # Metadata
 The _ModelMeshPart::vbDecl_ contains the input layout element descriptor needed for creating input layouts that match this submeshes vertex buffer and effect instance.
@@ -92,5 +101,3 @@ For the July 2018 release, ``ModelMeshPart`` was updated. Existing code needs to
 * Instead of using ``vertexBuffer.Size()``, use the ``vertexBufferSize`` value for rendering. Custom Model loaders should be sure to set ``vertexBufferSize``.
 
 * Custom Model loaders should continue to populate ``indexBuffer`` and ``vertexBuffer``, but custom rendering should handle optimized meshes by checking first for ``staticIndexBuffer`` and ``staticVertexBuffer`` being non-null--typically caused by calling ``LoadStaticBuffers`` to optimize the models VBs/IBs.
-
-
