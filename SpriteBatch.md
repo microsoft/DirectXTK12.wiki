@@ -3,27 +3,31 @@ This is a native Direct3D 12 implementation of the SpriteBatch helper from XNA G
 **Related tutorial:** [[Sprites and textures]]
 
 # Header
-    #include <SpriteBatch.h>
+```cpp
+#include <SpriteBatch.h>
+```
 
 # Initialization
 To create the Pipeline State Object (PSO) used internally, the SpriteBatch class needs a state description provided in ``SpriteBatchPipelineStateDescription``. The class also requires a [[ResourceUploadBatch]] to handle uploading static resources.
 
-    ResourceUploadBatch resourceUpload(device);
+```cpp
+ResourceUploadBatch resourceUpload(device);
 
-    resourceUpload.Begin();
+resourceUpload.Begin();
 
-    RenderTargetState rtState(m_deviceResources->GetBackBufferFormat(),
-        m_deviceResources->GetDepthBufferFormat());
+RenderTargetState rtState(m_deviceResources->GetBackBufferFormat(),
+    m_deviceResources->GetDepthBufferFormat());
 
-    SpriteBatchPipelineStateDescription pd(rtState);
+SpriteBatchPipelineStateDescription pd(rtState);
 
-    spriteBatch = std::make_unique<SpriteBatch>(device, resourceUpload, pd);
+spriteBatch = std::make_unique<SpriteBatch>(device, resourceUpload, pd);
 
-    // Upload the resources to the GPU.
-    auto uploadResourcesFinished = resourceUpload.End(m_deviceResources->GetCommandQueue());
+// Upload the resources to the GPU.
+auto uploadResourcesFinished = resourceUpload.End(m_deviceResources->GetCommandQueue());
 
-    // Wait for the upload thread to terminate
-    uploadResourcesFinished.wait();
+// Wait for the upload thread to terminate
+uploadResourcesFinished.wait();
+```
 
 For exception safety, it is recommended you make use of the C++ [RAII](http://en.wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
 
@@ -33,22 +37,28 @@ For exception safety, it is recommended you make use of the C++ [RAII](http://en
 
 The viewport needs to be set explicitly before drawing:
 
-    spriteBatch->SetViewport(viewPort);
+```cpp
+spriteBatch->SetViewport(viewPort);
+```
 
 And the resource descriptor heap for the sprite textures need to be set (see [[DescriptorHeap]] for more information):
 
-    ID3D12DescriptorHeap* heaps[] = { resourceDescriptors->Heap() };
-    commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+```cpp
+ID3D12DescriptorHeap* heaps[] = { resourceDescriptors->Heap() };
+commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+```
 
 Then use *Draw* to submit the work to the command-list:
 
-    spriteBatch->Begin(commandList);
+```cpp
+spriteBatch->Begin(commandList);
 
-    spriteBatch->Draw(resourceDescriptors->GetGpuHandle(Descriptors::MySpriteTexture),
-                      GetTextureSize(tex),
-                      XMFLOAT2(x, y));
+spriteBatch->Draw(resourceDescriptors->GetGpuHandle(Descriptors::MySpriteTexture),
+                  GetTextureSize(tex),
+                  XMFLOAT2(x, y));
 
-    spriteBatch->End();
+spriteBatch->End();
+```
 
 The **Draw** method has many overloads with parameters controlling:
 
@@ -80,11 +90,13 @@ Multiple SpriteBatch instances are lightweight. It is reasonable to  create seve
 # Alpha blending
 Alpha blending defaults to using premultiplied alpha. To make use of 'straight' alpha textures, provide a blend state when creating the SpriteBatch:
 
-    SpriteBatchPipelineStateDescription pd(
-        rtState,
-        &CommonStates::NonPremultiplied);
+```cpp
+SpriteBatchPipelineStateDescription pd(
+    rtState,
+    &CommonStates::NonPremultiplied);
 
-    spriteBatch = std::make_unique<SpriteBatch>(device, resourceUpload, pd);
+spriteBatch = std::make_unique<SpriteBatch>(device, resourceUpload, pd);
+```
 
 > [[SpriteFont]] is designed to work with premultiplied alpha, so if you need to draw both text and straight-alpha content you should have at least two instances of ``SpriteBatch``. Be sure to ``End`` one before starting another one using the same command-list or your sort order will be incorrect. Alternatively, you can use [MakeSpriteFont](https://github.com/Microsoft/DirectXTK/wiki/MakeSpriteFont) to generate 'straight-alpha' ``.spritefont`` files using the ``/NoPremultiply`` switch.
 
@@ -92,113 +104,139 @@ Alpha blending defaults to using premultiplied alpha. To make use of 'straight' 
 
 If you do not provide a ``samplerDescriptor``, the default is to use a static sampler set to linear filtering with clamp u/v addressing. If you do provide a ``samplerDescriptor``, be sure to set the heap to the command-list when drawing. [[CommonStates]] provides heap sampler descriptors which can be used for this purpose:
 
-    auto sampler = states->AnisotropicWrap();
+```cpp
+auto sampler = states->AnisotropicWrap();
 
-    SpriteBatchPipelineStateDescription pd(
-         rtState, nullptr, nullptr, nullptr, &sampler);
+SpriteBatchPipelineStateDescription pd(
+     rtState, nullptr, nullptr, nullptr, &sampler);
 
-    spriteBatch = std::make_unique<SpriteBatch>(device, resourceUpload, pd);
+spriteBatch = std::make_unique<SpriteBatch>(device, resourceUpload, pd);
+```
 
 When drawing with this sprite batch:
 
-    ID3D12DescriptorHeap* heaps[] = { resourceDescriptors->Heap(), states->Heap() };
-    commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+```cpp
+ID3D12DescriptorHeap* heaps[] = { resourceDescriptors->Heap(), states->Heap() };
+commandList->SetDescriptorHeaps(_countof(heaps), heaps);
 
-    spriteBatch->Begin(commandList);
+spriteBatch->Begin(commandList);
 
-    spriteBatch->Draw(resourceDescriptors->GetGpuHandle(Descriptors::MySpriteTexture),
-                      GetTextureSize(tex),
-                      XMFLOAT2(x, y));
+spriteBatch->Draw(resourceDescriptors->GetGpuHandle(Descriptors::MySpriteTexture),
+                  GetTextureSize(tex),
+                  XMFLOAT2(x, y));
 
-    spriteBatch->End();
+spriteBatch->End();
+```
 
 # Custom render states
 By default SpriteBatch uses premultiplied alpha blending, no depth buffer, counter clockwise culling, and linear filtering with clamp texture addressing. When creating the SpriteBatch, you can control the PSO settings via ``SpriteBatchPipelineStateDescription``
 
-    SpriteBatchPipelineStateDescription(
-        const RenderTargetState& renderTarget,
-        const D3D12_BLEND_DESC* blend,
-        const D3D12_DEPTH_STENCIL_DESC* depthStencil,
-        const D3D12_RASTERIZER_DESC* rasterizer,
-        const D3D12_GPU_DESCRIPTOR_HANDLE* samplerDescriptor)
+```cpp
+SpriteBatchPipelineStateDescription(
+    const RenderTargetState& renderTarget,
+    const D3D12_BLEND_DESC* blend,
+    const D3D12_DEPTH_STENCIL_DESC* depthStencil,
+    const D3D12_RASTERIZER_DESC* rasterizer,
+    const D3D12_GPU_DESCRIPTOR_HANDLE* samplerDescriptor)
+```
 
-Pass null for any parameters that should use their default value.
+Pass ``nullptr`` for any parameters that should use their default value.
 
 # Custom shaders
 You can provide your own shaders when creating the SpriteBatch by overridding defaults for ``SpriteBatchPipelineStateDescription.customRootSignature``, ``customVertexShader``, and ``customPixelShader``. Your custom root signature should have the following entries at root parameter index 0 & 1 which are bound by ``SpriteBatch``.
 
-    DescriptorTable ( SRV(t0), visibility = SHADER_VISIBILITY_PIXEL ),
-    CBV(b0)
+```cpp
+DescriptorTable ( SRV(t0), visibility = SHADER_VISIBILITY_PIXEL ),
+CBV(b0)
+```
 
 The format of the constant buffer at b0 is as follows:
 
-    cbuffer Parameters : register(b0)
-    {
-        row_major float4x4 MatrixTransform;
-    };
+```cpp
+cbuffer Parameters : register(b0)
+{
+    row_major float4x4 MatrixTransform;
+};
+```
 
 To write a custom sprite batch shader in HLSL, make sure it makes the following signature:
 
-    void SpriteVertexShader(inout float4 color    : COLOR0,
-                            inout float2 texCoord : TEXCOORD0,
-                            inout float4 position : SV_Position)
-    {
-        // TODO 
-    }
+```cpp
+void SpriteVertexShader(inout float4 color    : COLOR0,
+                        inout float2 texCoord : TEXCOORD0,
+                        inout float4 position : SV_Position)
+{
+    // TODO
+}
 
 
-    float4 SpritePixelShader(float4 color    : COLOR0,
-                             float2 texCoord : TEXCOORD0) : SV_Target0
-    {
-        // TODO
-    }
+float4 SpritePixelShader(float4 color    : COLOR0,
+                         float2 texCoord : TEXCOORD0) : SV_Target0
+{
+    // TODO
+}
+```
 
 # Custom transform
 
 ``SpriteBatch::Begin`` also has a _transformMatrix_ parameter, which can be used for global transforms such as scaling or translation of an entire scene. It otherwise defaults to matrix identity.
 
-    XMMATRIX matrix = ...;
-    spriteBatch->Begin(commandList, SpriteSortMode_Deferred, matrix );
+```cpp
+XMMATRIX matrix = ...;
+spriteBatch->Begin(commandList, SpriteSortMode_Deferred, matrix );
+```
 
 The full transformation depends on the orientation setting and/or the viewport setting for the device. The viewport is obtained from the ``SpriteBatch::SetViewport`` method, and then used to construct a view matrix based on the setting provided by the``SpriteBatch::SetRotation`` method.
 
-    // DXGI_MODE_ROTATION_ROTATE90
-    finalMatrix =
-        matrix * XMMATRIX(0, -yScale, 0, 0, -xScale, 0, 0, 0, 0, 0, 1, 0, 1, 1, 0, 1);
+```cpp
+// DXGI_MODE_ROTATION_ROTATE90
+finalMatrix =
+    matrix * XMMATRIX(0, -yScale, 0, 0, -xScale, 0, 0, 0, 0, 0, 1, 0, 1, 1, 0, 1);
 
-    // DXGI_MODE_ROTATION_ROTATE270
-    finalMatrix =
-        matrix * XMMATRIX(0, yScale, 0, 0, xScale, 0, 0, 0, 0, 0, 1, 0, -1, -1, 0, 1);
+// DXGI_MODE_ROTATION_ROTATE270
+finalMatrix =
+    matrix * XMMATRIX(0, yScale, 0, 0, xScale, 0, 0, 0, 0, 0, 1, 0, -1, -1, 0, 1);
 
-    //DXGI_MODE_ROTATION_ROTATE180
-    finalMatrix =
-        matrix * XMMATRIX(-xScale, 0, 0, 0, 0, yScale, 0, 0, 0, 0, 1, 0, 1, -1, 0, 1);
+//DXGI_MODE_ROTATION_ROTATE180
+finalMatrix =
+    matrix * XMMATRIX(-xScale, 0, 0, 0, 0, yScale, 0, 0, 0, 0, 1, 0, 1, -1, 0, 1);
 
-    // DXGI_MODE_ROTATION_IDENTITY (the default)
-    finalMatrix =
-        matrix * XMMATRIX(xScale, 0, 0, 0, 0, -yScale, 0, 0, 0, 0, 1, 0, -1, 1, 0, 1);
+// DXGI_MODE_ROTATION_IDENTITY (the default)
+finalMatrix =
+    matrix * XMMATRIX(xScale, 0, 0, 0, 0, -yScale, 0, 0, 0, 0, 1, 0, -1, 1, 0, 1);
 
-    // DXGI_MODE_ROTATION_UNSPECIFIED
-    finalMatrix = matrix;
+// DXGI_MODE_ROTATION_UNSPECIFIED
+finalMatrix = matrix;
+```
 
 # Orientation
 For phones, laptops, and tablets the orientation of the display can be changed by the user. For Windows Store apps, DirectX applications are encouraged to handle the rotation internally rather than relying on DXGI's auto-rotation handling.
 
 Using the DirectX starting template for Universal Windows Platform (UWP) apps, you will want to add to your ``CreateWindowSizeDependentResources`` method:
 
-    spriteBatch->SetRotation( m_deviceResources->ComputeDisplayRotation() );
+```cpp
+spriteBatch->SetRotation( m_deviceResources->ComputeDisplayRotation() );
+```
 
-_In ``Common\DeviceResources.h``, you need to make ``ComputeDisplayRotation`` a public function instead of being private._
+> In ``Common\DeviceResources.h`` with the standard DirectX UWP template, you need to make ``ComputeDisplayRotation`` a public function instead of being private.
+
+When using the [directx-vs-templates](https://github.com/walbourn/directx-vs-templates) DeviceResources for UWP, use:
+
+```cpp
+spriteBatch->SetRotation( m_deviceResources->GetRotation() );
+```
 
 # Threading model
 Creation is fully asynchronous, so you can instantiate multiple SpriteBatch instances at the same time on different threads. Each SpriteBatch instance only supports drawing from one thread at a time, but you can simultaneously submit sprites on multiple threads if you create a separate SpriteBatch instance per command-list.
 
-[Work Submission in Direct3D 12](https://msdn.microsoft.com/en-us/library/windows/desktop/dn859354.aspx)
+[Work Submission in Direct3D 12](https://docs.microsoft.com/en-us/windows/desktop/direct3d12/command-queues-and-command-lists)
 
 # State management
-SpriteBatch set it's own root signature and Pipeline State Object (PSO). 
+SpriteBatch set it's own root signature and Pipeline State Object (PSO).
 
-The SpriteBatch class assumes you've already set the Render Target view, Depth Stencil view, Viewport, ScissorRects, and Descriptor Heaps (for textures and/or custom samplers), to the command-list provided to ``Begin``. It is also critical that you explicitly call ``SetViewport`` to provide the viewport as it cannot be 'read' from the Direct3D 12 API.
+The SpriteBatch class assumes you've already set the Render Target view, Depth Stencil view, Viewport, ScissorRects, and Descriptor Heaps (for textures and/or custom samplers), to the command-list provided to ``Begin``.
+
+It is critical that you explicitly call ``SetViewport`` to provide the viewport as it cannot be 'read' from the Direct3D 12 command list.
 
 # Further reading
 [ShawnHar's blog on SpriteBatch](http://www.shawnhargreaves.com/blogindex.html#spritebatch)  

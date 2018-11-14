@@ -3,33 +3,41 @@
 It uses a simple case-sensitive string-based (wide-character) map for finding effect instances that have already been created by the factory, which avoid duplication of resources in complex models and scenes.
 
 # Header
-    #include <Effects.h>
+```cpp
+#include <Effects.h>
+```
 
 # Initialization
 The **EffectFactory** constructor requires a Direct3D 12 device, assuming you don't have any textures used in your effects.
 
-    std::unique_ptr<EffectFactory> fxFactory;
-    fxFactory = std::make_unique<EffectFactory>( device );
+```cpp
+std::unique_ptr<EffectFactory> fxFactory;
+fxFactory = std::make_unique<EffectFactory>( device );
+```
 
 To use textures in your effects, you need to provide your resource heaps typically from [[EffectTextureFactory]]:
 
-    states = std::make_unique<CommonStates>(device);
+```cpp
+states = std::make_unique<CommonStates>(device);
 
-    fxFactory = std::make_unique<EffectFactory>( device,
-        modelResources->Heap(), states->Heap() );
+fxFactory = std::make_unique<EffectFactory>( device,
+    modelResources->Heap(), states->Heap() );
+```
 
 For exception safety, it is recommended you make use of the C++ [RAII](http://en.wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
 
 # Creating effects
 Fill out the EffectInfo structure, then call **CreateEffect** to obtain an [[Effects]] instance. If the _info.name_ string is provided then any already created effect from the factory that has the same name will be returned as a shared instance rather than a new instance created. If there is a name match, then all the other parameters in the EffectInfo are ignored.  Otherwise a new effect is created from the provided EffectInfo parameters.
 
-    std::shared_ptr<IEffect> CreateEffect(
-        const EffectInfo& info, 
-        const EffectPipelineStateDescription& opaquePipelineState,
-        const EffectPipelineStateDescription& alphaPipelineState,
-        const D3D12_INPUT_LAYOUT_DESC& inputLayout,
-        int textureDescriptorOffset = 0,
-        int samplerDescriptorOffset = 0);
+```cpp
+std::shared_ptr<IEffect> CreateEffect(
+    const EffectInfo& info,
+    const EffectPipelineStateDescription& opaquePipelineState,
+    const EffectPipelineStateDescription& alphaPipelineState,
+    const D3D12_INPUT_LAYOUT_DESC& inputLayout,
+    int textureDescriptorOffset = 0,
+    int samplerDescriptorOffset = 0);
+```
 
 The _opaquePipelineState_ and _alphaPipelineState_ pipeline states are selected based on the value of ``info.alphaValue`` by comparing to 1.0. These can both point to the same pipeline state description if desired. The ``inputLayout`` of these pipeline state descriptions should be nullptr. See [[EffectPipelineStateDescription]] for more details.
 
@@ -45,11 +53,15 @@ You can control the sharing cache with two methods that are implemented for _Eff
 
 This method sets the sharing mode which defaults to true. By setting it to false, **CreateEffect** will always return a new instance rather than returning a cached instance.
 
-    fxFactory->SetSharing( false );
+```cpp
+fxFactory->SetSharing( false );
+```
 
 This method clears the sharing cache, which might not release all the instances if they are referenced by other objects.
 
-    fxFactory->ReleaseCache();
+```cpp
+fxFactory->ReleaseCache();
+```
 
 # Effects options
 Because of the DirectX 12 Pipeline State Object (PSO) model, all effect options must be determined at the time the effect is created.

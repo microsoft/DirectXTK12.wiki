@@ -1,6 +1,6 @@
 This lesson covers drawing text using bitmap fonts and the sprite renderer.
 
-> For a DirectX 12 application, you can also rely on Direct2D/DirectWrite being available which is recommended for true vector-font features such as high quality across a wide range of scales, for complex layouts, or large-alphabet fonts. SpriteFont is intended for low-overhead bitmap-font rendering using a font that can be captured to a single texture. Note UWP on the Xbox One device family does support Direct2D/DirectWrite, but Xbox One XDK does not. See [MSDN](https://msdn.microsoft.com/en-us/library/windows/desktop/dn933228.aspx) for more information.
+> For a DirectX 12 application, you can also rely on Direct2D/DirectWrite being available which is recommended for true vector-font features such as high quality across a wide range of scales, for complex layouts, or large-alphabet fonts. SpriteFont is intended for low-overhead bitmap-font rendering using a font that can be captured to a single texture. Note UWP on the Xbox One device family does support Direct2D/DirectWrite, but Xbox One XDK does not. See [Microsoft Docs](https://docs.microsoft.com/en-us/windows/desktop/direct3d12/direct3d-12-interop) for more information.
 
 # Setup
 First create a new project using the instructions from the first two lessons: [[The basic game loop]] and
@@ -13,7 +13,7 @@ The text renderer in _DirectX Tool Kit_ makes use of bitmap fonts, so the first 
 * Download the [MakeSpriteFont.exe](https://github.com/Microsoft/DirectXTK12/releases/download/sep2016b/MakeSpriteFont.exe) from the _DirectX Tool Kit_ site save the EXE into your project's folder.
 * Open a [command-prompt](http://windows.microsoft.com/en-us/windows/command-prompt-faq) and then change to your project's folder.
 
-Run the following command-line 
+Run the following command-line
 
     MakeSpriteFont "Courier New" myfile.spritefont /FontSize:32
 
@@ -40,39 +40,45 @@ For a <u>Underline</u> version of the font, run the following command-line:
 # Loading a bitmap font
 In the **Game.h** file, add the following variable to the bottom of the Game class's private declarations (right after the ``m_graphicsMemory`` variable you already added as part of setup):
 
-    std::unique_ptr<DirectX::DescriptorHeap> m_resourceDescriptors;
-    std::unique_ptr<DirectX::SpriteFont> m_font;
+```cpp
+std::unique_ptr<DirectX::DescriptorHeap> m_resourceDescriptors;
+std::unique_ptr<DirectX::SpriteFont> m_font;
 
-    enum Descriptors
-    {
-        MyFont,
-        Count
-    };
+enum Descriptors
+{
+    MyFont,
+    Count
+};
+```
 
 In **Game.cpp**, add to the TODO of **CreateDevice** after where you have created ``m_graphicsMemory``:
 
-    m_resourceDescriptors = std::make_unique<DescriptorHeap>(m_d3dDevice.Get(),
-        D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV,
-        D3D12_DESCRIPTOR_HEAP_FLAG_SHADER_VISIBLE,
-        Descriptors::Count);
+```cpp
+m_resourceDescriptors = std::make_unique<DescriptorHeap>(m_d3dDevice.Get(),
+    D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV,
+    D3D12_DESCRIPTOR_HEAP_FLAG_SHADER_VISIBLE,
+    Descriptors::Count);
 
-    ResourceUploadBatch resourceUpload(m_d3dDevice.Get());
+ResourceUploadBatch resourceUpload(m_d3dDevice.Get());
 
-    resourceUpload.Begin();
+resourceUpload.Begin();
 
-    m_font = std::make_unique<SpriteFont>(m_d3dDevice.Get(), resourceUpload,
-        L"myfile.spritefont",
-        m_resourceDescriptors->GetCpuHandle(Descriptors::MyFont),
-        m_resourceDescriptors->GetGpuHandle(Descriptors::MyFont));
+m_font = std::make_unique<SpriteFont>(m_d3dDevice.Get(), resourceUpload,
+    L"myfile.spritefont",
+    m_resourceDescriptors->GetCpuHandle(Descriptors::MyFont),
+    m_resourceDescriptors->GetGpuHandle(Descriptors::MyFont));
 
-    auto uploadResourcesFinished = resourceUpload.End(m_commandQueue.Get());
+auto uploadResourcesFinished = resourceUpload.End(m_commandQueue.Get());
 
-    uploadResourcesFinished.wait();
+uploadResourcesFinished.wait();
+```
 
 In **Game.cpp**, add to the TODO of **OnDeviceLost**:
 
-    m_font.reset();
-    m_resourceDescriptors.reset();
+```cpp
+m_font.reset();
+m_resourceDescriptors.reset();
+```
 
 Build and run the application which will still not be displaying anything but the cornflower blue window, but will have a font loaded.
 
@@ -82,47 +88,57 @@ Build and run the application which will still not be displaying anything but th
 
 In the **Game.h** file, add the following variables to the bottom of the Game class's private declarations:
 
-    std::unique_ptr<DirectX::SpriteBatch> m_spriteBatch;
-    DirectX::SimpleMath::Vector2 m_fontPos;
+```cpp
+std::unique_ptr<DirectX::SpriteBatch> m_spriteBatch;
+DirectX::SimpleMath::Vector2 m_fontPos;
+```
 
 In **Game.cpp**, modify TODO of **CreateDevice** to include after ``resourceUpload.Begin`` and before the ``resourceUpload.End``:
 
-    RenderTargetState rtState(DXGI_FORMAT_B8G8R8A8_UNORM, DXGI_FORMAT_D32_FLOAT);
+```cpp
+RenderTargetState rtState(DXGI_FORMAT_B8G8R8A8_UNORM, DXGI_FORMAT_D32_FLOAT);
 
-    SpriteBatchPipelineStateDescription pd(rtState);
-    m_spriteBatch = std::make_unique<SpriteBatch>(m_d3dDevice.Get(), resourceUpload, pd);
+SpriteBatchPipelineStateDescription pd(rtState);
+m_spriteBatch = std::make_unique<SpriteBatch>(m_d3dDevice.Get(), resourceUpload, pd);
+```
 
 In **Game.cpp**, add to the TODO of **CreateResources**:
 
-    D3D12_VIEWPORT viewport = { 0.0f, 0.0f,
-        static_cast<float>(backBufferWidth), static_cast<float>(backBufferHeight),
-        D3D12_MIN_DEPTH, D3D12_MAX_DEPTH };
-    m_spriteBatch->SetViewport(viewport);
+```cpp
+D3D12_VIEWPORT viewport = { 0.0f, 0.0f,
+    static_cast<float>(backBufferWidth), static_cast<float>(backBufferHeight),
+    D3D12_MIN_DEPTH, D3D12_MAX_DEPTH };
+m_spriteBatch->SetViewport(viewport);
 
-    m_fontPos.x = backBufferWidth / 2.f;
-    m_fontPos.y = backBufferHeight / 2.f;
+m_fontPos.x = backBufferWidth / 2.f;
+m_fontPos.y = backBufferHeight / 2.f;
+```
 
 > If using the UWP template, you also need to add ``m_spriteBatch->SetRotation(m_outputRotation);`` to handle display orientation changes.
 
 In **Game.cpp**, add to the TODO of **OnDeviceLost**:
 
-    m_spriteBatch.reset();
+```cpp
+m_spriteBatch.reset();
+```
 
 In **Game.cpp**, modify the TODO section of **Render** to be:
 
-    ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap() };
-    m_commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+```cpp
+ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap() };
+m_commandList->SetDescriptorHeaps(_countof(heaps), heaps);
 
-    m_spriteBatch->Begin(m_commandList.Get());
+m_spriteBatch->Begin(m_commandList.Get());
 
-    const wchar_t* output = L"Hello World";
+const wchar_t* output = L"Hello World";
 
-    Vector2 origin = m_font->MeasureString(output) / 2.f;
+Vector2 origin = m_font->MeasureString(output) / 2.f;
 
-    m_font->DrawString(m_spriteBatch.get(), output,
-        m_fontPos, Colors::White, 0.f, origin);
+m_font->DrawString(m_spriteBatch.get(), output,
+    m_fontPos, Colors::White, 0.f, origin);
 
-    m_spriteBatch->End();
+m_spriteBatch->End();
+```
 
 Build and run to see our text string centered in the middle of the rendering window:
 
@@ -134,19 +150,21 @@ Build and run to see our text string centered in the middle of the rendering win
 
 In **Game.cpp**, modify the TODO section of **Render** to be:
 
-    std::wstring output = std::wstring(L"Hello") + std::wstring(L" World");
+```cpp
+std::wstring output = std::wstring(L"Hello") + std::wstring(L" World");
 
-    ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap() };
-    m_commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap() };
+m_commandList->SetDescriptorHeaps(_countof(heaps), heaps);
 
-    m_spriteBatch->Begin(m_commandList.Get());
+m_spriteBatch->Begin(m_commandList.Get());
 
-    Vector2 origin = m_font->MeasureString(output.c_str()) / 2.f;
+Vector2 origin = m_font->MeasureString(output.c_str()) / 2.f;
 
-    m_font->DrawString(m_spriteBatch.get(), output.c_str(),
-        m_fontPos, Colors::White, 0.f, origin);
+m_font->DrawString(m_spriteBatch.get(), output.c_str(),
+    m_fontPos, Colors::White, 0.f, origin);
 
-    m_spriteBatch->End();
+m_spriteBatch->End();
+```
 
 Build and run to see our text string centered in the middle of the rendering window.
 
@@ -154,26 +172,30 @@ Build and run to see our text string centered in the middle of the rendering win
 
 In **pch.h** after the other ``#include`` statements, add:
 
-    #include <locale>
-    #include <codecvt>
+```cpp
+#include <locale>
+#include <codecvt>
+```
 
 In **Game.cpp**, modify the TODO section of **Render** to be:
 
-    const char *ascii = "Hello World";
-    std::wstring_convert<std::codecvt_utf8<wchar_t>> converter;
-    std::wstring output = converter.from_bytes(ascii);
+```cpp
+const char *ascii = "Hello World";
+std::wstring_convert<std::codecvt_utf8<wchar_t>> converter;
+std::wstring output = converter.from_bytes(ascii);
 
-    ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap() };
-    m_commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap() };
+m_commandList->SetDescriptorHeaps(_countof(heaps), heaps);
 
-    m_spriteBatch->Begin(m_commandList.Get());
+m_spriteBatch->Begin(m_commandList.Get());
 
-    Vector2 origin = m_font->MeasureString(output.c_str()) / 2.f;
+Vector2 origin = m_font->MeasureString(output.c_str()) / 2.f;
 
-    m_font->DrawString(m_spriteBatch.get(), output.c_str(),
-        m_fontPos, Colors::White, 0.f, origin);
+m_font->DrawString(m_spriteBatch.get(), output.c_str(),
+    m_fontPos, Colors::White, 0.f, origin);
 
-    m_spriteBatch->End();
+m_spriteBatch->End();
+```
 
 Build and run to see our text string centered in the middle of the rendering window.
 
@@ -181,24 +203,26 @@ Build and run to see our text string centered in the middle of the rendering win
 
 In **Game.cpp**, modify the TODO section of **Render** to be:
 
-    ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap() };
-    m_commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+```cpp
+ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap() };
+m_commandList->SetDescriptorHeaps(_countof(heaps), heaps);
 
-    m_spriteBatch->Begin(m_commandList.Get());
+m_spriteBatch->Begin(m_commandList.Get());
 
-    const wchar_t* output = L"Hello World";
+const wchar_t* output = L"Hello World";
 
-    Vector2 origin = m_font->MeasureString(output) / 2.f;
+Vector2 origin = m_font->MeasureString(output) / 2.f;
 
-    m_font->DrawString(m_spriteBatch.get(), output,
-        m_fontPos + Vector2(1.f, 1.f), Colors::Black, 0.f, origin);
-    m_font->DrawString(m_spriteBatch.get(), output,
-        m_fontPos + Vector2(-1.f, 1.f), Colors::Black, 0.f, origin);
+m_font->DrawString(m_spriteBatch.get(), output,
+    m_fontPos + Vector2(1.f, 1.f), Colors::Black, 0.f, origin);
+m_font->DrawString(m_spriteBatch.get(), output,
+    m_fontPos + Vector2(-1.f, 1.f), Colors::Black, 0.f, origin);
 
-    m_font->DrawString(m_spriteBatch.get(), output,
-        m_fontPos, Colors::White, 0.f, origin);
+m_font->DrawString(m_spriteBatch.get(), output,
+    m_fontPos, Colors::White, 0.f, origin);
 
-    m_spriteBatch->End();
+m_spriteBatch->End();
+```
 
 Build and run to see our text string centered in the middle of the rendering window but with a drop-shadow:
 
@@ -208,28 +232,30 @@ Build and run to see our text string centered in the middle of the rendering win
 
 In **Game.cpp**, modify the TODO section of **Render** to be:
 
-    ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap() };
-    m_commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+```cpp
+ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap() };
+m_commandList->SetDescriptorHeaps(_countof(heaps), heaps);
 
-    m_spriteBatch->Begin(m_commandList.Get());
+m_spriteBatch->Begin(m_commandList.Get());
 
-    const wchar_t* output = L"Hello World";
+const wchar_t* output = L"Hello World";
 
-    Vector2 origin = m_font->MeasureString(output) / 2.f;
+Vector2 origin = m_font->MeasureString(output) / 2.f;
 
-    m_font->DrawString(m_spriteBatch.get(), output,
-        m_fontPos + Vector2(1.f, 1.f), Colors::Black, 0.f, origin);
-    m_font->DrawString(m_spriteBatch.get(), output,
-        m_fontPos + Vector2(-1.f, 1.f), Colors::Black, 0.f, origin);
-    m_font->DrawString(m_spriteBatch.get(), output,
-        m_fontPos + Vector2(-1.f, -1.f), Colors::Black, 0.f, origin);
-    m_font->DrawString(m_spriteBatch.get(), output,
-        m_fontPos + Vector2(1.f, -1.f), Colors::Black, 0.f, origin);
+m_font->DrawString(m_spriteBatch.get(), output,
+    m_fontPos + Vector2(1.f, 1.f), Colors::Black, 0.f, origin);
+m_font->DrawString(m_spriteBatch.get(), output,
+    m_fontPos + Vector2(-1.f, 1.f), Colors::Black, 0.f, origin);
+m_font->DrawString(m_spriteBatch.get(), output,
+    m_fontPos + Vector2(-1.f, -1.f), Colors::Black, 0.f, origin);
+m_font->DrawString(m_spriteBatch.get(), output,
+    m_fontPos + Vector2(1.f, -1.f), Colors::Black, 0.f, origin);
 
-    m_font->DrawString(m_spriteBatch.get(), output,
-        m_fontPos, Colors::White, 0.f, origin);
+m_font->DrawString(m_spriteBatch.get(), output,
+    m_fontPos, Colors::White, 0.f, origin);
 
-    m_spriteBatch->End();
+m_spriteBatch->End();
+```
 
 Build and run to see our text string centered in the middle of the rendering window but with an outline:
 

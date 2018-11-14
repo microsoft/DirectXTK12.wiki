@@ -10,111 +10,123 @@ Start by saving [wood.dds](https://github.com/Microsoft/DirectXTK/wiki/wood.DDS)
 
 In the **Game.h** file, add the following variables to the bottom of the Game class's private declarations (right after the ``m_graphicsMemory`` variable you already added as part of setup):
 
-    DirectX::SimpleMath::Matrix m_world;
-    DirectX::SimpleMath::Matrix m_view;
-    DirectX::SimpleMath::Matrix m_proj;
-    std::unique_ptr<DirectX::CommonStates> m_states;
-    std::unique_ptr<DirectX::GeometricPrimitive> m_shape;
-    std::unique_ptr<DirectX::EnvironmentMapEffect> m_effect;
-    std::unique_ptr<DirectX::DescriptorHeap> m_resourceDescriptors;
-    Microsoft::WRL::ComPtr<ID3D12Resource> m_texture;
-    Microsoft::WRL::ComPtr<ID3D12Resource> m_cubemap;
+```cpp
+DirectX::SimpleMath::Matrix m_world;
+DirectX::SimpleMath::Matrix m_view;
+DirectX::SimpleMath::Matrix m_proj;
+std::unique_ptr<DirectX::CommonStates> m_states;
+std::unique_ptr<DirectX::GeometricPrimitive> m_shape;
+std::unique_ptr<DirectX::EnvironmentMapEffect> m_effect;
+std::unique_ptr<DirectX::DescriptorHeap> m_resourceDescriptors;
+Microsoft::WRL::ComPtr<ID3D12Resource> m_texture;
+Microsoft::WRL::ComPtr<ID3D12Resource> m_cubemap;
 
-    enum Descriptors
-    {
-        Wood,
-        EnvMap,
-        Count
-    };
+enum Descriptors
+{
+    Wood,
+    EnvMap,
+    Count
+};
+```
 
 In **Game.cpp**, add to the TODO of **CreateDevice** after where you have created ``m_graphicsMemory``:
 
-    RenderTargetState rtState(DXGI_FORMAT_B8G8R8A8_UNORM, DXGI_FORMAT_D32_FLOAT);
+```cpp
+RenderTargetState rtState(DXGI_FORMAT_B8G8R8A8_UNORM, DXGI_FORMAT_D32_FLOAT);
 
-    m_resourceDescriptors = std::make_unique<DescriptorHeap>(m_d3dDevice.Get(),
-        D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV,
-        D3D12_DESCRIPTOR_HEAP_FLAG_SHADER_VISIBLE,
-        Descriptors::Count);
+m_resourceDescriptors = std::make_unique<DescriptorHeap>(m_d3dDevice.Get(),
+    D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV,
+    D3D12_DESCRIPTOR_HEAP_FLAG_SHADER_VISIBLE,
+    Descriptors::Count);
 
-    ResourceUploadBatch resourceUpload(m_d3dDevice.Get());
+ResourceUploadBatch resourceUpload(m_d3dDevice.Get());
 
-    resourceUpload.Begin();
+resourceUpload.Begin();
 
-    DX::ThrowIfFailed(
-        CreateDDSTextureFromFile(m_d3dDevice.Get(), resourceUpload, L"wood.dds",
-            m_texture.ReleaseAndGetAddressOf(), false));
+DX::ThrowIfFailed(
+    CreateDDSTextureFromFile(m_d3dDevice.Get(), resourceUpload, L"wood.dds",
+        m_texture.ReleaseAndGetAddressOf(), false));
 
-    CreateShaderResourceView(m_d3dDevice.Get(), m_texture.Get(),
-        m_resourceDescriptors->GetCpuHandle(Descriptors::Wood));
+CreateShaderResourceView(m_d3dDevice.Get(), m_texture.Get(),
+    m_resourceDescriptors->GetCpuHandle(Descriptors::Wood));
 
-    bool isCubeMap = false;
-    DX::ThrowIfFailed(
-        CreateDDSTextureFromFile(m_d3dDevice.Get(), resourceUpload, L"cubemap.dds",
-            m_cubemap.ReleaseAndGetAddressOf(), false, 0, nullptr, &isCubeMap));
+bool isCubeMap = false;
+DX::ThrowIfFailed(
+    CreateDDSTextureFromFile(m_d3dDevice.Get(), resourceUpload, L"cubemap.dds",
+        m_cubemap.ReleaseAndGetAddressOf(), false, 0, nullptr, &isCubeMap));
 
-    CreateShaderResourceView(m_d3dDevice.Get(), m_cubemap.Get(),
-        m_resourceDescriptors->GetCpuHandle(Descriptors::EnvMap), isCubeMap);
+CreateShaderResourceView(m_d3dDevice.Get(), m_cubemap.Get(),
+    m_resourceDescriptors->GetCpuHandle(Descriptors::EnvMap), isCubeMap);
 
-    m_states = std::make_unique<CommonStates>(m_d3dDevice.Get());
+m_states = std::make_unique<CommonStates>(m_d3dDevice.Get());
 
-    EffectPipelineStateDescription pd(
-        &GeometricPrimitive::VertexType::InputLayout,
-        CommonStates::Opaque,
-        CommonStates::DepthDefault,
-        CommonStates::CullNone,
-        rtState);
+EffectPipelineStateDescription pd(
+    &GeometricPrimitive::VertexType::InputLayout,
+    CommonStates::Opaque,
+    CommonStates::DepthDefault,
+    CommonStates::CullNone,
+    rtState);
 
-    m_effect = std::make_unique<EnvironmentMapEffect>(m_d3dDevice.Get(),
-        EffectFlags::Lighting, pd);
-    m_effect->EnableDefaultLighting();
+m_effect = std::make_unique<EnvironmentMapEffect>(m_d3dDevice.Get(),
+    EffectFlags::Lighting, pd);
+m_effect->EnableDefaultLighting();
 
-    m_effect->SetTexture(m_resourceDescriptors->GetGpuHandle(Descriptors::Wood),
-        m_states->LinearWrap());
-    m_effect->SetEnvironmentMap(m_resourceDescriptors->GetGpuHandle(Descriptors::EnvMap),
-        m_states->LinearWrap());
+m_effect->SetTexture(m_resourceDescriptors->GetGpuHandle(Descriptors::Wood),
+    m_states->LinearWrap());
+m_effect->SetEnvironmentMap(m_resourceDescriptors->GetGpuHandle(Descriptors::EnvMap),
+    m_states->LinearWrap());
 
-    m_shape = GeometricPrimitive::CreateTeapot();
+m_shape = GeometricPrimitive::CreateTeapot();
 
-    m_world = Matrix::Identity;
+m_world = Matrix::Identity;
 
-    auto uploadResourcesFinished = resourceUpload.End(m_commandQueue.Get());
+auto uploadResourcesFinished = resourceUpload.End(m_commandQueue.Get());
 
-    uploadResourcesFinished.wait();
+uploadResourcesFinished.wait();
+```
 
 In **Game.cpp**, add to the TODO of **CreateResources**:
 
-    m_view = Matrix::CreateLookAt(Vector3(2.f, 2.f, 2.f),
-        Vector3::Zero, Vector3::UnitY);
-    m_proj = Matrix::CreatePerspectiveFieldOfView(XM_PI / 4.f,
-        float(backBufferWidth) / float(backBufferHeight), 0.1f, 10.f);
+```cpp
+m_view = Matrix::CreateLookAt(Vector3(2.f, 2.f, 2.f),
+    Vector3::Zero, Vector3::UnitY);
+m_proj = Matrix::CreatePerspectiveFieldOfView(XM_PI / 4.f,
+    float(backBufferWidth) / float(backBufferHeight), 0.1f, 10.f);
 
-    m_effect->SetView(m_view);
-    m_effect->SetProjection(m_proj);
+m_effect->SetView(m_view);
+m_effect->SetProjection(m_proj);
+```
 
 In **Game.cpp**, add to the TODO of **OnDeviceLost**:
 
-    m_states.reset();
-    m_shape.reset();
-    m_effect.reset();
-    m_texture.Reset();
-    m_cubemap.Reset();
-    m_resourceDescriptors.reset();
+```cpp
+m_states.reset();
+m_shape.reset();
+m_effect.reset();
+m_texture.Reset();
+m_cubemap.Reset();
+m_resourceDescriptors.reset();
+```
 
 In **Game.cpp**, add to the TODO of **Render**:
 
-    ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap(), m_states->Heap() };
-    m_commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+```cpp
+ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap(), m_states->Heap() };
+m_commandList->SetDescriptorHeaps(_countof(heaps), heaps);
 
-    m_effect->SetWorld(m_world);
-    m_effect->Apply(m_commandList.Get());
+m_effect->SetWorld(m_world);
+m_effect->Apply(m_commandList.Get());
 
-    m_shape->Draw(m_commandList.Get());
+m_shape->Draw(m_commandList.Get());
+```
 
 In **Game.cpp**, add to the TODO of **Update**:
 
-    float time = float(timer.GetTotalSeconds());
+```cpp
+float time = float(timer.GetTotalSeconds());
 
-    m_world = Matrix::CreateRotationZ(cosf(time) * 2.f);
+m_world = Matrix::CreateRotationZ(cosf(time) * 2.f);
+```
 
 Build and run to see the teapot rendered with a fancy material.
 
@@ -122,7 +134,9 @@ Build and run to see the teapot rendered with a fancy material.
 
 In **Game.cpp** add the following to the TODO section of **Update**:
 
-    m_effect->SetFresnelFactor(cosf(time * 2.f));
+```cpp
+m_effect->SetFresnelFactor(cosf(time * 2.f));
+```
 
 Build and run to see the effect of animating the Fresnel factor.
 
@@ -140,6 +154,6 @@ Build and run to see the effect of animating the Fresnel factor.
 
 **Next lessons:** [[Using HDR rendering]]
 
-# Further reading 
+# Further reading
 
 DirectX Tool Kit docs [[Effects]], [[EffectPipelineStateDescription]], [[RenderTargetState]]

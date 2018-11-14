@@ -11,41 +11,47 @@ Start by saving [cat.png](https://github.com/Microsoft/DirectXTK/wiki/images/cat
 
 In the **Game.h** file, add the following variable to the bottom of the Game class's private declarations (right after the ``m_graphicsMemory`` variable you already added as part of setup):
 
-    std::unique_ptr<DirectX::DescriptorHeap> m_resourceDescriptors;
-    Microsoft::WRL::ComPtr<ID3D12Resource> m_texture;
+```cpp
+std::unique_ptr<DirectX::DescriptorHeap> m_resourceDescriptors;
+Microsoft::WRL::ComPtr<ID3D12Resource> m_texture;
 
-    enum Descriptors
-    {
-        Cat,
-        Count
-    };
+enum Descriptors
+{
+    Cat,
+    Count
+};
+```
 
 In **Game.cpp**, add to the TODO of **CreateDevice** after where you have created ``m_graphicsMemory``:
 
-    m_resourceDescriptors = std::make_unique<DescriptorHeap>(m_d3dDevice.Get(),
-        D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV,
-        D3D12_DESCRIPTOR_HEAP_FLAG_SHADER_VISIBLE,
-        Descriptors::Count);
+```cpp
+m_resourceDescriptors = std::make_unique<DescriptorHeap>(m_d3dDevice.Get(),
+    D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV,
+    D3D12_DESCRIPTOR_HEAP_FLAG_SHADER_VISIBLE,
+    Descriptors::Count);
 
-    ResourceUploadBatch resourceUpload(m_d3dDevice.Get());
+ResourceUploadBatch resourceUpload(m_d3dDevice.Get());
 
-    resourceUpload.Begin();
+resourceUpload.Begin();
 
-    DX::ThrowIfFailed(
-        CreateWICTextureFromFile(m_d3dDevice.Get(), resourceUpload, L"cat.png",
-        m_texture.ReleaseAndGetAddressOf()));
+DX::ThrowIfFailed(
+    CreateWICTextureFromFile(m_d3dDevice.Get(), resourceUpload, L"cat.png",
+    m_texture.ReleaseAndGetAddressOf()));
 
-    CreateShaderResourceView(m_d3dDevice.Get(), m_texture.Get(),
-        m_resourceDescriptors->GetCpuHandle(Descriptors::Cat));
+CreateShaderResourceView(m_d3dDevice.Get(), m_texture.Get(),
+    m_resourceDescriptors->GetCpuHandle(Descriptors::Cat));
 
-    auto uploadResourcesFinished = resourceUpload.End(m_commandQueue.Get());
+auto uploadResourcesFinished = resourceUpload.End(m_commandQueue.Get());
 
-    uploadResourcesFinished.wait();
+uploadResourcesFinished.wait();
+```
 
 In **Game.cpp**, add to the TODO of **OnDeviceLost**:
 
-    m_texture.Reset();
-    m_resourceDescriptors.reset();
+```cpp
+m_texture.Reset();
+m_resourceDescriptors.reset();
+```
 
 Build and run the application which will still not be displaying anything but the cornflower blue window, but will have a texture loaded.
 
@@ -55,50 +61,60 @@ Build and run the application which will still not be displaying anything but th
 
 In the **Game.h** file, add the following variables to the bottom of the Game class's private declarations:
 
-    std::unique_ptr<DirectX::SpriteBatch> m_spriteBatch;
-    DirectX::SimpleMath::Vector2 m_screenPos;
-    DirectX::SimpleMath::Vector2 m_origin;
+```cpp
+std::unique_ptr<DirectX::SpriteBatch> m_spriteBatch;
+DirectX::SimpleMath::Vector2 m_screenPos;
+DirectX::SimpleMath::Vector2 m_origin;
+```
 
 In **Game.cpp**, modify TODO of **CreateDevice** to include after ``resourceUpload.Begin`` and before the ``resourceUpload.End``:
 
-    RenderTargetState rtState(DXGI_FORMAT_B8G8R8A8_UNORM, DXGI_FORMAT_D32_FLOAT);
+```cpp
+RenderTargetState rtState(DXGI_FORMAT_B8G8R8A8_UNORM, DXGI_FORMAT_D32_FLOAT);
 
-    SpriteBatchPipelineStateDescription pd(rtState);
-    m_spriteBatch = std::make_unique<SpriteBatch>(m_d3dDevice.Get(), resourceUpload, pd);
+SpriteBatchPipelineStateDescription pd(rtState);
+m_spriteBatch = std::make_unique<SpriteBatch>(m_d3dDevice.Get(), resourceUpload, pd);
 
-    XMUINT2 catSize = GetTextureSize(m_texture.Get());
+XMUINT2 catSize = GetTextureSize(m_texture.Get());
 
-    m_origin.x = float(catSize.x / 2);
-    m_origin.y = float(catSize.y / 2);
+m_origin.x = float(catSize.x / 2);
+m_origin.y = float(catSize.y / 2);
+```
 
 In **Game.cpp**, add to the TODO of **CreateResources**:
 
-    D3D12_VIEWPORT viewport = { 0.0f, 0.0f,
-        static_cast<float>(backBufferWidth), static_cast<float>(backBufferHeight),
-        D3D12_MIN_DEPTH, D3D12_MAX_DEPTH };
-    m_spriteBatch->SetViewport(viewport);
+```cpp
+D3D12_VIEWPORT viewport = { 0.0f, 0.0f,
+    static_cast<float>(backBufferWidth), static_cast<float>(backBufferHeight),
+    D3D12_MIN_DEPTH, D3D12_MAX_DEPTH };
+m_spriteBatch->SetViewport(viewport);
 
-    m_screenPos.x = backBufferWidth / 2.f;
-    m_screenPos.y = backBufferHeight / 2.f;
+m_screenPos.x = backBufferWidth / 2.f;
+m_screenPos.y = backBufferHeight / 2.f;
+```
 
 > If using the UWP template, you should also add ``m_spriteBatch->SetRotation(m_outputRotation);`` to handle display orientation changes.
 
 In **Game.cpp**, add to the TODO of **OnDeviceLost**:
 
-    m_spriteBatch.reset();
+```cpp
+m_spriteBatch.reset();
+```
 
 In **Game.cpp**, add to the TODO of **Render**:
 
-    ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap() };
-    m_commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+```cpp
+ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap() };
+m_commandList->SetDescriptorHeaps(_countof(heaps), heaps);
 
-    m_spriteBatch->Begin(m_commandList.Get());
+m_spriteBatch->Begin(m_commandList.Get());
 
-    m_spriteBatch->Draw(m_resourceDescriptors->GetGpuHandle(Descriptors::Cat),
-        GetTextureSize(m_texture.Get()),
-        m_screenPos, nullptr, Colors::White, 0.f, m_origin);
+m_spriteBatch->Draw(m_resourceDescriptors->GetGpuHandle(Descriptors::Cat),
+    GetTextureSize(m_texture.Get()),
+    m_screenPos, nullptr, Colors::White, 0.f, m_origin);
 
-    m_spriteBatch->End();
+m_spriteBatch->End();
+```
 
 Build and run, and you should get the following screen:
 
@@ -111,8 +127,10 @@ One thing you should notice is that the edges of the cat look strange with a bit
 
 In **Game.cpp**, modify the creation of ``SpriteBatchPipelineStateDescription`` in **CreateDevice**:
 
-    SpriteBatchPipelineStateDescription pd(rtState,
-        &CommonStates::NonPremultiplied);
+```cpp
+SpriteBatchPipelineStateDescription pd(rtState,
+    &CommonStates::NonPremultiplied);
+```
 
 Build and run again, and you'll get a nice clean cat:
 
@@ -122,9 +140,9 @@ Build and run again, and you'll get a nice clean cat:
 
 Rather than use a ``PNG`` and the Windows Imaging Component (WIC) to load the texture, a more efficient thing for us to do is to make use of a ``DDS`` file instead. A ``DDS`` file is a container for all kinds of Direct3D resources including 1D and 2D textures, _cubemaps_, _volume maps_, arrays of 1D or 2D textures or cubemaps each optionally with _mipmaps_. It can contain a wide-array of pixel formats and hardware-supported 'block-compression' schemes to save on video memory usage at runtime.
 
-Visual Studio has a built-in system for converting images to DDS as part of the build process, which you can read about [here](http://msdn.microsoft.com/en-us/library/hh972446.aspx).
+Visual Studio has a built-in system for converting images to DDS as part of the build process, which you can read about [here](https://docs.microsoft.com/en-us/visualstudio/designers/using-3-d-assets-in-your-game-or-app).
 
-For this tutorial, we will instead make of use of the [DirectXTex](http://go.microsoft.com/fwlink/?LinkId=248926) **texconv** command-line tool. 
+For this tutorial, we will instead make of use of the [DirectXTex](http://go.microsoft.com/fwlink/?LinkId=248926) **texconv** command-line tool.
 
 1. Download the [Texconv.exe](https://github.com/Microsoft/DirectXTex/releases/download/aug2018b/texconv.exe) from the _DirectXTex_ site save the EXE into your project's folder.
 1. Open a [command-prompt](http://windows.microsoft.com/en-us/windows/command-prompt-faq) and then change to your project's folder.
@@ -137,15 +155,19 @@ Then from the top menu in Visual Studio select **Project** / **Add Existing Item
 
 Now will return to **Game.cpp** in the **CreateDevice** and change our use of ``CreateWICTextureFromFile`` to ``CreateDDSTextureFromFile``:
 
-    DX::ThrowIfFailed(
-        CreateDDSTextureFromFile(m_d3dDevice.Get(), resourceUpload, L"cat.dds",
-            m_texture.ReleaseAndGetAddressOf()));
+```cpp
+DX::ThrowIfFailed(
+    CreateDDSTextureFromFile(m_d3dDevice.Get(), resourceUpload, L"cat.dds",
+        m_texture.ReleaseAndGetAddressOf()));
+```
 
 Note that since we used the option ``-pmalpha``, we should also make sure we change back using premultipled alpha because our "cat.dds" has premultiplied alpha in it.
 
 In **Game.cpp**, modify ``SpriteBatchPipelineStateDescription`` in **CreateDevice**:
 
-    SpriteBatchPipelineStateDescription pd(rtState);
+```cpp
+SpriteBatchPipelineStateDescription pd(rtState);
+```
 
 Build and run we are rendering our 'clean' cat with premultiplied alpha:
 
@@ -155,7 +177,7 @@ Build and run we are rendering our 'clean' cat with premultiplied alpha:
 
 * The switch ``-pmalpha`` causes the **texconv** command-line tool to convert the image to premultiplied alpha before saving the ``.dds`` file. This assumes the source image is in straight-alpha.
 * The switch ``-m 1`` disables the generation of _mipmaps_ for the image. By default, the tool generates a full set of mipmaps when converting to a ``.dds``, but since our source image is not a power of two in width & height, it also generates a warning message about use with feature level 9.x devices. For standard sprites, we typically do not make use of _mipmaps_.
-* The switch ``-f BC3_UNORM`` selects the ``DXGI_FORMAT_BC3_UNORM`` format for the resulting ``.dds`` file. In combination with the ``-pmalpha`` switch, this results in the "DXT4" [block-compression format](http://blogs.msdn.com/b/chuckw/archive/2012/05/04/direct3d-11-textures-and-block-compression.aspx) being used. 
+* The switch ``-f BC3_UNORM`` selects the ``DXGI_FORMAT_BC3_UNORM`` format for the resulting ``.dds`` file. In combination with the ``-pmalpha`` switch, this results in the "DXT4" [block-compression format](http://blogs.msdn.com/b/chuckw/archive/2012/05/04/direct3d-11-textures-and-block-compression.aspx) being used.
 
 # Rotating a sprite
 
@@ -163,18 +185,20 @@ Now that we have our cat rendering, we can start to animate it. Here's a simple 
 
 In **Game.cpp**, modify the TODO of **Render**:
 
-    float time = float(m_timer.GetTotalSeconds());
+```cpp
+float time = float(m_timer.GetTotalSeconds());
 
-    ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap() };
-    m_commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap() };
+m_commandList->SetDescriptorHeaps(_countof(heaps), heaps);
 
-    m_spriteBatch->Begin(m_commandList.Get());
+m_spriteBatch->Begin(m_commandList.Get());
 
-    m_spriteBatch->Draw(m_resourceDescriptors->GetGpuHandle(Descriptors::Cat),
-        GetTextureSize(m_texture.Get()),
-        m_screenPos, nullptr, Colors::White, cosf(time) * 4.f, m_origin);
+m_spriteBatch->Draw(m_resourceDescriptors->GetGpuHandle(Descriptors::Cat),
+    GetTextureSize(m_texture.Get()),
+    m_screenPos, nullptr, Colors::White, cosf(time) * 4.f, m_origin);
 
-    m_spriteBatch->End();
+m_spriteBatch->End();
+```
 
 Build and run to see the cat spinning.
 
@@ -184,18 +208,20 @@ We can scale a sprite's size as well. Again, we are using **cosf** to give us a 
 
 In **Game.cpp**, modify the TODO of **Render**:
 
-    float time = float(m_timer.GetTotalSeconds());
+```cpp
+float time = float(m_timer.GetTotalSeconds());
 
-    ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap() };
-    m_commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap() };
+m_commandList->SetDescriptorHeaps(_countof(heaps), heaps);
 
-    m_spriteBatch->Begin(m_commandList.Get());
+m_spriteBatch->Begin(m_commandList.Get());
 
-    m_spriteBatch->Draw(m_resourceDescriptors->GetGpuHandle(Descriptors::Cat),
-        GetTextureSize(m_texture.Get()),
-        m_screenPos, nullptr, Colors::White, 0.f, m_origin, cosf(time) + 2.f);
+m_spriteBatch->Draw(m_resourceDescriptors->GetGpuHandle(Descriptors::Cat),
+    GetTextureSize(m_texture.Get()),
+    m_screenPos, nullptr, Colors::White, 0.f, m_origin, cosf(time) + 2.f);
 
-    m_spriteBatch->End();
+m_spriteBatch->End();
+```
 
 Build and run to see the cat growing and shrinking.
 
@@ -205,16 +231,18 @@ We can modify the color of the sprite with a tint as well:
 
 In **Game.cpp**, modify the TODO of **Render**:
 
-    ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap() };
-    m_commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+```cpp
+ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap() };
+m_commandList->SetDescriptorHeaps(_countof(heaps), heaps);
 
-    m_spriteBatch->Begin(m_commandList.Get());
+m_spriteBatch->Begin(m_commandList.Get());
 
-    m_spriteBatch->Draw(m_resourceDescriptors->GetGpuHandle(Descriptors::Cat),
-        GetTextureSize(m_texture.Get()),
-        m_screenPos, nullptr, Colors::Green, 0.f, m_origin);
+m_spriteBatch->Draw(m_resourceDescriptors->GetGpuHandle(Descriptors::Cat),
+    GetTextureSize(m_texture.Get()),
+    m_screenPos, nullptr, Colors::Green, 0.f, m_origin);
 
-    m_spriteBatch->End();
+m_spriteBatch->End();
+```
 
 Build and run to see a green-tinged cat.
 
@@ -224,50 +252,64 @@ With the optional source-rectangle parameter, we can tile a sprite.
 
 In the **Game.h** file, add the following variables to the bottom of the Game class's private declarations:
 
-    RECT m_tileRect;
-    std::unique_ptr<DirectX::CommonStates> m_states;
+```cpp
+RECT m_tileRect;
+std::unique_ptr<DirectX::CommonStates> m_states;
+```
 
 In the **Game.cpp** file, add to TODO section of **CreateDevice**:
 
-    m_states = std::make_unique<CommonStates>(m_d3dDevice.Get());
+```cpp
+m_states = std::make_unique<CommonStates>(m_d3dDevice.Get());
+```
 
 modify the creation of ``SpriteBatchPipelineStateDescription``:
 
-        auto sampler = m_states->LinearWrap();
-        SpriteBatchPipelineStateDescription pd(
-            rtState, nullptr, nullptr, nullptr, &sampler);
+```cpp
+auto sampler = m_states->LinearWrap();
+SpriteBatchPipelineStateDescription pd(
+    rtState, nullptr, nullptr, nullptr, &sampler);
+```
 
-and then change 
+and then change
 
-    m_origin.x = float(catSize.x / 2);
-    m_origin.y = float(catSize.y / 2);
+```cpp
+m_origin.x = float(catSize.x / 2);
+m_origin.y = float(catSize.y / 2);
+```
 
 to
 
-    m_origin.x = float(catSize.x * 2);
-    m_origin.y = float(catSize.y * 2);
+```cpp
+m_origin.x = float(catSize.x * 2);
+m_origin.y = float(catSize.y * 2);
 
-    m_tileRect.left = catSize.x * 2;
-    m_tileRect.right = catSize.x * 6;
-    m_tileRect.top = catSize.y * 2;
-    m_tileRect.bottom = catSize.y * 6;
+m_tileRect.left = catSize.x * 2;
+m_tileRect.right = catSize.x * 6;
+m_tileRect.top = catSize.y * 2;
+m_tileRect.bottom = catSize.y * 6;
+```
 
 In **Game.cpp**, add to the TODO of **OnDeviceLost**:
 
-    m_states.reset();
+```cpp
+m_states.reset();
+```
 
 In the **Game.cpp** file, modify in the TODO section of **Render**:
 
-    ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap(), m_states->Heap() };
-    m_commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+```cpp
+ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap(), m_states->Heap() };
+m_commandList->SetDescriptorHeaps(_countof(heaps), heaps);
 
-    m_spriteBatch->Begin(m_commandList.Get());
+m_spriteBatch->Begin(m_commandList.Get());
 
-    m_spriteBatch->Draw(m_resourceDescriptors->GetGpuHandle(Descriptors::Cat),
-        GetTextureSize(m_texture.Get()),
-        m_screenPos, &m_tileRect, Colors::White, 0.f, m_origin);
+m_spriteBatch->Draw(m_resourceDescriptors->GetGpuHandle(Descriptors::Cat),
+    GetTextureSize(m_texture.Get()),
+    m_screenPos, &m_tileRect, Colors::White, 0.f, m_origin);
 
-    m_spriteBatch->End();
+m_spriteBatch->End();
+```
 
 Build and run to see the sprite as an array of 4x4 cats.
 
@@ -279,72 +321,85 @@ By default ``SpriteBatch`` uses a static sampler that is set to ``LinearClamp``.
 
 # Drawing a background image
 
-Our last exercise for this lesson is rendering a sprite as a full background image.  Start by saving 
+Our last exercise for this lesson is rendering a sprite as a full background image.  Start by saving
 [sunset.jpg](https://github.com/Microsoft/DirectXTK/wiki/images/sunset.jpg) to your project directory, and then from the top menu select **Project** / **Add Existing Item...**. Select "sunset.jpg" and click "OK".
 
 In the **Game.h** file, add  the following variables to the bottom of the Game class's private declarations:
 
-    RECT m_fullscreenRect;
-    Microsoft::WRL::ComPtr<ID3D12Resource> m_background;
+```cpp
+RECT m_fullscreenRect;
+Microsoft::WRL::ComPtr<ID3D12Resource> m_background;
+```
 
 and change
 
-    enum Descriptors
-    {
-        Cat,
-        Count
-    };
+```cpp
+enum Descriptors
+{
+    Cat,
+    Count
+};
+```
 
 to
 
-    enum Descriptors
-    {
-        Cat,
-        Background,
-        Count
-    };
+```cpp
+enum Descriptors
+{
+    Cat,
+    Background,
+    Count
+};
+```
 
 In **Game.cpp**, add to the TODO of **CreateDevice** to include after ``resourceUpload.Begin`` and before the ``resourceUpload.End``:
 
-    DX::ThrowIfFailed(
-        CreateWICTextureFromFile(m_d3dDevice.Get(), resourceUpload, L"sunset.jpg",
-            m_background.ReleaseAndGetAddressOf()));
+```cpp
+DX::ThrowIfFailed(
+    CreateWICTextureFromFile(m_d3dDevice.Get(), resourceUpload, L"sunset.jpg",
+        m_background.ReleaseAndGetAddressOf()));
 
-    CreateShaderResourceView(m_d3dDevice.Get(), m_background.Get(),
-        m_resourceDescriptors->GetCpuHandle(Descriptors::Background));
+CreateShaderResourceView(m_d3dDevice.Get(), m_background.Get(),
+    m_resourceDescriptors->GetCpuHandle(Descriptors::Background));
+```
 
 In **Game.cpp**, add to the TODO of **CreateResources**:
 
-    m_fullscreenRect.left = 0;
-    m_fullscreenRect.top = 0;
-    m_fullscreenRect.right = backBufferWidth;
-    m_fullscreenRect.bottom = backBufferHeight;
+```cpp
+m_fullscreenRect = { 0, 0, backBufferWidth, backBufferHeight };
+```
 
 and then modify the ``m_origin`` initialization back to:
 
-    m_origin.x = float(catSize.x / 2);
-    m_origin.y = float(catSize.y / 2);
+```cpp
+m_origin.x = float(catSize.x / 2);
+m_origin.y = float(catSize.y / 2);
+```
 
 In **Game.cpp**, add to the TODO of **OnDeviceLost**:
 
-    m_background.Reset();
+```cpp
+m_background.Reset();
+```cpp
 
 In **Game.cpp**, modify the TODO section of **Render** to be:
 
-    ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap() };
-    m_commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+```cpp
+ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap() };
+m_commandList->SetDescriptorHeaps(_countof(heaps), heaps);
 
-    m_spriteBatch->Begin(m_commandList.Get());
+m_spriteBatch->Begin(m_commandList.Get());
 
-    m_spriteBatch->Draw(m_resourceDescriptors->GetGpuHandle(Descriptors::Background),
-        GetTextureSize(m_background.Get()),
-        m_fullscreenRect);
+m_spriteBatch->Draw(m_resourceDescriptors->GetGpuHandle(Descriptors::Background),
+    GetTextureSize(m_background.Get()),
+    m_fullscreenRect);
 
-    m_spriteBatch->Draw(m_resourceDescriptors->GetGpuHandle(Descriptors::Cat),
-        GetTextureSize(m_texture.Get()),
-        m_screenPos, nullptr, Colors::White, 0.f, m_origin);
+m_spriteBatch->Draw(m_resourceDescriptors->GetGpuHandle(Descriptors::Cat),
+    GetTextureSize(m_texture.Get()),
+    m_screenPos, nullptr, Colors::White, 0.f, m_origin);
 
-    m_spriteBatch->End();
+m_spriteBatch->End();
+```
 
 Build and run to see our cat drawing over a sunset background.
 

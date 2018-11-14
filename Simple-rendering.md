@@ -17,42 +17,50 @@ For this lesson, the [[BasicEffect]] object will provide the root signature and 
 # Drawing a triangle
 In the **Game.h** file, add the following variables to the bottom of the Game class's private declarations (right after the ``m_graphicsMemory`` variable you already added as part of setup):
 
-    std::unique_ptr<DirectX::BasicEffect> m_effect;
-    std::unique_ptr<DirectX::PrimitiveBatch<DirectX::VertexPositionColor>> m_batch;
+```cpp
+std::unique_ptr<DirectX::BasicEffect> m_effect;
+std::unique_ptr<DirectX::PrimitiveBatch<DirectX::VertexPositionColor>> m_batch;
+```
 
 In **Game.cpp**, add to the TODO of **CreateDevice** after where you have created ``m_graphicsMemory``:
 
-    m_batch = std::make_unique<PrimitiveBatch<VertexPositionColor>>(m_d3dDevice.Get());
+```cpp
+m_batch = std::make_unique<PrimitiveBatch<VertexPositionColor>>(m_d3dDevice.Get());
 
-    RenderTargetState rtState(DXGI_FORMAT_B8G8R8A8_UNORM, DXGI_FORMAT_D32_FLOAT);
+RenderTargetState rtState(DXGI_FORMAT_B8G8R8A8_UNORM, DXGI_FORMAT_D32_FLOAT);
 
-    EffectPipelineStateDescription pd(
-        &VertexPositionColor::InputLayout,
-        CommonStates::Opaque,
-        CommonStates::DepthDefault,
-        CommonStates::CullNone,
-        rtState);
+EffectPipelineStateDescription pd(
+    &VertexPositionColor::InputLayout,
+    CommonStates::Opaque,
+    CommonStates::DepthDefault,
+    CommonStates::CullNone,
+    rtState);
 
-    m_effect = std::make_unique<BasicEffect>(m_d3dDevice.Get(), EffectFlags::VertexColor, pd);
+m_effect = std::make_unique<BasicEffect>(m_d3dDevice.Get(), EffectFlags::VertexColor, pd);
+```
 
 In **Game.cpp**, add to the TODO of **OnDeviceLost**:
 
-    m_effect.reset();
-    m_batch.reset();
+```cpp
+m_effect.reset();
+m_batch.reset();
+```
 
 In **Game.cpp**, add to the TODO of **Render**:
 
-    m_effect->Apply(m_commandList.Get());
+```cpp
+m_effect->Apply(m_commandList.Get());
 
-    m_batch->Begin(m_commandList.Get());
+m_batch->Begin(m_commandList.Get());
 
-    VertexPositionColor v1(Vector3(0.f, 0.5f, 0.5f), Colors::Yellow);
-    VertexPositionColor v2(Vector3(0.5f, -0.5f, 0.5f), Colors::Yellow);
-    VertexPositionColor v3(Vector3(-0.5f, -0.5f, 0.5f), Colors::Yellow);
+VertexPositionColor v1(Vector3(0.f, 0.5f, 0.5f), Colors::Yellow);
+VertexPositionColor v2(Vector3(0.5f, -0.5f, 0.5f), Colors::Yellow);
+VertexPositionColor v3(Vector3(-0.5f, -0.5f, 0.5f), Colors::Yellow);
 
-    m_batch->DrawTriangle(v1, v2, v3);
+m_batch->DrawTriangle(v1, v2, v3);
 
-    m_batch->End();
+m_batch->End();
+```
 
 Build and run to see a simple yellow triangle rendered in 2D.
 
@@ -63,26 +71,30 @@ The image above is drawn using coordinates that are independent of the screen re
 
 In **Game.cpp**, add to the TODO of **CreateResources**:
 
-    Matrix proj = Matrix::CreateScale( 2.f/float(backBufferWidth),
-       -2.f/float(backBufferHeight), 1.f)
-       * Matrix::CreateTranslation( -1.f, 1.f, 0.f );
-    m_effect->SetProjection(proj);
+```cpp
+Matrix proj = Matrix::CreateScale( 2.f/float(backBufferWidth),
+   -2.f/float(backBufferHeight), 1.f)
+   * Matrix::CreateTranslation( -1.f, 1.f, 0.f );
+m_effect->SetProjection(proj);
+```
 
 > The projection matrix can also be created with ``Matrix::CreateOrthographicOffCenter(0.f, float(backBufferWidth), float(backBufferHeight), 0.f, 0.f, 1.f);``
 
 In **Game.cpp**, modify the TODO of **Render**:
 
-    m_effect->Apply(m_commandList.Get());
+```cpp
+m_effect->Apply(m_commandList.Get());
 
-    m_batch->Begin(m_commandList.Get());
+m_batch->Begin(m_commandList.Get());
 
-    VertexPositionColor v1(Vector3(400.f, 150.f, 0.f), Colors::Yellow);
-    VertexPositionColor v2(Vector3(600.f, 450.f, 0.f), Colors::Yellow);
-    VertexPositionColor v3(Vector3(200.f, 450.f, 0.f), Colors::Yellow);
+VertexPositionColor v1(Vector3(400.f, 150.f, 0.f), Colors::Yellow);
+VertexPositionColor v2(Vector3(600.f, 450.f, 0.f), Colors::Yellow);
+VertexPositionColor v3(Vector3(200.f, 450.f, 0.f), Colors::Yellow);
 
-    m_batch->DrawTriangle(v1, v2, v3);
+m_batch->DrawTriangle(v1, v2, v3);
 
-    m_batch->End();
+m_batch->End();
+```
 
 Build and run to get the same image, but if you resize the window the triangle will not change in the second version.
 
@@ -96,21 +108,25 @@ Build and run to get the same image, but if you resize the window the triangle w
 
 The use of ``CullNone`` for our rasterizer state above allows triangles and quads--which in Direct3D are just two triangles--to be drawn with arbitrary winding order. If you modify **CreateDevice** above as follows:
 
-    EffectPipelineStateDescription pd(
-        &VertexPositionColor::InputLayout,
-        CommonStates::Opaque,
-        CommonStates::DepthDefault,
-        CommonStates::CullClockwise,
-        rtState);
+```cpp
+EffectPipelineStateDescription pd(
+    &VertexPositionColor::InputLayout,
+    CommonStates::Opaque,
+    CommonStates::DepthDefault,
+    CommonStates::CullClockwise,
+    rtState);
+```
 
 Then build & run you run you will see nothing drawn because the triangle winding order was specified in clockwise order. If you changed it again to:
 
-    EffectPipelineStateDescription pd(
-        &VertexPositionColor::InputLayout,
-        CommonStates::Opaque,
-        CommonStates::DepthDefault,
-        CommonStates::CullCounterClockwise,
-        rtState);
+```cpp
+EffectPipelineStateDescription pd(
+    &VertexPositionColor::InputLayout,
+    CommonStates::Opaque,
+    CommonStates::DepthDefault,
+    CommonStates::CullCounterClockwise,
+    rtState);
+```
 
 Then build & run you will see the triangle reappear.
 
@@ -122,73 +138,83 @@ For 'closed' objects, you typically use [backface culling](https://en.wikipedia.
 
 In the **Game.h** file, add the following variables to the bottom of the Game class's private declarations:
 
-    DirectX::SimpleMath::Matrix m_world;
-    DirectX::SimpleMath::Matrix m_view;
-    DirectX::SimpleMath::Matrix m_proj;
+```cpp
+DirectX::SimpleMath::Matrix m_world;
+DirectX::SimpleMath::Matrix m_view;
+DirectX::SimpleMath::Matrix m_proj;
+```
 
 In **Game.cpp**, add to the TODO of **CreateDevice**:
 
-    m_world = Matrix::Identity;
+```cpp
+m_world = Matrix::Identity;
+```
 
 and modify the effect creation with this ``EffectPipelineStateDescription``:
 
-    EffectPipelineStateDescription pd(
-        &VertexPositionColor::InputLayout,
-        CommonStates::Opaque,
-        CommonStates::DepthDefault,
-        CommonStates::CullNone,
-        rtState,
-        D3D12_PRIMITIVE_TOPOLOGY_TYPE_LINE);
+```cpp
+EffectPipelineStateDescription pd(
+    &VertexPositionColor::InputLayout,
+    CommonStates::Opaque,
+    CommonStates::DepthDefault,
+    CommonStates::CullNone,
+    rtState,
+    D3D12_PRIMITIVE_TOPOLOGY_TYPE_LINE);
+```
 
 In **Game.cpp**, add to the TODO of **CreateResources**:
 
-    m_view = Matrix::CreateLookAt(Vector3(2.f, 2.f, 2.f),
-        Vector3::Zero, Vector3::UnitY);
-    m_proj = Matrix::CreatePerspectiveFieldOfView(XM_PI / 4.f,
-        float(backBufferWidth) / float(backBufferHeight), 0.1f, 10.f);
+```cpp
+m_view = Matrix::CreateLookAt(Vector3(2.f, 2.f, 2.f),
+    Vector3::Zero, Vector3::UnitY);
+m_proj = Matrix::CreatePerspectiveFieldOfView(XM_PI / 4.f,
+    float(backBufferWidth) / float(backBufferHeight), 0.1f, 10.f);
 
-    m_effect->SetView(m_view);
-    m_effect->SetProjection(m_proj);
+m_effect->SetView(m_view);
+m_effect->SetProjection(m_proj);
+```
 
 In **Game.cpp**, modify to the TODO of **Render**:
 
-    m_effect->SetWorld(m_world);
+```cpp
+m_effect->SetWorld(m_world);
 
-    m_effect->Apply(m_commandList.Get());
+m_effect->Apply(m_commandList.Get());
 
-    m_batch->Begin(m_commandList.Get());
+m_batch->Begin(m_commandList.Get());
 
-    Vector3 xaxis(2.f, 0.f, 0.f);
-    Vector3 yaxis(0.f, 0.f, 2.f);
-    Vector3 origin = Vector3::Zero;
+Vector3 xaxis(2.f, 0.f, 0.f);
+Vector3 yaxis(0.f, 0.f, 2.f);
+Vector3 origin = Vector3::Zero;
 
-    size_t divisions = 20;
+size_t divisions = 20;
 
-    for( size_t i = 0; i <= divisions; ++i )
-    {
-        float fPercent = float(i) / float(divisions);
-        fPercent = ( fPercent * 2.0f ) - 1.0f;
+for( size_t i = 0; i <= divisions; ++i )
+{
+    float fPercent = float(i) / float(divisions);
+    fPercent = ( fPercent * 2.0f ) - 1.0f;
 
-        Vector3 scale = xaxis * fPercent + origin;
+    Vector3 scale = xaxis * fPercent + origin;
 
-        VertexPositionColor v1( scale - yaxis, Colors::White );
-        VertexPositionColor v2( scale + yaxis, Colors::White );
-        m_batch->DrawLine( v1, v2 );
-    }
+    VertexPositionColor v1( scale - yaxis, Colors::White );
+    VertexPositionColor v2( scale + yaxis, Colors::White );
+    m_batch->DrawLine( v1, v2 );
+}
 
-    for( size_t i = 0; i <= divisions; i++ )
-    {
-        float fPercent = float(i) / float(divisions);
-        fPercent = ( fPercent * 2.0f ) - 1.0f;
+for( size_t i = 0; i <= divisions; i++ )
+{
+    float fPercent = float(i) / float(divisions);
+    fPercent = ( fPercent * 2.0f ) - 1.0f;
 
-        Vector3 scale = yaxis * fPercent + origin;
+    Vector3 scale = yaxis * fPercent + origin;
 
-        VertexPositionColor v1( scale - xaxis, Colors::White );
-        VertexPositionColor v2( scale + xaxis, Colors::White );
-        m_batch->DrawLine( v1, v2 );
-    }
+    VertexPositionColor v1( scale - xaxis, Colors::White );
+    VertexPositionColor v2( scale + xaxis, Colors::White );
+    m_batch->DrawLine( v1, v2 );
+}
 
-    m_batch->End();
+m_batch->End();
+```
 
 Build and run to see a 3D grid.
 
@@ -200,7 +226,9 @@ Build and run to see a 3D grid.
 
 Taking a closer look at the grid in the previous screenshot, you can see the lines are a little thin and jagged in places. To make this more visible, in **Game.cpp**, add to the TODO of **Update**:
 
-    m_world = Matrix::CreateRotationY( cosf( static_cast<float>(timer.GetTotalSeconds())));
+```cpp
+m_world = Matrix::CreateRotationY( cosf( static_cast<float>(timer.GetTotalSeconds())));
+```
 
 Build and run to see the grid spinning, and notice the slight shimmering of the lines--it will be more obvious if you maximize the window size.    
 
@@ -211,18 +239,20 @@ The first is to enable a special anti-aliasing mode specific to line drawing in 
 
 In **Game.cpp**, modify **CreateDevice**:
 
-    CD3DX12_RASTERIZER_DESC rastDesc(D3D12_FILL_MODE_SOLID, D3D12_CULL_MODE_NONE, FALSE,
-        D3D12_DEFAULT_DEPTH_BIAS, D3D12_DEFAULT_DEPTH_BIAS_CLAMP,
-        D3D12_DEFAULT_SLOPE_SCALED_DEPTH_BIAS, TRUE, FALSE, TRUE,
-        0, D3D12_CONSERVATIVE_RASTERIZATION_MODE_OFF);
+```cpp
+CD3DX12_RASTERIZER_DESC rastDesc(D3D12_FILL_MODE_SOLID, D3D12_CULL_MODE_NONE, FALSE,
+    D3D12_DEFAULT_DEPTH_BIAS, D3D12_DEFAULT_DEPTH_BIAS_CLAMP,
+    D3D12_DEFAULT_SLOPE_SCALED_DEPTH_BIAS, TRUE, FALSE, TRUE,
+    0, D3D12_CONSERVATIVE_RASTERIZATION_MODE_OFF);
 
-    EffectPipelineStateDescription pd(
-        &VertexPositionColor::InputLayout,
-        CommonStates::Opaque,
-        CommonStates::DepthDefault,
-        rastDesc,
-        rtState,
-        D3D12_PRIMITIVE_TOPOLOGY_TYPE_LINE);
+EffectPipelineStateDescription pd(
+    &VertexPositionColor::InputLayout,
+    CommonStates::Opaque,
+    CommonStates::DepthDefault,
+    rastDesc,
+    rtState,
+    D3D12_PRIMITIVE_TOPOLOGY_TYPE_LINE);
+```
 
 > This creates a raster state that is the same as our standard ``CullNone`` but with ``AntialiasedLineEnable`` set to TRUE and ``MultisampleEnable`` set to FALSE. Note also that in Direct3D 12, there's no ``ScissorEnable`` setting as there is in Direct3D 11.
 
@@ -235,131 +265,149 @@ A second more general solution is to use [Multisample anti-aliasing](https://en.
 
 In the **Game.h** file, add the following variables to the bottom of the Game class's private declarations:
 
-    Microsoft::WRL::ComPtr<ID3D12Resource> m_offscreenRenderTarget;
+```cpp
+Microsoft::WRL::ComPtr<ID3D12Resource> m_offscreenRenderTarget;
+```
 
 In **Game.cpp**, modify before the TODO section of **CreateDevice**:
 
-    // Create descriptor heaps for render target views and depth stencil views.
-    D3D12_DESCRIPTOR_HEAP_DESC rtvDescriptorHeapDesc = {};
-    rtvDescriptorHeapDesc.NumDescriptors = c_swapBufferCount + 1; //<--- Add one here!
-    rtvDescriptorHeapDesc.Type = D3D12_DESCRIPTOR_HEAP_TYPE_RTV;
+```cpp
+// Create descriptor heaps for render target views and depth stencil views.
+D3D12_DESCRIPTOR_HEAP_DESC rtvDescriptorHeapDesc = {};
+rtvDescriptorHeapDesc.NumDescriptors = c_swapBufferCount + 1; //<--- Add one here!
+rtvDescriptorHeapDesc.Type = D3D12_DESCRIPTOR_HEAP_TYPE_RTV;
+```
 
 In **Game.cpp**, modify in the TODO section of **CreateDevice**:
 
-    RenderTargetState rtState(DXGI_FORMAT_B8G8R8A8_UNORM, DXGI_FORMAT_D32_FLOAT);
-    rtState.sampleDesc.Count = 4; // <--- 4x MSAA
+```cpp
+RenderTargetState rtState(DXGI_FORMAT_B8G8R8A8_UNORM, DXGI_FORMAT_D32_FLOAT);
+rtState.sampleDesc.Count = 4; // <--- 4x MSAA
 
-    CD3DX12_RASTERIZER_DESC rastDesc(D3D12_FILL_MODE_SOLID, D3D12_CULL_MODE_NONE, FALSE,
-        D3D12_DEFAULT_DEPTH_BIAS, D3D12_DEFAULT_DEPTH_BIAS_CLAMP,
-        D3D12_DEFAULT_SLOPE_SCALED_DEPTH_BIAS, TRUE, TRUE, FALSE,
-        0, D3D12_CONSERVATIVE_RASTERIZATION_MODE_OFF);
+CD3DX12_RASTERIZER_DESC rastDesc(D3D12_FILL_MODE_SOLID, D3D12_CULL_MODE_NONE, FALSE,
+    D3D12_DEFAULT_DEPTH_BIAS, D3D12_DEFAULT_DEPTH_BIAS_CLAMP,
+    D3D12_DEFAULT_SLOPE_SCALED_DEPTH_BIAS, TRUE, TRUE, FALSE,
+    0, D3D12_CONSERVATIVE_RASTERIZATION_MODE_OFF);
 
-    EffectPipelineStateDescription pd(
-        &VertexPositionColor::InputLayout,
-        CommonStates::Opaque,
-        CommonStates::DepthDefault,
-        rastDesc,
-        rtState,
-        D3D12_PRIMITIVE_TOPOLOGY_TYPE_LINE);
+EffectPipelineStateDescription pd(
+    &VertexPositionColor::InputLayout,
+    CommonStates::Opaque,
+    CommonStates::DepthDefault,
+    rastDesc,
+    rtState,
+    D3D12_PRIMITIVE_TOPOLOGY_TYPE_LINE);
+```
 
 > This creates a raster state that is the same as our standard ``CullNone`` which has ``MultisampleEnable`` set to TRUE.
 
 In **Game.cpp**, modify before the TODO section of **CreateResources**:
 
-    D3D12_RESOURCE_DESC depthStencilDesc = CD3DX12_RESOURCE_DESC::Tex2D(
-        depthBufferFormat,
-        backBufferWidth,
-        backBufferHeight,
-        1, // This depth stencil view has only one texture.
-        1, // Use a single mipmap level.
-        4  // <--- Use 4x MSAA 
-        );
-    depthStencilDesc.Flags |= D3D12_RESOURCE_FLAG_ALLOW_DEPTH_STENCIL;
+```cpp
+D3D12_RESOURCE_DESC depthStencilDesc = CD3DX12_RESOURCE_DESC::Tex2D(
+    depthBufferFormat,
+    backBufferWidth,
+    backBufferHeight,
+    1, // This depth stencil view has only one texture.
+    1, // Use a single mipmap level.
+    4  // <--- Use 4x MSAA
+    );
+depthStencilDesc.Flags |= D3D12_RESOURCE_FLAG_ALLOW_DEPTH_STENCIL;
 
-    ...
+...
 
-    D3D12_DEPTH_STENCIL_VIEW_DESC dsvDesc = {};
-    dsvDesc.Format = depthBufferFormat;
-    dsvDesc.ViewDimension = D3D12_DSV_DIMENSION_TEXTURE2DMS; // <--- Use MSAA version
+D3D12_DEPTH_STENCIL_VIEW_DESC dsvDesc = {};
+dsvDesc.Format = depthBufferFormat;
+dsvDesc.ViewDimension = D3D12_DSV_DIMENSION_TEXTURE2DMS; // <--- Use MSAA version
+```
 
 In **Game.cpp**, add to the TODO section of **CreateResources**:
 
-    D3D12_RESOURCE_DESC msaaRTDesc = CD3DX12_RESOURCE_DESC::Tex2D(
-        backBufferFormat,
-        backBufferWidth,
-        backBufferHeight,
-        1, // This render target view has only one texture.
-        1, // Use a single mipmap level
-        4  // <--- Use 4x MSAA 
-    );
-    msaaRTDesc.Flags |= D3D12_RESOURCE_FLAG_ALLOW_RENDER_TARGET;
+```cpp
+D3D12_RESOURCE_DESC msaaRTDesc = CD3DX12_RESOURCE_DESC::Tex2D(
+    backBufferFormat,
+    backBufferWidth,
+    backBufferHeight,
+    1, // This render target view has only one texture.
+    1, // Use a single mipmap level
+    4  // <--- Use 4x MSAA
+);
+msaaRTDesc.Flags |= D3D12_RESOURCE_FLAG_ALLOW_RENDER_TARGET;
 
-    D3D12_CLEAR_VALUE msaaOptimizedClearValue = {};
-    msaaOptimizedClearValue.Format = backBufferFormat;
-    memcpy(msaaOptimizedClearValue.Color, Colors::CornflowerBlue, sizeof(float) * 4);
+D3D12_CLEAR_VALUE msaaOptimizedClearValue = {};
+msaaOptimizedClearValue.Format = backBufferFormat;
+memcpy(msaaOptimizedClearValue.Color, Colors::CornflowerBlue, sizeof(float) * 4);
 
-    DX::ThrowIfFailed(m_d3dDevice->CreateCommittedResource(
-        &depthHeapProperties,
-        D3D12_HEAP_FLAG_NONE,
-        &msaaRTDesc,
-        D3D12_RESOURCE_STATE_RESOLVE_SOURCE,
-        &msaaOptimizedClearValue,
-        IID_PPV_ARGS(m_offscreenRenderTarget.ReleaseAndGetAddressOf())
-    ));
+DX::ThrowIfFailed(m_d3dDevice->CreateCommittedResource(
+    &depthHeapProperties,
+    D3D12_HEAP_FLAG_NONE,
+    &msaaRTDesc,
+    D3D12_RESOURCE_STATE_RESOLVE_SOURCE,
+    &msaaOptimizedClearValue,
+    IID_PPV_ARGS(m_offscreenRenderTarget.ReleaseAndGetAddressOf())
+));
 
-    CD3DX12_CPU_DESCRIPTOR_HANDLE rtvDescriptor(
-        m_rtvDescriptorHeap->GetCPUDescriptorHandleForHeapStart(),
-        c_swapBufferCount, m_rtvDescriptorSize);
-    m_d3dDevice->CreateRenderTargetView(m_offscreenRenderTarget.Get(), nullptr, rtvDescriptor);
+CD3DX12_CPU_DESCRIPTOR_HANDLE rtvDescriptor(
+    m_rtvDescriptorHeap->GetCPUDescriptorHandleForHeapStart(),
+    c_swapBufferCount, m_rtvDescriptorSize);
+m_d3dDevice->CreateRenderTargetView(m_offscreenRenderTarget.Get(), nullptr, rtvDescriptor);
+```
 
 In **Game.cpp**, add to the TODO of **OnDeviceLost**:
 
-    m_offscreenRenderTarget.Reset();
+```cpp
+m_offscreenRenderTarget.Reset();
+```
 
 In **Game.cpp**, modify **Clear**:
 
-    // Reset command list and allocator.
-    DX::ThrowIfFailed(m_commandAllocators[m_backBufferIndex]->Reset());
-    DX::ThrowIfFailed(m_commandList->Reset(
-        m_commandAllocators[m_backBufferIndex].Get(), nullptr));
+```cpp
+// Reset command list and allocator.
+DX::ThrowIfFailed(m_commandAllocators[m_backBufferIndex]->Reset());
+DX::ThrowIfFailed(m_commandList->Reset(
+    m_commandAllocators[m_backBufferIndex].Get(), nullptr));
 
-    // Transition the render target into the correct state to allow for drawing into it.
-    D3D12_RESOURCE_BARRIER barrier = CD3DX12_RESOURCE_BARRIER::Transition(
-        m_offscreenRenderTarget.Get(),
-        D3D12_RESOURCE_STATE_RESOLVE_SOURCE, D3D12_RESOURCE_STATE_RENDER_TARGET);
-    m_commandList->ResourceBarrier(1, &barrier);
+// Transition the render target into the correct state to allow for drawing into it.
+D3D12_RESOURCE_BARRIER barrier = CD3DX12_RESOURCE_BARRIER::Transition(
+    m_offscreenRenderTarget.Get(),
+    D3D12_RESOURCE_STATE_RESOLVE_SOURCE, D3D12_RESOURCE_STATE_RENDER_TARGET);
+m_commandList->ResourceBarrier(1, &barrier);
 
-    // Clear the views.
-    CD3DX12_CPU_DESCRIPTOR_HANDLE rtvDescriptor(
-        m_rtvDescriptorHeap->GetCPUDescriptorHandleForHeapStart(),
-        c_swapBufferCount, m_rtvDescriptorSize);
-    ...
+// Clear the views.
+CD3DX12_CPU_DESCRIPTOR_HANDLE rtvDescriptor(
+    m_rtvDescriptorHeap->GetCPUDescriptorHandleForHeapStart(),
+    c_swapBufferCount, m_rtvDescriptorSize);
+
+...
+```
 
 In **Game.cpp**, modify **Present**:
 
-    D3D12_RESOURCE_BARRIER barriers[2] =
-    {
-        CD3DX12_RESOURCE_BARRIER::Transition(m_offscreenRenderTarget.Get(),
-            D3D12_RESOURCE_STATE_RENDER_TARGET,
-            D3D12_RESOURCE_STATE_RESOLVE_SOURCE),
-        CD3DX12_RESOURCE_BARRIER::Transition(m_renderTargets[m_backBufferIndex].Get(),
-            D3D12_RESOURCE_STATE_PRESENT,
-            D3D12_RESOURCE_STATE_RESOLVE_DEST)
-    };
-    m_commandList->ResourceBarrier(2, barriers);
+```cpp
+D3D12_RESOURCE_BARRIER barriers[2] =
+{
+    CD3DX12_RESOURCE_BARRIER::Transition(m_offscreenRenderTarget.Get(),
+        D3D12_RESOURCE_STATE_RENDER_TARGET,
+        D3D12_RESOURCE_STATE_RESOLVE_SOURCE),
+    CD3DX12_RESOURCE_BARRIER::Transition(m_renderTargets[m_backBufferIndex].Get(),
+        D3D12_RESOURCE_STATE_PRESENT,
+        D3D12_RESOURCE_STATE_RESOLVE_DEST)
+};
+m_commandList->ResourceBarrier(2, barriers);
 
-    m_commandList->ResolveSubresource(m_renderTargets[m_backBufferIndex].Get(), 0,
-        m_offscreenRenderTarget.Get(), 0, DXGI_FORMAT_B8G8R8A8_UNORM);
+m_commandList->ResolveSubresource(m_renderTargets[m_backBufferIndex].Get(), 0,
+    m_offscreenRenderTarget.Get(), 0, DXGI_FORMAT_B8G8R8A8_UNORM);
 
-    D3D12_RESOURCE_BARRIER barrier = CD3DX12_RESOURCE_BARRIER::Transition(
-        m_renderTargets[m_backBufferIndex].Get(),
-        D3D12_RESOURCE_STATE_RESOLVE_DEST, D3D12_RESOURCE_STATE_PRESENT);
-    m_commandList->ResourceBarrier(1, &barrier);
+D3D12_RESOURCE_BARRIER barrier = CD3DX12_RESOURCE_BARRIER::Transition(
+    m_renderTargets[m_backBufferIndex].Get(),
+    D3D12_RESOURCE_STATE_RESOLVE_DEST, D3D12_RESOURCE_STATE_PRESENT);
+m_commandList->ResourceBarrier(1, &barrier);
 
-    // Send the command list off to the GPU for processing.
-    DX::ThrowIfFailed(m_commandList->Close());
-    m_commandQueue->ExecuteCommandLists(1, CommandListCast(m_commandList.GetAddressOf()));
-    ...
+// Send the command list off to the GPU for processing.
+DX::ThrowIfFailed(m_commandList->Close());
+m_commandQueue->ExecuteCommandLists(1, CommandListCast(m_commandList.GetAddressOf()));
+
+...
+```
 
 ### Technical Note
 The ability to create an MSAA DXGI swap chain is only supported for the older "bit-blt" style presentation modes, specifically ``DXGI_SWAP_EFFECT_DISCARD`` or ``DXGI_SWAP_EFFECT_SEQUENTIAL``. The newer "flip" style presentation modes ``DXGI_SWAP_EFFECT_FLIP_SEQUENTIAL`` or ``DXGI_SWAP_EFFECT_FLIP_DISCARD`` required for Universal Windows Platform (UWP) apps and Direct3D 12 doesn't support creating MSAA swap chains--attempts to create a swap chain with ``SampleDesc.Count`` > 1 will fail. Instead, you create your own MSAA render target and explicitly resolve to the DXGI back-buffer for presentation as shown here. See the [SimpleMSAA12](https://github.com/Microsoft/Xbox-ATG-Samples/tree/master/UWPSamples/IntroGraphics/SimpleMSAA_UWP12) sample.

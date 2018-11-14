@@ -1,71 +1,82 @@
 A Direct3D 12 2D texture save routine for generating a "screenshot" from a render target texture. There is a function that will dump the 2D texture to a ``.DDS`` file, and another that will write using WIC (``BMP``, ``JPEG``, ``PNG``, ``TIFF``, ``GIF``, JPEG-XR / HD Photo, or other WIC supported file container).
 
-These writers do not support array textures, 1D textures, 3D volume textures, or cubemaps. Mipmaps are also ignored. For those scenarios, use the _DirectXTex_ library functionality. The ScreenGrab module is really designed to make a quick and light-weight solution for capturing screenshots at runtime.
+These writers do not support array textures, 1D textures, 3D volume textures, cubemaps, or cubemap arrays. Mipmaps are also ignored. For those scenarios, use the _DirectXTex_ library functionality. The ScreenGrab module is really designed to make a quick and light-weight solution for capturing screenshots at runtime.
 
 MSAA textures are resolved before being written.
 
+> A standalone version is included in the [DirectXTex](http://go.microsoft.com/fwlink/?LinkId=248926) package.
+
 # Header
-    #include <ScreenGrab.h>
+```cpp
+#include <ScreenGrab.h>
+```
 
 # Initialization
-The library assumes that the client code will have already called ``CoInitialize``, ``CoInitializeEx``, or ``Windows::Foundation::Initialize`` as needed by the application before calling any [Windows Imaging Component](https://msdn.microsoft.com/en-us/library/windows/desktop/ee719654.aspx) functionality.
+The library assumes that the client code will have already called ``CoInitialize``, ``CoInitializeEx``, or ``Windows::Foundation::Initialize`` as needed by the application before calling any [Windows Imaging Component](https://docs.microsoft.com/en-us/windows/desktop/wic/-wic-about-windows-imaging-codec) functionality.
 
 For a Universal Windows Platform (UWP) app, the Windows Runtime and COM is initialized by the C/C++ Run-Time. For a classic Windows desktop application you have to do this explicitly:
 
-    #if (_WIN32_WINNT >= 0x0A00 /*_WIN32_WINNT_WIN10*/)
-        Microsoft::WRL::Wrappers::RoInitializeWrapper initialize(RO_INIT_MULTITHREADED);
-        if (FAILED(initialize))
-            // error
-    #else
-        HRESULT hr = CoInitializeEx(nullptr, COINITBASE_MULTITHREADED);
-        if (FAILED(hr))
-            // error
-    #endif
+```cpp
+#if (_WIN32_WINNT >= 0x0A00 /*_WIN32_WINNT_WIN10*/)
+    Microsoft::WRL::Wrappers::RoInitializeWrapper initialize(RO_INIT_MULTITHREADED);
+    if (FAILED(initialize))
+        // error
+#else
+    HRESULT hr = CoInitializeEx(nullptr, COINITBASE_MULTITHREADED);
+    if (FAILED(hr))
+        // error
+#endif
+```
 
 # Functions
 ## SaveDDSTextureToFile
 Saves a texture to a ``DDS`` file on disk. It performs no format conversions, but will try to favor writing legacy ``.DDS`` files when possible for improved tool support.
 
-    HRESULT SaveDDSTextureToFile(
-        ID3D12CommandQueue* pCommandQueue,
-        ID3D12Resource* pSource,
-        const wchar_t* fileName,
-        D3D12_RESOURCE_STATES beforeState = D3D12_RESOURCE_STATE_RENDER_TARGET,
-        D3D12_RESOURCE_STATES afterState = D3D12_RESOURCE_STATE_RENDER_TARGET);
+```cpp
+HRESULT SaveDDSTextureToFile(
+    ID3D12CommandQueue* pCommandQueue,
+    ID3D12Resource* pSource,
+    const wchar_t* fileName,
+    D3D12_RESOURCE_STATES beforeState = D3D12_RESOURCE_STATE_RENDER_TARGET,
+    D3D12_RESOURCE_STATES afterState = D3D12_RESOURCE_STATE_RENDER_TARGET);
+```
 
 ## SaveWICTextureToFile
 Saves a texture to a WIC-supported bitmap file on disk. The caller provides the desired WIC container format via _guidContainerFormat_ and can optionally specify a desired WIC pixel format via _targetFormat_ (which will result in ``E_FAIL`` if the requested pixel format is not supported by the WIC codec). If no WIC pixel format GUID is provided as the _targetFormat_ parameter, it will default to a non-alpha format since 'screenshots' usually ignore the alpha channel in render targets.
 
-    HRESULT SaveWICTextureToFile(
-        ID3D12CommandQueue* pCommandQ,
-        ID3D12Resource* pSource,
-        REFGUID guidContainerFormat,
-        const wchar_t* fileName,
-        D3D12_RESOURCE_STATES beforeState = D3D12_RESOURCE_STATE_RENDER_TARGET,
-        D3D12_RESOURCE_STATES afterState = D3D12_RESOURCE_STATE_RENDER_TARGET,
-        const GUID* targetFormat = nullptr,
-        std::function<void __cdecl(IPropertyBag2*)> setCustomProps = nullptr);
+```cpp
+HRESULT SaveWICTextureToFile(
+    ID3D12CommandQueue* pCommandQ,
+    ID3D12Resource* pSource,
+    REFGUID guidContainerFormat,
+    const wchar_t* fileName,
+    D3D12_RESOURCE_STATES beforeState = D3D12_RESOURCE_STATE_RENDER_TARGET,
+    D3D12_RESOURCE_STATES afterState = D3D12_RESOURCE_STATE_RENDER_TARGET,
+    const GUID* targetFormat = nullptr,
+    std::function<void __cdecl(IPropertyBag2*)> setCustomProps = nullptr);
+```
 
 # Example
+```cpp
+m_screenshot = m_deviceResources->GetRenderTarget();
 
-    m_screenshot = m_deviceResources->GetRenderTarget();
+m_deviceResources->Present();
 
-    m_deviceResources->Present();
+if (m_screenshot)
+{
+    DX::ThrowIfFailed(
+        SaveDDSTextureToFile(m_deviceResources->GetCommandQueue(), m_screenshot.Get(),
+            L"screenshot.dds",
+            D3D12_RESOURCE_STATE_PRESENT, D3D12_RESOURCE_STATE_PRESENT)
+        );
 
-    if (m_screenshot)
-    {
-        DX::ThrowIfFailed(
-            SaveDDSTextureToFile(m_deviceResources->GetCommandQueue(), m_screenshot.Get(),
-                L"screenshot.dds",
-                D3D12_RESOURCE_STATE_PRESENT, D3D12_RESOURCE_STATE_PRESENT)
-            );
-
-        DX::ThrowIfFailed(
-            SaveWICTextureToFile(m_deviceResources->GetCommandQueue(), m_screenshot.Get(),
-                GUID_ContainerFormatJpeg, L"screenshot.jpg",
-                D3D12_RESOURCE_STATE_PRESENT, D3D12_RESOURCE_STATE_PRESENT)
-            );
-    }
+    DX::ThrowIfFailed(
+        SaveWICTextureToFile(m_deviceResources->GetCommandQueue(), m_screenshot.Get(),
+            GUID_ContainerFormatJpeg, L"screenshot.jpg",
+            D3D12_RESOURCE_STATE_PRESENT, D3D12_RESOURCE_STATE_PRESENT)
+        );
+}
+```
 
 # Remarks
 The ``pSource`` resource must be put into the ``COPY_SOURCE`` state before calling these functions, which is why it takes a before and after state.

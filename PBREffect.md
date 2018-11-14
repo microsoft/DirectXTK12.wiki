@@ -3,32 +3,38 @@ This effect implements a Disney-style (Roughness/Metalness workflow) Physically-
 See also [[Effects]]
 
 # Header
-    #include <Effects.h>
+```cpp
+#include <Effects.h>
+```
 
 # Initialization
 Construction requires a Direct3D 12 device, optional effect flags, and [[state description|EffectPipelineStateDescription]]:
 
-    std::unique_ptr<PBREffect> effect;
+```cpp
+std::unique_ptr<PBREffect> effect;
 
-    RenderTargetState rtState(m_deviceResources->GetBackBufferFormat(),
-        m_deviceResources->GetDepthBufferFormat());
+RenderTargetState rtState(m_deviceResources->GetBackBufferFormat(),
+    m_deviceResources->GetDepthBufferFormat());
 
-    EffectPipelineStateDescription pd(
-        &InputLayout,
-        CommonStates::Opaque,
-        CommonStates::DepthDefault,
-        CommonStates::CullCounterClockwise,
-        rtState);
+EffectPipelineStateDescription pd(
+    &InputLayout,
+    CommonStates::Opaque,
+    CommonStates::DepthDefault,
+    CommonStates::CullCounterClockwise,
+    rtState);
 
-    effect = std::make_unique<PBREffect>(device, EffectFlags::None, pd);
+effect = std::make_unique<PBREffect>(device, EffectFlags::None, pd);
+```
 
 For exception safety, it is recommended you make use of the C++ [RAII](http://en.wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
 
 The constructor takes two additional optional parameters that control use of an emissive map and generation of a velocity buffer. If _emissive_ is set to true, then **SetEmissiveTexture** must be used, otherwise it is ignored. If _generateVelocity_ is set to true, then both a Render Target 0 and Render Target 1 must be bound for rendering, and **SetRenderTargetSizeInPixels** should be set for the target pixel size.
 
-    PBREffect(ID3D12Device* device, int effectFlags,
-        const EffectPipelineStateDescription& pipelineDescription,
-        bool emissive = false, bool generateVelocity = false);
+```cpp
+PBREffect(ID3D12Device* device, int effectFlags,
+    const EffectPipelineStateDescription& pipelineDescription,
+    bool emissive = false, bool generateVelocity = false);
+```
 
 # Interfaces
 PBREffect supports [[IEffect]], [[IEffectMatrices]], and [[IEffectLights]].

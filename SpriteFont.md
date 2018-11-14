@@ -1,30 +1,34 @@
 This is a native Direct3D 12 implementation of a bitmap font renderer, similar to the SpriteFont type from XNA Game Studio 4 (``Microsoft.Xna.Framework.Graphics.SpriteFont``), plus a command line tool ([MakeSpriteFont](https://github.com/Microsoft/DirectXTK/wiki/MakeSpriteFont)) for building fonts into bitmap format. It is less fully featured than Direct2D and DirectWrite, but may be useful for those who want something simpler and lighter weight.
 
-> UWP on the Xbox One device family supports Direct2D/DirectWrite, but Xbox One XDK does not. See [MSDN](https://msdn.microsoft.com/en-us/library/windows/desktop/dn933228.aspx) for more information.
+> UWP on Xbox One supports Direct2D/DirectWrite, but Xbox One XDK does not. See [Microsoft Docs](https://docs.microsoft.com/en-us/windows/desktop/direct3d12/direct3d-12-interop) for more information.
 
 **Related tutorial:** [[Drawing text]]
 
 # Header
-    #include <SpriteFont.h>
+```cpp
+#include <SpriteFont.h>
+```
 
 # Initialization
 
 The SpriteFont class requires a [[SpriteBatch]] instance, a ``.spritefont`` bitmap file, a [[ResourceUploadBatch]], and descriptor handles typically obtained from [[DescriptorHeap]].
 
-    ResourceUploadBatch resourceUpload(device);
+```cpp
+ResourceUploadBatch resourceUpload(device);
 
-    resourceUpload.Begin();
+resourceUpload.Begin();
 
-    spriteFont = std::make_unique<SpriteFont>(device, resourceUpload,
-        L"myfont.spritefont",
-        resourceDescriptors->GetCpuHandle(Descriptors::MyFont),
-        resourceDescriptors->GetGpuHandle(Descriptors::MyFont));
+spriteFont = std::make_unique<SpriteFont>(device, resourceUpload,
+    L"myfont.spritefont",
+    resourceDescriptors->GetCpuHandle(Descriptors::MyFont),
+    resourceDescriptors->GetGpuHandle(Descriptors::MyFont));
 
-    // Upload the resources to the GPU.
-    auto uploadResourcesFinished = resourceUpload.End(m_deviceResources->GetCommandQueue());
+// Upload the resources to the GPU.
+auto uploadResourcesFinished = resourceUpload.End(m_deviceResources->GetCommandQueue());
 
-    // Wait for the upload thread to terminate
-    uploadResourcesFinished.wait();
+// Wait for the upload thread to terminate
+uploadResourcesFinished.wait();
+```
 
 For exception safety, it is recommended you make use of the C++ [RAII](http://en.wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
 
@@ -33,20 +37,26 @@ For exception safety, it is recommended you make use of the C++ [RAII](http://en
 # Simple drawing
 The viewport needs to be set explicitly before drawing:
 
-    spriteBatch->SetViewport(viewPort);
+```cpp
+spriteBatch->SetViewport(viewPort);
+```
 
 And the resource descriptor heap for the font texture(s) need to be set (see [[DescriptorHeap]] for more information):
 
-    ID3D12DescriptorHeap* heaps[] = { resourceDescriptors->Heap() };
-    commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+```cpp
+ID3D12DescriptorHeap* heaps[] = { resourceDescriptors->Heap() };
+commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+```
 
 Then use *DrawString* to output text:
 
-    spriteBatch->Begin(commandList);
+```cpp
+spriteBatch->Begin(commandList);
 
-    spriteFont->DrawString(spriteBatch.get(), L"Hello, world!", XMFLOAT2(x, y));
+spriteFont->DrawString(spriteBatch.get(), L"Hello, world!", XMFLOAT2(x, y));
 
-    spriteBatch->End();
+spriteBatch->End();
+```
 
 The **DrawString** method has several overloads with parameters controlling color, rotation, origin point, scaling, horizontal or vertical mirroring, and layer depth. These work the same way as the equivalent ``SpriteBatch::Draw`` parameters. See [[SpriteBatch]] for more details.
 
@@ -71,7 +81,7 @@ For example, ``XMVECTOR result = spriteFont->MeasureString( L"Measure" );`` woul
 
 ![MeasureString](https://github.com/Microsoft/DirectXTK/wiki/images/MeasureString.png)
 
-_Note: The string size is computed from the origin to the rightmost pixel rendered by any character glyph. This has the effect of ignoring 'trailing spaces'._
+> The string size is computed from the origin to the rightmost pixel rendered by any character glyph. This has the effect of ignoring 'trailing spaces'.
 
 * **MeasureDrawBounds** which returns a ``RECT`` bounding the string.
 
@@ -99,8 +109,6 @@ There is no special handling for the bell character (``\a`` - ASCII character 7)
 
 This implementation supports sparse fonts, so if you are localizing into languages such as Chinese, Japanese, or Korean, you can build a ``.spritefont`` including only the specific characters needed by your program. This is usually a good idea for CJK languages, as a complete CJK character set is too large to fit in a Direct3D texture! If you need full CJK support, DrectWrite would be a better choice if available on your target platform. SpriteFont does not support combining characters or right-to-left (RTL) layout, so it will not work for languages with complex layout requirements such as Arabic or Thai.
 
-> Note: This XNA Game Studio article [How to: Create a Localized Game](https://msdn.microsoft.com/en-us/library/ff966426.aspx) describes how to use the C# content pipeline to scan the game's strings and create a font from it. You have to use a different solution for DirectX Tool Kit but the idea is the same.
-
 # ASCII
 The default character region for [MakeSpriteFont](https://github.com/Microsoft/DirectXTK/wiki/MakeSpriteFont) from 32 to 127 covers the standard 7-bit [ASCII](http://ascii-table.com/ascii.php) range. For example, here is a C++ Unicode string for the printable characters (this would be an ASCII string if you remove the L prefix).
 
@@ -111,15 +119,17 @@ The default character region for [MakeSpriteFont](https://github.com/Microsoft/D
 
 If you are wanting to render an [extended ASCII](http://ascii-table.com/ascii-extended-pc-list.php) string with SpriteFont, you need to capture the full set of characters which are not contiguous in Unicode (see [MakeSpriteFont](https://github.com/Microsoft/DirectXTK/wiki/MakeSpriteFont) for details). You then need to convert your 'extended ASCII' string to Unicode using [Code page 437](http://en.wikipedia.org/wiki/Code_page_437) before calling ``DrawString``.
 
-    char ascii[...];
-    wchar_t unicode[...];
-    if (!MultiByteToWideChar(437, MB_PRECOMPOSED,
-        ascii, length-of-ascii-string,
-        unicode, length-of-unicode-string))
-    {
-        // Error
-    }
-    spriteFont->DrawString(spriteBatch.get(), unicode, ...)
+```cpp
+char ascii[...];
+wchar_t unicode[...];
+if (!MultiByteToWideChar(437, MB_PRECOMPOSED,
+    ascii, length-of-ascii-string,
+    unicode, length-of-unicode-string))
+{
+    // Error
+}
+spriteFont->DrawString(spriteBatch.get(), unicode, ...)
+```
 
 For example, here is a C++ Unicode string with the full extended ASCII IBM PC character set from 128 to 255:
 
@@ -134,7 +144,7 @@ For example, here is a C++ Unicode string with the full extended ASCII IBM PC ch
     00B5\x03C4\x03A6\x0398\x03A9\x03B4\x221E\x03C6\x03B5\x2229\x2261\x00B1\x2265\x22
     64\x2320\x2321\x00F7\x2248\x00B0\x2219\x00B7\x221A\x207F\x00B2\x25A0\x00A0"
 
-_The Xbox One exclusive apps version of MultiByteToWideChar does not support code page 437._
+> The Xbox One exclusive apps version of ``MultiByteToWideChar`` does not support code page 437. Generally you should avoid using specific codepages and prefer the use of ``CP_UTF8`` for better portability.
 
 # Applications
 

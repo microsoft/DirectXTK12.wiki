@@ -3,37 +3,42 @@ When creating Pipeline State Objects (PSO), DirectX 12 requires the input layout
 **Related tutorial:** [[Simple rendering]], [[3D shapes]]
 
 # Header
-
-    #include "EffectPipelineStateDescription.h"
+```cpp
+#include "EffectPipelineStateDescription.h"
+```
 
 # Initialization
 
 Typically used during resource creation such as the following, typically used with values from [[CommonStates]]:
 
-    RenderTargetState rtState(m_deviceResources->GetBackBufferFormat(),
-        m_deviceResources->GetDepthBufferFormat());
+```cpp
+RenderTargetState rtState(m_deviceResources->GetBackBufferFormat(),
+    m_deviceResources->GetDepthBufferFormat());
 
-    EffectPipelineStateDescription pd(
-        &InputLayout,
-        CommonStates::Opaque,
-        CommonStates::DepthDefault,
-        CommonStates::CullCounterClockwise,
-        rtState);
+EffectPipelineStateDescription pd(
+    &InputLayout,
+    CommonStates::Opaque,
+    CommonStates::DepthDefault,
+    CommonStates::CullCounterClockwise,
+    rtState);
+```
 
-# Usage 
+# Usage
 
 The full parameter list is as follows:
 
-    EffectPipelineStateDescription(
-        const D3D12_INPUT_LAYOUT_DESC* inputLayout,
-        const D3D12_BLEND_DESC& blend,
-        const D3D12_DEPTH_STENCIL_DESC& depthStencil,
-        const D3D12_RASTERIZER_DESC& rasterizer,
-        const RenderTargetState& renderTarget,
-        D3D12_PRIMITIVE_TOPOLOGY_TYPE primitiveTopology
-            = D3D12_PRIMITIVE_TOPOLOGY_TYPE_TRIANGLE,
-        D3D12_INDEX_BUFFER_STRIP_CUT_VALUE stripCutValue
-            = D3D12_INDEX_BUFFER_STRIP_CUT_VALUE_DISABLED)
+```cpp
+EffectPipelineStateDescription(
+    const D3D12_INPUT_LAYOUT_DESC* inputLayout,
+    const D3D12_BLEND_DESC& blend,
+    const D3D12_DEPTH_STENCIL_DESC& depthStencil,
+    const D3D12_RASTERIZER_DESC& rasterizer,
+    const RenderTargetState& renderTarget,
+    D3D12_PRIMITIVE_TOPOLOGY_TYPE primitiveTopology
+        = D3D12_PRIMITIVE_TOPOLOGY_TYPE_TRIANGLE,
+    D3D12_INDEX_BUFFER_STRIP_CUT_VALUE stripCutValue
+        = D3D12_INDEX_BUFFER_STRIP_CUT_VALUE_DISABLED)
+```
 
 You can set _inputLayout_ to nullptr when the input layout comes from another source (see [[EffectFactory]] and [[Model]]) or if there's no vertex buffer being bound for rendering.
 
@@ -41,20 +46,22 @@ You can set _inputLayout_ to nullptr when the input layout comes from another so
 
 While generally used by [[Effects]] internally, you can use this public method to create your own PSO based on the state description:
 
-    ComPtr<ID3D12PipelineState> pso;
+```cpp
+ComPtr<ID3D12PipelineState> pso;
 
-    // You provide the required root signature for your shaders
-    ID3D12RootSignature* rootSignature = ...; 
+// You provide the required root signature for your shaders
+ID3D12RootSignature* rootSignature = ...;
 
-    D3D12_SHADER_BYTECODE vertexShader = { ... };
-    D3D12_SHADER_BYTECODE pixelShader= { ... };
+D3D12_SHADER_BYTECODE vertexShader = { ... };
+D3D12_SHADER_BYTECODE pixelShader= { ... };
 
-    pd.CreatePipelineState(
-        device,
-        rootSignature,
-        vertexShader,
-        pixelShader,
-        &pso);
+pd.CreatePipelineState(
+    device,
+    rootSignature,
+    vertexShader,
+    pixelShader,
+    &pso);
+```
 
 > The interface only supports providing the Vertex Shader and Pixel Shader stages as these are the most common ones used by the tool kit. If you need to use other stages like the Geometry Shader, Hull Shader, etc. then use can use ``ID3D12Device::CreateGraphicsPipelineState`` directly and the ``GetDesc`` method to get the basic parameters from the class.
 
@@ -62,20 +69,18 @@ While generally used by [[Effects]] internally, you can use this public method t
 
 Since the pipeline state description is a large structure, the [[EffectFactory]] relies on a hashing function to see if two descriptions are the same.
 
-    uint32_t hash = pd.ComputeHash();
+```cpp
+uint32_t hash = pd.ComputeHash();
+```
 
 > This hash is a simple CRC32, and is not cryptographically secure.
 
-**Note that the hash currently ignores the input layout.**
+*Note that the hash currently ignores the input layout.*
 
 # Threading model
 Creation of resources is fully asynchronous, so you can create many PSOs at the same time.
 
 # Further reading
-[Managing Graphics Pipeline State in Direct3D 12](https://msdn.microsoft.com/en-us/library/windows/desktop/dn899196.aspx)
+[Managing Graphics Pipeline State in Direct3D 12](https://docs.microsoft.com/en-us/windows/desktop/direct3d12/managing-graphics-pipeline-state-in-direct3d-12)
 
-[Root Signatures](https://msdn.microsoft.com/en-us/library/windows/desktop/dn899208.aspx)
-
-
-
-
+[Root Signatures](https://docs.microsoft.com/en-us/windows/desktop/direct3d12/root-signatures)

@@ -11,29 +11,35 @@ The VertexTypes.h header defines these commonly used vertex data structures:
 * VertexPositionNormalColorTexture
 
 # Header
-    #include <VertexTypes.h>
+```cpp
+#include <VertexTypes.h>
+```
 
 # Input Layout
 Each type provides a ``D3D12_INPUT_LAYOUT_DESC`` structure which can be used when creating a Pipeline State Object (PSO):
 
-    D3D12_GRAPHICS_PIPELINE_STATE_DESC psoDesc = {};
-    psoDesc.InputLayout = VertexPositionColor::InputLayout;
-    ...
-    DX::ThrowIfFailed(
-        device->CreateGraphicsPipelineState(&psoDesc,
-            IID_PPV_ARGS(m_pipelineState.ReleaseAndGetAddressOf())));
+```cpp
+D3D12_GRAPHICS_PIPELINE_STATE_DESC psoDesc = {};
+psoDesc.InputLayout = VertexPositionColor::InputLayout;
+...
+DX::ThrowIfFailed(
+    device->CreateGraphicsPipelineState(&psoDesc,
+        IID_PPV_ARGS(m_pipelineState.ReleaseAndGetAddressOf())));
+```
 
 They are typically used with [[EffectPipelineStateDescription|Effects]]:
 
-    RenderTargetState rtState(m_deviceResources->GetBackBufferFormat(),
-        m_deviceResources->GetDepthBufferFormat());
+```cpp
+RenderTargetState rtState(m_deviceResources->GetBackBufferFormat(),
+    m_deviceResources->GetDepthBufferFormat());
 
-    EffectPipelineStateDescription pd(
-        &VertexPositionColor::InputLayout,
-        CommonStates::Opaque,
-        CommonStates::DepthDefault,
-        CommonStates::CullNone,
-        rtState);
+EffectPipelineStateDescription pd(
+    &VertexPositionColor::InputLayout,
+    CommonStates::Opaque,
+    CommonStates::DepthDefault,
+    CommonStates::CullNone,
+    rtState);
+```
 
 # Usage
 

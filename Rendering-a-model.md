@@ -30,85 +30,97 @@ Then from the top menu in Visual Studio select **Project** / **Add Existing Item
 
 In the **Game.h** file, add the following variables to the bottom of the Game class's private declarations (right after where you added ``m_graphicsMemory`` as part of setup):
 
-    DirectX::SimpleMath::Matrix m_world;
-    DirectX::SimpleMath::Matrix m_view;
-    DirectX::SimpleMath::Matrix m_proj;
+```cpp
+DirectX::SimpleMath::Matrix m_world;
+DirectX::SimpleMath::Matrix m_view;
+DirectX::SimpleMath::Matrix m_proj;
 
-    std::unique_ptr<DirectX::CommonStates> m_states;
-    std::unique_ptr<DirectX::EffectFactory> m_fxFactory;
-    std::unique_ptr<DirectX::EffectTextureFactory> m_modelResources; 
-    std::unique_ptr<DirectX::Model> m_model;
-    std::vector<std::shared_ptr<DirectX::IEffect>> m_modelNormal;
+std::unique_ptr<DirectX::CommonStates> m_states;
+std::unique_ptr<DirectX::EffectFactory> m_fxFactory;
+std::unique_ptr<DirectX::EffectTextureFactory> m_modelResources;
+std::unique_ptr<DirectX::Model> m_model;
+std::vector<std::shared_ptr<DirectX::IEffect>> m_modelNormal;
+```
 
 In **Game.cpp**, add to the TODO of **CreateDevice** right after you create ``m_graphicsMemory``:
 
-    m_states = std::make_unique<CommonStates>(m_d3dDevice.Get());
+```cpp
+m_states = std::make_unique<CommonStates>(m_d3dDevice.Get());
 
-    m_model = Model::CreateFromSDKMESH(L"cup.sdkmesh");
+m_model = Model::CreateFromSDKMESH(L"cup.sdkmesh");
 
-    ResourceUploadBatch resourceUpload(m_d3dDevice.Get());
+ResourceUploadBatch resourceUpload(m_d3dDevice.Get());
 
-    resourceUpload.Begin();
+resourceUpload.Begin();
 
-    m_model->LoadStaticBuffers(m_d3dDevice.Get(), resourceUpload);
+m_model->LoadStaticBuffers(m_d3dDevice.Get(), resourceUpload);
 
-    m_modelResources = m_model->LoadTextures(m_d3dDevice.Get(), resourceUpload);
+m_modelResources = m_model->LoadTextures(m_d3dDevice.Get(), resourceUpload);
 
-    m_fxFactory = std::make_unique<EffectFactory>(m_modelResources->Heap(), m_states->Heap());
+m_fxFactory = std::make_unique<EffectFactory>(m_modelResources->Heap(), m_states->Heap());
 
-    auto uploadResourcesFinished = resourceUpload.End(m_commandQueue.Get());
+auto uploadResourcesFinished = resourceUpload.End(m_commandQueue.Get());
 
-    uploadResourcesFinished.wait();
+uploadResourcesFinished.wait();
 
-    RenderTargetState rtState(DXGI_FORMAT_B8G8R8A8_UNORM, DXGI_FORMAT_D32_FLOAT);
+RenderTargetState rtState(DXGI_FORMAT_B8G8R8A8_UNORM, DXGI_FORMAT_D32_FLOAT);
 
-    EffectPipelineStateDescription pd(
-        nullptr,
-        CommonStates::Opaque,
-        CommonStates::DepthDefault,
-        CommonStates::CullClockwise,
-        rtState);
+EffectPipelineStateDescription pd(
+    nullptr,
+    CommonStates::Opaque,
+    CommonStates::DepthDefault,
+    CommonStates::CullClockwise,
+    rtState);
 
-    EffectPipelineStateDescription pdAlpha(
-        nullptr,
-        CommonStates::AlphaBlend,
-        CommonStates::DepthDefault,
-        CommonStates::CullClockwise,
-        rtState);
+EffectPipelineStateDescription pdAlpha(
+    nullptr,
+    CommonStates::AlphaBlend,
+    CommonStates::DepthDefault,
+    CommonStates::CullClockwise,
+    rtState);
 
-    m_modelNormal = m_model->CreateEffects(*m_fxFactory, pd, pdAlpha);
+m_modelNormal = m_model->CreateEffects(*m_fxFactory, pd, pdAlpha);
 
-    m_world = Matrix::Identity;
+m_world = Matrix::Identity;
+```
 
 In **Game.cpp**, add to the TODO of **CreateResources**:
 
-    m_view = Matrix::CreateLookAt(Vector3(2.f, 2.f, 2.f),
-        Vector3::Zero, Vector3::UnitY);
-    m_proj = Matrix::CreatePerspectiveFieldOfView(XM_PI / 4.f,
-        float(backBufferWidth) / float(backBufferHeight), 0.1f, 10.f);
+```cpp
+m_view = Matrix::CreateLookAt(Vector3(2.f, 2.f, 2.f),
+    Vector3::Zero, Vector3::UnitY);
+m_proj = Matrix::CreatePerspectiveFieldOfView(XM_PI / 4.f,
+    float(backBufferWidth) / float(backBufferHeight), 0.1f, 10.f);
+```
 
 In **Game.cpp**, add to the TODO of **OnDeviceLost**:
 
-    m_states.reset();
-    m_fxFactory.reset();
-    m_modelResources.reset();
-    m_model.reset();
-    m_modelNormal.clear();
+```cpp
+m_states.reset();
+m_fxFactory.reset();
+m_modelResources.reset();
+m_model.reset();
+m_modelNormal.clear();
+```
 
 In **Game.cpp**, add to the TODO of **Render**:
 
-    ID3D12DescriptorHeap* heaps[] = { m_modelResources->Heap(), m_states->Heap() };
-    m_commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+```cpp
+ID3D12DescriptorHeap* heaps[] = { m_modelResources->Heap(), m_states->Heap() };
+m_commandList->SetDescriptorHeaps(_countof(heaps), heaps);
 
-    Model::UpdateEffectMatrices(m_modelNormal, m_world, m_view, m_proj);
+Model::UpdateEffectMatrices(m_modelNormal, m_world, m_view, m_proj);
 
-    m_model->Draw(m_commandList.Get(), m_modelNormal.cbegin());
+m_model->Draw(m_commandList.Get(), m_modelNormal.cbegin());
+```
 
 In **Game.cpp**, add to the TODO of **Update**:
 
-    float time = float(timer.GetTotalSeconds());
+```cpp
+float time = float(timer.GetTotalSeconds());
 
-    m_world = Matrix::CreateRotationZ(cosf(time) * 2.f);
+m_world = Matrix::CreateRotationZ(cosf(time) * 2.f);
+```
 
 Build and run and you will see our cup model rendered with default lighting:
 
@@ -120,52 +132,60 @@ Build and run and you will see our cup model rendered with default lighting:
 
 # Updating effects settings in a model
 
-The Model class creates effects for the loaded materials which are set to default lighting parameters. Because the effects system is flexible, we must first enable [C++ Run-Time Type Information](https://msdn.microsoft.com/en-us/library/b2ay8610.aspx) (RTTI) in order to safely discover the various interfaces supported at runtime. From the drop-down menu, select **Project** / **Properties**. Set to "All Configurations" / "All Platforms". On the left-hand tree view select **``C/C++``** / **Language**. Then set "Enable Run-Time Type Information" to "Yes". Click "OK".
+The Model class creates effects for the loaded materials which are set to default lighting parameters. Because the effects system is flexible, we must first enable [C++ Run-Time Type Information](https://docs.microsoft.com/en-us/cpp/cpp/run-time-type-information) (RTTI) in order to safely discover the various interfaces supported at runtime. From the drop-down menu, select **Project** / **Properties**. Set to "All Configurations" / "All Platforms". On the left-hand tree view select **``C/C++``** / **Language**. Then set "Enable Run-Time Type Information" to "Yes". Click "OK".
 
 ![Screenshot C++ RTTI settings](https://github.com/Microsoft/DirectXTK12/wiki/images/settingsRTTI.PNG)
 
 In the **Game.h** file, add the following variable to the bottom of the Game class's private declarations:
 
-    std::vector<std::shared_ptr<DirectX::IEffect>> m_modelFog;
+```cpp
+std::vector<std::shared_ptr<DirectX::IEffect>> m_modelFog;
+```
 
 In **Game.cpp**, add to the TODO of **CreateDevice** after you create the ``m_modelNormal`` effect array:
 
-    m_fxFactory->EnableFogging(true);
-    m_fxFactory->EnablePerPixelLighting(true);
-    m_modelFog = m_model->CreateEffects(*m_fxFactory, pd, pdAlpha);
+```cpp
+m_fxFactory->EnableFogging(true);
+m_fxFactory->EnablePerPixelLighting(true);
+m_modelFog = m_model->CreateEffects(*m_fxFactory, pd, pdAlpha);
 
-    for (auto& effect : m_modelFog)
+for (auto& effect : m_modelFog)
+{
+    auto lights = dynamic_cast<IEffectLights*>(effect.get());
+    if (lights)
     {
-        auto lights = dynamic_cast<IEffectLights*>(effect.get());
-        if (lights)
-        {
-            lights->SetLightEnabled(0, true);
-            lights->SetLightDiffuseColor(0, Colors::Gold);
-            lights->SetLightEnabled(1, false);
-            lights->SetLightEnabled(2, false);
-        }
-
-        auto fog = dynamic_cast<IEffectFog*>(effect.get());
-        if (fog)
-        {
-            fog->SetFogColor(Colors::CornflowerBlue);
-            fog->SetFogStart(3.f);
-            fog->SetFogEnd(4.f);
-        }
+        lights->SetLightEnabled(0, true);
+        lights->SetLightDiffuseColor(0, Colors::Gold);
+        lights->SetLightEnabled(1, false);
+        lights->SetLightEnabled(2, false);
     }
+
+    auto fog = dynamic_cast<IEffectFog*>(effect.get());
+    if (fog)
+    {
+        fog->SetFogColor(Colors::CornflowerBlue);
+        fog->SetFogStart(3.f);
+        fog->SetFogEnd(4.f);
+    }
+}
+```
 
 In **Game.cpp**, add to the TODO of **OnDeviceLost**:
 
-    m_modelFog.clear();
+```cpp
+m_modelFog.clear();
+```
 
 In **Game.cpp**, modify the TODO of **Render**:
 
-    ID3D12DescriptorHeap* heaps[] = { m_modelResources->Heap(), m_states->Heap() };
-    m_commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+```cpp
+ID3D12DescriptorHeap* heaps[] = { m_modelResources->Heap(), m_states->Heap() };
+m_commandList->SetDescriptorHeaps(_countof(heaps), heaps);
 
-    Model::UpdateEffectMatrices(m_modelFog, m_world, m_view, m_proj);
+Model::UpdateEffectMatrices(m_modelFog, m_world, m_view, m_proj);
 
-    m_model->Draw(m_commandList.Get(), m_modelFog.cbegin());
+m_model->Draw(m_commandList.Get(), m_modelFog.cbegin());
+```
 
 Build and run to get our cup with a colored light, per-pixel rather than vertex lighting, and fogging enabled.
 

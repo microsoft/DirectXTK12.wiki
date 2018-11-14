@@ -3,14 +3,18 @@ CommonStates is a class which defines the most common combinations of Direct3D r
 **Related tutorials:** [[Sprites and textures]]
 
 # Header
-    #include <CommonStates.h>
+```cpp
+#include <CommonStates.h>
+```
 
 # Initialization
 
 The CommonStates constructor requires a Direct3D 12 device.
 
-    std::unique_ptr<CommonStates> states;
-    states = std::make_unique<CommonStates>(device);
+```cpp
+std::unique_ptr<CommonStates> states;
+states = std::make_unique<CommonStates>(device);
+```
 
 For exception safety, it is recommended you make use of the C++ [RAII](http://en.wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
 
@@ -20,26 +24,32 @@ For exception safety, it is recommended you make use of the C++ [RAII](http://en
 
 The static methods provide a ``D3D12_*_DESC`` structure which can be used to create a Pipeline State Object (PSO):
 
-    D3D12_GRAPHICS_PIPELINE_STATE_DESC psoDesc = {};
-    psoDesc.RasterizerState = CommonStates::CullNone;
-    psoDesc.BlendState = CommonStates::Opaque;
-    psoDesc.DepthStencilState = CommonStates::DepthDefault;
-    ...
-    DX::ThrowIfFailed(
-        device->CreateGraphicsPipelineState(&psoDesc,
-            IID_PPV_ARGS(m_pipelineState.ReleaseAndGetAddressOf())));
+```cpp
+D3D12_GRAPHICS_PIPELINE_STATE_DESC psoDesc = {};
+psoDesc.RasterizerState = CommonStates::CullNone;
+psoDesc.BlendState = CommonStates::Opaque;
+psoDesc.DepthStencilState = CommonStates::DepthDefault;
+
+...
+
+DX::ThrowIfFailed(
+    device->CreateGraphicsPipelineState(&psoDesc,
+        IID_PPV_ARGS(m_pipelineState.ReleaseAndGetAddressOf())));
+```
 
 They are typically used with [[EffectPipelineStateDescription|Effects]]:
 
-    RenderTargetState rtState(m_deviceResources->GetBackBufferFormat(),
-        m_deviceResources->GetDepthBufferFormat());
+```cpp
+RenderTargetState rtState(m_deviceResources->GetBackBufferFormat(),
+    m_deviceResources->GetDepthBufferFormat());
 
-    EffectPipelineStateDescription pd(
-        &VertexPositionColor::InputLayout,
-        CommonStates::Opaque,
-        CommonStates::DepthDefault,
-        CommonStates::CullNone,
-        rtState);
+EffectPipelineStateDescription pd(
+    &VertexPositionColor::InputLayout,
+    CommonStates::Opaque,
+    CommonStates::DepthDefault,
+    CommonStates::CullNone,
+    rtState);
+```
 
 # Blending State
 
@@ -52,7 +62,7 @@ They are typically used with [[EffectPipelineStateDescription|Effects]]:
 
 For standard drawing, typically you should make use of ``Opaque``.
 
-For drawing alpha-blended objects, you should use ``AlphaBlend`` if using premultiplied alpha, or 
+For drawing alpha-blended objects, you should use ``AlphaBlend`` if using premultiplied alpha, or
 ``NonPremultiplied`` if using 'straight' alpha.
 
 For multipass rendering, you'd typically use ``Additive``.
@@ -116,8 +126,10 @@ This class also provides heap-based descriptors for use with [[Effects]] and to 
 
 To use these you must provide the CommonStates **Heap** to the command-list. Usage for the built-in shaders is typically in conjunction with a [[DescriptorHeap]] of texture descriptors as follows:
 
-    ID3D12DescriptorHeap* heaps[] = { resourceDescriptors->Heap(), states->Heap() };
-    commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+```cpp
+ID3D12DescriptorHeap* heaps[] = { resourceDescriptors->Heap(), states->Heap() };
+commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+```
 
 You can also refer to these heap sampler descriptors by index using ``SamplerIndex``
 
@@ -138,159 +150,166 @@ These common states are equivalent to using the following descriptors:
 
 ## Blend states
 
-    CD3DX12_DEFAULT def;
+```cpp
+CD3DX12_DEFAULT def;
 
-    // Opaque
-    CD3DX12_BLEND_DESC desc(def);
+// Opaque
+CD3DX12_BLEND_DESC desc(def);
 
-    // AlphaBlend
-    CD3DX12_BLEND_DESC desc(def);
-    desc.RenderTarget[0].BlendEnable = TRUE;
-    desc.RenderTarget[0].SrcBlend =
-    desc.RenderTarget[0].SrcBlendAlpha = D3D12_BLEND_ONE;
-    desc.RenderTarget[0].DestBlend =
-    desc.RenderTarget[0].DestBlendAlpha = D3D12_BLEND_INV_SRC_ALPHA;
+// AlphaBlend
+CD3DX12_BLEND_DESC desc(def);
+desc.RenderTarget[0].BlendEnable = TRUE;
+desc.RenderTarget[0].SrcBlend =
+desc.RenderTarget[0].SrcBlendAlpha = D3D12_BLEND_ONE;
+desc.RenderTarget[0].DestBlend =
+desc.RenderTarget[0].DestBlendAlpha = D3D12_BLEND_INV_SRC_ALPHA;
 
-    // Additive
-    CD3DX12_BLEND_DESC desc(def);
-    desc.RenderTarget[0].BlendEnable = TRUE;
-    desc.RenderTarget[0].SrcBlend =
-    desc.RenderTarget[0].SrcBlendAlpha = D3D12_BLEND_SRC_ALPHA;
-    desc.RenderTarget[0].DestBlend =
-    desc.RenderTarget[0].DestBlendAlpha = D3D12_BLEND_ONE;
+// Additive
+CD3DX12_BLEND_DESC desc(def);
+desc.RenderTarget[0].BlendEnable = TRUE;
+desc.RenderTarget[0].SrcBlend =
+desc.RenderTarget[0].SrcBlendAlpha = D3D12_BLEND_SRC_ALPHA;
+desc.RenderTarget[0].DestBlend =
+desc.RenderTarget[0].DestBlendAlpha = D3D12_BLEND_ONE;
 
-    // NonPremultiplied
-    CD3DX12_BLEND_DESC desc(def);
-    desc.RenderTarget[0].BlendEnable = TRUE;
-    desc.RenderTarget[0].SrcBlend =
-    desc.RenderTarget[0].SrcBlendAlpha = D3D12_BLEND_SRC_ALPHA;
-    desc.RenderTarget[0].DestBlend =
-    desc.RenderTarget[0].DestBlendAlpha = D3D12_BLEND_INV_SRC_ALPHA;
+// NonPremultiplied
+CD3DX12_BLEND_DESC desc(def);
+desc.RenderTarget[0].BlendEnable = TRUE;
+desc.RenderTarget[0].SrcBlend =
+desc.RenderTarget[0].SrcBlendAlpha = D3D12_BLEND_SRC_ALPHA;
+desc.RenderTarget[0].DestBlend =
+desc.RenderTarget[0].DestBlendAlpha = D3D12_BLEND_INV_SRC_ALPHA;
+```
 
 ## Depth/Stencil states
 
-    CD3DX12_DEFAULT def;
+```cpp
+CD3DX12_DEFAULT def;
 
-    // DepthNone
-    CD3DX12_DEPTH_STENCIL_DESC desc(def);
-    desc.DepthEnable = FALSE;
-    desc.DepthWriteMask = D3D12_DEPTH_WRITE_MASK_ZERO;
-    desc.DepthFunc = D3D12_COMPARISON_FUNC_LESS_EQUAL;
+// DepthNone
+CD3DX12_DEPTH_STENCIL_DESC desc(def);
+desc.DepthEnable = FALSE;
+desc.DepthWriteMask = D3D12_DEPTH_WRITE_MASK_ZERO;
+desc.DepthFunc = D3D12_COMPARISON_FUNC_LESS_EQUAL;
 
-    // DepthDefault
-    CD3DX12_DEPTH_STENCIL_DESC desc(def);
-    desc.DepthFunc = D3D12_COMPARISON_FUNC_LESS_EQUAL;
+// DepthDefault
+CD3DX12_DEPTH_STENCIL_DESC desc(def);
+desc.DepthFunc = D3D12_COMPARISON_FUNC_LESS_EQUAL;
 
-    // DepthRead
-    CD3DX12_DEPTH_STENCIL_DESC desc(def);
-    desc.DepthWriteMask = D3D12_DEPTH_WRITE_MASK_ZERO;
-    desc.DepthFunc = D3D12_COMPARISON_FUNC_LESS_EQUAL;
+// DepthRead
+CD3DX12_DEPTH_STENCIL_DESC desc(def);
+desc.DepthWriteMask = D3D12_DEPTH_WRITE_MASK_ZERO;
+desc.DepthFunc = D3D12_COMPARISON_FUNC_LESS_EQUAL;
+```
 
 ## Rasterizer states
 
-    // CullNone
-    CD3DX12_RASTERIZER_DESC desc(D3D12_FILL_MODE_SOLID, D3D12_CULL_MODE_NONE,
-        FALSE /* FrontCounterClockwise */,
-        D3D12_DEFAULT_DEPTH_BIAS,
-        D3D12_DEFAULT_DEPTH_BIAS_CLAMP,
-        D3D12_DEFAULT_SLOPE_SCALED_DEPTH_BIAS,
-        TRUE /* DepthClipEnable */,
-        TRUE /* MultisampleEnable */,
-        FALSE /* AntialiasedLineEnable */,
-        0 /* ForceSampleCount */,
-        D3D12_CONSERVATIVE_RASTERIZATION_MODE_OFF);
+```cpp
+// CullNone
+CD3DX12_RASTERIZER_DESC desc(D3D12_FILL_MODE_SOLID, D3D12_CULL_MODE_NONE,
+    FALSE /* FrontCounterClockwise */,
+    D3D12_DEFAULT_DEPTH_BIAS,
+    D3D12_DEFAULT_DEPTH_BIAS_CLAMP,
+    D3D12_DEFAULT_SLOPE_SCALED_DEPTH_BIAS,
+    TRUE /* DepthClipEnable */,
+    TRUE /* MultisampleEnable */,
+    FALSE /* AntialiasedLineEnable */,
+    0 /* ForceSampleCount */,
+    D3D12_CONSERVATIVE_RASTERIZATION_MODE_OFF);
 
-    // CullClockwise
-    CD3DX12_RASTERIZER_DESC desc(D3D12_FILL_MODE_SOLID, D3D12_CULL_MODE_FRONT,
-        FALSE /* FrontCounterClockwise */,
-        D3D12_DEFAULT_DEPTH_BIAS,
-        D3D12_DEFAULT_DEPTH_BIAS_CLAMP,
-        D3D12_DEFAULT_SLOPE_SCALED_DEPTH_BIAS,
-        TRUE /* DepthClipEnable */,
-        TRUE /* MultisampleEnable */,
-        FALSE /* AntialiasedLineEnable */,
-        0 /* ForceSampleCount */,
-        D3D12_CONSERVATIVE_RASTERIZATION_MODE_OFF);
+// CullClockwise
+CD3DX12_RASTERIZER_DESC desc(D3D12_FILL_MODE_SOLID, D3D12_CULL_MODE_FRONT,
+    FALSE /* FrontCounterClockwise */,
+    D3D12_DEFAULT_DEPTH_BIAS,
+    D3D12_DEFAULT_DEPTH_BIAS_CLAMP,
+    D3D12_DEFAULT_SLOPE_SCALED_DEPTH_BIAS,
+    TRUE /* DepthClipEnable */,
+    TRUE /* MultisampleEnable */,
+    FALSE /* AntialiasedLineEnable */,
+    0 /* ForceSampleCount */,
+    D3D12_CONSERVATIVE_RASTERIZATION_MODE_OFF);
 
-    // CullCounterClockwise
-    CD3DX12_RASTERIZER_DESC desc(D3D12_FILL_MODE_SOLID, D3D12_CULL_MODE_BACK,
-        FALSE /* FrontCounterClockwise */,
-        D3D12_DEFAULT_DEPTH_BIAS,
-        D3D12_DEFAULT_DEPTH_BIAS_CLAMP,
-        D3D12_DEFAULT_SLOPE_SCALED_DEPTH_BIAS,
-        TRUE /* DepthClipEnable */,
-        TRUE /* MultisampleEnable */,
-        FALSE /* AntialiasedLineEnable */,
-        0 /* ForceSampleCount */,
-        D3D12_CONSERVATIVE_RASTERIZATION_MODE_OFF);
+// CullCounterClockwise
+CD3DX12_RASTERIZER_DESC desc(D3D12_FILL_MODE_SOLID, D3D12_CULL_MODE_BACK,
+    FALSE /* FrontCounterClockwise */,
+    D3D12_DEFAULT_DEPTH_BIAS,
+    D3D12_DEFAULT_DEPTH_BIAS_CLAMP,
+    D3D12_DEFAULT_SLOPE_SCALED_DEPTH_BIAS,
+    TRUE /* DepthClipEnable */,
+    TRUE /* MultisampleEnable */,
+    FALSE /* AntialiasedLineEnable */,
+    0 /* ForceSampleCount */,
+    D3D12_CONSERVATIVE_RASTERIZATION_MODE_OFF);
 
-    // Wireframe
-    CD3DX12_RASTERIZER_DESC desc(D3D12_FILL_MODE_WIREFRAME, D3D12_CULL_MODE_NONE,
-        FALSE /* FrontCounterClockwise */,
-        D3D12_DEFAULT_DEPTH_BIAS,
-        D3D12_DEFAULT_DEPTH_BIAS_CLAMP,
-        D3D12_DEFAULT_SLOPE_SCALED_DEPTH_BIAS,
-        TRUE /* DepthClipEnable */,
-        TRUE /* MultisampleEnable */,
-        FALSE /* AntialiasedLineEnable */,
-        0 /* ForceSampleCount */,
-        D3D12_CONSERVATIVE_RASTERIZATION_MODE_OFF);
+// Wireframe
+CD3DX12_RASTERIZER_DESC desc(D3D12_FILL_MODE_WIREFRAME, D3D12_CULL_MODE_NONE,
+    FALSE /* FrontCounterClockwise */,
+    D3D12_DEFAULT_DEPTH_BIAS,
+    D3D12_DEFAULT_DEPTH_BIAS_CLAMP,
+    D3D12_DEFAULT_SLOPE_SCALED_DEPTH_BIAS,
+    TRUE /* DepthClipEnable */,
+    TRUE /* MultisampleEnable */,
+    FALSE /* AntialiasedLineEnable */,
+    0 /* ForceSampleCount */,
+    D3D12_CONSERVATIVE_RASTERIZATION_MODE_OFF);
+```
 
 ## Sampler states
 
-    // PointWrap
-    D3D12_SAMPLER_DESC desc = { D3D12_FILTER_MIN_MAG_MIP_POINT,
-        D3D12_TEXTURE_ADDRESS_MODE_WRAP,
-        D3D12_TEXTURE_ADDRESS_MODE_WRAP,
-        D3D12_TEXTURE_ADDRESS_MODE_WRAP,
-        0, D3D12_MAX_MAXANISOTROPY, D3D12_COMPARISON_FUNC_NEVER,
-        { 0, 0, 0, 0 }, 0, D3D12_FLOAT32_MAX };
+```cpp
+// PointWrap
+D3D12_SAMPLER_DESC desc = { D3D12_FILTER_MIN_MAG_MIP_POINT,
+    D3D12_TEXTURE_ADDRESS_MODE_WRAP,
+    D3D12_TEXTURE_ADDRESS_MODE_WRAP,
+    D3D12_TEXTURE_ADDRESS_MODE_WRAP,
+    0, D3D12_MAX_MAXANISOTROPY, D3D12_COMPARISON_FUNC_NEVER,
+    { 0, 0, 0, 0 }, 0, D3D12_FLOAT32_MAX };
 
-    // PointClamp
-    D3D12_SAMPLER_DESC desc = { D3D12_FILTER_MIN_MAG_MIP_POINT,
-        D3D12_TEXTURE_ADDRESS_MODE_CLAMP,
-        D3D12_TEXTURE_ADDRESS_MODE_CLAMP,
-        D3D12_TEXTURE_ADDRESS_MODE_CLAMP,
-        0, D3D12_MAX_MAXANISOTROPY, D3D12_COMPARISON_FUNC_NEVER,
-        { 0, 0, 0, 0 }, 0, D3D12_FLOAT32_MAX };
+// PointClamp
+D3D12_SAMPLER_DESC desc = { D3D12_FILTER_MIN_MAG_MIP_POINT,
+    D3D12_TEXTURE_ADDRESS_MODE_CLAMP,
+    D3D12_TEXTURE_ADDRESS_MODE_CLAMP,
+    D3D12_TEXTURE_ADDRESS_MODE_CLAMP,
+    0, D3D12_MAX_MAXANISOTROPY, D3D12_COMPARISON_FUNC_NEVER,
+    { 0, 0, 0, 0 }, 0, D3D12_FLOAT32_MAX };
 
-    // LinearWrap
-    D3D12_SAMPLER_DESC desc = { D3D12_FILTER_MIN_MAG_MIP_LINEAR,
-        D3D12_TEXTURE_ADDRESS_MODE_WRAP,
-        D3D12_TEXTURE_ADDRESS_MODE_WRAP,
-        D3D12_TEXTURE_ADDRESS_MODE_WRAP,
-        0, D3D12_MAX_MAXANISOTROPY, D3D12_COMPARISON_FUNC_NEVER,
-        { 0, 0, 0, 0 }, 0, D3D12_FLOAT32_MAX };
+// LinearWrap
+D3D12_SAMPLER_DESC desc = { D3D12_FILTER_MIN_MAG_MIP_LINEAR,
+    D3D12_TEXTURE_ADDRESS_MODE_WRAP,
+    D3D12_TEXTURE_ADDRESS_MODE_WRAP,
+    D3D12_TEXTURE_ADDRESS_MODE_WRAP,
+    0, D3D12_MAX_MAXANISOTROPY, D3D12_COMPARISON_FUNC_NEVER,
+    { 0, 0, 0, 0 }, 0, D3D12_FLOAT32_MAX };
 
-    // LinearClamp
-    D3D12_SAMPLER_DESC desc = { D3D12_FILTER_MIN_MAG_MIP_LINEAR,
-        D3D12_TEXTURE_ADDRESS_MODE_CLAMP,
-        D3D12_TEXTURE_ADDRESS_MODE_CLAMP,
-        D3D12_TEXTURE_ADDRESS_MODE_CLAMP,
-        0, D3D12_MAX_MAXANISOTROPY, D3D12_COMPARISON_FUNC_NEVER,
-        { 0, 0, 0, 0 }, 0, D3D12_FLOAT32_MAX };
+// LinearClamp
+D3D12_SAMPLER_DESC desc = { D3D12_FILTER_MIN_MAG_MIP_LINEAR,
+    D3D12_TEXTURE_ADDRESS_MODE_CLAMP,
+    D3D12_TEXTURE_ADDRESS_MODE_CLAMP,
+    D3D12_TEXTURE_ADDRESS_MODE_CLAMP,
+    0, D3D12_MAX_MAXANISOTROPY, D3D12_COMPARISON_FUNC_NEVER,
+    { 0, 0, 0, 0 }, 0, D3D12_FLOAT32_MAX };
 
-    // AnisotropicWrap
-    D3D12_SAMPLER_DESC desc = { D3D12_FILTER_ANISOTROPIC,
-        D3D12_TEXTURE_ADDRESS_MODE_WRAP,
-        D3D12_TEXTURE_ADDRESS_MODE_WRAP,
-        D3D12_TEXTURE_ADDRESS_MODE_WRAP,
-        0, D3D12_MAX_MAXANISOTROPY, D3D12_COMPARISON_FUNC_NEVER,
-        { 0, 0, 0, 0 }, 0, D3D12_FLOAT32_MAX };
+// AnisotropicWrap
+D3D12_SAMPLER_DESC desc = { D3D12_FILTER_ANISOTROPIC,
+    D3D12_TEXTURE_ADDRESS_MODE_WRAP,
+    D3D12_TEXTURE_ADDRESS_MODE_WRAP,
+    D3D12_TEXTURE_ADDRESS_MODE_WRAP,
+    0, D3D12_MAX_MAXANISOTROPY, D3D12_COMPARISON_FUNC_NEVER,
+    { 0, 0, 0, 0 }, 0, D3D12_FLOAT32_MAX };
 
-    // AnisotropicClamp
-    D3D12_SAMPLER_DESC desc = { D3D12_FILTER_ANISOTROPIC,
-        D3D12_TEXTURE_ADDRESS_MODE_CLAMP,
-        D3D12_TEXTURE_ADDRESS_MODE_CLAMP,
-        D3D12_TEXTURE_ADDRESS_MODE_CLAMP,
-        0, D3D12_MAX_MAXANISOTROPY, D3D12_COMPARISON_FUNC_NEVER,
-        { 0, 0, 0, 0 }, 0, D3D12_FLOAT32_MAX };
+// AnisotropicClamp
+D3D12_SAMPLER_DESC desc = { D3D12_FILTER_ANISOTROPIC,
+    D3D12_TEXTURE_ADDRESS_MODE_CLAMP,
+    D3D12_TEXTURE_ADDRESS_MODE_CLAMP,
+    D3D12_TEXTURE_ADDRESS_MODE_CLAMP,
+    0, D3D12_MAX_MAXANISOTROPY, D3D12_COMPARISON_FUNC_NEVER,
+    { 0, 0, 0, 0 }, 0, D3D12_FLOAT32_MAX };
+```
 
 # Further reading
 
-[Managing Graphics Pipeline State in Direct3D 12](https://msdn.microsoft.com/en-us/library/windows/desktop/dn899196.aspx)
+[Managing Graphics Pipeline State in Direct3D 12](https://docs.microsoft.com/en-us/windows/desktop/direct3d12/managing-graphics-pipeline-state-in-direct3d-12)
 
 [State objects in XNA Game Studio 4.0](http://blogs.msdn.com/b/shawnhar/archive/2010/04/02/state-objects-in-xna-game-studio-4-0.aspx)
 
 [Premultiplied Alpha](http://www.shawnhargreaves.com/blogindex.html#premultipliedalpha)
-

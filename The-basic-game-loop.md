@@ -24,7 +24,7 @@ The newly created project contains the following files:
 ![Open Game Cpp](https://github.com/Microsoft/DirectXTK12/wiki/images/OpenGameCpp.png)
 
 * Precompiled header files
-  * pch.h 
+  * pch.h
   * pch.cpp
 * Main application entry-point and classic Windows procedure function or CoreWindow class
   * Main.cpp
@@ -60,7 +60,7 @@ Press F5 to build and run the application It displays the following window:
 
 > _Troubleshooting:_ If the base template fails to start, there are a few possibilities. First, if your system
 > doesn't have any Direct3D 12 capable device of any feature level, it will fail. Second if it runs fine in _Release_
-> but fails in _Debug_, then you likely do not have the [Graphics Tools](https://blogs.msdn.microsoft.com/vcblog/2015/03/31/visual-studio-2015-and-graphics-tools-for-windows-10/) Windows feature enabled which is required for the Debug Device as well as WARP12.
+> but fails in _Debug_, then you likely do not have the [Graphics Tools](https://blogs.msdn.microsoft.com/vcblog/2015/03/31/visual-studio-2015-and-graphics-tools-for-windows-10/) Windows feature enabled which is required for the Debug Device. Third, if it runs in _Debug_ but not in _Release_, then you probably don't have a Direct3D 12 capable hardware device and are only able to run the software WARP12 device--remember WARP12 is only supported on development systems.
 
 # Tour of the code
 For now, we'll focus on the content of ``Game.cpp`` (which is open by default).
@@ -68,43 +68,49 @@ For now, we'll focus on the content of ``Game.cpp`` (which is open by default).
 ## Initialize
 When the application first starts, execution is passed to the **Initialize** method. The TODO here by default leaves the applications [StepTimer](https://github.com/Microsoft/DirectXTK/wiki/StepTimer) in the 'variable length' mode. You uncomment the code if you want StepTimer in the 'fixed-step' mode. We'll explain this more once we get to ``Update``.
 
-    // Initialize the Direct3D resources required to run.
-    void Game::Initialize(HWND window, int width, int height)
-    {
-        m_window = window;
-        m_outputWidth = std::max( width, 1 );
-        m_outputHeight = std::max( height, 1 );
+```cpp
+// Initialize the Direct3D resources required to run.
+void Game::Initialize(HWND window, int width, int height)
+{
+    m_window = window;
+    m_outputWidth = std::max( width, 1 );
+    m_outputHeight = std::max( height, 1 );
 
-        CreateDevice();
+    CreateDevice();
 
-        CreateResources();
+    CreateResources();
 
-        // TODO: Change the timer settings if you want something other than the default
-        // variable timestep mode.
-        // e.g. for 60 FPS fixed timestep update logic, call:
-        /*
-        m_timer.SetFixedTimeStep(true);
-        m_timer.SetTargetElapsedSeconds(1.0 / 60);
-        */
-    }
+    // TODO: Change the timer settings if you want something other than the default
+    // variable timestep mode.
+    // e.g. for 60 FPS fixed timestep update logic, call:
+    /*
+    m_timer.SetFixedTimeStep(true);
+    m_timer.SetTargetElapsedSeconds(1.0 / 60);
+    */
+}
+```
 
 One of the two functions called by ``Initialize`` is the **CreateDevice** function which sets up a Direct3D 12 device. For _Debug_ builds, it enables the Direct3D "Debug device" which provides additional validation and diagnostic errors (seen in the "Output" window in Visual C++ when showing output from "Debug"). The TODO here is for adding the creation of objects that depend on the ``m_d3dDevice``, but do not care about the size of the rendering window.
 
-    // These are the resources that depend on the device.
-    void Game::CreateDevice()
-    {
-    ...
+```cpp
+// These are the resources that depend on the device.
+void Game::CreateDevice()
+{
+...
 
-        // TODO: Initialize device dependent objects here (independent of window size)
-    }
+    // TODO: Initialize device dependent objects here (independent of window size)
+}
+```
 
 The other function called by ``Initialize`` is the **CreateResources** function which sets up the swapchain (which defaults to a ``B8G8R8A8_UNORM`` format), and depth buffer (which defaults to ``DXGI_FORMAT_D32_FLOAT``). The TODO here is for adding the creation of objects that depend on the size of the rendering window. Note that this function could be creating these objects for the first time, it could be re-creating already existing objects due to a window-size change, or could be creating 'fresh' objects after a Direct3D device-removed or device-reset case.
 
-    void Game::CreateResources()
-    {
-    ...
-        // TODO: Initialize windows-size dependent objects here
-    }
+```cpp
+void Game::CreateResources()
+{
+...
+    // TODO: Initialize windows-size dependent objects here
+}
+```
 
 > Direct3D 12 requires the use of 'flip' style swap effects, either ``DXGI_SWAP_EFFECT_FLIP_SEQUENTIAL`` or ``DXGI_SWAP_EFFECT_FLIP_DISCARD``. These DXGI swap chains cannot be created with an ``DXGI_FORMAT_x_UNORM_SRGB`` format or use MSAA (aka ``SampleDesc.Count`` > 1). Both sRGB gamma-correction and MSAA require special handling. See [[DeviceResources]] for more details.
 
@@ -113,103 +119,113 @@ The **Update** method is intended to handle game-world state modification which 
 
 If in the ``Initialize`` method above you uncomment the TODO code, then each ``Update`` will be for a fixed time-step (1/60th of a second), with ``Update`` called as many time in a single 'frame' as needed to keep it up-to-date. This is called a 'fixed-step' mode and potentially be more stable for many kinds of simulations.
 
-    void Game::Update(DX::StepTimer const& timer)
-    {
-        float elapsedTime = float(timer.GetElapsedSeconds());
+```cpp
+void Game::Update(DX::StepTimer const& timer)
+{
+    float elapsedTime = float(timer.GetElapsedSeconds());
 
-        // TODO: Add your game logic here
-        elapsedTime;
-    }
+    // TODO: Add your game logic here
+    elapsedTime;
+}
+```
 
 ## Render
 The **Render** function which should render a single 'frame' of the scene, which starts by a ``Clear`` of the render target, and setting the rendering viewport & scissors. It ends with a ``Present`` of the rendered frame.
 
-    void Game::Render()
+```cpp
+void Game::Render()
+{
+    // Don't try to render anything before the first Update.
+    if (m_timer.GetFrameCount() == 0)
     {
-        // Don't try to render anything before the first Update.
-        if (m_timer.GetFrameCount() == 0)
-        {
-            return;
-        }
-
-        // Prepare the command list to render a new frame.
-        Clear();
-
-        // TODO: Add your rendering code here.
-
-        // Show the new frame.
-        Present();
+        return;
     }
+
+    // Prepare the command list to render a new frame.
+    Clear();
+
+    // TODO: Add your rendering code here.
+
+    // Show the new frame.
+    Present();
+}
+```
 
 ### Clear
-The **Clear** function defaults to a background color of the classic "Cornflower blue". For simplicity, the ``Clear`` method also performs the initial command list and allocator reset, as well as transition the render target to the proper state which is required to begin rendering a new frame. 
+The **Clear** function defaults to a background color of the classic "Cornflower blue". For simplicity, the ``Clear`` method also performs the initial command list and allocator reset, as well as transition the render target to the proper state which is required to begin rendering a new frame.
 
-    void Game::Clear()
-    {
-        // Reset command list and allocator.
-        DX::ThrowIfFailed(m_commandAllocators[m_backBufferIndex]->Reset());
-        DX::ThrowIfFailed(m_commandList->Reset(m_commandAllocators[m_backBufferIndex].Get(), nullptr));
+```cpp
+void Game::Clear()
+{
+    // Reset command list and allocator.
+    DX::ThrowIfFailed(m_commandAllocators[m_backBufferIndex]->Reset());
+    DX::ThrowIfFailed(m_commandList->Reset(m_commandAllocators[m_backBufferIndex].Get(), nullptr));
 
-        // Transition the render target into the correct state to allow for drawing into it.
-        D3D12_RESOURCE_BARRIER barrier = CD3DX12_RESOURCE_BARRIER::Transition(m_renderTargets[m_backBufferIndex].Get(), D3D12_RESOURCE_STATE_PRESENT, D3D12_RESOURCE_STATE_RENDER_TARGET);
-        m_commandList->ResourceBarrier(1, &barrier);
+    // Transition the render target into the correct state to allow for drawing into it.
+    D3D12_RESOURCE_BARRIER barrier = CD3DX12_RESOURCE_BARRIER::Transition(m_renderTargets[m_backBufferIndex].Get(), D3D12_RESOURCE_STATE_PRESENT, D3D12_RESOURCE_STATE_RENDER_TARGET);
+    m_commandList->ResourceBarrier(1, &barrier);
 
-        // Clear the views.
-        CD3DX12_CPU_DESCRIPTOR_HANDLE rtvDescriptor(m_rtvDescriptorHeap->GetCPUDescriptorHandleForHeapStart(), m_backBufferIndex, m_rtvDescriptorSize);
-        CD3DX12_CPU_DESCRIPTOR_HANDLE dsvDescriptor(m_dsvDescriptorHeap->GetCPUDescriptorHandleForHeapStart());
-        m_commandList->OMSetRenderTargets(1, &rtvDescriptor, FALSE, &dsvDescriptor);
-        m_commandList->ClearRenderTargetView(rtvDescriptor, Colors::CornflowerBlue, 0, nullptr);
-        m_commandList->ClearDepthStencilView(dsvDescriptor, D3D12_CLEAR_FLAG_DEPTH, 1.0f, 0, 0, nullptr);
+    // Clear the views.
+    CD3DX12_CPU_DESCRIPTOR_HANDLE rtvDescriptor(m_rtvDescriptorHeap->GetCPUDescriptorHandleForHeapStart(), m_backBufferIndex, m_rtvDescriptorSize);
+    CD3DX12_CPU_DESCRIPTOR_HANDLE dsvDescriptor(m_dsvDescriptorHeap->GetCPUDescriptorHandleForHeapStart());
+    m_commandList->OMSetRenderTargets(1, &rtvDescriptor, FALSE, &dsvDescriptor);
+    m_commandList->ClearRenderTargetView(rtvDescriptor, Colors::CornflowerBlue, 0, nullptr);
+    m_commandList->ClearDepthStencilView(dsvDescriptor, D3D12_CLEAR_FLAG_DEPTH, 1.0f, 0, 0, nullptr);
 
-        // Set the viewport and scissor rect.
-        D3D12_VIEWPORT viewport = { 0.0f, 0.0f, static_cast<float>(m_outputWidth), static_cast<float>(m_outputHeight), D3D12_MIN_DEPTH, D3D12_MAX_DEPTH };
-        D3D12_RECT scissorRect = { 0, 0, m_outputWidth, m_outputHeight };
-        m_commandList->RSSetViewports(1, &viewport);
-        m_commandList->RSSetScissorRects(1, &scissorRect);
-    }
+    // Set the viewport and scissor rect.
+    D3D12_VIEWPORT viewport = { 0.0f, 0.0f, static_cast<float>(m_outputWidth), static_cast<float>(m_outputHeight), D3D12_MIN_DEPTH, D3D12_MAX_DEPTH };
+    D3D12_RECT scissorRect = { 0, 0, m_outputWidth, m_outputHeight };
+    m_commandList->RSSetViewports(1, &viewport);
+    m_commandList->RSSetScissorRects(1, &scissorRect);
+}
+```
 
 ### Present
 In DirectX 12, the application is responsible for implementing the swapping of the back buffer. The **Present** method inserts a barrier to transition the render target to the present state, closes and executes the command list, presents the current frame, and then advances to the next frame. If needed, any fencing or blocking of rendering due to too many queued frames takes place here as well.
 
-    void Game::Present()
+```cpp
+void Game::Present()
+{
+    // Transition the render target to the state that allows it to be presented to the display.
+    D3D12_RESOURCE_BARRIER barrier = CD3DX12_RESOURCE_BARRIER::Transition(m_renderTargets[m_backBufferIndex].Get(), D3D12_RESOURCE_STATE_RENDER_TARGET, D3D12_RESOURCE_STATE_PRESENT);
+    m_commandList->ResourceBarrier(1, &barrier);
+
+    // Send the command list off to the GPU for processing.
+    DX::ThrowIfFailed(m_commandList->Close());
+    m_commandQueue->ExecuteCommandLists(1, CommandListCast(m_commandList.GetAddressOf()));
+
+    // The first argument instructs DXGI to block until VSync, putting the application
+    // to sleep until the next VSync. This ensures we don't waste any cycles rendering
+    // frames that will never be displayed to the screen.
+    HRESULT hr = m_swapChain->Present(1, 0);
+
+    // If the device was reset we must completely reinitialize the renderer.
+    if (hr == DXGI_ERROR_DEVICE_REMOVED || hr == DXGI_ERROR_DEVICE_RESET)
     {
-        // Transition the render target to the state that allows it to be presented to the display.
-        D3D12_RESOURCE_BARRIER barrier = CD3DX12_RESOURCE_BARRIER::Transition(m_renderTargets[m_backBufferIndex].Get(), D3D12_RESOURCE_STATE_RENDER_TARGET, D3D12_RESOURCE_STATE_PRESENT);
-        m_commandList->ResourceBarrier(1, &barrier);
-
-        // Send the command list off to the GPU for processing.
-        DX::ThrowIfFailed(m_commandList->Close());
-        m_commandQueue->ExecuteCommandLists(1, CommandListCast(m_commandList.GetAddressOf()));
-
-        // The first argument instructs DXGI to block until VSync, putting the application
-        // to sleep until the next VSync. This ensures we don't waste any cycles rendering
-        // frames that will never be displayed to the screen.
-        HRESULT hr = m_swapChain->Present(1, 0);
-
-        // If the device was reset we must completely reinitialize the renderer.
-        if (hr == DXGI_ERROR_DEVICE_REMOVED || hr == DXGI_ERROR_DEVICE_RESET)
-        {
-            OnDeviceLost();
-        }
-        else
-        {
-            DX::ThrowIfFailed(hr);
-
-            MoveToNextFrame();
-        }
+        OnDeviceLost();
     }
+    else
+    {
+        DX::ThrowIfFailed(hr);
+
+        MoveToNextFrame();
+    }
+}
+```
 
 ## Events
 The template includes a number of message handlers that are called for process state changes: **OnActivated**, **OnDeactivated**, **OnSuspending**, **OnResuming**, and **OnWindowSizeChanged**.  The UWP version also includes **ValidateDevice**, and display orientation is provided long with the window size.
 
 Since we are using [ComPtr](https://github.com/Microsoft/DirectXTK/wiki/ComPtr), most cleanup is automatic when the Game class is destroyed. If ``Present`` encounters a device-removed or device-reset, then the application needs to release all Direct3D objects and recreate the device, swapchain, and all Direct3D objects again. Therefore, the TODO in **OnDeviceLost** should be updated to release your application's Direct3D objects.
 
-    void Game::OnDeviceLost()
-    {
-        // TODO: Add Direct3D resource cleanup here
+```cpp
+void Game::OnDeviceLost()
+{
+    // TODO: Add Direct3D resource cleanup here
 
-    ...
-    }
+...
+}
+```
 
 > You will not get "device lost" all that often. In legacy Direct3D 9, you would routinely get a 'device lost' if you just ALT+TAB away from the application because the GPU used to be an 'exclusive' rather than 'shared' resource. The situation where you'd get ``DXGI_ERROR_DEVICE_RESET`` is if the driver crashes or the video hardware hangs. You get ``DXGI_ERROR_DEVICE_REMOVED`` if a new driver is installed while your application is running, or if you are running on a 'GPU is in the dock' style laptop and the laptop is undocked. You can test this case by opening the *Developer Command Prompt for Visual Studio* as an administrator, and typing ``dxcap -forcetdr`` which will immediately cause all currently running Direct3D apps to get a ``DXGI_ERROR_DEVICE_REMOVED`` event.
 
@@ -223,8 +239,10 @@ Many Direct3D functions return an ``HRESULT`` which is the standard for COM APIs
 
 The Win32 game template makes use of the helper function [ThrowIfFailed](https://github.com/Microsoft/DirectXTK/wiki/ThrowIfFailed) in the ``DX`` C++ namespace. This is the same helper that is used by the Windows Store and Windows phone VS templates. This helper throws a C++ exception if the standard ``FAILED`` macro returns true for a given ``HRESULT``.
 
-    DX::ThrowIfFailed(m_d3dDevice->CreateCommandQueue(&queueDesc,
-        IID_PPV_ARGS(m_commandQueue.ReleaseAndGetAddressOf())));
+```cpp
+DX::ThrowIfFailed(m_d3dDevice->CreateCommandQueue(&queueDesc,
+    IID_PPV_ARGS(m_commandQueue.ReleaseAndGetAddressOf())));
+```
 
 > Do not use ``hr == S_OK`` to check for success. Use ``SUCCEEDED(hr)`` instead.
 
@@ -241,4 +259,4 @@ For these tutorials, we make use of the ``DXGI_FORMAT_B8G8R8A8_UNORM`` backbuffe
 [Direct3D Win32 Game Visual Studio template](http://blogs.msdn.com/b/chuckw/archive/2015/01/06/direct3d-win32-game-visual-studio-template.aspx)  
 [Direct3D Game Visual Studio templates (Redux)](https://blogs.msdn.microsoft.com/chuckw/2015/12/17/direct3d-game-visual-studio-templates-redux)  
 [Manifest Madness](http://blogs.msdn.com/b/chuckw/archive/2013/09/10/manifest-madness.aspx)  
-[64-bit programming for Game Developers](http://msdn.microsoft.com/en-us/library/windows/desktop/ee418798.aspx)
+[64-bit programming for Game Developers](https://docs.microsoft.com/en-us/windows/desktop/DxTechArts/sixty-four-bit-programming-for-game-developers)

@@ -7,13 +7,15 @@ The caller must ensure that the bound vertex and index buffer and primitive topo
 
 Texturing effects require the GPU handle to the descriptor for the texture, and the caller must ensure the proper descriptor heap is active before applying the effect.
 
-    effect->Apply( commandList );
+```cpp
+effect->Apply( commandList );
 
-    commandList->IASetVertexBuffers(0, 1, &vertexBufferView);
-    commandList->IASetIndexBuffer(&indexBufferView);
-    commandList->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
+commandList->IASetVertexBuffers(0, 1, &vertexBufferView);
+commandList->IASetIndexBuffer(&indexBufferView);
+commandList->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 
-    commandList->DrawIndexedInstanced(indexCount, 1, 0, 0, 0);
+commandList->DrawIndexedInstanced(indexCount, 1, 0, 0, 0);
+```
 
 # Input Layouts
 Direct3D 12 Pipeline State Objects (PSO) include the specific input layout provided as a ``D3D12_INPUT_LAYOUT_DESC`` at creation time. If a different input layout is required, the caller must create a new effect to match that input layout.
@@ -23,7 +25,7 @@ Direct3D 12 Pipeline State Objects (PSO) include the specific input layout provi
 All built-in effects require the ``SV_Position`` semantic.
 
 ## AlphaTestEffect
-This effect requires ``TEXCOORD0``, and ``COLOR`` if per-vertex colors are enabled. 
+This effect requires ``TEXCOORD0``, and ``COLOR`` if per-vertex colors are enabled.
 
 ## BasicEffect
 This effect requires ``NORMAL`` if lighting is enabled, ``COLOR`` if per-vertex colors are enabled, and ``TEXCOORD0`` if texturing is enabled.

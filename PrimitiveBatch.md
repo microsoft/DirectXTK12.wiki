@@ -1,60 +1,74 @@
-This is a helper for easily and efficiently drawing dynamically generated geometry using Direct3D 12 such as lines or trianges. It fills the same role as the legacy Direct3D 9 APIs ``DrawPrimitiveUP`` and ``DrawIndexedPrimitiveUP``. Dynamic submission is a highly effective pattern for drawing procedural geometry, and convenient for debug rendering, but is not nearly as efficient as static buffers which is more suited to traditional meshes where the VBs and IBs do not change every frame. Excessive dynamic submission is a common source of performance problems in apps. Therefore, you should prefer to use [[Model]], [[GeometricPrimitive]], or your own VB/IB over PrimitiveBatch unless you really need the flexibility to regenerate the topology every frame.
+This is a helper for easily and efficiently drawing dynamically generated geometry using Direct3D 12 such as lines or trianges.
+
+> Dynamic submission is a highly effective pattern for drawing procedural geometry, and convenient for debug rendering, but is not nearly as efficient as static buffers which is more suited to traditional meshes where the VBs and IBs do not change every frame. Excessive dynamic submission is a common source of performance problems in apps. Therefore, you should prefer to use [[Model]], [[GeometricPrimitive]], or your own VB/IB over PrimitiveBatch unless you really need the flexibility to regenerate the topology every frame.
 
 PrimitiveBatch manages the vertex and index buffers for you. It automatically merges adjacent draw requests, so if you call DrawLine 100 times in a row, only a single GPU draw call will be generated.
 
 PrimitiveBatch is responsible for setting the vertex buffer, index buffer, and primitive topology, then issuing the final draw call. Unlike the higher level [[SpriteBatch]] helper, it does not provide the Pipeline State Object (PSO). PrimitiveBatch is often used in conjunction with [[BasicEffect|Effects]] and the structures from [[VertexTypes]], but it can work with any other shader or vertex formats of your own.
 
+> PrimitiveBatch fills the same role as the legacy Direct3D 9 APIs ``DrawPrimitiveUP`` and ``DrawIndexedPrimitiveUP``.
+
 **Related tutorial:** [[Simple rendering]]
 
 # Header
-    #include <PrimitiveBatch.h>
+```cpp
+#include <PrimitiveBatch.h>
+```
 
 # Initialization
 
 Initialize a PrimitiveBatch for drawing ``VertexPositionColor`` data
 
-    std::unique_ptr<PrimitiveBatch<VertexPositionColor>> primitiveBatch;
-    primitiveBatch = std::make_unique<PrimitiveBatch<VertexPositionColor>>(device);
+```cpp
+std::unique_ptr<PrimitiveBatch<VertexPositionColor>> primitiveBatch;
+primitiveBatch = std::make_unique<PrimitiveBatch<VertexPositionColor>>(device);
+```
 
 For exception safety, it is recommended you make use of the C++ [RAII](http://en.wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
 
 The default values assume that your maximum batch size is 4096 vertices arranged in triangles. If you want to use larger batches, you need to provide the additional constructor parameter.
 
-    PrimitiveBatch<T>(  ID3D12Device* device,
-        size_t maxIndices = DefaultBatchSize * 3,
-        size_t maxVertices = DefaultBatchSize)
+```cpp
+PrimitiveBatch<T>(  ID3D12Device* device,
+    size_t maxIndices = DefaultBatchSize * 3,
+    size_t maxVertices = DefaultBatchSize)
+```
 
 # Pipeline State Object (PSO)
 
 Setting up a suitable [[BasicEffect]] for the given input layout:
 
-    std::unique_ptr<BasicEffect> lineEffect;
+```cpp
+std::unique_ptr<BasicEffect> lineEffect;
 
-    RenderTargetState rtState(m_deviceResources->GetBackBufferFormat(),
-        m_deviceResources->GetDepthBufferFormat());
+RenderTargetState rtState(m_deviceResources->GetBackBufferFormat(),
+    m_deviceResources->GetDepthBufferFormat());
 
-    EffectPipelineStateDescription pd(
-        &VertexPositionColor::InputLayout,
-        CommonStates::Opaque,
-        CommonStates::DepthDefault,
-        CommonStates::CullNone,
-        rtState,
-        D3D12_PRIMITIVE_TOPOLOGY_TYPE_LINE);
+EffectPipelineStateDescription pd(
+    &VertexPositionColor::InputLayout,
+    CommonStates::Opaque,
+    CommonStates::DepthDefault,
+    CommonStates::CullNone,
+    rtState,
+    D3D12_PRIMITIVE_TOPOLOGY_TYPE_LINE);
 
-    lineEffect= std::make_unique<BasicEffect>(device,
-        EffectFlags::VertexColor,
-        pd);
+lineEffect= std::make_unique<BasicEffect>(device,
+    EffectFlags::VertexColor,
+    pd);
 
-    lineEffect->SetProjection(XMMatrixOrthographicOffCenterRH(0,
-        screenWidth, screenHeight, 0, 0, 1));
+lineEffect->SetProjection(XMMatrixOrthographicOffCenterRH(0,
+    screenWidth, screenHeight, 0, 0, 1));
+```
 
 # Drawing
 
-    lineEffect->Apply(commandList);
+```cpp
+lineEffect->Apply(commandList);
 
-    primitiveBatch->Begin(commandList);
-    primitiveBatch->DrawLine(VertexPositionColor(...), VertexPositionColor(...));
-    primitiveBatch->End();
+primitiveBatch->Begin(commandList);
+primitiveBatch->DrawLine(VertexPositionColor(...), VertexPositionColor(...));
+primitiveBatch->End();
+```
 
 PrimitiveBatch provides five drawing methods:
 
@@ -71,37 +85,43 @@ Because of the way that Direct3D 12 Pipeline State Objects (PSOs) work, you must
 
 ## Points
 
-    EffectPipelineStateDescription pd(
-        &VertexPositionColor::InputLayout,
-        CommonStates::Opaque,
-        CommonStates::DepthDefault,
-        CommonStates::CullNone,
-        rtState,
-        D3D12_PRIMITIVE_TOPOLOGY_TYPE_POINT);
+```cpp
+EffectPipelineStateDescription pd(
+    &VertexPositionColor::InputLayout,
+    CommonStates::Opaque,
+    CommonStates::DepthDefault,
+    CommonStates::CullNone,
+    rtState,
+    D3D12_PRIMITIVE_TOPOLOGY_TYPE_POINT);
+```
 
 This effect works with ``Draw``/``DrawIndexed`` using  ``D3D_PRIMITIVE_TOPOLOGY_POINTLIST``.
 
 ## Lines
 
-    EffectPipelineStateDescription pd(
-        &VertexPositionColor::InputLayout,
-        CommonStates::Opaque,
-        CommonStates::DepthDefault,
-        CommonStates::CullNone,
-        rtState,
-        D3D12_PRIMITIVE_TOPOLOGY_TYPE_LINE);
+```cpp
+EffectPipelineStateDescription pd(
+    &VertexPositionColor::InputLayout,
+    CommonStates::Opaque,
+    CommonStates::DepthDefault,
+    CommonStates::CullNone,
+    rtState,
+    D3D12_PRIMITIVE_TOPOLOGY_TYPE_LINE);
+```
 
 This effect works with ``DrawLine`` and ``Draw``/``DrawIndexed`` using  ``D3D_PRIMITIVE_TOPOLOGY_LINELIST``, ``D3D_PRIMITIVE_TOPOLOGY_LINESTRIP``.
 
 ## Triangles & Quads
 The default for ``EffectPipelineStateDescription`` is to use ``D3D12_PRIMITIVE_TOPOLOGY_TYPE_TRIANGLE``:
 
-    EffectPipelineStateDescription pd(
-        &VertexPositionColor::InputLayout,
-        CommonStates::Opaque,
-        CommonStates::DepthDefault,
-        CommonStates::CullNone,
-        rtState);
+```cpp
+EffectPipelineStateDescription pd(
+    &VertexPositionColor::InputLayout,
+    CommonStates::Opaque,
+    CommonStates::DepthDefault,
+    CommonStates::CullNone,
+    rtState);
+```
 
 This effect works with ``DrawTriangle``, ``DrawQuad``, and ``Draw``/``DrawIndexed`` using  ``D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST``, ``D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST_ADJ``, ``D3D_PRIMITIVE_TOPOLOGY_TRIANGLESTRIP``, or ``D3D_PRIMITIVE_TOPOLOGY_TRIANGLESTRIP_ADJ``.
 
@@ -133,4 +153,4 @@ The PrimitiveBatch class assumes you've already set the Render Target view, Dept
 
 # Further reading
 
-[Work Submission in Direct3D 12](https://msdn.microsoft.com/en-us/library/windows/desktop/dn859354.aspx)
+[Work Submission in Direct3D 12](https://docs.microsoft.com/en-us/windows/desktop/direct3d12/command-queues-and-command-lists)

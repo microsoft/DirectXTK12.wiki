@@ -1,88 +1,102 @@
-Simple light-weight runtime ``.DDS`` file loader. This performs no runtime pixel data conversions (see _Release Notes_ for more details). This is ideal for runtime usage, and supports the full complement of Direct3D 12 texture resources (1D, 2D, volume maps, cubemaps, mipmap levels, texture arrays, BC formats, etc.). It supports both legacy and 'DX10' extension header format ``.dds`` files.
+This is a simple light-weight DirectDraw Surface (``.dds``) file loader. This is the traditional texture file container for DirectX. This loader performs no pixel data conversions (see _Remarks_ for more details). This is ideal for runtime usage, and supports the full complement of Direct3D 12 texture resources (1D, 2D, volume maps, cubemaps, mipmap levels, texture arrays, cubemap arrays, Block Compressed formats, etc.). It supports both legacy ``DDPIXELFORMAT`` and 'DX10' ``DXGI_FORMAT`` extension header format ``.dds`` files.
 
-To load legacy files that require runtime format conversion, use _DirectXTex_ or convert them with the [texconv](https://github.com/Microsoft/DirectXTex/wiki/Texconv) utility.
-
-> To load FourCC "XBOX" variant ``.DDS`` files, use [[XboxDDSTextureLoader]].
+> A standalone version is included in the [DirectXTex](http://go.microsoft.com/fwlink/?LinkId=248926) package. To load legacy files that require runtime format conversion (i.e. 24bpp RGB files), use _DirectXTex_ or convert them with the [texconv](https://github.com/Microsoft/DirectXTex/wiki/Texconv) utility.
+>
+> To load FourCC "XBOX" variant ``.DDS`` files, use [[XboxDDSTextureLoader]], which is supported by the [xtexconv](https://aka.ms/atgsplxtexconv) utility.
 
 **Related tutorial:** [[Sprites and textures]]
 
 # Header
-    #include <DDSTextureLoader.h>
+```cpp
+#include <DDSTextureLoader.h>
+```
 
 # Functions
 ## CreateDDSTextureFromMemory
-Loads a ``.DDS`` file assuming the image of the file is located in a memory buffer. Creates a Direct3D 12 resource.
+Loads a ``.DDS`` file assuming the image of the file is located in a memory buffer. Creates a Direct3D 12 resource. The texture data upload is queued to the provided [[ResourceUploadBatch]].
 
-    HRESULT CreateDDSTextureFromMemory(
-        ID3D12Device* device,
-        ResourceUploadBatch& resourceUpload,
-        const uint8_t* ddsData,
-        size_t ddsDataSize,
-        ID3D12Resource** texture,
-        bool generateMipsIfMissing = false,
-        size_t maxsize = 0,
-        DDS_ALPHA_MODE* alphaMode = nullptr,
-        bool* isCubeMap = nullptr);
+```cpp
+HRESULT CreateDDSTextureFromMemory(
+    ID3D12Device* device,
+    ResourceUploadBatch& resourceUpload,
+    const uint8_t* ddsData,
+    size_t ddsDataSize,
+    ID3D12Resource** texture,
+    bool generateMipsIfMissing = false,
+    size_t maxsize = 0,
+    DDS_ALPHA_MODE* alphaMode = nullptr,
+    bool* isCubeMap = nullptr);
+```
 
 ## CreateDDSTextureFromFile
-Loads a ``.DDS`` file from disk and creates a Direct3D 12 resource.
+Loads a ``.DDS`` file from disk and creates a Direct3D 12 resource.  The texture data upload is queued to the provided [[ResourceUploadBatch]].
 
-    HRESULT CreateDDSTextureFromFile(
-        ID3D12Device* device,
-        ResourceUploadBatch& resourceUpload,
-        const wchar_t* szFileName,
-        ID3D12Resource** texture,
-        bool generateMipsIfMissing = false,
-        size_t maxsize = 0,
-        DDS_ALPHA_MODE* alphaMode = nullptr,
-        bool* isCubeMap = nullptr);
+```cpp
+HRESULT CreateDDSTextureFromFile(
+    ID3D12Device* device,
+    ResourceUploadBatch& resourceUpload,
+    const wchar_t* szFileName,
+    ID3D12Resource** texture,
+    bool generateMipsIfMissing = false,
+    size_t maxsize = 0,
+    DDS_ALPHA_MODE* alphaMode = nullptr,
+    bool* isCubeMap = nullptr);
+```
 
 ## CreateDDSTextureFromMemoryEx, CreateDDSTextureFromFileEx
 These versions provide explicit control over the created resource's flags (the standard version default to ``D3D12_RESOURCE_FLAG_NONE``).
 
 There is also a _loadFlags_ parameter. The flags are ``DDS_LOADER_DEFAULT``, ``DDS_LOADER_FORCE_SRGB``, ``DDS_LOADER_MIP_AUTOGEN``, and ``DDS_LOADER_MIP_RESERVE``.
 
-    HRESULT CreateDDSTextureFromMemoryEx(
-        ID3D12Device* device,
-        ResourceUploadBatch& resourceUpload,
-        const uint8_t* ddsData,
-        size_t ddsDataSize,
-        size_t maxsize,
-        D3D12_RESOURCE_FLAGS resFlags,
-        unsigned int loadFlags,
-        ID3D12Resource** texture,
-        DDS_ALPHA_MODE* alphaMode = nullptr,
-        bool* isCubeMap = nullptr);
+```cpp
+HRESULT CreateDDSTextureFromMemoryEx(
+    ID3D12Device* device,
+    ResourceUploadBatch& resourceUpload,
+    const uint8_t* ddsData,
+    size_t ddsDataSize,
+    size_t maxsize,
+    D3D12_RESOURCE_FLAGS resFlags,
+    unsigned int loadFlags,
+    ID3D12Resource** texture,
+    DDS_ALPHA_MODE* alphaMode = nullptr,
+    bool* isCubeMap = nullptr);
 
-    HRESULT CreateDDSTextureFromFileEx(
-        ID3D12Device* device,
-        ResourceUploadBatch& resourceUpload,
-        const wchar_t* szFileName,
-        size_t maxsize,
-        D3D12_RESOURCE_FLAGS resFlags,
-        unsigned int loadFlags,
-        ID3D12Resource** texture,
-        DDS_ALPHA_MODE* alphaMode = nullptr,
-        bool* isCubeMap = nullptr);
+HRESULT CreateDDSTextureFromFileEx(
+    ID3D12Device* device,
+    ResourceUploadBatch& resourceUpload,
+    const wchar_t* szFileName,
+    size_t maxsize,
+    D3D12_RESOURCE_FLAGS resFlags,
+    unsigned int loadFlags,
+    ID3D12Resource** texture,
+    DDS_ALPHA_MODE* alphaMode = nullptr,
+    bool* isCubeMap = nullptr);
+```
+
+The  ``DDS_LOADER_FORCE_SRGB`` flag provides an option for working around gamma issues with content that is in the sRGB or similar color space but is not encoded explicitly as an SRGB format. This will force return format be one of the of ``DXGI_FORMAT_*_SRGB`` formats if it exist. Note that no pixel data conversion takes place.
+
+The  ``DDS_LOADER_MIP_AUTOGEN`` is the same as the *generateMipsIfMissing* parameter for the non-Ex versions which creates space for the additional mipchains and then auto-generates them from the base image.
+
+The ``DDS_LOADER_MIP_RESERVE`` flag is used to create the extra mipchains but leave them uninitialized. This is useful if your application will do the auto-generation through it's own implementation.
 
 > The ``loadFlags`` parameter was previously ``bool forceSRGB`` and ``bool generateMipsIfMissing``.
 
 # Non-upload versions
 The ``Create`` loaders rely on the [[ResourceUploadBatch]] class to manage the GPU upload. For applications where you want to handle the upload directly, you can make use of:
 
-* LoadDDSTextureFromMemory
-* LoadDDSTextureFromFile
-* LoadDDSTextureFromMemoryEx
-* LoadDDSTextureFromFileEx
+* _LoadDDSTextureFromMemory_
+* _LoadDDSTextureFromFile_
+* _LoadDDSTextureFromMemoryEx_
+* _LoadDDSTextureFromFileEx_
 
 These functions create the texture resource and return the initialization data in ``ddsData`` which is pointed into by the vector of ``subresources``. They don't support mipmaps generation, but do support reserving space for mipmaps.
 
 > The ``Create`` functions are not included in the stand-alone copy of DDSTextureLoader12 that is included with [DirectXTex](https://github.com/Microsoft/DirectXTex), only the ``Load`` functions.
 
 # Parameters
-For cubemaps, this is indicated by the return value of _isCubeMap_.
+For cubemaps, this is indicated by the return value of _isCubeMap_ since there's no DirectX resource flag related to cubemaps vs. standard texture arrays in Direct3D 12.
 
-For auto-gen mipmaps for missing or partial mipchains, set the _generateMipsIfMissing_ parameter to true or _loadFlags_ to ``DDS_LOADER_MIP_AUTOGEN``.
+For auto-gen mipmaps for missing or partial mipchains, set the _generateMipsIfMissing_ parameter to true or _loadFlags_ to ``DDS_LOADER_MIP_AUTOGEN``. Note that automatic mipmap generation for Direct3D 12 is not supported by the runtime or driver, and is implemented in [[ResourceUploadBatch]].
 
 If _maxsize_ parameter non-zero, then all mipmap levels larger than the maxsize are ignored before creating the Direct3D 12 resource. This allows for load-time scaling. If '0', then if the attempt to create the Direct3D 12 resource fails and there are mipmaps present, it will retry assuming a maxsize of ``D3D12_REQ_TEXTURE2D_U_OR_V_DIMENSION`` (16384).
 
@@ -98,58 +112,64 @@ The last optional parameter _alphaMode_ is a pointer to return the _alpha mode_ 
 
 This loads a texture, and [[ResourceUploadBatch]] performs the upload.
 
-    ComPtr<ID3D12Resource> tex;
+```cpp
+ComPtr<ID3D12Resource> tex;
 
-    ResourceUploadBatch resourceUpload(device);
+ResourceUploadBatch resourceUpload(device);
 
-    resourceUpload.Begin();
+resourceUpload.Begin();
 
-    DX::ThrowIfFailed(
-        CreateDDSTextureFromFile(device, resourceUpload, L"texture.dds",
-            tex.ReleaseAndGetAddressOf())
-    );
+DX::ThrowIfFailed(
+    CreateDDSTextureFromFile(device, resourceUpload, L"texture.dds",
+        tex.ReleaseAndGetAddressOf())
+);
 
-    // Upload the resources to the GPU.
-    auto uploadResourcesFinished = resourceUpload.End(m_deviceResources->GetCommandQueue());
+// Upload the resources to the GPU.
+auto uploadResourcesFinished = resourceUpload.End(m_deviceResources->GetCommandQueue());
 
-    // Wait for the upload thread to terminate
-    uploadResourcesFinished.wait();
+// Wait for the upload thread to terminate
+uploadResourcesFinished.wait();
+```
 
 If handling your own upload, use the ``Load`` functions:
 
-    std::unique_ptr<uint8_t[]> ddsData;
-    std::vector<D3D12_SUBRESOURCE_DATA> subresources;
-    DX::ThrowIfFailed(
-        LoadDDSTextureFromFile(device, L"texture.dds", tex.ReleaseAndGetAddressOf(),
-            ddsData, subresources));
+```cpp
+std::unique_ptr<uint8_t[]> ddsData;
+std::vector<D3D12_SUBRESOURCE_DATA> subresources;
+DX::ThrowIfFailed(
+    LoadDDSTextureFromFile(device, L"texture.dds", tex.ReleaseAndGetAddressOf(),
+        ddsData, subresources));
 
-    const UINT64 uploadBufferSize = GetRequiredIntermediateSize(tex.Get(), 0,
-        static_cast<UINT>(subresources.size()));
+const UINT64 uploadBufferSize = GetRequiredIntermediateSize(tex.Get(), 0,
+    static_cast<UINT>(subresources.size()));
 
-    // Create the GPU upload buffer.
-    ComPtr<ID3D12Resource> uploadHeap;
-    DX::ThrowIfFailed(
-        device->CreateCommittedResource(
-            &CD3DX12_HEAP_PROPERTIES(D3D12_HEAP_TYPE_UPLOAD),
-            D3D12_HEAP_FLAG_NONE,
-            &CD3DX12_RESOURCE_DESC::Buffer(uploadBufferSize),
-            D3D12_RESOURCE_STATE_GENERIC_READ,
-            nullptr,
-            IID_PPV_ARGS(uploadHeap.GetAddressOf())));
+// Create the GPU upload buffer.
+ComPtr<ID3D12Resource> uploadHeap;
+DX::ThrowIfFailed(
+    device->CreateCommittedResource(
+        &CD3DX12_HEAP_PROPERTIES(D3D12_HEAP_TYPE_UPLOAD),
+        D3D12_HEAP_FLAG_NONE,
+        &CD3DX12_RESOURCE_DESC::Buffer(uploadBufferSize),
+        D3D12_RESOURCE_STATE_GENERIC_READ,
+        nullptr,
+        IID_PPV_ARGS(uploadHeap.GetAddressOf())));
 
-    UpdateSubresources(commandList, tex.Get(), uploadHeap.Get(),
-        0, 0, static_cast<UINT>(subresources.size()), subresources.data());
-    commandList->ResourceBarrier(1, &CD3DX12_RESOURCE_BARRIER::Transition(tex.Get(),
-        D3D12_RESOURCE_STATE_COPY_DEST, D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE));
+UpdateSubresources(commandList, tex.Get(), uploadHeap.Get(),
+    0, 0, static_cast<UINT>(subresources.size()), subresources.data());
+commandList->ResourceBarrier(1, &CD3DX12_RESOURCE_BARRIER::Transition(tex.Get(),
+    D3D12_RESOURCE_STATE_COPY_DEST, D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE));
 
-    DX::ThrowIfFailed(commandList->Close());
-    m_deviceResources->GetCommandQueue()->ExecuteCommandLists(1,
-        CommandListCast(&commandList));
+DX::ThrowIfFailed(commandList->Close());
+m_deviceResources->GetCommandQueue()->ExecuteCommandLists(1,
+    CommandListCast(&commandList));
+```
 
 In order to actually render with this texture, you must create a texture heap descriptor and associate it with the loaded resource. Often this is done using the [[DirectXHelpers]] function ``CreateShaderResourceView``:
 
-    CreateShaderResourceView(device, tex.Get(),
-        resourceDescriptors->GetCpuHandle(Descriptors::MyTexture));
+```cpp
+CreateShaderResourceView(device, tex.Get(),
+    resourceDescriptors->GetCpuHandle(Descriptors::MyTexture));
+```
 
 Then to draw you use ``resourceDescriptors->GetGpuHandle(Descriptors::MyTexture)`` and set the descriptor heap with ``SetDescriptorHeaps``. See [[DescriptorHeap]] for more information.
 
@@ -161,10 +181,9 @@ When applying _maxsize_ and 'stripping' mipmaps on a BC compressed texture, the 
 
 Does not support loading depth/stencil formats which are planar for DirectX 12, but not for DirectX 11.
 
-# Release Notes
-* DDSTextureLoader performs no run-time conversions. If there is not a direct mapping to a DXGI supported format, the function fails. You can make use of the [DirectXTex library](http://go.microsoft.com/fwlink/?LinkId=248926) or ``texconv`` tool to convert legacy Direct3D9 ``.DDS`` files to a supported format. Legacy formats which require conversion include:
+DDSTextureLoader performs no run-time conversions. If there is not a direct mapping to a DXGI supported format, the function fails. You can make use of the [DirectXTex library](http://go.microsoft.com/fwlink/?LinkId=248926) or ``texconv`` tool to convert legacy Direct3D9 ``.DDS`` files to a supported format. Legacy formats which require conversion include:
 
- * ``D3DFMT_R8G8B8`` (24bpp RGB) - Use a 32bpp format 
+ * ``D3DFMT_R8G8B8`` (24bpp RGB) - Use a 32bpp format
  * ``D3DFMT_X8B8G8R8`` (32bpp RGBX) - Use BGRX, BGRA, or RGBA
  * ``D3DFMT_A2R10G10B10`` (BGRA 10:10:10:2) - Use RGBA 10:10:10:2
  * ``D3DFMT_X1R5G5B5`` (BGR 5:5:5) - Use BGRA 5:5:5:1 or BGR 5:6:5
@@ -173,7 +192,7 @@ Does not support loading depth/stencil formats which are planar for DirectX 12, 
  * ``D3DFMT_A4L4`` (Luminance 4:4) - Expand to a supported format
  * ``D3DFMT_UYVY`` (YUV 4:2:2 16bpp) - Swizzle to YUY2
 
-* Partial cubemaps (i.e. ``.DDS`` files without all six faces defined) are not supported by Direct3D 12.
+Partial cubemaps (i.e. ``.DDS`` files without all six faces defined) are not supported by Direct3D 12.
 
 # Windows Store apps
 For information on using DDSTextureLoader from a Windows Store app or a Universal Windows Platform (UWP) app, see [here](https://github.com/Microsoft/DirectXTK/wiki/DDSTextureLoader#windows-store-apps)
@@ -181,22 +200,20 @@ For information on using DDSTextureLoader from a Windows Store app or a Universa
 # DDS Files
 This function loads both traditional and FourCC "DX10" variant ``.DDS`` files.
 
-[DDS on MSDN](http://msdn.microsoft.com/en-us/library/windows/desktop/bb943990.aspx)
+[DDS on MSDN](https://docs.microsoft.com/en-us/windows/desktop/direct3ddds/dx-graphics-dds)
 
 # Threading model
 The ``Create`` functions require a [[ResourceUploadBatch]] so they only support submitting content from one thread at a time. You can load on multiple threads if you create a separate ResourceUploadBatch instance per command-list.
 
 The ``Load`` functions are fully asynchronous.
 
-[Work Submission in Direct3D 12](https://msdn.microsoft.com/en-us/library/windows/desktop/dn859354.aspx)
+[Work Submission in Direct3D 12](https://docs.microsoft.com/en-us/windows/desktop/direct3d12/command-queues-and-command-lists)
 
 # Further Reading
-[Uploading Texture Data Through Buffers](https://msdn.microsoft.com/en-us/library/windows/desktop/dn899215.aspx)
+[Uploading Texture Data Through Buffers](https://docs.microsoft.com/en-us/windows/desktop/direct3d12/upload-and-readback-of-texture-data)
 
 [The DDS File Format Lives](http://blogs.msdn.com/b/chuckw/archive/2010/02/05/the-dds-file-format-lives.aspx)
 
 [Linear-Space Lighting (i.e. Gamma)](http://filmicgames.com/archives/299)
 
 [Chapter 24. The Importance of Being Linear](http://http.developer.nvidia.com/GPUGems3/gpugems3_ch24.html), GPU Gems 3
-
-

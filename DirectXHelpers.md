@@ -2,7 +2,7 @@ Contains various C++ utilities that simplify Direct3D 12 programming.
 
 # Direct3D 12 "core" helpers
 
-The ``d3dx12.h`` header provides a number of helper classes intended to simplify the usage of the API when working with C++. These are all in the global C++ namespace, and are documented on [MSDN](https://msdn.microsoft.com/en-us/library/windows/desktop/dn708058.aspx).
+The ``d3dx12.h`` header provides a number of helper classes intended to simplify the usage of the API when working with C++. These are all in the global C++ namespace, and are documented on [Microsoft Docs](https://docs.microsoft.com/en-us/windows/desktop/direct3d12/helper-structures-and-functions-for-d3d12).
 
 * ``CD3DX12_RECT``
 * ``CD3DX12_VIEWPORT``
@@ -56,6 +56,23 @@ Note that ``d3dx12.h`` is not included in the Windows SDK. It is part of the Dir
 
 > For Xbox One development ``d3dx12_x.h`` is included in the Xbox One XDK
 
+# D3DX12 State Object Creation Helpers
+
+* ``CD3DX12_STATE_OBJECT_DESC``
+* ``CD3DX12_DXIL_LIBRARY_SUBOBJECT``
+* ``CD3DX12_EXISTING_COLLECTION_SUBOBJECT``
+* ``CD3DX12_SUBOBJECT_TO_EXPORTS_ASSOCIATION_SUBOBJECT``
+* ``CD3DX12_DXIL_SUBOBJECT_TO_EXPORTS_ASSOCIATION``
+* ``CD3DX12_HIT_GROUP_SUBOBJECT``
+* ``CD3DX12_RAYTRACING_SHADER_CONFIG_SUBOBJECT``
+* ``CD3DX12_RAYTRACING_PIPELINE_CONFIG_SUBOBJECT``
+* ``CD3DX12_GLOBAL_ROOT_SIGNATURE_SUBOBJECT``
+* ``CD3DX12_LOCAL_ROOT_SIGNATURE_SUBOBJECT``
+* ``CD3DX12_STATE_OBJECT_CONFIG_SUBOBJECT``
+* ``CD3DX12_NODE_MASK_SUBOBJECT``
+
+> If you define ``D3DX12_NO_STATE_OBJECT_HELPERS`` before including ``d3dx12.h`` you prevent the definition of these types which require the use of Standard C++ Library.
+
 # Misc helpers
 
 The ``DirectXHelpers.h`` header includes the following helpers in the **DirectX** namespace:
@@ -80,3 +97,5 @@ To help track down resource leaks, the Direct3D 12 debug layer allows you to pro
 # PIX events
 
 The Windows SDK header ``pix.h`` defines various standard PIX events for use with Visual Studio Graphics Diagnostics. The ``DirectXHelpers.h`` header provides a ``ScopedPixEvent`` class.
+
+> For Direct3D 12 on Windows, you should use the latest version of [PIX](https://blogs.msdn.microsoft.com/pix/), ``#include <pix3.h>`` instead of ``pix.h``, and the [WinPixEventRuntime](https://www.nuget.org/packages/WinPixEventRuntime/) NuGet package.
