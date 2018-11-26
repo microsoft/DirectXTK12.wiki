@@ -37,7 +37,7 @@ For exception safety, it is recommended you make use of the C++ [RAII](http://en
 
 # Interfaces
 
-SkinnedEffect supports [[IEffect]], [[IEffectMatrices]], [[IEffectLights]], and [[IEffectFog]]. ``EffectFlags::Fog`` is required to enable fogging.
+SkinnedEffect supports [[IEffect]], [[IEffectMatrices]], [[IEffectLights]], [[IEffectFog]], and [[IEffectSkinning]]. ``EffectFlags::Fog`` is required to enable fogging.
 
 # Input layout
 This effect requires ``NORMAL``, ``TEXCOORD0``, ``BLENDINDICES`` and ``BLENDWEIGHT``.
