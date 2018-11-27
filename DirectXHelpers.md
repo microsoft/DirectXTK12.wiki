@@ -98,4 +98,9 @@ To help track down resource leaks, the Direct3D 12 debug layer allows you to pro
 
 The Windows SDK header ``pix.h`` defines various standard PIX events for use with Visual Studio Graphics Diagnostics. The ``DirectXHelpers.h`` header provides a ``ScopedPixEvent`` class.
 
-> For Direct3D 12 on Windows, you should use the latest version of [PIX](https://blogs.msdn.microsoft.com/pix/), ``#include <pix3.h>`` instead of ``pix.h``, and the [WinPixEventRuntime](https://www.nuget.org/packages/WinPixEventRuntime/) NuGet package.
+For Direct3D 12 on Windows, you should use the latest version of [PIX](https://blogs.msdn.microsoft.com/pix/), ``#include <pix3.h>`` instead of ``pix.h``, and the [WinPixEventRuntime](https://www.nuget.org/packages/WinPixEventRuntime/) NuGet package.
+
+```cpp
+#include <pix3.h>
+#include "DirectXHelpers.h"
+```
