@@ -1,8 +1,8 @@
 See also [DirectX Tool Kit for DX 11: Resources](https://github.com/Microsoft/DirectXTK/wiki/Resources)
 
-# Channel 9
-
 [GDC 2018: Optimizing and debugging your DirectX-12 game](https://channel9.msdn.com/Events/GDC/GDC-2018/10)
+
+[Microsoft DirectX 12 and Graphics Education](https://www.youtube.com/channel/UCiaX2B8XiXR70jaN7NK-FpA) (YouTube)
 
 # Hardware Vendors
 
