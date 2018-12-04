@@ -6,6 +6,12 @@
 
 # Conferences
 
+[GDC 2015: Advanced DirectX12 Graphics and Performance](https://channel9.msdn.com/Events/GDC/GDC-2015/Advanced-DirectX12-Graphics-and-Performance)
+
+[GDC 2015: Better Power, Better Performance: Your Game on DirectX12](https://channel9.msdn.com/Events/GDC/GDC-2015/Better-Power-Better-Performance-Your-Game-on-DirectX12)
+
+[GDC 2016: DirectX 12 Advancements](https://www.youtube.com/watch?v=dcDDvoauaz0)
+
 [GDC 2018: Optimizing and debugging your DirectX-12 game](https://channel9.msdn.com/Events/GDC/GDC-2018/10)
 
 [GDC 2018: DirectX Raytracing](https://channel9.msdn.com/Events/GDC/GDC-2018/05)
