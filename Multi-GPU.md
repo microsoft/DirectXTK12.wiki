@@ -7,3 +7,5 @@ When creating resources or _DirectX Tool Kit_ rendering objects, you need to cre
 # Further reading
 
 [Multi-Engine and Multi-Adapter Synchronization](https://docs.microsoft.com/en-us/windows/desktop/direct3d12/mulit-engine-and-multi-gpu-synchronization)
+
+[Multi-Adapter Support in DirectX* 12](https://software.intel.com/en-us/articles/multi-adapter-support-in-directx-12) (Intel)
