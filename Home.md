@@ -10,7 +10,7 @@ See [this blog post](https://blogs.msdn.microsoft.com/chuckw/2016/07/18/directx-
 
 [[Samples]]
 
-[Resources](https://github.com/Microsoft/DirectXTK/wiki/Resources)
+[[Resources]]
 
 # DirectX 11
 _DirectX Tool Kit for DirectX 11_ was formerly hosted on [CodePlex](https://directxtk.codeplex.com/). It is now hosted on [GitHub](https://github.com/Microsoft/DirectXTK). DirectX 11 is supported on Windows Vista SP2, Windows 7, Windows 8.x, and Windows 10. Use of DirectX 11 for beginners, indies, small projects, and small teams is highly recommended.
