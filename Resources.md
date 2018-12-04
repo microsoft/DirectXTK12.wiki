@@ -8,6 +8,8 @@ See also [DirectX Tool Kit for DX 11: Resources](https://github.com/Microsoft/Di
 
 [GDC 2018: Optimizing and debugging your DirectX-12 game](https://channel9.msdn.com/Events/GDC/GDC-2018/10)
 
+[GDC 2018: DirectX Raytracing](https://channel9.msdn.com/Events/GDC/GDC-2018/05)
+
 # Hardware Vendors
 
 [GDC 2016: Practical DirectX 12](https://developer.nvidia.com/sites/default/files/akamai/gameworks/blog/GDC16/GDC16_gthomas_adunn_Practical_DX12.pdf) (PDF)
