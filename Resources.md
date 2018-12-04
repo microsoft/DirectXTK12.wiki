@@ -1,5 +1,7 @@
 See also [DirectX Tool Kit for DX 11: Resources](https://github.com/Microsoft/DirectXTK/wiki/Resources)
 
+[DirectX Developer Blog](https://blogs.msdn.microsoft.com/directx/)
+
 [Microsoft DirectX 12 and Graphics Education](https://www.youtube.com/channel/UCiaX2B8XiXR70jaN7NK-FpA) (YouTube)
 
 # Conferences
