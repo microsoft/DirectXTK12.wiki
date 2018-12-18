@@ -348,9 +348,11 @@ XMMATRIX orient = XMLoadFloat4x4( &m_deviceResources->GetOrientationTransform3D(
 projection *= orient;
 ```
 
-This platform also uses two additional methods:
+This platform also uses an additional methods:
 
 * **ValidateDevice** is called from the ``DisplayInformation::DisplayContentsInvalidated`` handler, which can trigger a 'device removed' event.
+
+> The version of DeviceResources in the Visual Studio Universal Windows platform "Direct3D 12 App" template is a little different than the one linked above, although the basic design is the same. The primary difference is that the "Direct3D 12 App" template has a 'polling' model for device removed instead of using the ``IDeviceNotify`` callback.
 
 ## Xbox One
 The Xbox One XDK version of **DeviceResources** does not include the 'device lost' handling, and always uses a fixed back-buffer size. The DR version for Xbox One also uses ``DXGIX_SWAP_CHAIN_FLAG_QUANTIZATION_RGB_FULL`` rather than ``DXGIX_SWAP_CHAIN_MATCH_XBOX360_AND_PC``.
