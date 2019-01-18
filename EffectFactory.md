@@ -8,11 +8,18 @@ It uses a simple case-sensitive string-based (wide-character) map for finding ef
 ```
 
 # Initialization
-The **EffectFactory** constructor requires a Direct3D 12 device, assuming you don't have any textures used in your effects.
+The **EffectFactory**  and **PBREffectFactory** constructor requires a Direct3D 12 device, assuming you don't have any textures used in your effects.
 
 ```cpp
 std::unique_ptr<EffectFactory> fxFactory;
 fxFactory = std::make_unique<EffectFactory>( device );
+```
+
+-or-
+
+```cpp
+std::unique_ptr<PBREffectFactory> fxFactory;
+fxFactory = std::make_unique<PBREffectFactory>( device );
 ```
 
 To use textures in your effects, you need to provide your resource heaps typically from [[EffectTextureFactory]]:
@@ -27,7 +34,7 @@ fxFactory = std::make_unique<EffectFactory>( device,
 For exception safety, it is recommended you make use of the C++ [RAII](http://en.wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
 
 # Creating effects
-Fill out the EffectInfo structure, then call **CreateEffect** to obtain an [[Effects]] instance. If the _info.name_ string is provided then any already created effect from the factory that has the same name will be returned as a shared instance rather than a new instance created. If there is a name match, then all the other parameters in the EffectInfo are ignored.  Otherwise a new effect is created from the provided EffectInfo parameters.
+Fill out the ``EffectInfo`` structure, then call **CreateEffect** to obtain an [[Effects]] instance. If the _info.name_ string is provided then any already created effect from the factory that has the same name will be returned as a shared instance rather than a new instance created. If there is a name match, then all the other parameters in the ``EffectInfo`` are ignored.  Otherwise a new effect is created from the provided ``EffectInfo`` parameters.
 
 ```cpp
 std::shared_ptr<IEffect> CreateEffect(
@@ -45,11 +52,22 @@ The _textureDescriptorOffset_ and _samplerDescriptorOffset_ values are used as b
 
 The standard factory will create instances of [[BasicEffect]]. If _info.enableSkinning_ is true, it returns [[SkinnedEffect]] instances instead. If _info.enableDualTexture_ is true, it returns a [[DualTextureEffect]] instance. If _info.enableNormalMaps_ is true, then it returns a [[NormalMapEffect]] instance. They are kept in distinct 'sharing' lists since they have different input layout requirements.
 
+## Creating PBR Effects
+The **PBREffectFactory** will create instances of [[PBREffect]], and is intended for use with the ``.SDKMESH`` version 2 file variant which defines PBR materials.
+
+The albeto (RGB) texture & alpha texture channel is provided in ``info.diffuseTextureIndex``, and the tangent-space normal map is provided in ``info.normalTextureIndex``.
+
+The ``info.specularTextureIndex`` value is used to provide the Occlusion/Roughness/Metalness (ORM) texture for PBR models.
+
+You can also optionally provide an emissive channel texture as ``info.emissiveTextureIndex``.
+
+> Note that the resulting effects still need to have Image-Based-Lighting textures assigned which is typically done as part of rendering.
+
 # Interfaces
-The _EffectFactory_ is a concrete implementation of the _IEffectFactory_ interface, and provides a default implementation and caching policy. This allows the developer to create their own custom version of the Effect Factory by deriving from _IEffectFactory_, which can be used with Model loaders. This could be used for alternative caching policies, substituting special [[Effects]] triggered material name, etc.
+The _EffectFactory_ and _PBREffectFactory_ are concrete implementations of the _IEffectFactory_ interface, and provides a default implementation and caching policy. This allows the developer to create their own custom version of the Effect Factory by deriving from _IEffectFactory_, which can be used with Model loaders. This could be used for alternative caching policies, substituting special [[Effects]] triggered material name, etc.
 
 # Sharing
-You can control the sharing cache with two methods that are implemented for _EffectFactory_.
+You can control the sharing cache with two methods that are implemented for all the built-in effect factories.
 
 This method sets the sharing mode which defaults to true. By setting it to false, **CreateEffect** will always return a new instance rather than returning a cached instance.
 
@@ -66,11 +84,11 @@ fxFactory->ReleaseCache();
 # Effects options
 Because of the DirectX 12 Pipeline State Object (PSO) model, all effect options must be determined at the time the effect is created.
 
-* **EnablePerPixelLighting** is used to determine if ``EffectFlags::PerPixelLighting`` will be used. This defaults to true.
+* **EnablePerPixelLighting** is used to determine if ``EffectFlags::PerPixelLighting`` will be used. This defaults to true. _This method is only supported by EffectFactory._
 
-* **EnableNormalMapEffect** is used to determine of [[NormalMapEffect]] is used for models containing normal-map textures. This defaults to true. If set to false, it will use [[BasicEffect]] instead for these materials.
+* **EnableNormalMapEffect** is used to determine of [[NormalMapEffect]] is used for models containing normal-map textures. This defaults to true. If set to false, it will use [[BasicEffect]] instead for these materials. _This method is only supported by EffectFactory._
 
-* **EnableFogging** is used to determine if ``EffectFlags::Fog`` will be used. This defaults to false.
+* **EnableFogging** is used to determine if ``EffectFlags::Fog`` will be used. This defaults to false. _This method is only supported by EffectFactory._
 
 # Threading model
 Creation of resources is fully asynchronous, so you can create many effects at the same time.
