@@ -142,6 +142,8 @@ SpriteBatchPipelineStateDescription(
 
 Pass ``nullptr`` for any parameters that should use their default value.
 
+> This means that if you want to draw sprites with more than one state configuration, you need more than one instance of ``SpriteBatch`` and must ``Begin``/``End`` each batch independently.
+
 # Custom shaders
 You can provide your own shaders when creating the SpriteBatch by overridding defaults for ``SpriteBatchPipelineStateDescription.customRootSignature``, ``customVertexShader``, and ``customPixelShader``. Your custom root signature should have the following entries at root parameter index 0 & 1 which are bound by ``SpriteBatch``.
 
