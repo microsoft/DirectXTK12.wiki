@@ -84,10 +84,51 @@ The ``DDS_LOADER_MIP_RESERVE`` flag is used to create the extra mipchains but le
 # Non-upload versions
 The ``Create`` loaders rely on the [[ResourceUploadBatch]] class to manage the GPU upload. For applications where you want to handle the upload directly, you can make use of:
 
-* _LoadDDSTextureFromMemory_
-* _LoadDDSTextureFromFile_
-* _LoadDDSTextureFromMemoryEx_
-* _LoadDDSTextureFromFileEx_
+```cpp
+HRESULT LoadDDSTextureFromMemory(
+    ID3D12Device* d3dDevice,
+    const uint8_t* ddsData,
+    size_t ddsDataSize,
+    ID3D12Resource** texture,
+    std::vector<D3D12_SUBRESOURCE_DATA>& subresources,
+    size_t maxsize = 0,
+    DDS_ALPHA_MODE* alphaMode = nullptr,
+    bool* isCubeMap = nullptr);
+
+HRESULT LoadDDSTextureFromFile(
+    ID3D12Device* d3dDevice,
+    const wchar_t* szFileName,
+    ID3D12Resource** texture,
+    std::unique_ptr<uint8_t[]>& ddsData,
+    std::vector<D3D12_SUBRESOURCE_DATA>& subresources,
+    size_t maxsize = 0,
+    DDS_ALPHA_MODE* alphaMode = nullptr,
+    bool* isCubeMap = nullptr);
+
+HRESULT LoadDDSTextureFromMemoryEx(
+    ID3D12Device* d3dDevice,
+    const uint8_t* ddsData,
+    size_t ddsDataSize,
+    size_t maxsize,
+    D3D12_RESOURCE_FLAGS resFlags,
+    unsigned int loadFlags,
+    ID3D12Resource** texture,
+    std::vector<D3D12_SUBRESOURCE_DATA>& subresources,
+    DDS_ALPHA_MODE* alphaMode = nullptr,
+    bool* isCubeMap = nullptr);
+
+HRESULT LoadDDSTextureFromFileEx(
+    ID3D12Device* d3dDevice,
+    const wchar_t* szFileName,
+    size_t maxsize,
+    D3D12_RESOURCE_FLAGS resFlags,
+    unsigned int loadFlags,
+    ID3D12Resource** texture,
+    std::unique_ptr<uint8_t[]>& ddsData,
+    std::vector<D3D12_SUBRESOURCE_DATA>& subresources,
+    DDS_ALPHA_MODE* alphaMode = nullptr,
+    bool* isCubeMap = nullptr);
+```
 
 These functions create the texture resource and return the initialization data in ``ddsData`` which is pointed into by the vector of ``subresources``. They don't support mipmaps generation, but do support reserving space for mipmaps.
 
