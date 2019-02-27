@@ -54,6 +54,22 @@ For exception safety, the factory functions return a ``std::unique_ptr``.
 
 * **CreateTorus**( float diameter = 1, float thickness = 0.333f, size_t tessellation = 32): Creates a [torus](http://en.wikipedia.org/wiki/Torus) of given diameter, thickness, and tessellation factor.
 
+# Vertex and index buffers
+
+The factory functions place the vertex and index buffer data needed to render into an upload heap managed by [[GraphicsMemory]] which can be used to render directly. This is equivalent to having the VBs/IBs in ``D3D11_USAGE_DYNAMIC`` memory. For better rendering performance, you can also use this upload heap memory to initialize VB/IB resources that are equivalent to ``D3D11_USAGE_DEFAULT`` memory using [[ResourceUploadBatch]]:
+
+```cpp
+resourceUpload.Begin();
+
+model->LoadStaticBuffers(device, resourceUpload);
+
+// Can be combined into a single batch with other uploads of textures or resources from other primitives
+
+auto uploadResourcesFinished = resourceUpload.End(m_deviceResources->GetCommandQueue());
+
+uploadResourcesFinished.wait();
+```
+
 # Drawing
 
 Before you can draw, you need an [[effect|Effects]] instance or provide your own root signature, Pipeline State Object (PSO), etc.
