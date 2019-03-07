@@ -319,4 +319,5 @@ _DirectX Tool Kit for DirectX 12_ does not implement support for the Visual Stud
 The DirectX 12 version of Model explicit separates the creation of the geometry rendering resources from the material setup, and the material setup takes places in two distinct steps. In the DirectX 11 version, this is all done as part of one loading operation. The requirements for the vertex layout were also less strict than in DirectX 12 due to the Pipeline State Object (PSO) design.
 
 # Further reading
-[Models, meshes, parts, and bones](https://blogs.msdn.microsoft.com/shawnhar/2006/11/20/models-meshes-parts-and-bones/)  
+
+[Models, meshes, parts, and bones]( http://www.shawnhargreaves.com/blog/models-meshes-parts-and-bones.html)  

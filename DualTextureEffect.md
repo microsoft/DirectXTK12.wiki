@@ -54,4 +54,4 @@ The ``EffectFlags::Texture`` flag is always enabled for this effect, so use or a
 
 # Further reading
 
-[DualTextureEffect](http://blogs.msdn.com/b/shawnhar/archive/2010/08/04/dualtextureeffect.aspx)  
+[DualTextureEffect]( http://www.shawnhargreaves.com/blog/dualtextureeffect.html)  

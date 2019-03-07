@@ -74,4 +74,4 @@ Both ``EffectFlags::Lighting`` and ``EffectFlags::Texture`` are always enabled f
 
 # Further reading
 
-[EnvironmentMapEffect](http://blogs.msdn.com/b/shawnhar/archive/2010/08/09/environmentmapeffect.aspx)  
+[EnvironmentMapEffect]( http://www.shawnhargreaves.com/blog/environmentmapeffect.html)  
