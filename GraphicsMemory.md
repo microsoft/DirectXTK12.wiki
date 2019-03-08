@@ -75,6 +75,45 @@ commandList->IASetVertexBuffers(0, 1, &vbv);
 
 Alternatively, you can use GraphicsMemory to allocate and fill in the upload data, then use [[ResourceUploadBatch]] to schedule the upload to ``USAGE_DEFAULT`` memory to get the performance benefits of 'static' VBs/IBs.
 
+```cpp
+SharedGraphicsResource vertexBuffer;
+ComPtr<ID3D12Resource> staticVertexBuffer;
+
+...
+
+vertexBuffer = graphicsMemory->Allocate(sizeof(Vertex) * c_number_of_verts);
+memcpy(vertexBuffer.Memory(), s_vertices, sizeof(Vertex) * c_number_of_verts);
+
+CD3DX12_HEAP_PROPERTIES heapProperties(D3D12_HEAP_TYPE_DEFAULT);
+auto desc = CD3DX12_RESOURCE_DESC::Buffer(vertexBuffer.Size());
+DX::ThrowIfFailed(device->CreateCommittedResource(
+    &heapProperties,
+    D3D12_HEAP_FLAG_NONE,
+    &desc,
+    D3D12_RESOURCE_STATE_COPY_DEST,
+    nullptr,
+    IID_GRAPHICS_PPV_ARGS(staticVertexBuffer.GetAddressOf())
+    ));
+
+resourceUploadBatch.Upload(staticVertexBuffer.Get(), vertexBuffer);
+
+resourceUploadBatch.Transition(staticVertexBuffer.Get(),
+    D3D12_RESOURCE_STATE_COPY_DEST, D3D12_RESOURCE_STATE_VERTEX_AND_CONSTANT_BUFFER);
+
+// release the upload reference which is kept alive by the resource upload batch until complete
+vertexBuffer.Reset();
+
+...
+
+D3D12_VERTEX_BUFFER_VIEW vbv;
+vbv.BufferLocation = staticVertexBuffer->GetGPUVirtualAddress();
+vbv.StrideInBytes = sizeof(Vertex);
+vbv.SizeInBytes = sizeof(Vertex) * c_number_of_verts;
+commandList->IASetVertexBuffers(0, 1, &vbv);
+```
+
+> [[GeometricPrimitive]] and [[Model]] both allocate VBs/IBs from GraphicsMemory as upload heap content, and when you call the optional ``LoadStaticBuffers`` method they upload the data to static buffers and use those for more efficient rendering.
+
 # Garbage collection
 Allocated buffers have a lifetime determined by a ``GraphicsResource`` smart-pointer referencing it, or a reference count managed by one or more ``SharedGraphicsResource`` smart-pointers. You can clear a reference by either assigning a different value to the same smart-pointer, or call **Reset**.
 
