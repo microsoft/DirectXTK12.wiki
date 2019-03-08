@@ -29,6 +29,7 @@ Most use of ``GraphicsMemory`` is internal to the library, but it can be used di
 
 The ``GraphicsResource`` class is a smart-pointer with ``std::unique_ptr`` semantics that manages the GPU address, CPU address, and fencing for a particular memory allocation. The ``SharedGraphicsResource`` class is a similar smart-pointer with ``std::shared_ptr`` semantics that's typically used for shared 'static' vertex buffers / index buffers.
 
+## Constant Buffer
 Here is an example of using ``GraphicsMemory`` to allocate and render with a constant buffer. Here we use a template version of ``AllocateConstant`` that takes a structure of data to use for the size and source data to copy into the newly allocated graphics memory.
 
 ```cpp
@@ -52,7 +53,8 @@ commandList->SetComputeRootConstantBufferView(ROOT_SIGNATURE_CB_INDEX, myCB.GpuA
 
 > Note that for constant buffers in particular, you generally allocate one buffer per frame since they change and you need to maintain several in flight depending on the number of render targets in your swap chain.
 
-Here is an example of allocating and rendering with a vertex buffer:
+## Vertex/Index Buffers
+You can use GraphicsMemory to allocate VB/IB for direct rendering, but the memory is in an 'upload' heap so you'll get comparable performance to DirectX 11's ``USAGE_DYNAMIC``.
 
 ```cpp
 GraphicsResource vertexBuffer;
@@ -70,6 +72,8 @@ vbv.StrideInBytes = sizeof(Vertex);
 vbv.SizeInBytes = static_cast<UINT>(vertexBuffer.Size());
 commandList->IASetVertexBuffers(0, 1, &vbv);
 ```
+
+Alternatively, you can use GraphicsMemory to allocate and fill in the upload data, then use [[ResourceUploadBatch]] to schedule the upload to ``USAGE_DEFAULT`` memory to get the performance benefits of 'static' VBs/IBs.
 
 # Garbage collection
 Allocated buffers have a lifetime determined by a ``GraphicsResource`` smart-pointer referencing it, or a reference count managed by one or more ``SharedGraphicsResource`` smart-pointers. You can clear a reference by either assigning a different value to the same smart-pointer, or call **Reset**.
