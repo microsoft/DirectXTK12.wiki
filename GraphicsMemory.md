@@ -25,7 +25,7 @@ graphicsMemory->Commit(m_deviceResources->GetCommandQueue());
 ```
 
 # Usage
-Most use of ``GraphicsMemory`` is internal to the library, but it can be used directly for allocating video memory via **Allocate** and **AllocateConstant**.
+``GraphicsMemory`` used by the other components in the library, but it can be used directly for allocating video memory via **Allocate** and **AllocateConstant**.
 
 The ``GraphicsResource`` class is a smart-pointer with ``std::unique_ptr`` semantics that manages the GPU address, CPU address, and fencing for a particular memory allocation. The ``SharedGraphicsResource`` class is a similar smart-pointer with ``std::shared_ptr`` semantics that's typically used for shared 'static' vertex buffers / index buffers.
 
