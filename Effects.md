@@ -137,4 +137,4 @@ When ``Apply`` is called on an effect, it will set the states needed to render i
 
 [New built-in effects in XNA Game Studio 4.0](http://www.shawnhargreaves.com/blog/new-built-in-effects-in-xna-game-studio-4-0.html)  
 [Built-in effects, permutations, and performance](http://www.shawnhargreaves.com/blog/built-in-effects-permutations-and-performance.html)  
-[HLSL, FXC, and D3DCompile](http://blogs.msdn.com/b/chuckw/archive/2012/05/07/hlsl-fxc-and-d3dcompile.aspx)
+[HLSL, FXC, and D3DCompile](https://aka.ms/Tuoxjdx)

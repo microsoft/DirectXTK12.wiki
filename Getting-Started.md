@@ -12,7 +12,7 @@ This tutorial assumes the reader is familiar with the basics of C++ programming 
 
 The tutorial assumes the reader is already familiar with the DirectX 12 API, and is an expert in graphics programming. If you are already an expert in Direct3D 11 but are new to the DirectX 12 API, then you should start by reviewing the _Direct3D 12 Programming Guide_ on [Microsoft Docs](https://docs.microsoft.com/en-us/windows/desktop/direct3d12/directx-12-programming-guide) as well as the official samples on [GitHub](https://github.com/Microsoft/DirectX-Graphics-Samples/).
 
-* [Getting Started with Direct3D 12](https://blogs.msdn.microsoft.com/chuckw/2016/09/15/getting-started-with-direct3d-12/)
+* [Getting Started with Direct3D 12](https://walbourn.github.io/getting-started-with-direct3d-12/)
 * [DirectX 12: DirectX 11 to DirectX 12 porting guide ](https://www.youtube.com/watch?v=BV64mdOCgZo) (YouTube video)
 
 > Note that Direct3D 12 and _DirectX Tool Kit_ are not Windows Runtime (aka "WinRT") components, so we do not make use of the C++/CX language extensions or the ``/ZW`` switch. _DirectX Tool Kit_ is a 'pure' C++ library, which is why it's not directly usable by Visual Basic, C# or HTML+JavaScript applications.
@@ -29,7 +29,7 @@ For debugging exceptions thrown by the _DirectX Tool Kit_, you should enable the
 
 ![Exception Settings](https://github.com/Microsoft/DirectXTK/wiki/images/DebugExcept.PNG)
 
-> For some more detail on how the Visual Studio debugger deals with exceptions, read [this](https://blogs.msdn.microsoft.com/visualstudioalm/2015/01/07/understanding-exceptions-while-debugging-with-visual-studio/) blog post.
+> For some more detail on how the Visual Studio debugger deals with exceptions, read [this](https://devblogs.microsoft.com/devops/understanding-exceptions-while-debugging-with-visual-studio/) blog post.
 
 # Audience
 These tutorials are written with game development in mind as the target application since games are an excellent fit for the 'immersive DirectX app' model. DirectX 12 can also be used for non-game applications. The reader is assumed to be an expert in Direct3D programming and have a basic understanding of the DirectX 12 API.
@@ -37,7 +37,7 @@ These tutorials are written with game development in mind as the target applicat
 # Software Setup
 For learning purposes, these instructions are going to focus on the following setup:
 
-* Visual Studio 2015 [Update 3](https://blogs.msdn.microsoft.com/chuckw/2016/06/27/visual-studio-2015-update-3/) or Visual Studio 2017 ([15.7 update](https://blogs.msdn.microsoft.com/chuckw/2018/05/07/vs-2017-15-7-update/) or [15.8 update](https://blogs.msdn.microsoft.com/chuckw/2018/08/16/vs-2017-15-8-update/)) Community, Professional, Premium, or Ultimate
+* Visual Studio 2015 [Update 3](https://walbourn.github.io/visual-studio-2015-update-3/) or Visual Studio 2017 ([15.7 update](https://walbourn.github.io/vs-2017-15-7-update/) or [15.8 update](https://walbourn.github.io/vs-2017-15-8-update/)) Community, Professional, Premium, or Ultimate
 * Windows 10 SDK (14393 or 17134)
 * Windows 10 (April 2018 Update a.k.a. Version 1803 is recommended)
 
@@ -54,10 +54,10 @@ You also need to select the "Tools and Windows 10 SDK" feature under "Universal 
 
 ![VS Windows 10 Tools](https://github.com/Microsoft/DirectXTK12/wiki/images/VSWindows10ToolsInstall.png)
 
-See the Visual C++ Team Blog posts on the [toolset](http://blogs.msdn.com/b/vcblog/archive/2015/07/24/setup-changes-in-visual-studio-2015-affecting-c-developers.aspx) and [Windows 10 SDK](https://blogs.msdn.microsoft.com/vcblog/2015/07/29/developing-for-windows-10-with-visual-c-2015/) for further details.
+See the Visual C++ Team Blog posts on the [toolset](https://devblogs.microsoft.com/cppblog/setup-changes-in-visual-studio-2015-affecting-c-developers/) and [Windows 10 SDK](https://devblogs.microsoft.com/cppblog/developing-for-windows-10-with-visual-c-2015/) for further details.
 
 ## Visual Studio 2017
-When using the [new lightweight installer](https://blogs.msdn.microsoft.com/vcblog/2016/08/22/the-lightweight-visual-studio-15-installer/) be sure to select the appropriate workloads. Here are the recommended options to select:
+When using the [new lightweight installer](https://devblogs.microsoft.com/cppblog/the-lightweight-visual-studio-15-installer/) be sure to select the appropriate workloads. Here are the recommended options to select:
 
 * Workload: _Game development with C++_
 * Workload: _Desktop development with C++_
@@ -102,5 +102,5 @@ For materials on using DirectX Tool Kit's Input, Math, and Audio support, see th
 
 # Resources
 
-[Dual-use Coding Techniques for Games](http://blogs.msdn.com/b/chuckw/archive/2012/09/17/dual-use-coding-techniques-for-games.aspx)  
+[Dual-use Coding Techniques for Games](https://aka.ms/Fo3su4)  
 [C++ Core Guidelines](https://github.com/isocpp/CppCoreGuidelines/blob/master/CppCoreGuidelines.md)

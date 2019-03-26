@@ -195,7 +195,7 @@ Then to draw you use ``resourceDescriptors->GetGpuHandle(Descriptors::MyTexture)
 # WIC2
 Since WIC2 is available on Windows 10, it is always used by DirectX Tool Kit for DirectX 12.
 
-See [Windows Imaging Component and Windows 8](http://blogs.msdn.com/b/chuckw/archive/2012/11/19/windows-imaging-component-and-windows-8.aspx)
+See [Windows Imaging Component and Windows 8](https://walbourn.github.io/windows-imaging-component-and-windows-8/)
 
 # Threading model
 The ``Create`` functions require a [[ResourceUploadBatch]] so they only support submitting content from one thread at a time. You can load on multiple threads if you create a separate ResourceUploadBatch instance per command-list.

@@ -2,7 +2,7 @@ http://go.microsoft.com/fwlink/?LinkID=615561
 
 ![DirectX Logo](https://github.com/Microsoft/DirectXTK12/wiki/X_jpg.jpg)The **DirectX Tool Kit** (aka **DirectXTK12**) is a collection of helper classes for writing **DirectX 12** code in C++.
 
-See [this blog post](https://blogs.msdn.microsoft.com/chuckw/2016/07/18/directx-tool-kit-for-directx-12/).
+See [this blog post](https://walbourn.github.io/directx-tool-kit-for-directx-12/).
 
 [[Getting Started]]
 

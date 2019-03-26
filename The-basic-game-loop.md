@@ -60,7 +60,7 @@ Press F5 to build and run the application It displays the following window:
 
 > _Troubleshooting:_ If the base template fails to start, there are a few possibilities. First, if your system
 > doesn't have any Direct3D 12 capable device of any feature level, it will fail. Second if it runs fine in _Release_
-> but fails in _Debug_, then you likely do not have the [Graphics Tools](https://blogs.msdn.microsoft.com/vcblog/2015/03/31/visual-studio-2015-and-graphics-tools-for-windows-10/) Windows feature enabled which is required for the Debug Device. Third, if it runs in _Debug_ but not in _Release_, then you probably don't have a Direct3D 12 capable hardware device and are only able to run the software WARP12 device--remember WARP12 is only supported on development systems.
+> but fails in _Debug_, then you likely do not have the [Graphics Tools](https://devblogs.microsoft.com/cppblog/visual-studio-2015-and-graphics-tools-for-windows-10/) Windows feature enabled which is required for the Debug Device. Third, if it runs in _Debug_ but not in _Release_, then you probably don't have a Direct3D 12 capable hardware device and are only able to run the software WARP12 device--remember WARP12 is only supported on development systems.
 
 # Tour of the code
 For now, we'll focus on the content of ``Game.cpp`` (which is open by default).
@@ -256,7 +256,7 @@ For these tutorials, we make use of the ``DXGI_FORMAT_B8G8R8A8_UNORM`` backbuffe
 **Next lesson**: [[Adding the DirectX Tool Kit]]
 
 # Further reading
-[Direct3D Win32 Game Visual Studio template](http://blogs.msdn.com/b/chuckw/archive/2015/01/06/direct3d-win32-game-visual-studio-template.aspx)  
-[Direct3D Game Visual Studio templates (Redux)](https://blogs.msdn.microsoft.com/chuckw/2015/12/17/direct3d-game-visual-studio-templates-redux)  
-[Manifest Madness](http://blogs.msdn.com/b/chuckw/archive/2013/09/10/manifest-madness.aspx)  
+[Direct3D Win32 Game Visual Studio template](https://walbourn.github.io/direct3d-win32-game-visual-studio-template/)  
+[Direct3D Game Visual Studio templates (Redux)](https://walbourn.github.io/direct3d-game-visual-studio-templates-redux/)  
+[Manifest Madness](https://aka.ms/I6kdnw)  
 [64-bit programming for Game Developers](https://docs.microsoft.com/en-us/windows/desktop/DxTechArts/sixty-four-bit-programming-for-game-developers)

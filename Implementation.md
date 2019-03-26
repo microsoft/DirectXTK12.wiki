@@ -22,6 +22,6 @@ Another design decision here is to use distinct ``SetGraphicsRootDescriptorTable
 When creating root signatures you have the choice of using static samplers built into the signature, or you must provide a sampler descriptor and set the sampler heap at render time. For ``SpriteBatch`` we support both a static-sampler mode and a sampler heap descriptor mode for ease of use, and the fact that this feature only added a couple of shader combinations. For Effects generally, we require sampler heap descriptors which must be set in addition to the texture heap descriptor to render.
 
 # Further Reading
-[Dual-use Coding Techniques for Games](http://blogs.msdn.com/b/chuckw/archive/2012/09/17/dual-use-coding-techniques-for-games.aspx)  
+[Dual-use Coding Techniques for Games](https://aka.ms/Fo3su4)  
 [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)  
-[DirectX Developer Blog](https://blogs.msdn.microsoft.com/directx/)  
+[DirectX Developer Blog](https://devblogs.microsoft.com/directx/)  

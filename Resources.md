@@ -1,4 +1,4 @@
-[DirectX Developer Blog](https://blogs.msdn.microsoft.com/directx/)
+[DirectX Developer Blog](https://devblogs.microsoft.com/directx/)
 
 [Microsoft DirectX 12 and Graphics Education](https://www.youtube.com/channel/UCiaX2B8XiXR70jaN7NK-FpA) (YouTube)
 
