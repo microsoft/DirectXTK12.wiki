@@ -131,7 +131,7 @@ The _GenerateMips_ function uses a DirectCompute shader to perform the mip-gener
 You can test whether or not a given format is supported by calling **IsSupportedForGenerateMips** to avoid the exception case.
 
 ```cpp
-if (!upload.IsSupportedForGenerateMips(DXGI_FORMAT_R32G32B32A32_FLOAT))
+if (!upload.IsSupportedForGenerateMips(DXGI_FORMAT_R8G8B8A8_UNORM))
 {
     // If this test fails then the device does not support
     // D3D12_FEATURE_DATA_D3D12_OPTIONS.TypedUAVLoadAdditionalFormats
