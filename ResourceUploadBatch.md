@@ -126,7 +126,26 @@ auto finish = upload.End(commandQueue);
 finish.wait();
 ```
 
-The _GenerateMips_ function uses a DirectCompute shader to perform the mip-generation using bi-linear interpolation. The resource format must be UAV compatible (RGBA, F16, F32, etc.), BGRA, BGRX, RGBA sRGB, or BGRA sRGB. Otherwise a C++ exception is generated. You can test whether or not the format is supported by calling **IsSupportedForGenerateMips**.
+The _GenerateMips_ function uses a DirectCompute shader to perform the mip-generation using bi-linear interpolation. The device must support the ``D3D12_FEATURE_DATA_D3D12_OPTIONS.TypedUAVLoadAdditionalFormats`` optional feature. The resource format must also be supported as a typed UAV (RGBA, F16, F32, etc.), or one of a few compatible special-cases (BGRA, BGRX, RGBA sRGB, or BGRA sRGB). Otherwise a C++ exception is generated.
+
+You can test whether or not a given format is supported by calling **IsSupportedForGenerateMips** to avoid the exception case.
+
+```cpp
+if (!upload.IsSupportedForGenerateMips(DXGI_FORMAT_R32G32B32A32_FLOAT))
+{
+    // If this test fails then the device does not support
+    // D3D12_FEATURE_DATA_D3D12_OPTIONS.TypedUAVLoadAdditionalFormats
+}
+
+if (!upload.IsSupportedForGenerateMips(DXGI_FORMAT_R10G10B10A2_UNORM))
+{
+    // If this test fails, then either the device does not support 
+    // D3D12_FEATURE_DATA_D3D12_OPTIONS.TypedUAVLoadAdditionalFormats
+    // or it doesn't support DXGI_FORMAT_R10G10B10A2_UNORM as a typed UAV
+}
+```
+
+See [Microsoft Docs](https://docs.microsoft.com/en-us/windows/desktop/direct3d12/typed-unordered-access-view-loads) for more technical details of the limitations here.
 
 > Note: High-quality mipmap generation is best done offline, stored in ``DDS`` files, and then loaded in full at a runtime using [[DDSTextureLoader]].
 
