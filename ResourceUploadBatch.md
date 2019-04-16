@@ -133,15 +133,15 @@ You can test whether or not a given format is supported by calling **IsSupported
 ```cpp
 if (!upload.IsSupportedForGenerateMips(DXGI_FORMAT_R8G8B8A8_UNORM))
 {
-    // If this test fails then the device does not support
+    // The device does not support
     // D3D12_FEATURE_DATA_D3D12_OPTIONS.TypedUAVLoadAdditionalFormats
 }
 
 if (!upload.IsSupportedForGenerateMips(DXGI_FORMAT_R10G10B10A2_UNORM))
 {
-    // If this test fails, then either the device does not support 
+    // Either the device does not support 
     // D3D12_FEATURE_DATA_D3D12_OPTIONS.TypedUAVLoadAdditionalFormats
-    // or it doesn't support DXGI_FORMAT_R10G10B10A2_UNORM as a typed UAV
+    // -or- it doesn't support DXGI_FORMAT_R10G10B10A2_UNORM as a typed UAV
 }
 ```
 
