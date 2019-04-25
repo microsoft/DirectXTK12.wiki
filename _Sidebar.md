@@ -5,6 +5,7 @@
 * Xbox One
 
 # For Development
+* Visual Studio 2019
 * Visual Studio 2017
 * Visual Studio 2015
 * Xbox One XDK
@@ -18,5 +19,9 @@
 [DirectXTex](https://github.com/Microsoft/DirectXTex)
 
 [DirectXMath](https://github.com/Microsoft/DirectXMath)
+
+# Tools
+
+[Test Suite](https://github.com/walbourn/directxtk12test/wiki)
 
 [Content Exporter](https://github.com/walbourn/contentexporter)
