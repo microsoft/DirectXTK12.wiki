@@ -8,7 +8,6 @@
 * Visual Studio 2019
 * Visual Studio 2017
 * Visual Studio 2015
-* Xbox One XDK
 
 # Related Projects
 
