@@ -7,7 +7,7 @@ All the functions in the library are in the **DirectX** C++ namespace.
 ```cpp
 using namespace DirectX;
 ```
-> The Xbox One exclusive application XBoxDDSTextureLoader functions are in the **Xbox** C++ namespace.
+> The Xbox One exclusive application *XBoxDDSTextureLoader* functions are in the **Xbox** C++ namespace.
 
 # Modules
 * [Audio*](https://github.com/Microsoft/DirectXTK/wiki/Audio) - low-level audio API using XAudio2
@@ -81,6 +81,13 @@ In your application's solution, right-click on the Solution and use **Add \ Exis
 
 <table>
  <tr>
+  <td>DirectXTK_Desktop_2019_Win10</td>
+  <td>Windows desktop applications for Windows 10 building with VS 2019 Community, Professional or higher with the Windows 10 SDK (17763).</td>
+ </tr>
+</table>
+
+<table>
+ <tr>
   <td>DirectXTK_Desktop_2017_Win10</td>
   <td>Windows desktop applications for Windows 10 building with VS 2017 Community, Professional or higher with the Windows 10 SDK (17763).</td>
  </tr>
@@ -94,7 +101,7 @@ In your application's solution, right-click on the Solution and use **Add \ Exis
  </tr>
 </table>
 
-> For VS 2017, use of the [15.8 update](https://walbourn.github.io/vs-2017-15-8-update/) or [15.9 update](https://walbourn.github.io/vs-2017-15-9-update/) is recommended.
+> For VS 2017, use of the [15.9 update](https://walbourn.github.io/vs-2017-15-9-update/) is recommended.
 
 <table>
  <tr>
@@ -126,7 +133,7 @@ See also the [Visual C+ Team Blog](https://devblogs.microsoft.com/cppblog/flexib
 ## Using NuGet package manager
 Alternatively you can use NuGet to install one of the DirectX Tool Kit packages. Use *Project / Manage NuGet Packages...* then select "Browse", make sure the _Package source_ is set to "nuget.org", and search for "DirectXTK12".
 
-* Use Id: [directxtk12_desktop_2015](https://www.nuget.org/packages/directxtk12_desktop_2015/) for Windows desktop C++ applications building for Windows 10 with VS 2015 or VS 2017 Community, VS 2015 or VS 2017 Professional or higher.
+* Use Id: [directxtk12_desktop_2015](https://www.nuget.org/packages/directxtk12_desktop_2015/) for Windows desktop C++ applications building for Windows 10 with VS 2015, VS 2017, or VS 2019 Community/Professional or higher.
 * Use id: [directxtk12_uwp](https://www.nuget.org/packages/directxtk12_uwp/) for Universal Windows Platform apps for Windows 10 building with VS 2015 or VS 2017 Community, VS 2015 or VS 2017 Professional or higher.
 
 You should use the NuGet interface to check for updates if you have an older version installed.
