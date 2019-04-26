@@ -82,7 +82,7 @@ In your application's solution, right-click on the Solution and use **Add \ Exis
 <table>
  <tr>
   <td>DirectXTK_Desktop_2019_Win10</td>
-  <td>Windows desktop applications for Windows 10 building with VS 2019 Community, Professional or higher with the Windows 10 SDK (17763).</td>
+  <td>Windows desktop applications for Windows 10 building with VS 2019 Community, Professional or higher with the Windows 10 SDK (17763) or later.</td>
  </tr>
 </table>
 
