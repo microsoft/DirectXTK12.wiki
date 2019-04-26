@@ -126,9 +126,10 @@ auto finish = upload.End(commandQueue);
 finish.wait();
 ```
 
-The _GenerateMips_ function uses a DirectCompute shader to perform the mip-generation using bi-linear interpolation. The device must support the ``D3D12_FEATURE_DATA_D3D12_OPTIONS.TypedUAVLoadAdditionalFormats`` optional feature. The resource format must also be supported as a typed UAV (RGBA, F16, F32, etc.), or one of a few compatible special-cases (BGRA, BGRX, RGBA sRGB, or BGRA sRGB). Otherwise a C++ exception is generated.
+## Supported Formats
+The _GenerateMips_ function uses a DirectCompute shader to perform the mip-generation using bi-linear interpolation. The resource format must be supported as a typed UAV for load/store, or an sRGB equivalent. For BGR support, the device must also support 'standard swizzle' texture layout. Otherwise a C++ exception is generated.
 
-You can test whether or not a given format is supported by calling **IsSupportedForGenerateMips** to avoid the exception case.
+You can test whether or not a given format is supported by the device by calling **IsSupportedForGenerateMips** to avoid the exception case.
 
 ```cpp
 if (!upload.IsSupportedForGenerateMips(DXGI_FORMAT_R8G8B8A8_UNORM))
@@ -142,6 +143,13 @@ if (!upload.IsSupportedForGenerateMips(DXGI_FORMAT_R10G10B10A2_UNORM))
     // Either the device does not support 
     // D3D12_FEATURE_DATA_D3D12_OPTIONS.TypedUAVLoadAdditionalFormats
     // -or- it doesn't support DXGI_FORMAT_R10G10B10A2_UNORM as a typed UAV
+}
+
+if (!upload.IsSupportedForGenerateMips(DXGI_FORMAT_B8G8R8A8_UNORM))
+{
+    // Either the device does not support 
+    // D3D12_FEATURE_DATA_D3D12_OPTIONS.TypedUAVLoadAdditionalFormats
+    // -and/or- it doesn't support D3D12_FEATURE_DATA_D3D12_OPTIONS.StandardSwizzle64KBSupported
 }
 ```
 
