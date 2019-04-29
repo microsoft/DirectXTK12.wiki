@@ -21,6 +21,45 @@ Another design decision here is to use distinct ``SetGraphicsRootDescriptorTable
 # Samplers
 When creating root signatures you have the choice of using static samplers built into the signature, or you must provide a sampler descriptor and set the sampler heap at render time. For ``SpriteBatch`` we support both a static-sampler mode and a sampler heap descriptor mode for ease of use, and the fact that this feature only added a couple of shader combinations. For Effects generally, we require sampler heap descriptors which must be set in addition to the texture heap descriptor to render.
 
+# Shared Code
+
+The following files are identical between _DirectX Tool Kit for DirectX 11_ and _DirectX Tool Kit for DirectX 12_:
+
+```
+Inc\Audio.h
+Inc\GamePad.h
+Inc\Keyboard.h
+Inc\Mouse.h
+Inc\SimpleMath.*
+
+Audio\*.h
+Audio\*.cpp
+
+Src\AlignedNew.h
+Src\Bezier.h
+Src\BinaryReader.*
+Src\dds.h
+Src\DemandCreate.h
+Src\GamePad.cpp
+Src\Geometry.*
+Src\Keyboard.cpp
+Src\LoaderHelpers.h
+Src\Mouse.cpp
+Src\PlatformHelpers.h
+Src\SDKMesh.h
+Src\SharedResourcePool.h
+Src\SimpleMath.cpp
+Src\TeapotData.inc
+Src\vbo.h
+
+Src\Shaders\Common.fxh
+Src\Shaders\Lighting.fxh
+Src\Shaders\PBRCommon.fxh
+Src\Shaders\Structures.fxh
+Src\Shaders\Utilities.fxh
+Src\Shaders\PixelPacking_Velocity.hlsli
+```
+
 # Further Reading
 [Dual-use Coding Techniques for Games](https://aka.ms/Fo3su4)  
 [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)  
