@@ -44,21 +44,21 @@ This effect requires ``SV_Position``, ``NORMAL``, and ``TEXCOORD0``.
 
 # Properties
 
-* **SetAlpha**: Sets the alpha (transparency) of the effect. Defaults to 1 (fully opaque).
+* **SetAlpha**: Sets the alpha (transparency) of the effect. Defaults to 1 (fully opaque). This value is primarily used for binning opaque vs. transparent geometry when using the albedo texture which contains an alpha channel.
 
-* **SetConstantAlbedo**, **SetConstantMetallic**, and **SetConstantRoughness**: Used to set the constant value when not using texturing for the albeto, roughness, and metalness information.
+* **SetConstantAlbedo**, **SetConstantMetallic**, and **SetConstantRoughness**: Used to set the constant value when not using texturing for the albedo, roughness, and metalness information.
 
-* **SetAlbedoTexture**: Sets the albeto texture along with a sampler descriptor with the effect.
+* **SetAlbedoTexture**: Sets the albedo texture along with a sampler descriptor with the effect. Can optionally include an alpha channel as well.
 
-* **SetNormalTexture**: Sets the normal texture. Uses the same sampler as the albeto texture.
+* **SetNormalTexture**: Sets the normal texture. Uses the same sampler as the albedo texture.
 
 > See [[NormalMapEffect|NormalMapEffect#normal-maps]] for more details about the normal map texture.
 
-* **SetRMATexture**: Sets the roughness/metalness/ambient-occlusion (RMA) texture. Uses the same sampler as the albeto texture.
+* **SetRMATexture**: Sets the roughness/metalness/ambient-occlusion (RMA) texture. Uses the same sampler as the albedo texture.
 
 > The RMA texture uses the [glTF2](https://github.com/KhronosGroup/glTF) standard order: The _metalness_ is in the B channel, _roughness_ in the G channel, and _ambient occlusion_ in the R channel. If there's no ambient occlusion, then the R channel should be set to all 1.
 
-* **SetEmissiveTexture**: Associates an emissive texture with the effect. Uses the same sampler as the albeto texture. This requires having enabled *emissive* support in the constructor.
+* **SetEmissiveTexture**: Associates an emissive texture with the effect. Uses the same sampler as the albedo texture. This requires having enabled *emissive* support in the constructor.
 
 * **SetSurfaceTextures**: Associates a albedo texture, normal texture, and roughness/metalness/ambient-occlusion (RMA) texture along with a sampler descriptor with the effect in one method.
 
