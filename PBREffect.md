@@ -60,7 +60,7 @@ This effect requires ``SV_Position``, ``NORMAL``, and ``TEXCOORD0``.
 
 * **SetEmissiveTexture**: Associates an emissive texture with the effect. Uses the same sampler as the albeto texture.
 
-* **SetSurfaceTextures**: Associates a albedo texture, normal texture, and roughness/metalness/ambient-occlusion (RMA) texture along with a sampler descriptor with the effect.
+* **SetSurfaceTextures**: Associates a albedo texture, normal texture, and roughness/metalness/ambient-occlusion (RMA) texture along with a sampler descriptor with the effect in one method.
 
 * **SetIBLTextures**: Associates a radiance and irradiance texture along with a sampler descriptor with the effect. The number of miplevels in the radiance texture is also required as this is used to compute roughness.
 
