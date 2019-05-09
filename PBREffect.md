@@ -52,15 +52,15 @@ This effect requires ``SV_Position``, ``NORMAL``, and ``TEXCOORD0``.
 
 * **SetNormalTexture**: Sets the normal texture. Uses the same sampler as the albeto texture.
 
+> See [[NormalMapEffect|NormalMapEffect#normal-maps]] for more details about the normal map texture.
+
 * **SetRMATexture**: Sets the roughness/metalness/ambient-occlusion (RMA) texture. Uses the same sampler as the albeto texture.
+
+> The RMA texture uses the [glTF2](https://github.com/KhronosGroup/glTF) standard order: The _metalness_ is in the B channel, _roughness_ in the G channel, and _ambient occlusion_ in the R channel. If there's no ambient occlusion, then the R channel should be set to all 1.
 
 * **SetEmissiveTexture**: Associates an emissive texture with the effect. Uses the same sampler as the albeto texture.
 
 * **SetSurfaceTextures**: Associates a albedo texture, normal texture, and roughness/metalness/ambient-occlusion (RMA) texture along with a sampler descriptor with the effect.
-
-> See [[NormalMapEffect|NormalMapEffect#normal-maps]] for more details about the normal map texture.
-
-> The RMA texture uses the [glTF2](https://github.com/KhronosGroup/glTF) standard order: The _metalness_ is in the B channel, _roughness_ in the G channel, and _ambient occlusion_ in the R channel. If there's no ambient occlusion, then the R channel should be set to all 1.
 
 * **SetIBLTextures**: Associates a radiance and irradiance texture along with a sampler descriptor with the effect. The number of miplevels in the radiance texture is also required as this is used to compute roughness.
 
