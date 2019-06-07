@@ -33,3 +33,6 @@ Thanks to Adrian Tsai for the geodesic sphere implementation.
 Thanks to Garrett Serack for his help in creating the NuGet packages for DirectX Tool Kit.
 
 Thanks to Pete Lewis and Justin Saunders for the normal-mapped and PBR shaders implementation.
+
+Thanks for Travis Johnson for the mGPU support.
+
