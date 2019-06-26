@@ -16,8 +16,8 @@ public:
         const wchar_t* fontName,
         D3D12_CPU_DESCRIPTOR_HANDLE cpuDescriptor, D3D12_GPU_DESCRIPTOR_HANDLE gpuDescriptor);
 
-    TextConsole(TextConsole&&) = default;
-    TextConsole& operator= (TextConsole&&) = default;
+    TextConsole(TextConsole&&) = delete;
+    TextConsole& operator= (TextConsole&&) = delete;
 
     TextConsole(TextConsole const&) = delete;
     TextConsole& operator= (TextConsole const&) = delete;
