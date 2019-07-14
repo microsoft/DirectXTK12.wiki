@@ -343,6 +343,8 @@ Build and run. If the window is on an HDR display, the output will use the ``DXG
 
 If you don't use ``DXGI_FORMAT_R16G16B16A16_FLOAT`` you can simplify the code a bit by removing the ``m_toneMapLinear`` variable and it's use, as well as removing the ``DXGI_COLOR_SPACE_RGB_FULL_G10_NONE_P709`` case in **Render**.
 
+> If you have difficulty getting HDR10 output to work on your system, be sure to read [HDR and WCG color settings in Windows 10](https://support.microsoft.com/en-us/help/4040263/windows-10-hdr-advanced-color-settings
+
 **Next lessons:** [Game controller input](https://github.com/Microsoft/DirectXTK/wiki/Game-controller-input), [Using the SimpleMath library](https://github.com/Microsoft/DirectXTK/wiki/Using-the-SimpleMath-library), [Adding the DirectX Tool Kit for Audio](https://github.com/Microsoft/DirectXTK/wiki/Adding-the-DirectX-Tool-Kit-for-Audio)
 
 # Further reading
