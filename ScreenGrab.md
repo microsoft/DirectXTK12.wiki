@@ -53,10 +53,14 @@ HRESULT SaveWICTextureToFile(
     D3D12_RESOURCE_STATES beforeState = D3D12_RESOURCE_STATE_RENDER_TARGET,
     D3D12_RESOURCE_STATES afterState = D3D12_RESOURCE_STATE_RENDER_TARGET,
     const GUID* targetFormat = nullptr,
-    std::function<void __cdecl(IPropertyBag2*)> setCustomProps = nullptr);
+    std::function<void __cdecl(IPropertyBag2*)> setCustomProps = nullptr,
+    bool forceSRGB = false);
 ```
 
-# Example
+# Examples
+
+This example saves a DDS screenshot and a JPEG screenshot given a swapchain backbuffer.
+
 ```cpp
 m_screenshot = m_deviceResources->GetRenderTarget();
 
@@ -76,6 +80,58 @@ if (m_screenshot)
             D3D12_RESOURCE_STATE_PRESENT, D3D12_RESOURCE_STATE_PRESENT)
         );
 }
+```
+
+Here is an example of explicitly writing a screenshot as a 16-bit (5:6:5) BMP.
+
+```cpp
+...
+DX::ThrowIfFailed(
+    SaveWICTextureToFile(m_deviceResources->GetCommandQueue(), m_screenshot.Get(),
+        GUID_ContainerFormatBmp, L"screenshot.bmp",
+        D3D12_RESOURCE_STATE_PRESENT, D3D12_RESOURCE_STATE_PRESENT,
+        &GUID_WICPixelFormat16bppBGR565)
+    );
+```
+
+When writing WIC files, you can also provide a callback for setting specific encoding options.
+
+```cpp
+...
+DX::ThrowIfFailed(
+    SaveWICTextureToFile(m_deviceResources->GetCommandQueue(), m_screenshot.Get(),
+        GUID_ContainerFormatTiff, L"screenshot.tif",
+        D3D12_RESOURCE_STATE_PRESENT, D3D12_RESOURCE_STATE_PRESENT,
+        nullptr,
+        [&](IPropertyBag2* props)
+        {
+            PROPBAG2 options[2] = { 0, 0 };
+            options[0].pstrName = const_cast<wchar_t*>(L"CompressionQuality");
+            options[1].pstrName = const_cast<wchar_t*>(L"TiffCompressionMethod");
+
+            VARIANT varValues[2];
+            varValues[0].vt = VT_R4;
+            varValues[0].fltVal = 0.75f;
+            varValues[1].vt = VT_UI1;
+            varValues[1].bVal = WICTiffCompressionNone;
+
+            (void)props->Write( 2, options, varValues );
+        })
+    );
+}
+```
+
+# sRGB vs. Linear Color Space
+
+With the modern presentation [flip models](http://aka.ms/dxgiflipmodel), you don't actually use ``DXGI_FORMAT_*_SRGB`` with the backbuffer format. You only use it with the render target view if doing gamma-correct rendering. Therefore, when writing ``PNG`` screenshots directly from the swapchain backbuffer you can end up with a washed-out image. You solve this by using the optional parameter _forceSRGB_ to influence the image metadata:
+
+```cpp
+DX::ThrowIfFailed(
+    SaveWICTextureToFile(m_deviceResources->GetCommandQueue(), m_screenshot.Get(),
+    GUID_ContainerFormatJpeg, L"screenshot.png",
+    D3D12_RESOURCE_STATE_PRESENT, D3D12_RESOURCE_STATE_PRESENT,
+    nullptr, nullptr, true)
+    );
 ```
 
 # Remarks
