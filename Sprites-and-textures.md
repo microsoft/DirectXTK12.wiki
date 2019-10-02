@@ -319,6 +319,41 @@ Build and run to see the sprite as an array of 4x4 cats.
 
 By default ``SpriteBatch`` uses a static sampler that is set to ``LinearClamp``. In order to do the tiling, we had to override that setting by providing a heap sampler. The [[CommonStates]] object provides a heap and pre-defined sampler descriptors that can be used for this purpose.
 
+# Stretching a sprite
+
+Using the optional destination rectangle instead of a 2D position, we can stretch a sprite.
+
+In the **Game.h** file, add the following variable to the bottom of the Game class's private declarations:
+
+```cpp
+RECT m_stretchRect;
+```
+
+In the **Game.cpp** file, add to the TODO section of **CreateResources**:
+
+```cpp
+m_stretchRect.left = backBufferWidth / 4;
+m_stretchRect.top = backBufferHeight / 4;
+m_stretchRect.right = m_stretchRect.left  + backBufferWidth / 2;
+m_stretchRect.bottom = m_stretchRect.top + backBufferHeight / 2;
+```
+
+In the **Game.cpp** file, modify in the TODO section of **Render**:
+
+```cpp
+m_spriteBatch->Begin(m_commandList.Get());
+
+m_spriteBatch->Draw(m_resourceDescriptors->GetGpuHandle(Descriptors::Cat),
+    GetTextureSize(m_texture.Get()),
+    m_stretchRect, nullptr, Colors::White);
+
+m_spriteBatch->End();
+```
+
+Build and run to see the sprite blown up
+
+![Screenshot of cat sprite](https://github.com/Microsoft/DirectXTK/wiki/images/screenshotSpriteCat4.PNG)
+
 # Drawing a background image
 
 Our last exercise for this lesson is rendering a sprite as a full background image.  Start by saving
@@ -403,7 +438,7 @@ m_spriteBatch->End();
 
 Build and run to see our cat drawing over a sunset background.
 
-![Screenshot of cat sprite](https://github.com/Microsoft/DirectXTK/wiki/images/screenshotSpriteCat4.PNG)
+![Screenshot of cat sprite](https://github.com/Microsoft/DirectXTK/wiki/images/screenshotSpriteCat5.PNG)
 
 **Next lesson:** [[Drawing text]]
 
