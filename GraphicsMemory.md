@@ -148,6 +148,8 @@ swprintf_s(buff, L"GraphicsMemory: committed %zu KB, total %zu KB (%zu pages)\n"
         stats.peakTotalPages);
 ```
 
+The 'peak' values are updated each time you call ``GetStatistics`` so you want to call this once per frame, typically after the ``Commit`` call as part of your presentation loop. You can clear the peak values using ``ResetStatistics``.
+
 # Threading model
 
 Allocation of memory resources is fully asynchronous, but should be sync'd once-per-frame to ensure the proper ``Commit``
