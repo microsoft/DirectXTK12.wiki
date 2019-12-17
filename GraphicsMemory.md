@@ -131,6 +131,23 @@ graphicsMemory->GarbageCollect();
 
 With DirectX 12, multi-GPU is implemented explicitly through multiple devices. See [Micrsoft Docs](https://docs.microsoft.com/en-us/windows/desktop/direct3d12/mulit-engine). DirectX Tool Kit supports creating one ``GraphicsMemory`` singleton per device for mGPU scenarios. Each instance hosts GPU-accessible memory on a specific device.
 
+# Statistics
+Real-time data about the memory usage of this object is provided by ``GetStatistics``.
+
+```
+auto stats = graphicsMemory->GetStatistics();
+
+wchar_t buff[256] = {};
+swprintf_s(buff, L"GraphicsMemory: committed %zu KB, total %zu KB (%zu pages)\n"
+                  "                peak commited %zu KB, peak total %zu KB (%zu pages)\n",
+        stats.committedMemory / 1024,
+        stats.totalMemory / 1024,
+        stats.totalPages,
+        stats.peakCommitedMemory / 1024,
+        stats.peakTotalMemory / 1024,
+        stats.peakTotalPages);
+```
+
 # Threading model
 
 Allocation of memory resources is fully asynchronous, but should be sync'd once-per-frame to ensure the proper ``Commit``
