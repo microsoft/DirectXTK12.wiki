@@ -1,6 +1,6 @@
 In [[the basic game loop]] lesson and other tutorials, we are making use of the **Direct3D12 Game** VS template which has all the relevant Direct3D code in the ``Game`` class including creating the device and swap chain. This makes it easy to teach with, and for the reader to see all the code in one place. This, however, does result in a lot of 'boiler-plate' code in the main ``Game`` class which could be distracting in larger projects & samples.
 
-There is therefore a "DR" variant of each of the Direct3D Game VS template in the [VS 2015 / VS 2017](https://github.com/walbourn/directx-vs-templates/raw/master/VSIX/Direct3DUWPGame.vsix) VSIX package.
+There is therefore a "DR" variant of each of the Direct3D Game VS template in the [VS 2015/2017/2019](https://github.com/walbourn/directx-vs-templates/raw/master/VSIX/Direct3DUWPGame.vsix) VSIX package.
 
 > The standard Universal Windows Platform app ``DirectX12App`` VS templates make use of a similar ``DeviceResources`` abstraction.
 
@@ -72,7 +72,7 @@ Press F5 to build and run the application It displays the following window:
 The Game class constructor is where you can do first initialization of member variables, as well as where we create the DeviceResources instance.
 
 ```cpp
-Game::Game()
+Game::Game() noexcept(false)
 {
     m_deviceResources = std::make_unique<DX::DeviceResources>();
     m_deviceResources->RegisterDeviceNotify(this);
@@ -390,6 +390,12 @@ Anywhere you are asked to use ``m_d3dCommandList.Get()``, use ``m_deviceResource
 ```cpp
 auto commandList = m_deviceResources->GetCommandList();
 m_spriteBatch->Begin(commandList);
+```
+
+Anywhere you are asked to use ``m_commandQueue.Get()``, use ``m_deviceResources->GetCommandQueue()`` instead:
+
+```cpp
+m_graphicsMemory->Commit(m_deviceResources->GetCommandQueue());
 ```
 
 When asked to use ``backBufferWidth`` or ``backBufferHeight``, use ``m_deviceResources->GetOutputSize()`` instead:
