@@ -2,6 +2,8 @@ This is the _Getting Started_ tutorial for _DirectX Tool Kit_ which introduces t
 
 > If you are new to DirectX, the place to start is the _DirectX Tool Kit for DirectX 11_ [tutorials](https://github.com/Microsoft/DirectXTK/wiki/Getting-Started). DirectX 12 is an expert API which builds on knowing the ins & outs of DirectX 11. DirectX 12 is an extremely low-level API designed for graphic experts who have a solid understanding of the architecture of modern GPU hardware, and can essentially write the DirectX 11 Runtime from scratch. Both DirectX 11 and DirectX 12 provide access to the same hardware features on Windows 10, but drive the hardware in different ways which can allow a well-optimized DirectX 12 engine to achieve much lower CPU overhead than in DirectX 11.
 
+> That said, if you already know the DirectX 11 version of DirectX Tool Kit, you'll find the DirectX 12 version familiar and will have an easier time with the transition.
+
 # Background
 This tutorial assumes the reader is familiar with the basics of C++ programming using Microsoft Visual C++, including writing code, building applications, and basic debugging. Coding conventions here will make use of C++11 language features such as ``nullptr``, ``auto``, simple _lambdas_  (aka anonymous functions), and the standard smart-pointer ``std::unique_ptr`` / ``std::make_unique<T>()``, but will generally be otherwise 'core' C++. Some aspects of the library make use of perfect-forwarding and variadic templates in the implementation, but the client code doesn't need to use these features directly.
 
@@ -65,6 +67,10 @@ When using the [new lightweight installer](https://devblogs.microsoft.com/cppblo
 * Optional component: _C++ Universal Windows Platform tools_
 
 > Note that Xbox One XDK developers also need to include the optional component _Windows 8.1 SDK and UCRT SDK_
+
+## Windows 10 vs. Windows 7
+
+The DirectX Tool Kit for DirectX 12 tutorials assume you are using Windows 10. While a version of DirectX 12 is available for [Windows 7](https://devblogs.microsoft.com/directx/porting-directx-12-games-to-windows-7/) along with a [down-level XAudio 2.9](https://aka.ms/XAudio2Redist), this is not a good development environment for DirectX 12 applications. Tools like [PIX](https://devblogs.microsoft.com/pix/), the debug layer, etc. are only available on Windows 10, so you should use Windows 10 for development even if planning to utilize the Windows 7 support.
 
 # Utility Header
 
