@@ -1,4 +1,60 @@
+The DeviceResources class is an abstraction for the device & swapchain, and optionally a depth buffer. It's used in a number of DirectX Visual Studio Templates and samples as it simplifies the code by moving 'boilerplate' to a distinct set of files.
+
 **Related tutorial:** [[Using DeviceResources]]
+
+# Header
+```cpp
+#include "DeviceResources.h"
+```
+
+# Interfaces
+
+The Win32 and UWP versions both implement an abstract interface to simplify handling of "lost device" scenarios.
+
+```cpp
+interface IDeviceNotify
+{
+    virtual void OnDeviceLost() = 0;
+    virtual void OnDeviceRestored() = 0;
+};
+```
+
+The ``Game`` class derives from this interface, and you should call **RegisterDeviceNotify** to provide the instance to the DR abstraction.
+
+> Xbox One XDK applications do not encounter "device removed" or "lost device" scenarios, so that version of DeviceResources does not have this interface.
+
+# Initialization
+
+Typically the DR is used as follows:
+
+```cpp
+Game::Game() noexcept(false)
+{
+    m_deviceResources = std::make_unique<DX::DeviceResources>();
+    m_deviceResources->RegisterDeviceNotify(this);
+}
+
+Game::~Game()
+{
+    if (m_deviceResources)
+    {
+        m_deviceResources->WaitForGpu();
+    }
+}
+
+void Game::Initialize(HWND window, int width, int height)
+{
+    m_deviceResources->SetWindow(window, width, height);
+
+    m_deviceResources->CreateDeviceResources();
+    // Create device-dependent resources
+
+    m_deviceResources->CreateWindowSizeDependentResources();
+    // Create windows-size dependent resourcdes
+}
+```
+
+# Methods
 
 # Accessors
 
