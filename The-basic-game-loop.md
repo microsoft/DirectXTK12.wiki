@@ -16,11 +16,11 @@ Our starting point is to use the **Direct3D12 Win32 Game** or the **Direct3D12 U
 ![Create New Project](https://github.com/Microsoft/DirectXTK12/wiki/images/CreateNewProject.png)
 
 ## Visual Studio 2019
-* From the drop-down menu, select **File** and then **New** -> **Project...** or on the startup dialog select **Create new project**
-* Select "Games" on the project types filter. You can optionally type "Win32" in the search box as well.
+* From the drop-down menu, select **File** and then **New** -> **Project...** or on the startup dialog select **Create a new project**
+* Select "Games" on the project types filter. You can optionally type "Win32" or "UWP" in the search box as well.
 * Select "Direct3D12 Win32 Game" or "Direct3D12 UWP Game".
 * Select "Next"
-* Fill in the "Name" and "Location" fields as desired.
+* Fill in the "Project name" and "Location" fields as desired.
 * Optional: Check "Place solution and project in the same directory" to keep the directory structure as bit flatter.
 * Select "Create".
 
