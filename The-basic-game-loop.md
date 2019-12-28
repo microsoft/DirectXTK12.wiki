@@ -4,6 +4,8 @@ The first lesson in the [[Getting Started]] guide is to create a basic game loop
 Our starting point is to use the **Direct3D12 Win32 Game** or the **Direct3D12 UWP Game** project template. Install the [VS 2015/2017/2019](https://github.com/walbourn/directx-vs-templates/raw/master/VSIX/Direct3DUWPGame.vsix) VSIX on your development system, and then start (or restart) Visual Studio.
 
 # Creating a new project
+
+## Visual Studio 2015 / 2017
 * From the drop-down menu, select **File** and then **New** -> **Project...**
 * Select "Visual C++" on the left-hand tree-view.
 * Select "Direct3D12 Win32 Game" or "Direct3D12 UWP Game" .
@@ -13,10 +15,23 @@ Our starting point is to use the **Direct3D12 Win32 Game** or the **Direct3D12 U
 
 ![Create New Project](https://github.com/Microsoft/DirectXTK12/wiki/images/CreateNewProject.png)
 
+## Visual Studio 2019
+* From the drop-down menu, select **File** and then **New** -> **Project...** or on the startup dialog select **Create new project**
+* Select "Games" on the project types filter. You can optionally type "Win32" in the search box as well.
+* Select "Direct3D12 Win32 Game" or "Direct3D12 UWP Game".
+* Select "Next"
+* Fill in the "Name" and "Location" fields as desired.
+* Optional: Check "Place solution and project in the same directory" to keep the directory structure as bit flatter.
+* Select "Create".
+
+![Create New Project](https://github.com/Microsoft/DirectXTK12/wiki/images/CreateNewProject2019.png)
+
+## Windows 10 SDK Selection
 Using DirectX 12 APIs requires the Windows 10 SDK, so the project wizard will trigger this dialog to select the Windows 10 SDK version to use. Note that for Win32 Windows desktop apps, the "Minimum version" setting is ignored.
 
 ![Windows 10 SDK Selection](https://github.com/Microsoft/DirectXTK12/wiki/images/Windows10SDKSelect.png)
 
+## Newly Created Project
 The newly created project contains the following files:
 
 ![Open Game Cpp](https://github.com/Microsoft/DirectXTK12/wiki/images/OpenGameCpp.png)
