@@ -56,6 +56,8 @@ void Game::Initialize(HWND window, int width, int height)
 
 # Methods
 
+*TODO*
+
 # Accessors
 
 * **GetD3DDevice**: Returns the Direct3D device.
