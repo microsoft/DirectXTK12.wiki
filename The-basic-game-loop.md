@@ -232,6 +232,8 @@ void Game::Present()
 }
 ```
 
+**Xbox One**: Xbox One XDK applications do not encounter lost device or device removed scenarios.
+
 ## Events
 The template includes a number of message handlers that are called for process state changes: **OnActivated**, **OnDeactivated**, **OnSuspending**, **OnResuming**, and **OnWindowSizeChanged**.  The UWP version also includes **ValidateDevice**, and display orientation is provided long with the window size.
 
