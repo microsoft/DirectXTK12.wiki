@@ -66,7 +66,19 @@ The ``minFeatureLevel`` defaults to 11.0. This will work with all DirectX 12 cap
 
 # Methods
 
-*TODO*
+* **CreateDeviceResources**: Creates the device.
+
+* **CreateWindowSizeDependentResources**: Creates the resources that depend on the windows size. This function can be called more than once.
+
+* **SetWindow**: Sets the native window handle and initial width/height.
+
+* **WindowSizeChanged**: Sets a new width/height for the window which calls ``CreateWindowSizeDependentResources`` again if the size is different.
+
+* **HandleDeviceLost**, **RegisterDeviceNotify**: Device removed (a.k.a. "Lost device") handling.
+
+* **Prepare**: Resets the command-list and transitions the backbuffer for rendering. The ``beforeState`` and ``afterState`` default to ``D3D12_RESOURCE_STATE_PRESENT`` and ``D3D12_RESOURCE_STATE_RENDER_TARGET``. If these values are the same, no transition barrier is inserted.
+
+* **Present**: Transitions the backbuffer to ``D3D12_RESOURCE_STATE_PRESENT``, Presents the current backbuffer, and swaps buffers. The ``beforeState`` defaults to ``D3D12_RESOURCE_STATE_RENDER_TARGET``. If you pass ``D3D12_RESOURCE_STATE_PRESENT``, then no transition barrier is inserted.
 
 # Accessors
 * **GetOutputSize**: Returns the output size of the presentation window associated with the device.
@@ -161,8 +173,6 @@ Since the ``DeviceResources`` class is now in it's own file and no longer direct
 * Direct3D 12 Win32 version: [DeviceResources.h](https://raw.githubusercontent.com/walbourn/directx-vs-templates/master/d3d12game_win32_dr/DeviceResources.h) / [DeviceResources.cpp](https://raw.githubusercontent.com/walbourn/directx-vs-templates/master/d3d12game_win32_dr/DeviceResources.cpp)
 * Direct3D 12 UWP version: [DeviceResources.h](https://raw.githubusercontent.com/walbourn/directx-vs-templates/master/d3d12game_uwp_dr/DeviceResources.h) / [DeviceResources.cpp](https://raw.githubusercontent.com/walbourn/directx-vs-templates/master/d3d12game_uwp_dr/DeviceResources.cpp)
 * Direct3D 12 Xbox One XDK version: [DeviceResources.h](https://github.com/walbourn/directx-vs-templates/blob/xbox/d3d12game_xdk_dr/DeviceResources.h) / [DeviceResources.cpp](https://github.com/walbourn/directx-vs-templates/blob/xbox/d3d12game_xdk_dr/DeviceResources.cpp)
-
-**Next lesson**: [[Adding the DirectX Tool Kit]]
 
 # Wide-gamut HDR rendering
 
