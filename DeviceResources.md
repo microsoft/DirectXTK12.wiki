@@ -1,5 +1,7 @@
 The DeviceResources class is an abstraction for the device & swapchain, and optionally a depth buffer. It's used in a number of DirectX Visual Studio Templates and samples as it simplifies the code by moving 'boilerplate' to a distinct set of files.
 
+For the DirectX 11 version, see [DeviceResources](https://github.com/Microsoft/DirectXTK/wiki/DeviceResources)
+
 **Related tutorial:** [[Using DeviceResources]]
 
 # Header
@@ -78,6 +80,12 @@ void Game::Initialize(HWND window, int width, int height)
 * **GetBackBufferCount**: Returns the number of back-buffers in the swap chain.
 * **GetRenderTarget**, **GetDepthStencil**: Returns the resource objects for the swap chain & depth/stencil buffer.
 * **GetDeviceOptions**: Returns the device options based on the ctor flags. If the system does not support the option, the flag will be cleared.
+
+# Device Options
+
+* ``c_AllowTearing``: Enable variable refresh rate (a.k.a. NVIDIA’s G-SYNC, AMD’s FreeSync, and VESA DisplayPort Adaptive-Sync) if supported.
+* ``c_EnableHDR``: Enable HDR10 output if supported. See [below](https://github.com/Microsoft/DirectXTK/wiki/DeviceResources#wide-gamut-hdr-rendering).
+* ``c_Enable4K_UHD`` (Xbox One XDK only): Enable 4k swapchain if supported, otherwise use 1080p.
 
 # Threading model
 
