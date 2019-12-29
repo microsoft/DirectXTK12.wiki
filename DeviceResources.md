@@ -69,24 +69,42 @@ The ``minFeatureLevel`` defaults to 11.0. This will work with all DirectX 12 cap
 *TODO*
 
 # Accessors
+* **GetOutputSize**: Returns the output size of the presentation window associated with the device.
 
 * **GetD3DDevice**: Returns the Direct3D device.
-* **GetCommandQueue**: Returns the Direct3D command queue.
-* **GetCommandList**: Returns the Direct3D graphics command list.
+
+* **GetSwapChain**: Returns the DXGI swap chain interface.
+
+* **GetDXGIFactory**: Returns the DXGI factory interface.
+
+* **GetDeviceFeatureLevel**: Returns the Direct3D hardware feature level in use.
+
+* **GetRenderTarget**, **GetDepthStencil**: Returns the resource objects for the swap chain & depth/stencil buffer.
+
 * **GetRenderTargetView**: Returns the render target view for the swap chain back-buffer.
+
 * **GetDepthStencilView**: Returns the depth/stencil buffer created for the back-buffer.
-* **GetScreenViewport**: Returns a viewport for the swap chain back-buffer.
-* **GetScissorRect**: Returns a default scissor rectangle for the swap chain back-buffer.
+
+* **GetBackBufferFormat**: Returns the format of the render target returned by ``GetRenderTargetView``.
+
+* **GetDepthBufferFormat**: Returns the format of the depth/stencil buffer returned by ``GetDepthStencilView``.
+
+* **GetCommandQueue**: Returns the Direct3D command queue.
 
 * **GetCommandAllocator**: Returns the Direct3D command allocator.
-* **GetOutputSize**: Returns the output size of the presentation window associated with the device.
-* **GetSwapChain**: Returns the DXGI swap chain interface.
-* **GetDeviceFeatureLevel**: Returns the Direct3D hardware feature level in use.
-* **GetBackBufferFormat**: Returns the format of the render target returned by ``GetBackBufferRenderTargetView``.
-* **GetDepthBufferFormat**: Returns the format of the depth/stencil buffer returned by ``GetDepthStencilView``.
+
+* **GetCommandList**: Returns the Direct3D graphics command list.
+
+* **GetScreenViewport**: Returns a viewport for the swap chain back-buffer.
+
+* **GetScissorRect**: Returns a default scissor rectangle for the swap chain back-buffer.
+
 * **GetCurrentFrameIndex**: Returns the current present frame index (0-based).
+
 * **GetBackBufferCount**: Returns the number of back-buffers in the swap chain.
-* **GetRenderTarget**, **GetDepthStencil**: Returns the resource objects for the swap chain & depth/stencil buffer.
+
+* **GetColorSpace**: Returns the current color space of the window (used with ``c_EnableHDR``).
+
 * **GetDeviceOptions**: Returns the device options based on the ctor flags. If the system does not support the option, the flag will be cleared.
 
 # Device Options
