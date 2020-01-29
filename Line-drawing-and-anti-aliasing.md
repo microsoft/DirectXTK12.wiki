@@ -36,6 +36,8 @@ m_effect = std::make_unique<BasicEffect>(m_d3dDevice.Get(), EffectFlags::VertexC
 m_world = Matrix::Identity;
 ```
 
+> Note that with DirectX 12, the topology type is part of the Pipeline State Object (PSO) so you have to draw only lines with this effect instance. If you want to draw triangles and points as well, you need to create distinct effect instances. You can mix lists vs. strips as long as the type (point, line, triangle) is the same as the PSO.
+
 In **Game.cpp**, add to the TODO of **CreateResources**:
 
 ```cpp
