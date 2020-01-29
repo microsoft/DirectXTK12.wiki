@@ -134,6 +134,10 @@ For 'closed' objects, you typically use [backface culling](https://en.wikipedia.
 
 > The culling mode does not affect points or lines.
 
+# More to explore
+
+* PrimitiveBatch is ideally suited for drawing debug displays such as visualizing bounding volumes, collision data, etc. For more on this, see [DebugDraw](https://github.com/microsoft/DirectXTK/wiki/DebugDraw).
+
 **Next lesson:** [[Line drawing and anti aliasing]]
 
 # Further reading
