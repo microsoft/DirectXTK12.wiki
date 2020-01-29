@@ -99,6 +99,7 @@ For a quick introduction to DirectX 12 programming, take a look at the [Introduc
 * [[Sprites and textures]]
 * [[Drawing text]]
 * [[Simple rendering]]
+* [[Line drawing and anti-aliasing]]
 * [[3D shapes]]
 * [[Rendering a model]]
 * [[Using advanced shaders]]
