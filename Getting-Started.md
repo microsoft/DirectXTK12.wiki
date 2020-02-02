@@ -39,24 +39,13 @@ These tutorials are written with game development in mind as the target applicat
 # Software Setup
 For learning purposes, these instructions are going to focus on the following setup:
 
-* Visual Studio 2015 [Update 3](https://walbourn.github.io/visual-studio-2015-update-3/), Visual Studio 2017 ([15.9 update](https://walbourn.github.io/vs-2017-15-9-update/)), or Visual Studio 2019 Community, Professional, Premium, or Ultimate
+* Visual Studio 2017 ([15.9 update](https://walbourn.github.io/vs-2017-15-9-update/)) or Visual Studio 2019 Community, Professional, Premium, or Ultimate
 * Windows 10 SDK ([18362](https://walbourn.github.io/windows-10-may-2019-update/) is recommended)
 * Windows 10 (November 2019 Update a.k.a. Version 1909 is recommended)
 
 We will be using a Win32 desktop application project template, but all these techniques and APIs apply to Universal Windows Platform (UWP) apps and Xbox One XDK apps as well.
 
 > There is no need to install the legacy DirectX SDK to use _DirectX Tool Kit_. The DirectX SDK is [deprecated](https://docs.microsoft.com/en-us/windows/desktop/directx-sdk--august-2009-), and has no DirectX 12 material. Since the DirectX Tool Kit for DirectX 12 projects are built with ``_WIN32_WINNT`` set to ``0x0A00``, _DirectX Tool Kit for Audio_ will make use of XAudio 2.9 which is included with Windows 10 and the Windows 10 SDK. There is also no need to use the ``DXSDK_DIR`` environment variable. This was only used by the legacy DirectX SDK and by an early DirectX 12 SDK Beta. The DirectX 12 headers & libraries are part of the standard Windows 10 SDK.
-
-## Visual Studio 2015
-Be sure to install Visual C++ which requires using the _Custom_ install as it's not part of the _Typical_ install.
-
-![VS C++ Tools](https://github.com/Microsoft/DirectXTK12/wiki/images/VSCppToolsInstall.png)
-
-You also need to select the "Tools and Windows 10 SDK" feature under "Universal Windows App Development Tools" even if you are just planning to build Win32 desktop apps.
-
-![VS Windows 10 Tools](https://github.com/Microsoft/DirectXTK12/wiki/images/VSWindows10ToolsInstall.png)
-
-See the Visual C++ Team Blog posts on the [toolset](https://devblogs.microsoft.com/cppblog/setup-changes-in-visual-studio-2015-affecting-c-developers/) and [Windows 10 SDK](https://devblogs.microsoft.com/cppblog/developing-for-windows-10-with-visual-c-2015/) for further details.
 
 ## Visual Studio 2017 / 2019
 When using the [new lightweight installer](https://devblogs.microsoft.com/cppblog/the-lightweight-visual-studio-15-installer/) be sure to select the appropriate workloads. Here are the recommended options to select:
