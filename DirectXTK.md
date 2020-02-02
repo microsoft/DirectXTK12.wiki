@@ -51,7 +51,7 @@ using namespace DirectX;
 > Note that the tools are hosted on the original [DirectX Tool Kit](https://github.com/Microsoft/DirectXTK) site since they are unchanged for DirectX 12.
 
 # Building
-This code is designed to build with Visual Studio 2015 or later. It requires the Windows 10 SDK, and makes no use of the legacy DirectX SDK. The expectation is that you are building with ``_WIN32_WINNT`` set to ``0x0A00``. See [Using the Windows Headers](https://docs.microsoft.com/en-us/windows/desktop/WinProg/using-the-windows-headers)
+This code is designed to build with Visual Studio 2017 or later. It requires the Windows 10 SDK, and makes no use of the legacy DirectX SDK. The expectation is that you are building with ``_WIN32_WINNT`` set to ``0x0A00``. See [Using the Windows Headers](https://docs.microsoft.com/en-us/windows/desktop/WinProg/using-the-windows-headers)
 
 ## HLSL shaders
 The distribution package comes with a set of `Src\Shader\*.inc` files containing the compiled HLSL shaders which are included into the DirectXTK static library. They can be rebuilt if using a newer HLSL ``FXC.EXE`` or if the ``.fx`` or ``.hlsl`` files in the library are modified.
@@ -82,7 +82,7 @@ In your application's solution, right-click on the Solution and use **Add \ Exis
 <table>
  <tr>
   <td>DirectXTK_Desktop_2019_Win10</td>
-  <td>Windows desktop applications for Windows 10 building with VS 2019 Community, Professional or higher with the Windows 10 SDK (17763) or later.</td>
+  <td>Windows desktop applications for Windows 10 building with VS 2019 Community, Professional or higher with the latest installed Windows 10 SDK.</td>
  </tr>
  <tr>
   <td>DirectXTK_Windows10_2019</td>
@@ -107,23 +107,6 @@ In your application's solution, right-click on the Solution and use **Add \ Exis
 
 > For VS 2017, use of the [15.9 update](https://walbourn.github.io/vs-2017-15-9-update/) is recommended.
 
-<table>
- <tr>
-  <td>DirectXTK_Desktop_2015_Win10</td>
-  <td>Windows desktop applications for Windows 10 building with VS 2015 Express for Desktop, VS 2015 Community, VS 2015 Professional or higher.</td>
- </tr>
- <tr>
-  <td>DirectXTK_Windows10_2015</td>
-  <td>Universal Windows Platform (UWP) apps building with VS 2015 with the Windows 10 SDK (14393).<br /></td>
- </tr>
- <tr>
-  <td>DirectXTK_XboxOneXDK_2015</td>
-  <td>Xbox One exclusive apps building with VS 2015 using the Xbox One XDK.</td>
- </tr>
-</table>
-
-> For VS 2015, use of the [Update 3](https://walbourn.github.io/visual-studio-2015-update-3/) is recommended.
-
 In your application's project, right-click on the **Project** and use "References...", then "Add New Reference...", and then check the DirectXTK12 project name and click OK.
 
 In your application's project settings, on the "C++ / General" page set Configuration to "All Configurations", set Platform to "All Platforms", and then add the relative path to `DirectXTK12\inc;`--assuming you have the DirectXTK12 folder in the same directory as your ``sln`` file, it should be `$(SolutionDir)\DirectXTK12\inc;`--to the _Additional Include Directories_ properties. Click Apply.
@@ -137,13 +120,13 @@ See also the [Visual C+ Team Blog](https://devblogs.microsoft.com/cppblog/flexib
 ## Using NuGet package manager
 Alternatively you can use NuGet to install one of the DirectX Tool Kit packages. Use *Project / Manage NuGet Packages...* then select "Browse", make sure the _Package source_ is set to "nuget.org", and search for "DirectXTK12".
 
-* Use Id: [directxtk12_desktop_2015](https://www.nuget.org/packages/directxtk12_desktop_2015/) for Windows desktop C++ applications building for Windows 10 with VS 2015, VS 2017, or VS 2019 Community/Professional or higher.
-* Use id: [directxtk12_uwp](https://www.nuget.org/packages/directxtk12_uwp/) for Universal Windows Platform apps for Windows 10 building with VS 2015, VS 2017, or VS 2019 Community/Professional or higher.
+* Use Id: [directxtk12_desktop_2015](https://www.nuget.org/packages/directxtk12_desktop_2015/) for Windows desktop C++ applications building for Windows 10 with VS 2017 or VS 2019 Community/Professional or higher.
+* Use id: [directxtk12_uwp](https://www.nuget.org/packages/directxtk12_uwp/) for Universal Windows Platform apps for Windows 10 building with VS 2017 or VS 2019 Community/Professional or higher.
 
 You should use the NuGet interface to check for updates if you have an older version installed.
 
 # Content pipeline
-To use the Visual Studio 2015 graphics assets tools in the build system, be sure to [add them to your project](https://docs.microsoft.com/en-us/visualstudio/designers/using-3-d-assets-in-your-game-or-app).
+To use the Visual Studio graphics assets tools in the build system, be sure to [add them to your project](https://docs.microsoft.com/en-us/visualstudio/designers/using-3-d-assets-in-your-game-or-app).
 
 **Note:** When adding ``.spritefont``, ``.sdkmesh``, or ``.xwb`` files to your Universal Windows Platform (UWP) app or Xbox One app project, you need to manually set the file properties to "Content: Yes" for all configurations to have these files included in your AppX package. ``.dds`` files, other image file formats, and ``.wav`` files are automatically detected as a media file and are included as content by default.
 
