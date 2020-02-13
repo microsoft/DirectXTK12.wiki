@@ -197,14 +197,17 @@ using VertexType = DirectX::VertexPositionTexture;
 std::unique_ptr<DirectX::CommonStates> m_states;
 ```
 
+In **Game.cpp**, add to the TODO of **CreateResources**:
+
+```cpp
+m_states = std::make_unique<CommonStates>(m_d3dDevice.Get());
+```
+
 Then in **Game.cpp** modify **CreateDevice**:
 
 ```cpp
 ...
 
-m_states = std::make_unique<CommonStates>(m_d3dDevice.Get());
-
-...
 m_effect = std::make_unique<BasicEffect>(m_d3dDevice.Get(), EffectFlags::Texture, pd);
 m_effect->SetTexture(m_resourceDescriptors->GetGpuHandle(Descriptors::Rocks), m_states->LinearClamp());
 ```
