@@ -138,10 +138,6 @@ For 'closed' objects, you typically use [backface culling](https://en.wikipedia.
 
 > The culling mode does not affect points or lines.
 
-# More to explore
-
-* PrimitiveBatch is ideally suited for drawing debug displays such as visualizing bounding volumes, collision data, etc. For more on this, see [DebugDraw](https://github.com/microsoft/DirectXTK/wiki/DebugDraw).
-
 # Drawing with textures
 
 Start by saving [rocks.jpg](https://github.com/Microsoft/DirectXTK/wiki/rocks.jpg) into your new project's directory, and then from the top menu select **Project** / **Add Existing Item...**. Select "rocks.jpg" and click "OK".
@@ -190,7 +186,55 @@ m_texture.Reset();
 m_resourceDescriptors.reset();
 ```
 
-*UNDER CONSTRUCTION*
+Build and run to make sure the texture loads fine. Nothing else should be different yet.
+
+Now go back to your **Game.h** and modify the ``VertexType`` alias we used earlier to use [[VertexPositionTexture|VertexTypes]]. Also you need to add a CommonStates member variable.
+
+```cpp
+using VertexType = DirectX::VertexPositionTexture;
+
+...
+std::unique_ptr<DirectX::CommonStates> m_states;
+```
+
+Then in **Game.cpp** modify **CreateDevice**:
+
+```cpp
+...
+
+m_states = std::make_unique<CommonStates>(m_d3dDevice.Get());
+
+...
+m_effect = std::make_unique<BasicEffect>(m_d3dDevice.Get(), EffectFlags::Texture, pd);
+m_effect->SetTexture(m_resourceDescriptors->GetGpuHandle(Descriptors::Rocks), m_states->LinearClamp());
+```
+
+In **Game.cpp**, modify the TODO of **Render**:
+
+```cpp
+ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap(), m_states->Heap() };
+commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+
+m_effect->Apply(m_commandList.Get());
+
+m_batch->Begin(m_commandList.Get());
+
+VertexPositionTexture v1(Vector3(400.f, 150.f, 0.f), Vector2(.5f, 0));
+VertexPositionTexture v2(Vector3(600.f, 450.f, 0.f), Vector2(1, 1));
+VertexPositionTexture v3(Vector3(200.f, 450.f, 0.f), Vector2(0, 1));
+
+m_batch->DrawTriangle(v1, v2, v3);
+
+m_batch->End();
+```
+
+Build and run to see a simple textured triangle rendered in 2D.
+
+![Screenshot of textured triangle](https://github.com/Microsoft/DirectXTK/wiki/images/screenshotTriangleTextured.PNG)
+
+## Technical notes
+* Since we are rendering with textures, we need to set the descriptor heap for the texture we created above.
+* BasicEffect uses heap-based sampler descriptors instead of static root-signature samplers, so we must provide the sampler heap as well. This is being provided by [[CommonStates]] in this instance. Since we are not just using static class members, we had to create an object to provide the required heap.
 
 # Drawing with lighting
 
