@@ -1,5 +1,11 @@
 http://go.microsoft.com/fwlink/?LinkID=615561
 
+[![GitHub All Releases](https://img.shields.io/github/downloads/Microsoft/DirectXTK12/total?style=for-the-badge) ![GitHub Release Date](https://img.shields.io/github/release-date/Microsoft/DirectXTK12?style=for-the-badge)](https://github.com/microsoft/DirectXTK12/releases/latest)
+
+![GitHub last commit](https://img.shields.io/github/last-commit/Microsoft/DirectXTK12?style=for-the-badge)
+![Azure DevOps build](https://img.shields.io/azure-devops/build/mscodehub/277d2b26-d083-4ea6-b14c-bc4331b6d93b/1145?style=for-the-badge)
+![Azure DevOps test suite build](https://img.shields.io/azure-devops/build/mscodehub/277d2b26-d083-4ea6-b14c-bc4331b6d93b/1156?label=BUILD%20%28TEST%20SUITE%29&style=for-the-badge)
+
 ![DirectX Logo](https://github.com/Microsoft/DirectXTK12/wiki/X_jpg.jpg)The **DirectX Tool Kit** (aka **DirectXTK12**) is a collection of helper classes for writing **DirectX 12** code in C++.
 
 See [this blog post](https://walbourn.github.io/directx-tool-kit-for-directx-12/).
