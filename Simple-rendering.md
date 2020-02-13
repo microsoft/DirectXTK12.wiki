@@ -32,7 +32,7 @@ m_batch = std::make_unique<PrimitiveBatch<VertexType>>(m_d3dDevice.Get());
 RenderTargetState rtState(DXGI_FORMAT_B8G8R8A8_UNORM, DXGI_FORMAT_D32_FLOAT);
 
 EffectPipelineStateDescription pd(
-    &VertexPositionColor::InputLayout,
+    &VertexType::InputLayout,
     CommonStates::Opaque,
     CommonStates::DepthDefault,
     CommonStates::CullNone,
