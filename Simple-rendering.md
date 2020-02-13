@@ -106,6 +106,7 @@ Build and run to get the same image, but if you resize the window the triangle w
 * The BasicEffect family of shader classes uses shader code built in to the ``DirectXTK.lib`` as static data so there's no need to compile shaders at runtime or to load data files from disk.
 * Internally, both SpriteBatch and PrimitiveBatch make use of a _dynamic_ rather than _static_ vertex buffer object.
 * In Direct3D 12, all shader and state choices must be made when the pipeline state object is created. If you want to use different states or a different render target format you need to create a new [[IEffect]] instance.
+* Since we haven't used any textures yet, we don't need a descriptor heap
 
 # State Objects
 
