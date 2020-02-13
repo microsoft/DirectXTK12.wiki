@@ -18,14 +18,16 @@ For this lesson, the [[BasicEffect]] object will provide the root signature and 
 In the **Game.h** file, add the following variables to the bottom of the Game class's private declarations (right after the ``m_graphicsMemory`` variable you already added as part of setup):
 
 ```cpp
+using VertexType = DirectX::VertexPositionColor;
+
 std::unique_ptr<DirectX::BasicEffect> m_effect;
-std::unique_ptr<DirectX::PrimitiveBatch<DirectX::VertexPositionColor>> m_batch;
+std::unique_ptr<DirectX::PrimitiveBatch<VertexType>> m_batch;
 ```
 
 In **Game.cpp**, add to the TODO of **CreateDevice** after where you have created ``m_graphicsMemory``:
 
 ```cpp
-m_batch = std::make_unique<PrimitiveBatch<VertexPositionColor>>(m_d3dDevice.Get());
+m_batch = std::make_unique<PrimitiveBatch<VertexType>>(m_d3dDevice.Get());
 
 RenderTargetState rtState(DXGI_FORMAT_B8G8R8A8_UNORM, DXGI_FORMAT_D32_FLOAT);
 
@@ -65,6 +67,8 @@ m_batch->End();
 Build and run to see a simple yellow triangle rendered in 2D.
 
 ![Screenshot of triangle](https://github.com/Microsoft/DirectXTK/wiki/images/screenshotTriangle.PNG)
+
+> You don't have to use a type alias here like ``VertexType`` and you can just use ``DirectX::VertexPositionColor`` for the header and ``VertexPositionColor`` in the cpp file directly. I use the alias to simplify the tutorial a bit later on.
 
 ## Pixel vs. normalized coordinates
 The image above is drawn using coordinates that are independent of the screen resolution and range from ``-1`` to ``+1``.  Resizing the window will result in the same image scaled to the new window. If instead you want to draw using screen pixel coordinates (which match the coordinate system used by [[SpriteBatch]]), then:
@@ -110,7 +114,7 @@ The use of ``CullNone`` for our rasterizer state above allows triangles and quad
 
 ```cpp
 EffectPipelineStateDescription pd(
-    &VertexPositionColor::InputLayout,
+    &VertexType::InputLayout,
     CommonStates::Opaque,
     CommonStates::DepthDefault,
     CommonStates::CullClockwise,
@@ -121,7 +125,7 @@ Then build & run you run you will see nothing drawn because the triangle winding
 
 ```cpp
 EffectPipelineStateDescription pd(
-    &VertexPositionColor::InputLayout,
+    &VertexType::InputLayout,
     CommonStates::Opaque,
     CommonStates::DepthDefault,
     CommonStates::CullCounterClockwise,
@@ -139,6 +143,52 @@ For 'closed' objects, you typically use [backface culling](https://en.wikipedia.
 * PrimitiveBatch is ideally suited for drawing debug displays such as visualizing bounding volumes, collision data, etc. For more on this, see [DebugDraw](https://github.com/microsoft/DirectXTK/wiki/DebugDraw).
 
 # Drawing with textures
+
+Start by saving [rocks.jpg](https://github.com/Microsoft/DirectXTK/wiki/images/rocks.jpg) into your new project's directory, and then from the top menu select **Project** / **Add Existing Item...**. Select "rocks.jpg" and click "OK".
+
+In the **Game.h** file, add the following variable to the bottom of the Game class's private declarations (right after the ``m_graphicsMemory`` variable you already added as part of setup):
+
+```cpp
+std::unique_ptr<DirectX::DescriptorHeap> m_resourceDescriptors;
+Microsoft::WRL::ComPtr<ID3D12Resource> m_texture;
+
+enum Descriptors
+{
+    Rocks,
+    Count
+};
+```
+
+In **Game.cpp**, add to the TODO of **CreateDevice** after where you have created ``m_graphicsMemory``:
+
+```cpp
+m_resourceDescriptors = std::make_unique<DescriptorHeap>(m_d3dDevice.Get(),
+    D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV,
+    D3D12_DESCRIPTOR_HEAP_FLAG_SHADER_VISIBLE,
+    Descriptors::Count);
+
+ResourceUploadBatch resourceUpload(m_d3dDevice.Get());
+
+resourceUpload.Begin();
+
+DX::ThrowIfFailed(
+    CreateWICTextureFromFile(m_d3dDevice.Get(), resourceUpload, L"rocks.jpg",
+    m_texture.ReleaseAndGetAddressOf()));
+
+CreateShaderResourceView(m_d3dDevice.Get(), m_texture.Get(),
+    m_resourceDescriptors->GetCpuHandle(Descriptors::Rocks));
+
+auto uploadResourcesFinished = resourceUpload.End(m_commandQueue.Get());
+
+uploadResourcesFinished.wait();
+```
+
+In **Game.cpp**, add to the TODO of **OnDeviceLost**:
+
+```cpp
+m_texture.Reset();
+m_resourceDescriptors.reset();
+```
 
 *UNDER CONSTRUCTION*
 
