@@ -47,7 +47,7 @@ In **Game.cpp**, add to the TODO of **CreateDevice** right after you create ``m_
 ```cpp
 m_states = std::make_unique<CommonStates>(m_d3dDevice.Get());
 
-m_model = Model::CreateFromSDKMESH(L"cup.sdkmesh");
+m_model = Model::CreateFromSDKMESH(m_d3dDevice.Get(), L"cup.sdkmesh");
 
 ResourceUploadBatch resourceUpload(m_d3dDevice.Get());
 
@@ -126,7 +126,7 @@ Build and run and you will see our cup model rendered with default lighting:
 
 ![Screenshot of cup model](https://github.com/Microsoft/DirectXTK/wiki/images/screenshotCup.PNG)
 
-> _Troubleshooting:_ If you get a runtime exception, then you may have the "cup.jpg" or "cup.sdkmesh" in the wrong folder, have modified the "Working Directory" in the "Debugging" configuration settings, or otherwise changed the expected paths at runtime of the application. You should set a break-point on ``Model::CreateFromSDKMESH`` and step into the code to find the exact problem.
+> _Troubleshooting:_ If you get a runtime exception, then you may have the "cup.jpg" or "cup.sdkmesh" in the wrong folder, have modified the "Working Directory" in the "Debugging" configuration settings, or otherwise changed the expected paths at runtime of the application. You should set a break-point on ``Model::4SDKMESH`` and step into the code to find the exact problem.
 
 > The render function must set descriptor heaps using ``SetDescriptorHeaps``. This allows the application to use their own heaps instead of the ``EffectTextureFactory`` class for where the textures are in memory. You can freely mix and match heaps in the application, but remember that you can have only a single texture descriptor heap and a single sampler descriptor heap active at any given time.
 

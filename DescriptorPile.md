@@ -53,8 +53,8 @@ Here is an example of using the descriptor pile with model loading:
 
 ```cpp
 // Load models.
-car = Model::CreateFrom*(...);
-ship = Model::CreateFrom*(...);
+car = Model::CreateFrom*(device, ...);
+ship = Model::CreateFrom*(device, ...);
 
 // Create sampler heap.
 states = std::make_unique<CommonStates>(device);
