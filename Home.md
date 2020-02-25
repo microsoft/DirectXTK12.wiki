@@ -31,6 +31,9 @@ DirectXTK12 is also available on NuGet
 * [Universal Windows Platform apps](https://www.nuget.org/packages/directxtk12_uwp)
 * [Windows desktop app using VS 2017 or VS 2019](https://www.nuget.org/packages/directxtk12_desktop_2017)
 
+## Archived
+* [Windows desktop app using VS 2015](https://www.nuget.org/packages/directxtk12_desktop_2015)
+
 # Credits
 The _DirectX Tool Kit for DirectX 11_ is the work of Shawn Hargreaves and Chuck Walbourn, with contributions from Aaron Rodriguez Hernandez, and Daniel Roman.
 
