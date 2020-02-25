@@ -29,7 +29,7 @@ DirectX 12 is an expert API for Windows 10 which builds on knowing the ins & out
 # NuGet
 DirectXTK12 is also available on NuGet
 * [Universal Windows Platform apps](https://www.nuget.org/packages/directxtk12_uwp)
-* [Windows desktop app using VS 2015, VS 2017, or VS 2019](https://www.nuget.org/packages/directxtk12_desktop_2015)
+* [Windows desktop app using VS 2017 or VS 2019](https://www.nuget.org/packages/directxtk12_desktop_2017)
 
 # Credits
 The _DirectX Tool Kit for DirectX 11_ is the work of Shawn Hargreaves and Chuck Walbourn, with contributions from Aaron Rodriguez Hernandez, and Daniel Roman.
