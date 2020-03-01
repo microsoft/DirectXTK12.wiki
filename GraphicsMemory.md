@@ -1,5 +1,7 @@
 This class is used to manage video memory allocations for constants, dynamic vertex buffers, dynamic index buffers, etc.
 
+**Related tutorial:** [Adding the DirectX Tool Kit](https://github.com/microsoft/DirectXTK12/wiki/Adding-the-DirectX-Tool-Kit#graphics-memory)
+
 # Header
 ```cpp
 #include <GraphicsMemory.h>
