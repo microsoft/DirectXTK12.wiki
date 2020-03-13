@@ -26,6 +26,7 @@ enum StaticDescriptors
     SceneTex,
     RadianceTex,
     IrradianceTex,
+    // Add other static descriptors here
     Reserve,
     Count = 128
 };
