@@ -241,7 +241,129 @@ Build and run to see a simple textured triangle rendered in 2D.
 
 # Drawing with lighting
 
-*UNDER CONSTRUCTION*
+Start by saving [rocks_normalmap.dds](https://github.com/Microsoft/DirectXTK/wiki/rocks_normalmap.dds) into your project's directory, and then from the top menu select **Project** / **Add Existing Item...**. Select "rocks_normalmap.dds" and click "OK".
+
+In the **Game.h** file, add the following variable to the bottom of the Game class's private declarations:
+
+```cpp
+Microsoft::WRL::ComPtr<ID3D12Resource> m_normalMap;
+```
+
+Also update the ``enum Descriptors`` to add another value:
+
+```cpp
+enum Descriptors
+{
+    Rocks,
+    NormalMap,
+    Count
+};
+```
+
+In **Game.cpp**, update the TODO of **CreateDevice**:
+
+```cpp
+ResourceUploadBatch resourceUpload(m_d3dDevice.Get());
+
+resourceUpload.Begin();
+
+DX::ThrowIfFailed(
+    CreateWICTextureFromFile(m_d3dDevice.Get(), resourceUpload, L"rocks.jpg",
+    m_texture.ReleaseAndGetAddressOf()));
+
+CreateShaderResourceView(m_d3dDevice.Get(), m_texture.Get(),
+    m_resourceDescriptors->GetCpuHandle(Descriptors::Rocks));
+
+DX::ThrowIfFailed(
+    CreateDDSTextureFromFile(m_d3dDevice.Get(), resourceUpload, L"rocks_normalmap.dds",
+    m_normalMap.ReleaseAndGetAddressOf()));
+
+CreateShaderResourceView(m_d3dDevice.Get(), m_normalMap.Get(),
+    m_resourceDescriptors->GetCpuHandle(Descriptors::NormalMap));
+
+auto uploadResourcesFinished = resourceUpload.End(m_commandQueue.Get());
+
+uploadResourcesFinished.wait();
+```
+
+In **Game.cpp**, add to the TODO of **OnDeviceLost**:
+
+```cpp
+m_normalMap.Reset();
+```
+
+Build and run to make sure this second texture loads fine. Nothing else should be different yet.
+
+Now go back to your **Game.h** and modify the ``VertexType`` alias we used earlier to use [[VertexPositionNormalTexture|VertexTypes]].
+
+```cpp
+using VertexType = DirectX::VertexPositionNormalTexture;
+```
+
+Also change the type of effect. Since we are using a flat 2D triangle, the lighting is not going to be very interesting so we are going to add some simple normal mapping to give the texture some definition.
+
+```cpp
+std::unique_ptr<DirectX::NormalMapEffect> m_effect;
+```
+
+Then in **Game.cpp** modify **CreateDevice**:
+
+```cpp
+...
+
+m_effect = std::make_unique<NormalMapEffect>(device, EffectFlags::None, pd, false);
+m_effect->SetTexture(m_resourceDescriptors->GetGpuHandle(Descriptors::Rocks), m_states->LinearClamp());
+m_effect->SetNormalTexture(m_resourceDescriptors->GetGpuHandle(Descriptors::NormalMap));
+
+m_effect->EnableDefaultLighting();
+m_effect->SetLightDiffuseColor(0, Colors::Gray);
+```
+
+Then in **Game.cpp** add to **Update**:
+
+```cpp
+auto time = static_cast<float>(m_timer.GetTotalSeconds());
+
+float yaw = time * 0.4f;
+float pitch = time * 0.7f;
+float roll = time * 1.1f;
+
+auto quat = Quaternion::CreateFromYawPitchRoll(pitch, yaw, roll);
+
+auto light = XMVector3Rotate(g_XMOne, quat);
+
+m_effect->SetLightDirection(0, light);
+```
+
+In **Game.cpp**, modify the TODO of **Render**:
+
+```cpp
+ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap(), m_states->Heap() };
+commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+
+m_effect->Apply(m_commandList.Get());
+
+m_batch->Begin(m_commandList.Get());
+
+VertexPositionNormalTexture v1(Vector3(400.f, 150.f, 0.f), -Vector3::UnitZ, Vector2(.5f, 0));
+VertexPositionNormalTexture v2(Vector3(600.f, 450.f, 0.f), -Vector3::UnitZ, Vector2(1, 1));
+VertexPositionNormalTexture v3(Vector3(200.f, 450.f, 0.f), -Vector3::UnitZ, Vector2(0, 1));
+
+m_batch->DrawTriangle(v1, v2, v3);
+
+m_batch->End();
+```
+
+Build and run, and you'll see the 2D triangle drawn with dynamic lighting effects.
+
+![Screenshot of lit triangle](https://github.com/Microsoft/DirectXTK/wiki/images/screenshotTriangleLit.PNG)
+
+## Technical notes
+* The tangent-space normal map used here was generated from a [height map](https://github.com/Microsoft/DirectXTK/wiki/rocks_NM_height.dds) using [texconv](https://github.com/microsoft/DirectXTex/wiki/Texconv)'s ``-nmap`` feature.
+
+> texconv rocks_NM_height.dds -nmap l -nmapamp 4
+
+* The ``false`` on the ``NormalMapEffect`` constructor above is because we are not providing a specular map texture.
 
 **Next lesson:** [[Line drawing and anti-aliasing]]
 
