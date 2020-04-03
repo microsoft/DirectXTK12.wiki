@@ -146,7 +146,7 @@ The _DirectX Tool Kit_ library assumes your binary is linking with the following
 For "Windows 10" configurations of the AudioEngine class, you'll need to use ``xaudio2.lib``.
 
 ### GamePad
-For "Windows 10" configurations of the GamePad class that use Windows.Gaming.Input, you need ``runtimeobject.lib``.
+For "Windows 10" configurations of the GamePad class that use Windows.Gaming.Input, you need ``runtimeobject.lib`` for Win32 desktop apps. For UWP apps, this is already handled with the umbrella lib ``windowsapp.lib``.
 
 # Content pipeline
 To use the Visual Studio graphics assets tools in the build system, be sure to [add them to your project](https://docs.microsoft.com/en-us/visualstudio/designers/using-3-d-assets-in-your-game-or-app).
