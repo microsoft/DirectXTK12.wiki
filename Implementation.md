@@ -1,6 +1,9 @@
 Be sure to read the [Implementation](https://github.com/Microsoft/DirectXTK/wiki/Implementation) page for _DirectX Tool Kit for DirectX 11_ as those topics also apply to _DirectX Tool Kit for DirectX 12_:
 
+* Complier conformance
 * Naming conventions
+* Type usage
+* Unicode
 * The pImpl idiom
 * Calling-conventions
 * Default constructors/assignment operators

@@ -13,7 +13,7 @@ This tutorial assumes the reader is familiar with the basics of C++ programming 
 * [Smart Pointers](https://docs.microsoft.com/en-us/cpp/cpp/smart-pointers-modern-cpp)
 * [ComPtr](https://github.com/Microsoft/DirectXTK/wiki/ComPtr)
 
-The tutorial assumes the reader is already familiar with the DirectX 12 API, and is an expert in graphics programming. If you are already an expert in Direct3D 11 but are new to the DirectX 12 API, then you should start by reviewing the _Direct3D 12 Programming Guide_ on [Microsoft Docs](https://docs.microsoft.com/en-us/windows/desktop/direct3d12/directx-12-programming-guide) as well as the official samples on [GitHub](https://github.com/Microsoft/DirectX-Graphics-Samples/).
+The tutorial assumes the reader is already familiar with the DirectX 12 API, and is an expert in graphics programming. If you are already an expert in Direct3D 11 but are new to the DirectX 12 API, then you should start by reviewing the _Direct3D 12 Programming Guide_ on [Microsoft Docs](https://docs.microsoft.com/en-us/windows/desktop/direct3d12/directx-12-programming-guide).
 
 * [Getting Started with Direct3D 12](https://walbourn.github.io/getting-started-with-direct3d-12/)
 * [DirectX 12: DirectX 11 to DirectX 12 porting guide](https://www.youtube.com/watch?v=BV64mdOCgZo) (YouTube video)
@@ -70,13 +70,15 @@ The ``D3DX12.H`` utility header is not part of the Windows 10 SDK. It's commonly
 
 For a quick introduction to DirectX 12 programming, take a look at the [Introductory Graphics](https://github.com/Microsoft/Xbox-ATG-Samples#introductory-graphics) samples on [Xbox-ATG-Samples](https://github.com/Microsoft/Xbox-ATG-Samples).
 
-* Basic drawing: SimpleTriangle12
-* Basic texturing: SimpleTexture12
-* Basic lighting: SimpleLighting12
-* DirectCompute: SimpleCompute12
-* Tessellation: SimpleBezier12
-* Instancing: SimpleInstancing12
-* Multisample Antialiasing: SimpleMSAA12
+* Basic drawing: *SimpleTriangle12*
+* Basic texturing: *SimpleTexture12*
+* Basic lighting: *SimpleLighting12*
+* DirectCompute: *SimpleCompute12*
+* Tessellation: *SimpleBezier12*
+* Instancing: *SimpleInstancing12*
+* Multisample Antialiasing: *SimpleMSAA12*
+
+The official samples for DirectX 12 are available on [GitHub](https://github.com/Microsoft/DirectX-Graphics-Samples/).
 
 # Tutorials
 
