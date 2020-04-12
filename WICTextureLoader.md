@@ -112,6 +112,14 @@ To automatically generate mipmaps, set the _generateMips_ parameter to true or s
 
 For all these functions above, the _maxsize_ parameter provides an upper limit on the size of the resulting texture. If given a 0, the functions assume a maximum size of ``D3D12_REQ_TEXTURE2D_U_OR_V_DIMENSION`` (16384). If the bitmap file contains a larger image, it will be resized using WIC at load-time to provide scaling.
 
+# Resource states
+
+For the *Create* functions that utilize [[ResourceUploadBatch]], the texture resources will be in the ``D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE`` state if using a *Direct* command queue.
+
+If using a *Compute* or *Copy* command queue, the resource state will be left in ``D3D12_RESOURCE_STATE_COPY_DEST``.
+
+Requests to generate mips are ignored if the upload batch is set to use a *Copy* command queue since that does not support the required compute shader functionality.
+
 # Example
 This loads a bitmap, and [[ResourceUploadBatch]] performs the upload as well as generates mipmaps using a compute shader--non-DDS file formats do not include mipmap chains.
 
