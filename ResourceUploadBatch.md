@@ -152,7 +152,9 @@ auto finish = upload.End(commandQueue);
 finish.wait();
 ```
 
-> Only *Direct* and *Compute* command queues can be used for mipmap generation. Using a *Copy* command queue will fail if this method is called.
+Only *Direct* and *Compute* command queues can be used for mipmap generation.
+
+Using a *Copy* command queue will throw an exception if the **GenerateMips** method is called. If you call **IsSupportedForGenerateMips** inside a **Begin** / **End** group, it will return false if the command queue provided was a *Copy* queue. *Copy* queues can of course load resource with mipmaps already prepopulated.
 
 ## Supported Formats
 The _GenerateMips_ function uses a DirectCompute shader to perform the mip-generation using bi-linear interpolation. The resource format must be supported as a typed UAV for load/store, or an sRGB equivalent. For BGR support, the device must also support 'standard swizzle' texture layout. Otherwise a C++ exception is generated.
