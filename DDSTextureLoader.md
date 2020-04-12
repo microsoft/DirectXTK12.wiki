@@ -149,6 +149,14 @@ The last optional parameter _alphaMode_ is a pointer to return the _alpha mode_ 
 * ``DDS_ALPHA_MODE_OPAQUE`` (3) - This indicates that the alpha channel if present is fully opaque for all pixels. Viewers can assume there is no alpha blending.
 * ``DDS_ALPHA_MODE_CUSTOM`` (4) - This indicates the alpha channel if present does not contain transparency (neither straight or premultiplied alpha) and instead is encoding some other channel of information. Viewers should not use the alpha channel for blending, and should instead view it as a distinct image channel.
 
+# Resource states
+
+For the *Create* functions that utilize [[ResourceUploadBatch]], the texture resources will be in the ``D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE`` state if using a *Direct* command queue.
+
+If using a *Compute* or *Copy* command queue, the resource state will be left in ``D3D12_RESOURCE_STATE_COPY_DEST``.
+
+Requests to generate mips are ignored if the upload batch is set to use a *Copy* command queue since that does not support the required compute shader functionality.
+
 # Example
 
 This loads a texture, and [[ResourceUploadBatch]] performs the upload.
