@@ -123,6 +123,50 @@ By default ``LoadStaticBuffers`` will remove references to the ``GraphicsMemory`
 model->LoadStaticBuffers(device, resourceUpload, true);
 ```
 
+## Resource states
+When using *Direct* command queues with the [[ResourceUploadBatch]], the static VB/IB resources are in the proper state for drawing.
+
+For *Copy* and *Compute* command queues, the static VB/IB resources will be left in other states supported by those command list types. To render they need to be in the proper state. With Windows PC, [common state promotion](https://docs.microsoft.com/en-us/windows/win32/direct3d12/using-resource-barriers-to-synchronize-resource-states-in-direct3d-12#common-state-promotion) will typically fix this up. For Xbox One where this feature is optional or for other usage scenarios, you need to insert resource barriers for transitioning the resource state of the static VB/IB resources after they have been uploaded.
+
+```
+// If using a copy queue for the upload, both resources are in the D3D12_RESOURCE_STATE_COPY_DEST state
+for (auto& mit : model->meshes)
+{
+    for (auto& pit : mit->opaqueMeshParts)
+    {
+        TransitionResource(commandList, pit->staticIndexBuffer.Get(),
+            D3D12_RESOURCE_STATE_COPY_DEST, D3D12_RESOURCE_STATE_INDEX_BUFFER);
+        TransitionResource(commandList, pit->staticVertexBuffer.Get(),
+            D3D12_RESOURCE_STATE_COPY_DEST, D3D12_RESOURCE_STATE_VERTEX_AND_CONSTANT_BUFFER);
+    }
+    for (auto& pit : mit->alphaMeshParts)
+    {
+        TransitionResource(commandList, pit->staticIndexBuffer.Get(),
+            D3D12_RESOURCE_STATE_COPY_DEST, D3D12_RESOURCE_STATE_INDEX_BUFFER);
+        TransitionResource(commandList, pit->staticVertexBuffer.Get(),
+            D3D12_RESOURCE_STATE_COPY_DEST, D3D12_RESOURCE_STATE_VERTEX_AND_CONSTANT_BUFFER);
+    }
+}
+```
+
+```
+// If using a compute queue for the upload, the VB is in the correct state, but
+// the IB is set to D3D12_RESOURCE_STATE_COPY_DEST 
+for (auto& mit : model->meshes)
+{
+    for (auto& pit : mit->opaqueMeshParts)
+    {
+        TransitionResource(commandList, pit->staticIndexBuffer.Get(),
+            D3D12_RESOURCE_STATE_COPY_DEST, D3D12_RESOURCE_STATE_INDEX_BUFFER);
+    }
+    for (auto& pit : mit->alphaMeshParts)
+    {
+        TransitionResource(commandList, pit->staticIndexBuffer.Get(),
+            D3D12_RESOURCE_STATE_COPY_DEST, D3D12_RESOURCE_STATE_INDEX_BUFFER);
+    }
+}
+```
+
 # Simple drawing
 The **Model::Draw** functions provides a high-level, easy to use method for drawing models.
 
