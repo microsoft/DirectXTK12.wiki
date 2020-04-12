@@ -79,6 +79,32 @@ finish.wait();
 
 > The data submitted to **Upload** is copied to a temporary ``D3D12_HEAP_TYPE_UPLOAD`` resource which is released when the upload is complete, so you don't need to keep the source buffer active beyond the call to ``Upload``.
 
+# Command queues
+
+The ``End`` method takes a command queue used to post an internal command list of work for doing the uploads. This class supports three types of command queues:
+
+* ``D3D12_COMMAND_LIST_TYPE_DIRECT``: A *Direct* command queue is the kind typically used for graphics rendering, and is the default because this is the most likely case (i.e. it's the kind of command queue created by [[DeviceResources]]).
+* ``D3D12_COMMAND_LIST_TYPE_COMPUTE``: A *Compute* command queue can perform resource copies and execute compute shaders.
+* ``D3D12_COMMAND_LIST_TYPE_COPY``: A *Copy* command queue can only perform copies.
+
+The ``Begin`` method takes a defaulted parameter which must match the type of command queue provided to ``End``
+
+```cpp
+void Begin(D3D12_COMMAND_LIST_TYPE commandType = D3D12_COMMAND_LIST_TYPE_DIRECT);
+```
+
+For *Direct* command queues, the resource has been transitioned to the proper rendering resource state:
+
+* ``D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE``: This is set by the texture loaders via the **Transition** method assuming the textures are most commonly used by pixel shaders.
+* ``D3D12_RESOURCE_STATE_VERTEX_AND_CONSTANT_BUFFER``:  This is set by the mesh loaders for static vertex buffers.
+* ``D3D12_RESOURCE_STATE_INDEX_BUFFER``: This is set by the mesh loaders for static index buffers.
+
+For *Compute* command queues, only a subset of states are supported so the **Transition** method will filter out attempts to transition to unsupported *after* states like ``D3D12_RESOURCE_STATE_INDEX_BUFFER`` and ``D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE``. This means in most cases texture resources and static index buffers are left in the ``D3D12_RESOURCE_STATE_COPY_DEST`` state.
+
+For *Direct* command queues, the only states supported and not filtered out by the **Transition** method are ``D3D12_RESOURCE_STATE_COPY_DEST`` and ``D3D12_RESOURCE_STATE_COPY_SOURCE``. All others are ignored. This means that in most cases, resources are left in the ``D3D12_RESOURCE_STATE_COPY_DEST`` state.
+
+See [Microsoft Docs](https://docs.microsoft.com/en-us/windows/win32/direct3d12/executing-and-synchronizing-command-lists) for more details.
+
 # Generating mipmaps
 
 DirectX 11 supported auto-generation of mipmaps for specific formats. This feature relied entirely on the driver, so the quality of auto-generated mipmaps was highly variable. DirectX 12 does not implement this feature, leaving it as an "exercise to the implementer". DirectX Tool Kit does this with ``ResourceUploadBatch``.
@@ -125,6 +151,8 @@ auto finish = upload.End(commandQueue);
 // Wait for the upload thread to terminate
 finish.wait();
 ```
+
+> Only *Direct* and *Compute* command queues can be used for mipmap generation. Using a *Copy* command queue will fail if this method is called.
 
 ## Supported Formats
 The _GenerateMips_ function uses a DirectCompute shader to perform the mip-generation using bi-linear interpolation. The resource format must be supported as a typed UAV for load/store, or an sRGB equivalent. For BGR support, the device must also support 'standard swizzle' texture layout. Otherwise a C++ exception is generated.
