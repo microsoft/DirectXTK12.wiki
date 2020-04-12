@@ -71,7 +71,7 @@ uploadResourcesFinished.wait();
 ```
 
 ## Resource states
-When using *Direct* command queues with the [[ResourceUploadBatch]], the static VB/IB resources are in the the proper state for drawing.
+When using *Direct* command queues with the [[ResourceUploadBatch]], the static VB/IB resources are in the proper state for drawing.
 
 For *Copy* and *Compute* command queues, the static VB/IB resources will be left in other states supported by those command list types. To render they need to be in the proper state. With Windows PC, [common state promotion](https://docs.microsoft.com/en-us/windows/win32/direct3d12/using-resource-barriers-to-synchronize-resource-states-in-direct3d-12#common-state-promotion) will typically fix this up. For Xbox One where this feature is optional or for other usage scenarios, the **Transition** method allows you to insert resource barriers for transitioning the resource state of the static VB/IB resources after they have been uploaded.
 
