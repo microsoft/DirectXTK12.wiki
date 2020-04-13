@@ -103,7 +103,7 @@ shipEffect->EnableDefaultLighting();
 
 # Vertex and index buffers
 
-Model loaders place the vertex and index buffer data needed to render into an upload heap managed by [[GraphicsMemory]] which can be used to render directly. This is equivalent to having the VBs/IBs in ``D3D11_USAGE_DYNAMIC`` memory. For better rendering performance, you can also use this upload heap memory to initialize VB/IB resources that are equivalent to ``D3D11_USAGE_DEFAULT`` memory using [[ResourceUploadBatch]]:
+Model loaders place the vertex and index buffer data needed to render into an upload heap managed by [[GraphicsMemory]] which can be used to render directly. This is equivalent to having the VBs/IBs in ``D3D11_USAGE_DYNAMIC`` memory. For better rendering performance, you can also use this upload heap memory to initialize VB/IB resources that are equivalent to ``D3D11_USAGE_DEFAULT`` memory using [[ResourceUploadBatch]] via the **LoadStaticBuffers** method:
 
 ```cpp
 resourceUpload.Begin();
@@ -124,7 +124,7 @@ model->LoadStaticBuffers(device, resourceUpload, true);
 ```
 
 ## Resource states
-When using *Direct* command queues with the [[ResourceUploadBatch]], the static VB/IB resources are in the proper state for drawing.
+When using *Direct* command queues with the [[ResourceUploadBatch]], the static VB/IB resources are in the proper state for drawing after calling ``LoadStaticBuffers``.
 
 For *Copy* and *Compute* command queues, the static VB/IB resources will be left in other states supported by those command list types. To render they need to be in the proper state. With Windows PC, [common state promotion](https://docs.microsoft.com/en-us/windows/win32/direct3d12/using-resource-barriers-to-synchronize-resource-states-in-direct3d-12#common-state-promotion) will typically fix this up. For Xbox One where this feature is optional or for other usage scenarios, you need to insert resource barriers for transitioning the resource state of the static VB/IB resources after they have been uploaded.
 
