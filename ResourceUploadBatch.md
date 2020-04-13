@@ -36,7 +36,7 @@ auto finish = upload.End(commandQueue);
 finish.wait();
 ```
 
-You can also use the class to upload data to your own manually created resources which need to be in the ``D3D12_RESOURCE_STATE_COPY_DEST`` state. The helper supports queuing a resource barrier to transition the state after uploading using the **Transition** method.
+You can also use the class to upload data to your own manually created resources via the **Upload** method, which need to be in the ``D3D12_RESOURCE_STATE_COPY_DEST`` state. The class supports queuing a resource barrier to transition the state after uploading using the **Transition** method.
 
 ```cpp
 ResourceUploadBatch upload(device);
@@ -192,7 +192,7 @@ See [Microsoft Docs](https://docs.microsoft.com/en-us/windows/desktop/direct3d12
 
 # Loading buffers
 
-In addition to the texture functionality, you can also use this class to upload buffer data from [[GraphicsMemory]] allocated upload heap memory.
+In addition to the texture functionality, you can also use this class to upload buffer data from [[GraphicsMemory]] allocated upload heap memory via an overload of **Upload**.
 
 ```cpp
 ResourceUploadBatch upload(device);
