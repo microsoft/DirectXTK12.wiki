@@ -204,7 +204,7 @@ CD3DX12_HEAP_PROPERTIES heapProps(D3D12_HEAP_TYPE_UPLOAD);
 
 auto desc = CD3DX12_RESOURCE_DESC::Buffer(uploadBufferSize);
 
-ComPtr<ID3D12Resource> uploadHeap;
+ComPtr<ID3D12Resource> uploadRes;
 DX::ThrowIfFailed(
     device->CreateCommittedResource(
         &heapProps,
@@ -212,9 +212,9 @@ DX::ThrowIfFailed(
         &desc,
         D3D12_RESOURCE_STATE_GENERIC_READ,
         nullptr,
-        IID_PPV_ARGS(uploadHeap.GetAddressOf())));
+        IID_PPV_ARGS(uploadRes.GetAddressOf())));
 
-UpdateSubresources(commandList, tex.Get(), uploadHeap.Get(),
+UpdateSubresources(commandList, tex.Get(), uploadRes.Get(),
     0, 0, static_cast<UINT>(subresources.size()), subresources.data());
 
 auto barrier = CD3DX12_RESOURCE_BARRIER::Transition(tex.Get(),
