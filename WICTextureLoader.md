@@ -177,8 +177,10 @@ DX::ThrowIfFailed(
 
 UpdateSubresources(commandList, tex.Get(), uploadHeap.Get(),
     0, 0, 1, &subresource);
-commandList->ResourceBarrier(1, &CD3DX12_RESOURCE_BARRIER::Transition(tex.Get(),
-    D3D12_RESOURCE_STATE_COPY_DEST, D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE));
+
+auto barrier = CD3DX12_RESOURCE_BARRIER::Transition(tex.Get(),
+    D3D12_RESOURCE_STATE_COPY_DEST, D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE);
+commandList->ResourceBarrier(1, &barrier);
 
 DX::ThrowIfFailed(commandList->Close());
 m_deviceResources->GetCommandQueue()->ExecuteCommandLists(1,
