@@ -236,8 +236,7 @@ CreateShaderResourceView(device, tex.Get(),
 Then to draw you use ``resourceDescriptors->GetGpuHandle(Descriptors::MyTexture)`` and set the descriptor heap with ``SetDescriptorHeaps``. See [[DescriptorHeap]] for more information.
 
 # Remarks
-
-Auto-gen mipmaps are only supported for 2D non-array textures. If the format is unsupported for auto-gen mipmaps by the device or if a copy command queue was provided to the [[ResourceUploadBatch]], then the request for autogen mips will be ignored.
+Auto-gen mipmaps are only supported for 2D non-array textures. If the format is unsupported for auto-gen mipmaps by the device or if a copy command queue was provided to the [[ResourceUploadBatch]], then the request for autogen mips via *generateMipsIfMissing* or ``DDS_LOADER_MIP_AUTOGEN`` will be ignored.
 
 When applying _maxsize_ and 'stripping' mipmaps on a BC compressed texture, the function may fail if the appropriately sized mipchain is not a muliple-of-4 in width & height as required by Direct3D. The only way to ensure that any given mip meets this requirement is if the top-most level is both a multiple-of-4 and a power-of-2.
 
