@@ -110,7 +110,8 @@ resourceUpload.Begin();
 
 model->LoadStaticBuffers(device, resourceUpload);
 
-// Can be combined into a single batch with other uploads of textures or resources from other models
+// Can be combined into a single batch with other uploads of textures
+// or resources from other models
 
 auto uploadResourcesFinished = resourceUpload.End(m_deviceResources->GetCommandQueue());
 
