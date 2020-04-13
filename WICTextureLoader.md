@@ -160,7 +160,7 @@ DX::ThrowIfFailed(
 
 const UINT64 uploadBufferSize = GetRequiredIntermediateSize(tex.Get(), 0, 1);
 
-CD3DX12_HEAP_PROPERTIES uploadHeap(D3D12_HEAP_TYPE_UPLOAD);
+CD3DX12_HEAP_PROPERTIES heapProps(D3D12_HEAP_TYPE_UPLOAD);
 
 auto desc = CD3DX12_RESOURCE_DESC::Buffer(uploadBufferSize);
 
@@ -168,7 +168,7 @@ auto desc = CD3DX12_RESOURCE_DESC::Buffer(uploadBufferSize);
 ComPtr<ID3D12Resource> uploadHeap;
 DX::ThrowIfFailed(
     device->CreateCommittedResource(
-        &uploadHeap,
+        &heapProps,
         D3D12_HEAP_FLAG_NONE,
         &desc,
         D3D12_RESOURCE_STATE_GENERIC_READ,
