@@ -166,7 +166,7 @@ if (!upload.IsSupportedForGenerateMips(DXGI_FORMAT_R8G8B8A8_UNORM))
 {
     // The device does not support
     // D3D12_FEATURE_DATA_D3D12_OPTIONS.TypedUAVLoadAdditionalFormats
-    // -or- you provided a copy queue was provided to Begin and End has not yet been called.
+    // -or- a copy command queue was provided to Begin and End has not yet been called.
 }
 
 if (!upload.IsSupportedForGenerateMips(DXGI_FORMAT_R10G10B10A2_UNORM))
@@ -174,7 +174,7 @@ if (!upload.IsSupportedForGenerateMips(DXGI_FORMAT_R10G10B10A2_UNORM))
     // Either the device does not support 
     // D3D12_FEATURE_DATA_D3D12_OPTIONS.TypedUAVLoadAdditionalFormats
     // -or- it doesn't support DXGI_FORMAT_R10G10B10A2_UNORM as a typed UAV
-    // -or- you provided a copy queue was provided to Begin and End has not yet been called.
+    // -or- copy command queue was provided to Begin and End has not yet been called.
 }
 
 if (!upload.IsSupportedForGenerateMips(DXGI_FORMAT_B8G8R8A8_UNORM))
@@ -182,7 +182,7 @@ if (!upload.IsSupportedForGenerateMips(DXGI_FORMAT_B8G8R8A8_UNORM))
     // Either the device does not support 
     // D3D12_FEATURE_DATA_D3D12_OPTIONS.TypedUAVLoadAdditionalFormats
     // -and/or- it doesn't support D3D12_FEATURE_DATA_D3D12_OPTIONS.StandardSwizzle64KBSupported
-    // -or- you provided a copy queue was provided to Begin and End has not yet been called.
+    // -or- a copy command queue was provided to Begin and End has not yet been called.
 }
 ```
 
