@@ -114,13 +114,18 @@ For all these functions above, the _maxsize_ parameter provides an upper limit o
 
 # Resource states
 
-For the *Create* functions that utilize [[ResourceUploadBatch]], the texture resources will be in the ``D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE`` state if using a *Direct* command queue.
+For the ``Create`` functions that utilize [[ResourceUploadBatch]], the texture resources will be in the ``D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE`` state if using a *Direct* command queue.
 
 If using a *Compute* or *Copy* command queue, the resource state will be left in ``D3D12_RESOURCE_STATE_COPY_DEST``.
 
 Requests to generate mips are ignored if the upload batch is set to use a *Copy* command queue since that does not support the required compute shader functionality.
 
 To render all resources need to be in the proper state. With Windows PC, [common state promotion](https://docs.microsoft.com/en-us/windows/win32/direct3d12/using-resource-barriers-to-synchronize-resource-states-in-direct3d-12#common-state-promotion) will typically fix this up. For Xbox One where this feature is optional or for other usage scenarios, you need to insert resource barriers for transitioning the resource state.
+
+```
+TransitionResource(commandList, myTexture.Get(),
+    D3D12_RESOURCE_STATE_COPY_DEST, D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE);
+```
 
 # Example
 This loads a bitmap, and [[ResourceUploadBatch]] performs the upload as well as generates mipmaps using a compute shader--non-DDS file formats do not include mipmap chains.
