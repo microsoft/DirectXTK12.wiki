@@ -93,9 +93,9 @@ The ``Begin`` method takes a defaulted parameter which must match the type of co
 void Begin(D3D12_COMMAND_LIST_TYPE commandType = D3D12_COMMAND_LIST_TYPE_DIRECT);
 ```
 
-For *Direct* command queues, the resource has been transitioned to the proper rendering resource state:
+For *Direct* command queues, the resource has typically been transitioned to the proper rendering resource state via the **Transition** method after calling ``Upload``:
 
-* ``D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE``: This is set by the texture loaders via the **Transition** method assuming the textures are most commonly used by pixel shaders.
+* ``D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE``: This is set by the texture loaders assuming the resources are most commonly used by pixel shaders.
 * ``D3D12_RESOURCE_STATE_VERTEX_AND_CONSTANT_BUFFER``:  This is set by the mesh loaders for static vertex buffers.
 * ``D3D12_RESOURCE_STATE_INDEX_BUFFER``: This is set by the mesh loaders for static index buffers.
 
