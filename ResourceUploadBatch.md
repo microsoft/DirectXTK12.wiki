@@ -101,7 +101,7 @@ For *Direct* command queues, the resource has been transitioned to the proper re
 
 For *Compute* command queues, only a subset of states are supported so the **Transition** method will filter out attempts to transition to unsupported *after* states like ``D3D12_RESOURCE_STATE_INDEX_BUFFER`` and ``D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE``. This means in most cases texture resources and static index buffers are left in the ``D3D12_RESOURCE_STATE_COPY_DEST`` state.
 
-For *Direct* command queues, the only states supported and not filtered out by the **Transition** method are ``D3D12_RESOURCE_STATE_COPY_DEST`` and ``D3D12_RESOURCE_STATE_COPY_SOURCE``. All others are ignored. This means that in most cases, resources are left in the ``D3D12_RESOURCE_STATE_COPY_DEST`` state.
+For *Copy* command queues, the only states supported and not filtered out by the **Transition** method are ``D3D12_RESOURCE_STATE_COPY_DEST`` and ``D3D12_RESOURCE_STATE_COPY_SOURCE``. All others are ignored. This means that in most cases, resources are left in the ``D3D12_RESOURCE_STATE_COPY_DEST`` state.
 
 See [Microsoft Docs](https://docs.microsoft.com/en-us/windows/win32/direct3d12/executing-and-synchronizing-command-lists) for more details.
 
