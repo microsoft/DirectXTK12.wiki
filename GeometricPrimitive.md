@@ -280,7 +280,7 @@ The GeometricPrimitive is tied to a device, but not a command-list. This means t
 # State management
 When ``Draw`` is called, it sets the Primitive Topology, Vertex Buffer in slot 0, and Index Buffer to use.
 
-The GeometricPrimitive class assumes you've already set the Render Target view, Depth Stencil view, Viewport, ScissorRects, Descriptor Heaps (for textures and samplers), root signature, and Pipeline State Object (PSO) to the command-list provided to ``Draw``.
+The GeometricPrimitive class assumes you've already set the Render Target view, Depth Stencil view, Viewport, ScissorRects, Descriptor Heaps (for textures and samplers), Root Signature, and Pipeline State Object (PSO) to the command-list provided to ``Draw``.
 
 # Multi-GPU
 The GeometricPrimitive class allocates a vertex buffer and an index buffer using the [[GraphicsMemory]] class. To support DirectX 12 multiple GPU scenarios, the creation functions take an optional parameter used to allocate from a specific device.
