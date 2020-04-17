@@ -92,7 +92,7 @@ shape->Transition(commandList,
     D3D12_RESOURCE_STATE_COPY_DEST, D3D12_RESOURCE_STATE_INDEX_BUFFER);
 ```
 
-# Drawing
+# Simple drawing
 
 Before you can draw, you need an [[effect|Effects]] instance or provide your own root signature, Pipeline State Object (PSO), etc.
 
@@ -136,6 +136,20 @@ shape->Draw(commandList);
 > Note that ``GeometricPrimitive::VertexType`` is an alias for [[VertexPositionNormalTexture|VertexTypes]]
 
 > To provide flexibility, setting the proper descriptor heaps to render with via ``SetDescriptorHeaps`` is left to the caller. You can create as many heaps as you wish in your application, but remember that you can have only a single texture descriptor heap and a single sampler descriptor heap active at a given time.
+
+# Advanced drawing
+
+If you want to render using your own custom shaders, just set the appropriate state before drawing the geometric primitive:
+
+```cpp
+ID3D12DescriptorHeap* heaps[] = { … };
+commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+
+commandList->SetGraphicsRootSignature(m_rootSignature.Get());
+commandList->SetPipelineState(m_pipelineState.Get());
+
+shape->Draw(commandList);
+```
 
 # Wireframe rendering
 
