@@ -137,21 +137,7 @@ shape->Draw(commandList);
 
 > To provide flexibility, setting the proper descriptor heaps to render with via ``SetDescriptorHeaps`` is left to the caller. You can create as many heaps as you wish in your application, but remember that you can have only a single texture descriptor heap and a single sampler descriptor heap active at a given time.
 
-# Advanced drawing
-
-If you want to render using your own custom shaders, just set the appropriate state before drawing the geometric primitive:
-
-```cpp
-ID3D12DescriptorHeap* heaps[] = { … };
-commandList->SetDescriptorHeaps(_countof(heaps), heaps);
-
-commandList->SetGraphicsRootSignature(m_rootSignature.Get());
-commandList->SetPipelineState(m_pipelineState.Get());
-
-shape->Draw(commandList);
-```
-
-# Wireframe rendering
+## Wireframe rendering
 
 To draw the geometry as a wireframe, use an effect created with this state description:
 
@@ -164,7 +150,7 @@ EffectPipelineStateDescription psd(
     rtState);
 ```
 
-# Alpha blending
+## Alpha blending
 
 For alpha blending, you typically use ``CommonStates::DepthRead`` rather than the normal ``CommonStates::DepthDefault``. To indicate the use of ‘premultiplied’ alpha blending modes, use ``CommonStates::AlphaBlend``.
 
@@ -186,6 +172,20 @@ EffectPipelineStateDescription psd(
     CommonStates::DepthRead,
     CommonStates::CullCounterClockwise,
     rtState);
+```
+
+# Advanced drawing
+
+If you want to render using your own custom shaders, just set the appropriate state before drawing the geometric primitive:
+
+```cpp
+ID3D12DescriptorHeap* heaps[] = { … };
+commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+
+commandList->SetGraphicsRootSignature(m_rootSignature.Get());
+commandList->SetPipelineState(m_pipelineState.Get());
+
+shape->Draw(commandList);
 ```
 
 # Coordinate systems
