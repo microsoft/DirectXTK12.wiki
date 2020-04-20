@@ -237,6 +237,25 @@ The ``Load`` functions are fully asynchronous.
 # Windows Store apps
 For information on using WICTextureLoader from a Windows Store app or a Universal Windows Platform (UWP) app, see [here](https://github.com/Microsoft/DirectXTK/wiki/WICTextureLoader#windows-store-apps)
 
+# Debugging texture loading
+
+If the ``HRESULT`` is a success, but you are still having problems using the texture, the next step in debugging is to examine details about the loaded texture. You can do this easily with the following code:
+
+```cpp
+ComPtr<ID3D12Resource> res;
+HRESULT hr = CreateWICTextureFromFile( d3dDevice.Get(), resourceUpload, L"LOGO.BMP",\
+    res.GetAddressOf());
+DX::ThrowIfFailed(hr);
+
+auto desc = res->GetDesc();
+```
+
+``desc.Width`` is the texture width in pixels (of the top most mip level)  
+``desc.Height`` is the texture height in pixels (of the top most mip level)  
+``desc.MipLevels`` is the number of mip levels (or 1 if there are no mips)  
+``desc.DepthOrArraySize`` is the number of textures in the array (or 1 if this not an array)
+``desc.Format`` is the DXGI format of the texture resource
+
 # Further reading
 [Uploading Texture Data Through Buffers](https://docs.microsoft.com/en-us/windows/desktop/direct3d12/upload-and-readback-of-texture-data)
 
