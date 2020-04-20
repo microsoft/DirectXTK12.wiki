@@ -66,7 +66,7 @@ HRESULT CreateWICTextureFromFile(
 ## CreateWICTextureFromMemoryEx, CreateWICTextureFromFileEx
 These versions provide explicit control over the created resource's flags (the standard version default to ``D3D12_RESOURCE_FLAG_NONE``).
 
-There is also a _loadFlags_ parameter. The flags are ``WIC_LOADER_DEFAULT``, ``WIC_LOADER_FORCE_SRGB``, and ``WIC_LOADER_IGNORE_SRGB``, ``WIC_LOADER_MIP_AUTOGEN``, and ``WIC_LOADER_MIP_RESERVE``.
+There is also a _loadFlags_ parameter. The flags are ``WIC_LOADER_DEFAULT``, ``WIC_LOADER_FORCE_SRGB``, and ``WIC_LOADER_IGNORE_SRGB``, ``WIC_LOADER_MIP_AUTOGEN``, ``WIC_LOADER_MIP_RESERVE``, and ``WIC_LOADER_FORCE_RGBA32``.
 
 ```cpp
 HRESULT CreateWICTextureFromMemoryEx(
@@ -206,16 +206,21 @@ Then to draw you use ``resourceDescriptors->GetGpuHandle(Descriptors::MyTexture)
 
 * ``gAMA`` chunks in PNGs are ignored. If the ``sRGB`` chunk is found, it is assumed to be gamma 2.2.
 
-# Remarks
-If the format is unsupported for auto-gen mipmaps by the device or if a copy command queue was provided to the [[ResourceUploadBatch]], then a request for autogen mips via *generateMips* or ``WIC_LOADER_MIP_AUTOGEN`` will be ignored.
+# Pixel format conversions
+WIC has built-in support for doing pixel format conversions.
 
-WICTextureLoader cannot load ``.TGA``/``.HDR`` files unless the system has a 3rd party WIC codec installed. You must use the [DirectXTex library](http://go.microsoft.com/fwlink/?LinkId=248926) for ``TGA``/``HDR`` file format support without relying on an add-on WIC codec.
+If the *loadFlags* include ``WIC_LOADER_FORCE_RGBA32``, then the result is always a ``DXGI_FORMAT_R8G8B8A8_UNORM`` texture by converting to ``GUID_WICPixelFormat32bppRGBA``. If ``WIC_LOADER_FORCE_SRGB`` is also set, the result with be set to ``DXGI_FORMAT_R8G8B8A8_UNORM_SRGB``.
 
-The conversion tables are designed so that they prefer to convert to RGB if a conversion is required. For example, ``GUID_WICPixelFormat32bppBGRA`` loads directly as ``DXGI_FORMAT_B8G8R8A8_UNORM``, but ``GUID_WICPixelFormat32bppPBGRA`` converts to ``DXGI_FORMAT_R8G8B8A8_UNORM``.
+The conversion tables are designed so that they prefer to convert to RGB if a conversion is required as a general preferance for DXGI 1.0 supporting formats supported by WDDM 1.0 drivers. The majority of Direct3D 11 devices actually support BGR DXGI 1.1 formats so we use them when they are the best match. For example, ``GUID_WICPixelFormat32bppBGRA`` loads directly as ``DXGI_FORMAT_B8G8R8A8_UNORM``, but ``GUID_WICPixelFormat32bppPBGRA`` converts to ``DXGI_FORMAT_R8G8B8A8_UNORM``.
 
 ``GUID_WICPixelFormatBlackWhite`` is always converted to a greyscale ``DXGI_FORMAT_R8_UNORM`` since ``DXGI_FORMAT_R1_UNORM`` is not supported by Direct3D.
 
 ``GUID_WICPixelFormat32bppRGBE`` is an 8:8:8:8 format, which does not match ``DXGI_FORMAT_R9G9B9E5_SHAREDEXP``. This WIC pixel format is therefore converted to ``GUID_WICPixelFormat128bppRGBAFloat`` and returns as ``DXGI_FORMAT_R32G32B32A32_FLOAT``.
+
+# Remarks
+If the format is unsupported for auto-gen mipmaps by the device or if a copy command queue was provided to the [[ResourceUploadBatch]], then a request for autogen mips via *generateMips* or ``WIC_LOADER_MIP_AUTOGEN`` will be ignored.
+
+WICTextureLoader cannot load ``.TGA``/``.HDR`` files unless the system has a 3rd party WIC codec installed. You must use the [DirectXTex library](http://go.microsoft.com/fwlink/?LinkId=248926) for ``TGA``/``HDR`` file format support without relying on an add-on WIC codec.
 
 # WIC2
 Since WIC2 is available on Windows 10, it is always used by DirectX Tool Kit for DirectX 12.
