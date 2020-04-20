@@ -271,10 +271,10 @@ DX::ThrowIfFailed(hr);
 auto desc = res->GetDesc();
 ```
 
-``desc.Dimension`` is ``D3D12_RESOURCE_DIMENSION_TEXTURE1D``, ``D3D12_RESOURCE_DIMENSION_TEXTURE2D``, or ``D3D12_RESOURCE_DIMENSION_TEXTURE3D``.
+``desc.Dimension`` is ``D3D12_RESOURCE_DIMENSION_TEXTURE1D``, ``D3D12_RESOURCE_DIMENSION_TEXTURE2D``, or ``D3D12_RESOURCE_DIMENSION_TEXTURE3D``.  
 ``desc.Width`` is the texture width in pixels (of the top most mip level)  
 ``desc.Height`` is the texture height in pixels (of the top most mip level) for 2D and 3D textures  
-``desc.DepthOrArraySize`` is the number of textures in the array (or 1 if this not an array) for 1D and 2D textures. It is the texture depth (of the top most level) for 3D textures.
+``desc.DepthOrArraySize`` is the number of textures in the array (or 1 if this not an array) for 1D and 2D textures. It is the texture depth (of the top most level) for 3D textures.  
 ``desc.MipLevels`` is the number of mip levels (or 1 if there are no mips)  
 ``desc.Format`` is the DXGI format of the texture resource
 
