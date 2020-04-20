@@ -258,6 +258,26 @@ Partial cubemaps (i.e. ``.DDS`` files without all six faces defined) are not sup
 # Windows Store apps
 For information on using DDSTextureLoader from a Windows Store app or a Universal Windows Platform (UWP) app, see [here](https://github.com/Microsoft/DirectXTK/wiki/DDSTextureLoader#windows-store-apps)
 
+# Debugging texture loading
+
+If the ``HRESULT`` is a success, but you are still having problems using the texture, the next step in debugging is to examine details about the loaded texture. You can do this with the following code:
+
+```cpp
+ComPtr<ID3D12Resource> res;
+HRESULT hr = CreateDDSTextureFromFile(d3dDevice.Get(), resourceUpload, L"SEAFLOOR.DDS",
+    res.GetAddressOf());
+DX::ThrowIfFailed(hr);
+
+auto desc = res->GetDesc();
+```
+
+``desc.Dimension`` is ``D3D12_RESOURCE_DIMENSION_TEXTURE1D``, ``D3D12_RESOURCE_DIMENSION_TEXTURE2D``, or ``D3D12_RESOURCE_DIMENSION_TEXTURE3D``.
+``desc.Width`` is the texture width in pixels (of the top most mip level)  
+``desc.Height`` is the texture height in pixels (of the top most mip level) for 2D and 3D textures  
+``desc.DepthOrArraySize`` is the number of textures in the array (or 1 if this not an array) for 1D and 2D textures. It is the texture depth (of the top most level) for 3D textures.
+``desc.MipLevels`` is the number of mip levels (or 1 if there are no mips)  
+``desc.Format`` is the DXGI format of the texture resource
+
 # DDS Files
 This function loads both traditional and FourCC "DX10" variant ``.DDS`` files.
 
