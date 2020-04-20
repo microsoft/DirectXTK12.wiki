@@ -243,7 +243,7 @@ If the ``HRESULT`` is a success, but you are still having problems using the tex
 
 ```cpp
 ComPtr<ID3D12Resource> res;
-HRESULT hr = CreateWICTextureFromFile( d3dDevice.Get(), resourceUpload, L"LOGO.BMP",\
+HRESULT hr = CreateWICTextureFromFile( d3dDevice.Get(), resourceUpload, L"LOGO.BMP",
     res.GetAddressOf());
 DX::ThrowIfFailed(hr);
 
@@ -253,7 +253,7 @@ auto desc = res->GetDesc();
 ``desc.Width`` is the texture width in pixels (of the top most mip level)  
 ``desc.Height`` is the texture height in pixels (of the top most mip level)  
 ``desc.MipLevels`` is the number of mip levels (or 1 if there are no mips)  
-``desc.DepthOrArraySize`` is the number of textures in the array (or 1 if this not an array)
+``desc.DepthOrArraySize`` is the number of textures in the array (or 1 if this not an array)  
 ``desc.Format`` is the DXGI format of the texture resource
 
 # Further reading
