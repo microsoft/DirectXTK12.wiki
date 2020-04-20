@@ -66,7 +66,7 @@ HRESULT CreateWICTextureFromFile(
 ## CreateWICTextureFromMemoryEx, CreateWICTextureFromFileEx
 These versions provide explicit control over the created resource's flags (the standard version default to ``D3D12_RESOURCE_FLAG_NONE``).
 
-There is also a _loadFlags_ parameter. The flags are ``WIC_LOADER_DEFAULT``, ``WIC_LOADER_FORCE_SRGB``, and ``WIC_LOADER_IGNORE_SRGB``, ``WIC_LOADER_MIP_AUTOGEN``, ``WIC_LOADER_MIP_RESERVE``, and ``WIC_LOADER_FORCE_RGBA32``.
+There is also a _loadFlags_ parameter. The flags are ``WIC_LOADER_DEFAULT``, ``WIC_LOADER_FORCE_SRGB``, ``WIC_LOADER_IGNORE_SRGB``, ``WIC_LOADER_MIP_AUTOGEN``, ``WIC_LOADER_MIP_RESERVE``, and ``WIC_LOADER_FORCE_RGBA32``.
 
 ```cpp
 HRESULT CreateWICTextureFromMemoryEx(
