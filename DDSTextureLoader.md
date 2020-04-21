@@ -291,6 +291,8 @@ The ``Load`` functions are fully asynchronous.
 [Work Submission in Direct3D 12](https://docs.microsoft.com/en-us/windows/desktop/direct3d12/command-queues-and-command-lists)
 
 # Further Reading
+[[Textures]]
+
 [Uploading Texture Data Through Buffers](https://docs.microsoft.com/en-us/windows/desktop/direct3d12/upload-and-readback-of-texture-data)
 
 [The DDS File Format Lives](https://walbourn.github.io/the-dds-file-format-lives/)
