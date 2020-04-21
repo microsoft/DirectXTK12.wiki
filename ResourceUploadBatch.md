@@ -242,3 +242,5 @@ Resource uploading is done for 'static' resources where the data is going to res
 [[Memory Management]]
 
 [[Textures]]
+
+[Uploading Texture Data Through Buffers](https://docs.microsoft.com/en-us/windows/desktop/direct3d12/upload-and-readback-of-texture-data)
