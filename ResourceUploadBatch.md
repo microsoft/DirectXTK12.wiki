@@ -240,3 +240,5 @@ Resource uploading is done for 'static' resources where the data is going to res
 # Further reading
 
 [[Memory Management]]
+
+[[Textures]]
