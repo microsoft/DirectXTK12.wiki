@@ -164,5 +164,6 @@ The **Allocate** method takes an _alignment_ optional parameter that defaults to
 **AllocateConstant** will always use an alignment of ``D3D12_CONSTANT_BUFFER_DATA_PLACEMENT_ALIGNMENT``.
 
 # Further reading
+[[Memory Management]]
 
 [Memory Management in Direct3D 12](https://docs.microsoft.com/en-us/windows/desktop/direct3d12/memory-management)
