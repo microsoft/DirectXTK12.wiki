@@ -80,6 +80,38 @@ DX::ThrowIfFailed(
     device->CreateGraphicsPipelineState(&psoDesc, IID_GRAPHICS_PPV_ARGS(&pso));
 ```
 
+For Mesh/Amplifications Shaders (Windows 10 May 2020; Build 19041), you use ``d3dx12.h`` helpers to provide all the state:
+
+```cpp
+#include "d3dx12.h"
+
+ComPtr<ID3D12PipelineState> pso;
+
+D3DX12_MESH_SHADER_PIPELINE_STATE_DESC meshDesc = {};
+meshDesc.pRootSignature = rootSignature;
+// meshDesc.AS = { ... };
+// meshDesc.MS = { ... };
+// meshDesc.PS = { ... };
+meshDesc.BlendState = pd.blendDesc;
+meshDesc.SampleMask = pd.renderTargetState.sampleMask;
+meshDesc.RasterizerState = pd.rasterizerDesc;
+meshDesc.DepthStencilState = pd.depthStencilDesc;
+meshDesc.IBStripCutValue = pd.stripCutValue;
+meshDesc.PrimitiveTopologyType = pd.primitiveTopology;
+meshDesc.NumRenderTargets = pd.renderTargetState.numRenderTargets;
+memcpy_s(meshDesc.RTVFormats, sizeof(meshDesc.RTVFormats), pd.renderTargetState.rtvFormats, sizeof(DXGI_FORMAT) * D3D12_SIMULTANEOUS_RENDER_TARGET_COUNT);
+meshDesc.DSVFormat = pd.renderTargetState.dsvFormat;
+meshDesc.SampleDesc = pd.renderTargetState.sampleDesc;
+meshDesc.NodeMask = pd.renderTargetState.nodeMask;
+
+D3D12_PIPELINE_STATE_STREAM_DESC streamDesc = {};
+streamDesc.SizeInBytes = sizeof(meshDesc);
+streamDesc.pPipelineStateSubobjectStream = &meshDesc;
+
+DX::ThrowIfFailed(device->CreatePipelineState(&streamDesc, IID_GRAPHICS_PPV_ARGS(&pso)));
+```
+
+
 # Hash Function
 
 Since the pipeline state description is a large structure, the [[EffectFactory]] relies on a hashing function to see if two descriptions are the same.
