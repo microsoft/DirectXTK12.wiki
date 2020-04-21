@@ -63,6 +63,7 @@ pd.CreatePipelineState(
     &pso);
 ```
 
+## Advanced shaders
 The helper method only supports providing the Vertex Shader and Pixel Shader stages as these are the most common ones used by the tool kit. If you need to use other stages like the Geometry Shader, Hull Shader, etc. then use can use ``ID3D12Device::CreateGraphicsPipelineState`` directly and the ``GetDesc`` method to get the basic parameters from the class.
 
 ```cpp
@@ -79,7 +80,18 @@ psoDesc.pRootSignature = rootSignature;
 DX::ThrowIfFailed(device->CreateGraphicsPipelineState(&psoDesc, IID_GRAPHICS_PPV_ARGS(&pso));
 ```
 
-For Mesh/Amplifications Shaders (Windows 10 May 2020; Build 19041), you use ``d3dx12.h`` helpers to provide all the state:
+## Compute shaders
+For compute shaders, they don't use the data from ``EffectPipelineStateDescription``:
+
+```cpp
+D3D12_COMPUTE_PIPELINE_STATE_DESC psoDesc = {};
+psoDesc.pRootSignature = rootSignature;
+psoDesc.CS = { ... };
+DX::ThrowIfFailed(device->CreateComputePipelineState(&psoDesc, IID_GRAPHICS_PPV_ARGS(&pso));
+```
+
+## Mesh shaders
+For Mesh/Amplifications Shaders (Windows 10 May 2020; Build 19041), you use ``d3dx12.h`` helpers to provide all the state. You can use the data from an ``EffectPipelineStateDescription`` as follows:
 
 ```cpp
 #include "d3dx12.h"
