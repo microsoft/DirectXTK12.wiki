@@ -76,8 +76,7 @@ psoDesc.pRootSignature = rootSignature;
 // psoDesc.HS = { ... };
 // psoDesc.GS = { ... };
 // psoDesc.StreamOutput = { ... };
-DX::ThrowIfFailed(
-    device->CreateGraphicsPipelineState(&psoDesc, IID_GRAPHICS_PPV_ARGS(&pso));
+DX::ThrowIfFailed(device->CreateGraphicsPipelineState(&psoDesc, IID_GRAPHICS_PPV_ARGS(&pso));
 ```
 
 For Mesh/Amplifications Shaders (Windows 10 May 2020; Build 19041), you use ``d3dx12.h`` helpers to provide all the state:
