@@ -236,3 +236,7 @@ Each ResourceUploadBatch instance only supports submitting content from one thre
 
 # Remarks
 Resource uploading is done for 'static' resources where the data is going to reside in GPU memory and be reused. For 'dynamic' data explicit _uploading_ is not needed as the memory is allocated by [[GraphicsMemory]], is both accessible to CPU and GPU, and will be released once the frame is completed.
+
+# Further reading
+
+[[Memory Management]]
