@@ -63,7 +63,7 @@ pd.CreatePipelineState(
     &pso);
 ```
 
-The interface only supports providing the Vertex Shader and Pixel Shader stages as these are the most common ones used by the tool kit. If you need to use other stages like the Geometry Shader, Hull Shader, etc. then use can use ``ID3D12Device::CreateGraphicsPipelineState`` directly and the ``GetDesc`` method to get the basic parameters from the class.
+The helper method only supports providing the Vertex Shader and Pixel Shader stages as these are the most common ones used by the tool kit. If you need to use other stages like the Geometry Shader, Hull Shader, etc. then use can use ``ID3D12Device::CreateGraphicsPipelineState`` directly and the ``GetDesc`` method to get the basic parameters from the class.
 
 ```cpp
 ComPtr<ID3D12PipelineState> pso;
