@@ -308,6 +308,8 @@ D3D12_SAMPLER_DESC desc = { D3D12_FILTER_ANISOTROPIC,
 
 # Further reading
 
+[[PSOs, Shaders, and Signatures]]
+
 [Managing Graphics Pipeline State in Direct3D 12](https://docs.microsoft.com/en-us/windows/desktop/direct3d12/managing-graphics-pipeline-state-in-direct3d-12)
 
 [State objects in XNA Game Studio 4.0](http://www.shawnhargreaves.com/blog/state-objects-in-xna-game-studio-4-0.html)  
