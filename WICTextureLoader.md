@@ -257,6 +257,8 @@ auto desc = res->GetDesc();
 ``desc.Format`` is the DXGI format of the texture resource
 
 # Further reading
+[[Textures]]
+
 [Uploading Texture Data Through Buffers](https://docs.microsoft.com/en-us/windows/desktop/direct3d12/upload-and-readback-of-texture-data)
 
 [Linear-Space Lighting (i.e. Gamma)](http://filmicworlds.com/blog/linear-space-lighting-i-e-gamma/)
