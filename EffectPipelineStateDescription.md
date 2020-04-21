@@ -108,7 +108,7 @@ D3D12_PIPELINE_STATE_STREAM_DESC streamDesc = {};
 streamDesc.SizeInBytes = sizeof(meshDesc);
 streamDesc.pPipelineStateSubobjectStream = &meshDesc;
 
-DX::ThrowIfFailed(device->CreatePipelineState(&streamDesc, IID_GRAPHICS_PPV_ARGS(&pso)));
+DX::ThrowIfFailed(device->CreatePipelineState(&streamDesc, IID_PPV_ARGS(&pso)));
 ```
 
 
