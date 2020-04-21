@@ -139,6 +139,8 @@ uint32_t hash = pd.ComputeHash();
 Creation of resources is fully asynchronous, so you can create many PSOs at the same time.
 
 # Further reading
+[[PSOs, Shaders, and Signatures]]
+
 [Managing Graphics Pipeline State in Direct3D 12](https://docs.microsoft.com/en-us/windows/desktop/direct3d12/managing-graphics-pipeline-state-in-direct3d-12)
 
 [Root Signatures](https://docs.microsoft.com/en-us/windows/desktop/direct3d12/root-signatures)
