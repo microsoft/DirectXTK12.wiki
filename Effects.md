@@ -134,7 +134,10 @@ Creation is fully asynchronous, so you can instantiate multiple effect instances
 When ``Apply`` is called on an effect, it will set the states needed to render including the root signature and the Pipeline State Object (PSO).
 
 # Further reading
+[[PSOs, Shaders, and Signatures]]
 
 [New built-in effects in XNA Game Studio 4.0](http://www.shawnhargreaves.com/blog/new-built-in-effects-in-xna-game-studio-4-0.html)  
+
 [Built-in effects, permutations, and performance](http://www.shawnhargreaves.com/blog/built-in-effects-permutations-and-performance.html)  
+
 [HLSL, FXC, and D3DCompile](https://aka.ms/Tuoxjdx)
