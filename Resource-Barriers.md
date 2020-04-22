@@ -110,4 +110,4 @@ If you have a set of barriers you apply and then reverse, you may find [[DirectX
 
 [A Look Inside D3D12 Resource State Barriers](https://devblogs.microsoft.com/directx/a-look-inside-d3d12-resource-state-barriers/)
 
-[DirectX 12: Resources Barriers and You (You-Tube)](https://www.youtube.com/watch?v=Db2TaG49SRg)
+[DirectX 12: Resource Barriers and State Tracking (You-Tube)](https://www.youtube.com/watch?v=nmB2XMasz2o)
