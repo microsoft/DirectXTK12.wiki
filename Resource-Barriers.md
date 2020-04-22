@@ -28,7 +28,7 @@ uploadResourcesFinished.wait();
 
 In fact, this is done automatically by the [[DDSTextureLoader]] / [[WICTextureLoader]] since this is the most common use case.
 
-There are similar **Transition* methods available for [[GeometricPrimitive]] and [[Model]] when utilizing static vertex buffers & index buffers.
+There are similar **Transition** methods available for [[GeometricPrimitive]] and [[Model]] when utilizing static vertex buffers & index buffers.
 
 # Creating resource barriers
 
