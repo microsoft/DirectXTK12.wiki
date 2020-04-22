@@ -68,6 +68,11 @@ auto uavBarrier = CD3DX12_RESOURCE_BARRIER::UAV(uavBuffer);
 commandList->ResourceBarrier(1, &uavBarrier);
 ```
 
+```cpp
+auto uavBarrier = CD3DX12_RESOURCE_BARRIER::UAV(nullptr);
+commandList->ResourceBarrier(1, &uavBarrier);
+```
+
 # Batching resource barriers
 
 If you need to execute a number of resource barriers at once, it's best to insert them in a batch. This allows the driver to decide how to handle it based on the GPU architecture. For example, here we have two barriers submitting at once:
