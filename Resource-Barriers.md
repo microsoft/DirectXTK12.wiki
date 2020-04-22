@@ -5,7 +5,7 @@ When you are rendering or running a compute shader, many threads of work are exe
 
 For example, when uploading textures you first copy the data a 'upload heap' source (which requires the source texture to be in ``D3D12_RESOURCE_STATE_COPY_SOURCE``, and the VRAM texture resource be in ``D3D12_RESOURCE_STATE_COPY_DEST``), then you want to render that just-loaded texture (which typically requires the VRAM texture resource to be in ``D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE``).
 
-# Transition Resource Barriers
+# Transition methods
 
 A number of *DirectX Tool Kit for DX12* classes include support these state transition resource barriers. For example, the [[ResourceUploadBatch]] lets you automatically queue a transition like the one in the example above:
 
@@ -35,18 +35,37 @@ There are similar **Transition** methods available for [[GeometricPrimitive]] an
 The easiest way to create your own resource barriers is to utilize a [[D3DX12|DirectXHelpers]] helper. Here's a case where you want to transition from being a source of a copy to something used by a compute shader:
 
 ```cpp
-auto barrier = CD3DX12_RESOURCE_BARRIER::Transition(texture, D3D12_RESOURCE_STATE_COPY_SOURCE, D3D12_RESOURCE_STATE_UNORDERED_ACCESS);
+auto barrier = CD3DX12_RESOURCE_BARRIER::Transition(texture,
+    D3D12_RESOURCE_STATE_COPY_SOURCE, D3D12_RESOURCE_STATE_UNORDERED_ACCESS);
 commandList->ResourceBarrier(1, &barrier);
 ```
 
-If to simplify code flow you decide to track state with a variable, you may find the [[DirectXHelpers]] **TransitionResource** method useful.
+If to simplify code flow you decide to track state with a variable, you may find the [[DirectXHelpers]] **TransitionResource** method useful. The main reason to use this is it checks to see if the before & after states are the same before submitting the barrier.
 
 ```cpp
-TransitionResource(commandList, texture, m_txtState, D3D12_RESOURCE_STATE_UNORDERED_ACCESS);
+TransitionResource(commandList, texture, m_txtState,
+    D3D12_RESOURCE_STATE_UNORDERED_ACCESS);
 
 ...
 
-TransitionResource(commandList, texture, D3D12_RESOURCE_STATE_UNORDERED_ACCESS, m_txtState);
+TransitionResource(commandList, texture,
+    D3D12_RESOURCE_STATE_UNORDERED_ACCESS, m_txtState);
+```
+
+## Aliasing
+Another style of barrier is when working with two resources that are placed in the same memory. For example, if you want to treat a texture as a UAV.  In this case, you need to indicate when you are done with one 'view' of the data and want to use 'another':
+
+```cpp
+auto aliasBarrier = CD3DX12_RESOURCE_BARRIER::Aliasing(dataAsTexture,dataAsUAV);
+commandList->ResourceBarrier(1, &aliasBarrier);
+```
+
+## UAV
+If you want to ensure the work from a compute shader has completed output to a UAV resource before proceeding, this is done with:
+
+```cpp
+auto uavBarrier = CD3DX12_RESOURCE_BARRIER::UAV(uavBuffer);
+commandList->ResourceBarrier(1, &uavBarrier);
 ```
 
 # Batching resource barriers
