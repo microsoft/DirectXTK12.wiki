@@ -14,10 +14,12 @@ txtDesc.Height = 1;
 txtDesc.SampleDesc.Count = 1;
 txtDesc.Dimension = D3D12_RESOURCE_DIMENSION_TEXTURE2D;
 
+CD3DX12_HEAP_PROPERTIES heapProps(D3D12_HEAP_TYPE_DEFAULT);
+
 Microsoft::WRL::ComPtr<ID3D12Resource> texture;
 DX::ThrowIfFailed(
     device->CreateCommittedResource(
-        &CD3DX12_HEAP_PROPERTIES(D3D12_HEAP_TYPE_DEFAULT),
+        &heapProps,
         D3D12_HEAP_FLAG_NONE,
         &txtDesc,
         D3D12_RESOURCE_STATE_COPY_DEST,
