@@ -7,7 +7,7 @@ For example, when uploading textures you first copy the data a 'upload heap' sou
 
 # Transition methods
 
-A number of *DirectX Tool Kit for DX12* classes include support these state transition resource barriers. For example, the [[ResourceUploadBatch]] lets you automatically queue a transition like the one in the example above:
+A number of *DirectX Tool Kit for DX12* classes include support for these state transition resource barriers. For example, the [[ResourceUploadBatch]] lets you automatically queue a transition like the one in the example above:
 
 ```cpp
 ResourceUploadBatch resourceUpload(device);
