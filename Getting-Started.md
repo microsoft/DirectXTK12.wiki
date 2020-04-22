@@ -13,6 +13,8 @@ This tutorial assumes the reader is familiar with the basics of C++ programming 
 * [Smart Pointers](https://docs.microsoft.com/en-us/cpp/cpp/smart-pointers-modern-cpp)
 * [ComPtr](https://github.com/Microsoft/DirectXTK/wiki/ComPtr)
 
+> If you are more comfortable with C#, then you should consider [SharpDX](http://sharpdx.org/).
+
 The tutorial assumes the reader is already familiar with the DirectX 12 API, and is an expert in graphics programming. If you are already an expert in Direct3D 11 but are new to the DirectX 12 API, then you should start by reviewing the _Direct3D 12 Programming Guide_ on [Microsoft Docs](https://docs.microsoft.com/en-us/windows/desktop/direct3d12/directx-12-programming-guide).
 
 * [Getting Started with Direct3D 12](https://walbourn.github.io/getting-started-with-direct3d-12/)
