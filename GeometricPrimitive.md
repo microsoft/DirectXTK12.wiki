@@ -289,7 +289,7 @@ Microsoft::WRL::ComPtr<ID3D12Resource> vertexBuffer;
 Microsoft::WRL::ComPtr<ID3D12Resource> indexBuffer;
 ```
 
-```
+```cpp
 // Create shape data
 std::vector<VertexPositionNormalTexture> vertices;
 std::vector<uint16_t> indices;
@@ -359,7 +359,7 @@ m_indexBufferView = { indexBuffer->GetGPUVirtualAddress(), UINT(isize), DXGI_FOR
 indexCount = UINT(indices.size());
 ```
 
-```
+```cpp
 // Render using our effect
 effect->Apply(commandList);
 
