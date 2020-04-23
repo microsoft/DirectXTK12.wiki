@@ -295,7 +295,8 @@ std::vector<VertexPositionNormalTexture> vertices;
 std::vector<uint16_t> indices;
 GeometricPrimitive::CreateSphere(vertices, indices);
 
-std::vector<VertexPositionColor> newVerts(vertices.size());
+std::vector<VertexPositionColor> newVerts;
+newVerts.reserve(vertices.size());
 for (auto it : vertices)
 {
     VertexPositionColor v;
@@ -352,10 +353,10 @@ EffectPipelineStateDescription psd(
 effect = std::make_unique<BasicEffect>(device, EffectFlags::VertexColor, psd);
 
 // Set up buffer views
-m_vertexBufferView = { m_vertexBuffer->GetGPUVirtualAddress(), vsize, sizeof(VertexPositionColor) };
-m_indexBufferView = { m_indexBuffer->GetGPUVirtualAddress(), isize, DXGI_FORMAT_R16_UINT };
+m_vertexBufferView = { m_vertexBuffer->GetGPUVirtualAddress(), UINT(vsize), sizeof(VertexPositionColor) };
+m_indexBufferView = { m_indexBuffer->GetGPUVirtualAddress(), UINT(isize), DXGI_FORMAT_R16_UINT };
 
-m_indexCount = static_cast<UINT>(indices.size());
+m_indexCount = UINT(indices.size());
 ```
 
 ```
