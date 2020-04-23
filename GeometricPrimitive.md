@@ -325,11 +325,11 @@ auto idesc = CD3DX12_RESOURCE_DESC::Buffer(isize);
 
 DX::ThrowIfFailed(device->CreateCommittedResource(
     &heapProperties, D3D12_HEAP_FLAG_NONE, &vdesc, D3D12_RESOURCE_STATE_COPY_DEST,
-    nullptr, IID_PPV_ARGS(vertexBuffer.GetAddressOf())));
+    nullptr, IID_PPV_ARGS(vertexBuffer.ReleaseAndGetAddressOf())));
 
 DX::ThrowIfFailed(device->CreateCommittedResource(
     &heapProperties, D3D12_HEAP_FLAG_NONE, &idesc, D3D12_RESOURCE_STATE_COPY_DEST,
-    nullptr, IID_PPV_ARGS(indexBuffer.GetAddressOf())));
+    nullptr, IID_PPV_ARGS(indexBuffer.ReleaseAndGetAddressOf())));
 
 resourceUpload.Upload(vertexBuffer.Get(), vb);
 resourceUpload.Upload(indexBuffer.Get(), ib);
