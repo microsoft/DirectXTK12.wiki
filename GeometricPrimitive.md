@@ -280,13 +280,13 @@ If you want to create a vertex format other than ``VertexPositionNormalTexture``
 Here's an example that repurposes the normal information into a per-vertex color.
 
 ```cpp
-D3D12_VERTEX_BUFFER_VIEW m_vertexBufferView;
-D3D12_INDEX_BUFFER_VIEW m_indexBufferView;
+D3D12_VERTEX_BUFFER_VIEW vertexBufferView;
+D3D12_INDEX_BUFFER_VIEW indexBufferView;
 
-UINT m_indexCount;
+UINT indexCount;
 
-Microsoft::WRL::ComPtr<ID3D12Resource> m_vertexBuffer;
-Microsoft::WRL::ComPtr<ID3D12Resource> m_indexBuffer;
+Microsoft::WRL::ComPtr<ID3D12Resource> vertexBuffer;
+Microsoft::WRL::ComPtr<ID3D12Resource> indexBuffer;
 ```
 
 ```
@@ -325,18 +325,18 @@ auto idesc = CD3DX12_RESOURCE_DESC::Buffer(isize);
 
 DX::ThrowIfFailed(device->CreateCommittedResource(
     &heapProperties, D3D12_HEAP_FLAG_NONE, &vdesc, D3D12_RESOURCE_STATE_COPY_DEST,
-    nullptr, IID_PPV_ARGS(m_vertexBuffer.GetAddressOf())));
+    nullptr, IID_PPV_ARGS(vertexBuffer.GetAddressOf())));
 
 DX::ThrowIfFailed(device->CreateCommittedResource(
     &heapProperties, D3D12_HEAP_FLAG_NONE, &idesc, D3D12_RESOURCE_STATE_COPY_DEST,
-    nullptr, IID_PPV_ARGS(m_indexBuffer.GetAddressOf())));
+    nullptr, IID_PPV_ARGS(indexBuffer.GetAddressOf())));
 
-resourceUpload.Upload(m_vertexBuffer.Get(), vb);
-resourceUpload.Upload(m_indexBuffer.Get(), ib);
+resourceUpload.Upload(vertexBuffer.Get(), vb);
+resourceUpload.Upload(indexBuffer.Get(), ib);
 
-resourceUpload.Transition(m_vertexBuffer.Get(),
+resourceUpload.Transition(vertexBuffer.Get(),
     D3D12_RESOURCE_STATE_COPY_DEST, D3D12_RESOURCE_STATE_VERTEX_AND_CONSTANT_BUFFER);
-resourceUpload.Transition(m_indexBuffer.Get(),
+resourceUpload.Transition(indexBuffer.Get(),
     D3D12_RESOURCE_STATE_COPY_DEST, D3D12_RESOURCE_STATE_INDEX_BUFFER);
 
 auto uploadResourcesFinished = resourceUpload.End(m_deviceResources->GetCommandQueue());
@@ -353,21 +353,21 @@ EffectPipelineStateDescription psd(
 effect = std::make_unique<BasicEffect>(device, EffectFlags::VertexColor, psd);
 
 // Set up buffer views
-m_vertexBufferView = { m_vertexBuffer->GetGPUVirtualAddress(), UINT(vsize), sizeof(VertexPositionColor) };
-m_indexBufferView = { m_indexBuffer->GetGPUVirtualAddress(), UINT(isize), DXGI_FORMAT_R16_UINT };
+m_vertexBufferView = { vertexBuffer->GetGPUVirtualAddress(), UINT(vsize), sizeof(VertexPositionColor) };
+m_indexBufferView = { indexBuffer->GetGPUVirtualAddress(), UINT(isize), DXGI_FORMAT_R16_UINT };
 
-m_indexCount = UINT(indices.size());
+indexCount = UINT(indices.size());
 ```
 
 ```
 // Render using our effect
 effect->Apply(commandList);
 
-commandList->IASetVertexBuffers(0, 1, &m_vertexBufferView);
-commandList->IASetIndexBuffer(&m_indexBufferView);
+commandList->IASetVertexBuffers(0, 1, &vertexBufferView);
+commandList->IASetIndexBuffer(&indexBufferView);
 commandList->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 
-commandList->DrawIndexedInstanced(m_indexCount, 1, 0, 0, 0);
+commandList->DrawIndexedInstanced(indexCount, 1, 0, 0, 0);
 ```
 
 # Threading model
