@@ -1,6 +1,6 @@
 This lesson covers drawing text using bitmap fonts and the sprite renderer.
 
-> For a DirectX 12 application, you can also rely on Direct2D/DirectWrite being available which is recommended for true vector-font features such as high quality across a wide range of scales, for complex layouts, or large-alphabet fonts. SpriteFont is intended for low-overhead bitmap-font rendering using a font that can be captured to a single texture. Note UWP on the Xbox One device family does support Direct2D/DirectWrite, but Xbox One XDK does not. See [Microsoft Docs](https://docs.microsoft.com/en-us/windows/desktop/direct3d12/direct3d-12-interop) for more information.
+> For a DirectX 12 application, you can also rely on Direct2D/DirectWrite being available which is recommended for true vector-font features such as high quality across a wide range of scales, for complex layouts, or large-alphabet fonts. SpriteFont is intended for low-overhead bitmap-font rendering using a font that can be captured to a single texture. Note UWP on the Xbox One device family does support Direct2D/DirectWrite, but Xbox One XDK does not.
 
 # Setup
 First create a new project using the instructions from the first two lessons: [[The basic game loop]] and
@@ -264,7 +264,10 @@ Build and run to see our text string centered in the middle of the rendering win
 # More to explore
 
 * If you are wanting to render text similar to how a classic 'console' application does, see [[TextConsole]].
+
 * If you want to render Xbox controller button artwork composed with standard text, see [[ControllerFont]].
+
+* If you want to make use of *DirectWrite* for vector-based fonts on Windows, see [Microsoft Docs](https://docs.microsoft.com/en-us/windows/win32/directwrite/getting-started-with-directwrite) with details on interop with DirectX 12 [here](https://docs.microsoft.com/en-us/windows/desktop/direct3d12/direct3d-12-interop).
 
 **Next lesson:** [[Simple rendering]]
 
