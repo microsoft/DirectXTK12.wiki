@@ -221,7 +221,7 @@ Build and run to see earth with more 'space-like' lighting.
 
 * The ``GeometricPrimitive`` class is designed for simple rendering, so it always uses the ``VertexPositionNormalTexture`` vertex format. For details on how to utilize the built-in shape generation for other vertex formats, see [[Custom vertex format|GeometricPrimitive#custom-vertex-format]].
 
-* Using a custom shader, you can use the basic box primitive as a "skybox". See [SkyboxEffect](https://github.com/microsoft/Xbox-ATG-Samples/tree/master/Kits/ATGTK/Skybox) for an example of rendering with cubemap as six textures, and [[Inside vs. OutsideGeometricPrimitive#inside-vs-outside]].
+* Using a custom shader, you can use the basic box primitive as a "skybox". See [SkyboxEffect](https://github.com/microsoft/Xbox-ATG-Samples/tree/master/Kits/ATGTK/Skybox) for an example of rendering with cubemap as six textures, and [[Inside vs. Outside|GeometricPrimitive#inside-vs-outside]].
 
 **Next lesson:** [[Rendering a model]]
 
