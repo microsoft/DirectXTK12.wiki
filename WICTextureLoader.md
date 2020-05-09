@@ -66,7 +66,7 @@ HRESULT CreateWICTextureFromFile(
 ## CreateWICTextureFromMemoryEx, CreateWICTextureFromFileEx
 These versions provide explicit control over the created resource's flags (the standard version default to ``D3D12_RESOURCE_FLAG_NONE``).
 
-There is also a _loadFlags_ parameter. The flags are ``WIC_LOADER_DEFAULT``, ``WIC_LOADER_FORCE_SRGB``, ``WIC_LOADER_IGNORE_SRGB``, ``WIC_LOADER_MIP_AUTOGEN``, ``WIC_LOADER_MIP_RESERVE``, and ``WIC_LOADER_FORCE_RGBA32``.
+There is also a _loadFlags_ parameter. The flags are ``WIC_LOADER_DEFAULT``, ``WIC_LOADER_FORCE_SRGB``, ``WIC_LOADER_IGNORE_SRGB``, ``WIC_LOADER_MIP_AUTOGEN``, ``WIC_LOADER_MIP_RESERVE``, ``WIC_LOADER_FIT_POW2``, ``WIC_LOADER_MAKE_SQUARE``, and/or ``WIC_LOADER_FORCE_RGBA32``.
 
 ```cpp
 HRESULT CreateWICTextureFromMemoryEx(
@@ -89,9 +89,15 @@ HRESULT CreateWICTextureFromFileEx(
     ID3D12Resource** texture);
 ```
 
+The ``WIC_LOADER_FORCE_SRGB`` and ``WIC_LOADER_IGNORE_SRGB`` flags are detailed below under *sRGB*.
+
 The  ``WIC_LOADER_MIP_AUTOGEN`` is the same as the *generateMips* parameter for the non-Ex versions which creates space for the additional mipchains and then auto-generates them from the base image.
 
 The ``WIC_LOADER_MIP_RESERVE`` flag is used to create the extra mipchains but leave them uninitialized. This is useful if your application will do the auto-generation through it's own implementation.
+
+The ``WIC_LOADER_FIT_POW2`` and/or ``WIC_LOADER_MAKE_SQUARE`` flags can be used to force the image to be resized to a power-of-2 size and/or be made a square texture that has width == height. *These flags are most useful for the Direct3D 9 legacy version of WICTextureLoader, but are supported in all versions.*
+
+The ``WIC_LOADER_FORCE_RGBA32`` flag is explained under *Pixel format conversions*.
 
 > The ``loadFlags`` parameter was previously ``bool forceSRGB`` and ``bool generateMips``.
 
