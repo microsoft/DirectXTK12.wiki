@@ -87,6 +87,7 @@ The ``DirectXHelpers.h`` header includes the following helpers in the **DirectX*
 
 * **ScopedBarrier**: RAII-style class for applying resource barriers to a graphics command list, and then reversing them.
 
+* **IsPowerOf2**: Tests if a value a power of 2.
 * **AlignDown**: Aligns a value down to the next power of 2.
 * **AlignUp**: Aligns a value up to the next power of 2.
 
