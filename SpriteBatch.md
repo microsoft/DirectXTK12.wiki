@@ -128,6 +128,23 @@ spriteBatch->Draw(resourceDescriptors->GetGpuHandle(Descriptors::MySpriteTexture
 spriteBatch->End();
 ```
 
+If created with a heap sampler, you can reassign a new sampler with an alternative version of **Begin**:
+
+```cpp
+ID3D12DescriptorHeap* heaps[] = { resourceDescriptors->Heap(), states->Heap() };
+commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+
+spriteBatch->Begin(commandList, states->PointClamp());
+
+spriteBatch->Draw(resourceDescriptors->GetGpuHandle(Descriptors::MySpriteTexture),
+                  GetTextureSize(tex),
+                  XMFLOAT2(x, y));
+
+spriteBatch->End();
+```
+
+The new sampler is retained for all future draws until another ``Begin`` is called to reassign it again.
+
 # Custom render states
 By default SpriteBatch uses premultiplied alpha blending, no depth buffer, counter clockwise culling, and linear filtering with clamp texture addressing. When creating the SpriteBatch, you can control the PSO settings via ``SpriteBatchPipelineStateDescription``
 
