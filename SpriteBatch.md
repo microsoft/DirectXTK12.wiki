@@ -35,7 +35,7 @@ For exception safety, it is recommended you make use of the C++ [RAII](http://en
 
 # Drawing
 
-The viewport needs to be set explicitly before drawing:
+The viewport needs to be set explicitly with **SetViewport** before drawing:
 
 ```cpp
 spriteBatch->SetViewport(viewPort);
@@ -48,7 +48,7 @@ ID3D12DescriptorHeap* heaps[] = { resourceDescriptors->Heap() };
 commandList->SetDescriptorHeaps(_countof(heaps), heaps);
 ```
 
-Then use *Draw* to submit the work to the command-list:
+Then use **Draw** to submit the work to the command-list:
 
 ```cpp
 spriteBatch->Begin(commandList);
@@ -74,7 +74,7 @@ The **Draw** method has many overloads with parameters controlling:
 > To provide flexibility, setting the proper descriptor heaps to render with via ``SetDescriptorHeaps`` is left to the caller. You can create as many heaps as you wish in your application, but remember that you can have only a single texture descriptor heap and a single sampler descriptor heap active at a given time.
 
 # Sorting
-The second parameter to ``SpriteBatch::Begin`` is a SpriteSortMode enum. For  most efficient rendering, use ``SpriteSortMode_Deferred`` (which batches up sprites, then submits them all to the GPU during the End call), and manually draw everything in texture order. If it is not possible to draw in texture order, the second most efficient approach is to use ``SpriteSortMode_Texture``, which will automatically sort on your behalf.
+The second parameter to **Begin** is a SpriteSortMode enum. For  most efficient rendering, use ``SpriteSortMode_Deferred`` (which batches up sprites, then submits them all to the GPU during the End call), and manually draw everything in texture order. If it is not possible to draw in texture order, the second most efficient approach is to use ``SpriteSortMode_Texture``, which will automatically sort on your behalf.
 
 When drawing scenes with multiple depth layers, ``SpriteSortMode_BackToFront`` or ``SpriteSortMode_FrontToBack`` will sort by the layerDepth parameter specified to each ``Draw`` call.
 
@@ -102,9 +102,9 @@ spriteBatch = std::make_unique<SpriteBatch>(device, resourceUpload, pd);
 
 # Texture sampler
 
-If you do not provide a ``samplerDescriptor``, the default is to use a static sampler set to linear filtering with clamp u/v addressing. If you do provide a ``samplerDescriptor``, be sure to set the heap to the command-list when drawing. [[CommonStates]] provides heap sampler descriptors which can be used for this purpose:
+If you do not provide a **samplerDescriptor** to ``SpriteBatchPipelineStateDescription``, the default is to use a static sampler set to linear filtering with clamp u/v addressing. If you do provide a ``samplerDescriptor``, be sure to set the heap to the command-list when drawing. [[CommonStates]] provides heap sampler descriptors which can be used for this purpose:
 
-```cpp
+```cpp*
 auto sampler = states->AnisotropicWrap();
 
 SpriteBatchPipelineStateDescription pd(
@@ -202,7 +202,7 @@ float4 SpritePixelShader(float4 color    : COLOR0,
 
 ```cpp
 XMMATRIX matrix = ...;
-spriteBatch->Begin(commandList, SpriteSortMode_Deferred, matrix );
+spriteBatch->Begin(commandList, SpriteSortMode_Deferred, matrix);
 ```
 
 The full transformation depends on the orientation setting and/or the viewport setting for the device. The viewport is obtained from the ``SpriteBatch::SetViewport`` method, and then used to construct a view matrix based on the setting provided by the``SpriteBatch::SetRotation`` method.
