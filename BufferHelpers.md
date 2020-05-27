@@ -7,7 +7,7 @@ Helpers functions for creating Direct3D resources from CPU data.
 
 # Creating vertex/index buffers
 
-The ``CreateStaticBuffer`` helper is used to create Direct3D buffer type resources such as vertex buffers or index buffers.
+The **CreateStaticBuffer** helper is used to create Direct3D buffer type resources such as vertex buffers or index buffers.
 
 ```cpp
 HRESULT CreateStaticBuffer(ID3D12Device* device,
@@ -91,7 +91,7 @@ See [[Model]] for creating vertex buffers/index buffers from disk files.
 
 # Creating textures
 
-The ``CreateTextureFromMemory`` helpers can be used to create 1D, 2D, or 3D Direct3D texture resources. For the 2D version, you can enable auto-generation of mipmaps.
+The **CreateTextureFromMemory** helpers can be used to create Direct3D 1D, 2D, or 3D texture resources. For the 2D version, you can enable auto-generation of mipmaps.
 
 ```cpp
 HRESULT CreateTextureFromMemory(ID3D12Device* device,
@@ -134,7 +134,7 @@ resourceUpload.Begin();
 
 const uint32_t s_pixel = 0xffffffff;
 
-D3D12_SUBRESOURCE_DATA initData = { &s_pixels, sizeof(uint32_t), 0 };
+D3D12_SUBRESOURCE_DATA initData = { &s_pixel, sizeof(uint32_t), 0 };
 
 ComPtr<ID3D12Resource> defaultTex;
 DX::ThrowIfFailed(
@@ -144,7 +144,9 @@ DX::ThrowIfFailed(
     );
 
 auto uploadResourcesFinished = resourceUpload.End(m_deviceResources->GetCommandQueue());
-uploadResourcesFinished.wait();  
+uploadResourcesFinished.wait();
+
+CreateShaderResourceView(device, defaultTex.Get(), /*cpuDescriptor*/ );
 ```
 
 See [[DDSTextureLoader]] and [[WICTextureLoader]] for creating textures from disk files.
