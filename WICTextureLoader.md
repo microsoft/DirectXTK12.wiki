@@ -75,7 +75,7 @@ HRESULT CreateWICTextureFromMemoryEx(
     size_t wicDataSize,
     size_t maxsize,
     D3D12_RESOURCE_FLAGS resFlags,
-    unsigned int loadFlags,
+    WIC_LOADER_FLAGS loadFlags,
     ID3D12Resource** texture);
 
 HRESULT CreateWICTextureFromFileEx(
@@ -84,7 +84,7 @@ HRESULT CreateWICTextureFromFileEx(
     const wchar_t* szFileName,
     size_t maxsize,
     D3D12_RESOURCE_FLAGS resFlags,
-    unsigned int loadFlags,
+    WIC_LOADER_FLAGS loadFlags,
     ID3D12Resource** texture);
 ```
 
