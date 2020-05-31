@@ -9,6 +9,14 @@ Be sure to read the [Implementation](https://github.com/Microsoft/DirectXTK/wiki
 * Default constructors/assignment operators
 * DirectXMath Parameter Conventions
 
+# Strongly-typed enum bitmask flags
+
+Direct3D 12 uses a ``DEFINE_ENUM_FLAG_OPERATORS`` macro (in winnt.h) to make an enum work as you'd expect for bitmask flags based on recommendations in the [C+ standard](http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2012/n3485.pdf) under *17.5.2.1.3 Bitmask types*. This provides a type-safe way to to manage bit-flags, and we use it in the library.
+
+The impact to client code is minimal, but mostly means you can't pass a ``0`` literal and must use the defined default value like ``WIC_LOADER_DEFAULT``.
+
+The ``EffectFlags`` are the exception. We use a namespace with ``constexpr uint32_t`` value instead. This allows client code to extend the namespace to add their own mask values rather than having to create a different flags bitset.
+
 # SAL annotation
 The _DirectX Toolkit_ library makes extensive use of SAL2 annotations (``_In_``, ``_Outptr_opt_``, etc.) which greatly improves the accuracy of the Visual C++ static code analysis (also known as PREFAST). The standard Windows headers ``#define`` them all to empty strings if not building with ``/analyze``, so they have no effect on code-generation.
 
