@@ -15,19 +15,23 @@ Direct3D 12 uses a ``DEFINE_ENUM_FLAG_OPERATORS`` macro (in winnt.h) to make an 
 
 The impact to client code is minimal, but mostly means you can't pass a ``0`` literal and must use the defined default value like ``WIC_LOADER_DEFAULT``.
 
-We generally use ``enum`` rather than ``class enum`` because it simplifies testing the bitflags. For example, this converts a standard ``enum`` to a bool based on a bit-test:
+We generally use ``enum`` rather than ``class enum`` because it simplifies testing the bitflags. For example, the following works with ``enum``:
 
 ```
-... = (myFlags & MYFLAGS_BIT2) != 0;
+if ((myFlags & MYFLAGS_BIT2) != 0)
 ```
 
 To do the same thing with a ``class enum`` requires:
 
 ```
-... = (myFlags & MYFLAGS_BIT2) == MYFLAGS_BIT2;
+if ((myFlags & MYFLAGS_BIT2) == MYFLAGS_BIT2)
 ```
 
 The ``EffectFlags`` are the exception. We use a namespace with ``constexpr uint32_t`` value instead. This allows client code to extend the namespace to add their own mask values rather than having to create a different flags bitset.
+
+Direct3D 12 headers have adopted strongly typed enum bitmask flags. If you need a parameter such as ``D3D12_RESOURCE_FLAGS`` the proper type is ``D3D12_RESOURCE_FLAGS``.
+
+> Direct3D 11 headers do *not* make use of the strongly type enum bitmask flags. For this reason, if you need a parameter such as ``D3D11_BIND_FLAG`` the proper type is ``unsigned int``.
 
 # SAL annotation
 The _DirectX Toolkit_ library makes extensive use of SAL2 annotations (``_In_``, ``_Outptr_opt_``, etc.) which greatly improves the accuracy of the Visual C++ static code analysis (also known as PREFAST). The standard Windows headers ``#define`` them all to empty strings if not building with ``/analyze``, so they have no effect on code-generation.
