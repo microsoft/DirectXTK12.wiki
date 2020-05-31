@@ -15,6 +15,18 @@ Direct3D 12 uses a ``DEFINE_ENUM_FLAG_OPERATORS`` macro (in winnt.h) to make an 
 
 The impact to client code is minimal, but mostly means you can't pass a ``0`` literal and must use the defined default value like ``WIC_LOADER_DEFAULT``.
 
+We generally use ``enum`` rather than ``class enum`` because it simplifies testing the bitflags. For example, this converts a standard ``enum`` to a bool based on a bit-test:
+
+```
+... = (myFlags & MYFLAGS_BIT2) != 0;
+```
+
+To do the same thing with a ``class enum`` requires:
+
+```
+... = (myFlags & MYFLAGS_BIT2) == MYFLAGS_BIT2;
+```
+
 The ``EffectFlags`` are the exception. We use a namespace with ``constexpr uint32_t`` value instead. This allows client code to extend the namespace to add their own mask values rather than having to create a different flags bitset.
 
 # SAL annotation
