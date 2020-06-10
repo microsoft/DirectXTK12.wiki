@@ -120,7 +120,17 @@ device->CreateRenderTargetView(sceneTex.Get(),
     nullptr,
     renderDescriptors->GetCpuHandle(RTDescriptors::SceneRT));
 
-auto rtvDescriptor = m_renderDescriptors->GetCpuHandle(RTDescriptors::SceneRT);
+depthDescriptors = std::make_unique<DescriptorHeap>(device,
+    D3D12_DESCRIPTOR_HEAP_TYPE_DSV,
+    D3D12_DESCRIPTOR_HEAP_FLAG_SHADER_VISIBLE,
+    1);
+
+device->CreateDepthStencilView(depthStencil.Get(),
+    nullptr,
+    depthDescriptors->GetCPUDescriptorHandleForHeapStart());
+
+auto rtvDescriptor = renderDescriptors->GetCpuHandle(RTDescriptors::SceneRT);
+auto dsvDescriptor = depthDescriptors->GetCPUDescriptorHandleForHeapStart();
 commandList->OMSetRenderTargets(1, &rtvDescriptor, FALSE, &dsvDescriptor);
 ```
 
@@ -131,6 +141,15 @@ Texture samplers can be statically defined within the DirectX 12 root signature,
 ```cpp
 ID3D12DescriptorHeap* heaps[] = { resourceDescriptors->Heap(), states->Heap() };
 commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+```
+
+For a custom sampler heap:
+
+```cpp
+samplerDescriptors = std::make_unique<DescriptorHeap>(device,
+    D3D12_DESCRIPTOR_HEAP_TYPE_SAMPLER,
+    D3D12_DESCRIPTOR_HEAP_FLAG_SHADER_VISIBLE,
+    32);
 ```
 
 > You can create as many heaps as you wish in your application, but remember that you can have only a single CBV/SRV/UAV descriptor heap and a single sampler descriptor heap active at a given time.
