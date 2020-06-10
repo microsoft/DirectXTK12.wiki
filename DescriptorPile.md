@@ -16,6 +16,12 @@ srvPile = std::make_unique<DescriptorPile>(device,
     128);
 ```
 
+Since this is the most common usage case, there's a simplified constructor version:
+
+```cpp
+srvPile = std::make_unique<DescriptorPile>(device, 128);
+```
+
 It's often useful to mix static descriptor indices with dynamically allocated descriptors, so you can provide an optional parameter to reserve part of the range for use with static descriptors:
 
 ```cpp
@@ -32,8 +38,6 @@ enum StaticDescriptors
 };
 
 srvPile = std::make_unique<DescriptorPile>(device,
-    D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV,
-    D3D12_DESCRIPTOR_HEAP_FLAG_SHADER_VISIBLE,
     StaticDescriptors::Count,
     StaticDescriptors::Reserve);
 ```
