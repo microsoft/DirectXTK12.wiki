@@ -38,6 +38,7 @@ Since this is the most common usage case, there's a simplified constructor versi
 ```cpp
 resourceDescriptors = std::make_unique<DescriptorHeap>(device, Descriptors::Count);
 ```
+
 You can then use this to create shader resource view as a resource descriptor with the CPU handle:
 
 ```cpp
