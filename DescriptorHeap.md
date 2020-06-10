@@ -24,6 +24,8 @@ enum Descriptors
 };
 ```
 
+> You could use a C++11 ``enum class`` strongly-typed enum here but you'd have to use a lot of ``static_cast<int>()`` using it.
+
 Then creates the heap to hold them:
 
 ```cpp
