@@ -24,8 +24,6 @@ enum Descriptors
 };
 ```
 
-> You could use a C++11 ``enum class`` strongly-typed enum here but you'd have to add a lot of ``static_cast<int>()`` using it.
-
 Then creates the heap to hold them:
 
 ```cpp
@@ -35,6 +33,11 @@ resourceDescriptors = std::make_unique<DescriptorHeap>(device,
     Descriptors::Count);
 ```
 
+Since this is the most common usage case, there's a simplified constructor version:
+
+```cpp
+resourceDescriptors = std::make_unique<DescriptorHeap>(device, Descriptors::Count);
+```
 You can then use this to create shader resource view as a resource descriptor with the CPU handle:
 
 ```cpp
@@ -51,7 +54,6 @@ Then to reference the SRV for rendering, you get the GPU handle using the same i
 ```cpp
 effect->SetTexture(resourceDescriptors->GetGpuHandle(Descriptors::WindowsLogo));
 ```
-
 > Strongly typed enums (a.k.a. ``enum class``) are not recommended here as this requires adding a ``static_cast<int>`` when using the enum as a parameter to ``GetCpuHandle`` or ``GetGpuHandle``.
 
 ## Additional constructors
