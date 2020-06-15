@@ -36,8 +36,6 @@ If you already have created the required heaps, you can provide your own:
 states = std::make_unique<CommonStates>(device);
 
 resourceDescriptors = std::make_unique<DescriptorHeap>(device,
-    D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV,
-    D3D12_DESCRIPTOR_HEAP_FLAG_SHADER_VISIBLE,
     Descriptors::Count);
 
 modelResources = std::make_unique<EffectFactory>( device,
