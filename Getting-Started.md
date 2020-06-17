@@ -67,7 +67,9 @@ The DirectX Tool Kit for DirectX 12 tutorials assume you are using Windows 10. W
 
 # Utility Header
 
-The ``D3DX12.H`` utility header is not part of the Windows 10 SDK. It's commonly used in DirectX 12 C++ programming, and is included as part of a number of templates including the [Direct3D Game Visual Studio templates](https://github.com/walbourn/directx-vs-templates/wiki) used for this tutorial. It's not actually required for DirectX 12 development, but it does contain useful helper code. You can obtain the latest version of this utility header from [GitHub](https://github.com/Microsoft/DirectX-Graphics-Samples/tree/master/Libraries/D3DX12). See the [wiki](https://github.com/Microsoft/DirectXTK12/wiki/DirectXHelpers#direct3d-12-core-helpers) for more details.
+The ``D3DX12.H`` utility header is not part of the Windows 10 SDK, nor is it a part of the *DirectX Tool Kit*. It's commonly used in DirectX 12 C++ programming, and is included as part of a number of templates including the [Direct3D Game Visual Studio templates](https://github.com/walbourn/directx-vs-templates/wiki) used for this tutorial. It's not actually required for DirectX 12 development, but it does contain useful helper code. You can obtain the latest version of this utility header from [GitHub](https://github.com/Microsoft/DirectX-Graphics-Samples/tree/master/Libraries/D3DX12). See the [wiki](https://github.com/Microsoft/DirectXTK12/wiki/DirectXHelpers#direct3d-12-core-helpers) for more details.
+
+> Note that for Xbox development, ``D3DX12_X.H`` is in the Xbox One XDK.
 
 # Samples
 
