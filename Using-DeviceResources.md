@@ -114,7 +114,7 @@ m_deviceResources = std::make_unique<DX::DeviceResources>(DXGI_FORMAT_B8G8R8A8_U
     DXGI_FORMAT_UNKNOWN);
 ```
 
-The ``minFeatureLevel`` defaults to 11 which is the lowest Direct3D Feature Level supported by DirectX 12 drivers. You can specify a higher hardware level if you want to take a hard dependency on additional capabilities.
+The ``minFeatureLevel`` defaults to 11 which is the lowest Direct3D Feature Level supported by DirectX 12 drivers. See [Microsoft Docs](https://docs.microsoft.com/en-us/windows/win32/direct3d12/hardware-feature-levels) for the definitions of Direct3D hardware feature levels. You can specify a higher hardware level if you want to take a hard dependency on additional capabilities.
 
 ```cpp
 m_deviceResources = std::make_unique<DX::DeviceResources>(DXGI_FORMAT_B8G8R8A8_UNORM,
