@@ -38,14 +38,14 @@ For debugging exceptions thrown by the _DirectX Tool Kit_, you should enable the
 > For some more detail on how the Visual Studio debugger deals with exceptions, read [this](https://devblogs.microsoft.com/devops/understanding-exceptions-while-debugging-with-visual-studio/) blog post.
 
 # Audience
-These tutorials are written with game development in mind as the target application since games are an excellent fit for the 'immersive DirectX app' model. DirectX 12 can also be used for non-game applications. The reader is assumed to be an expert in Direct3D programming and have a basic understanding of the DirectX 12 API.
+These tutorials are written with game development in mind as the target application since games are an excellent fit for the 'immersive DirectX app' model. DirectX 12 can also be used for non-game applications. The reader is assumed to be familiar with Direct3D programming and have a basic understanding of the DirectX 12 API.
 
 # Software Setup
 For learning purposes, these instructions are going to focus on the following setup:
 
 * Visual Studio 2017 ([15.9 update](https://walbourn.github.io/vs-2017-15-9-update/)) or Visual Studio 2019 Community, Professional, Premium, or Ultimate
-* Windows 10 SDK ([18362](https://walbourn.github.io/windows-10-may-2019-update/) is recommended)
-* Windows 10 (November 2019 Update a.k.a. Version 1909 is recommended)
+* Windows 10 SDK (* Windows 10 SDK ([19041](https://walbourn.github.io/windows-10-may-2020-update-sdk/) is recommended)) is recommended)
+* Windows 10 (May 2020 Update a.k.a. Version 2004 is recommended)
 
 We will be using a Win32 desktop application project template, but all these techniques and APIs apply to Universal Windows Platform (UWP) apps and Xbox One XDK apps as well.
 
