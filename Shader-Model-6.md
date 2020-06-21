@@ -11,7 +11,10 @@ D3D12_FEATURE_DATA_SHADER_MODEL shaderModel = { D3D_SHADER_MODEL_6_0 };
 
 if (FAILED(device->CheckFeatureSupport(D3D12_FEATURE_SHADER_MODEL, &shaderModel, sizeof(shaderModel))))
 {
-    shaderModel.HighestShaderModel = D3D_SHADER_MODEL_5_1;
+#ifdef _DEBUG
+    OutputDebugStringA("ERROR: Shader Model 6.0 is not supported!\n");
+#endif
+    throw std::exception("Shader Model 6.0 is not supported!");
 }
 ```
 
@@ -28,6 +31,8 @@ shaderModel.HighestShaderModel = D3D_SHADER_MODEL_6_5;
 shaderModel.HighestShaderModel = D3D_SHADER_MODEL_6_4;
 #elif defined(NTDDI_WIN10_RS4) && (NTDDI_VERSION >= NTDDI_WIN10_RS4)
 shaderModel.HighestShaderModel = D3D_SHADER_MODEL_6_2;
+#elif defined(NTDDI_WIN10_RS3) && (NTDDI_VERSION >= NTDDI_WIN10_RS3)
+shaderModel.HighestShaderModel = D3D_SHADER_MODEL_6_1;
 #else
 shaderModel.HighestShaderModel = D3D_SHADER_MODEL_6_0;
 #endif
@@ -45,14 +50,14 @@ if (FAILED(hr))
 }
 ```
 
-
+> Note that a number of Shader Model levels were defined originally as 'experimental' so were not supported by the released ``DXC`` compiler or production drivers until later releases of Windows.
 
 # Further reading
+
+[Microsoft Docs: Shader Model 6](https://docs.microsoft.com/en-us/windows/win32/direct3dhlsl/shader-model-6-0)
 
 [Announcing Microsoft DirectX Raytracing!](https://devblogs.microsoft.com/directx/announcing-microsoft-directx-raytracing/) (requires Shader Model 6.3 or later)
 
 [Direct Machine Learning (DirectML)](https://docs.microsoft.com/en-us/windows/win32/direct3d12/dml) (requires Shader Model 6.4 or later)
 
 [Mesh Shaders and Amplification Shaders: Reinventing the Geometry Pipeline](https://devblogs.microsoft.com/directx/coming-to-directx-12-mesh-shaders-and-amplification-shaders-reinventing-the-geometry-pipeline/) (requires Shader Model 6.5 or later)
-
-[Microsoft Docs](https://docs.microsoft.com/en-us/windows/win32/direct3dhlsl/shader-model-6-0)
