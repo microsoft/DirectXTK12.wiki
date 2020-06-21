@@ -74,6 +74,8 @@ Press F5 to build and run the application It displays the following window:
 > doesn't have any Direct3D 12 capable device of any feature level, it will fail. Second if it runs fine in _Release_
 > but fails in _Debug_, then you likely do not have the [Graphics Tools](https://devblogs.microsoft.com/cppblog/visual-studio-2015-and-graphics-tools-for-windows-10/) Windows feature enabled which is required for the Debug Device. Third, if it runs in _Debug_ but not in _Release_, then you probably don't have a Direct3D 12 capable hardware device and are only able to run the software WARP12 device--remember WARP12 is only supported on development systems.
 
+> **ARM64**: With the ARM64 compiler installed targeting a Windows 10 on ARM64 device such as a *Microsoft Surface X*, you can build using the ARM64 platform for desktop as well.
+
 # Tour of the code
 For now, we'll focus on the content of ``Game.cpp`` (which is open by default).
 
