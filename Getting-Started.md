@@ -44,7 +44,7 @@ These tutorials are written with game development in mind as the target applicat
 For learning purposes, these instructions are going to focus on the following setup:
 
 * Visual Studio 2017 ([15.9 update](https://walbourn.github.io/vs-2017-15-9-update/)) or Visual Studio 2019 Community, Professional, Premium, or Ultimate
-* Windows 10 SDK (* Windows 10 SDK ([19041](https://walbourn.github.io/windows-10-may-2020-update-sdk/) is recommended)) is recommended)
+* Windows 10 SDK ([19041](https://walbourn.github.io/windows-10-may-2020-update-sdk/) is recommended)
 * Windows 10 (May 2020 Update a.k.a. Version 2004 is recommended)
 
 We will be using a Win32 desktop application project template, but all these techniques and APIs apply to Universal Windows Platform (UWP) apps and Xbox One XDK apps as well.
