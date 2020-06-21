@@ -65,6 +65,8 @@ Enter the following command-line after changing to the appropriate directory:
 
 Then rebuild the DirectXTK library to update with the latest version of the shaders.
 
+> *DirectX Tool Kit for DX12* uses Shader Model 5.1 by default with the ``FXC`` compiler for the broadest possible hardware support. You can also configure it to use [[Shader Model 6.0]].
+
 ## Xbox One XDK
 Xbox One exclusive application developers using the [Xbox One XDK](https://developer.xboxlive.com/) need to generate the `Src\Shaders\Compiled\XboxOne*.inc` files to build the library as they are not included in the distribution package. They should be generated with the matching FXC compiler from the Xbox One XDK. While they will continue to work if outdated, a mismatch will cause runtime compilation overhead that would otherwise be avoided.
 
