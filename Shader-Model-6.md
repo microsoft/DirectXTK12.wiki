@@ -9,8 +9,8 @@ While most modern DirectX 12 drivers support Shader Model 6, you need to verify 
 
 ```cpp
 D3D12_FEATURE_DATA_SHADER_MODEL shaderModel = { D3D_SHADER_MODEL_6_0 };
-
-if (FAILED(device->CheckFeatureSupport(D3D12_FEATURE_SHADER_MODEL, &shaderModel, sizeof(shaderModel))))
+if (FAILED(device->CheckFeatureSupport(D3D12_FEATURE_SHADER_MODEL, &shaderModel, sizeof(shaderModel)))
+    || (shaderModel.HighestShaderModel < D3D_SHADER_MODEL_6_0))
 {
 #ifdef _DEBUG
     OutputDebugStringA("ERROR: Shader Model 6.0 is not supported!\n");
