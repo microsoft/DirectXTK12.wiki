@@ -52,6 +52,10 @@ if (FAILED(hr))
 
 > Note that a number of Shader Model levels were defined originally as 'experimental' so were not supported by the released ``DXC`` compiler or production drivers until later releases of Windows.
 
+# Visual Studio HLSL integration
+
+> **UNDER CONSTRUCTION**
+
 # Further reading
 
 [Microsoft Docs: Shader Model 6](https://docs.microsoft.com/en-us/windows/win32/direct3dhlsl/shader-model-6-0)
