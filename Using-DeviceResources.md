@@ -81,6 +81,8 @@ Press F5 to build and run the application It displays the following window:
 > doesn't have any Direct3D 12 capable device of any feature level, it will fail. Second if it runs fine in _Release_
 > but fails in _Debug_, then you likely do not have the [Graphics Tools](https://devblogs.microsoft.com/cppblog/visual-studio-2015-and-graphics-tools-for-windows-10/) Windows feature enabled which is required for the Debug Device. Third, if it runs in _Debug_ but not in _Release_, then you probably don't have a Direct3D 12 capable hardware device and are only able to run the software WARP12 device--remember WARP12 is only supported on development systems.
 
+> **ARM64**: With the ARM64 compiler installed targeting a Windows 10 on ARM64 device such as a *Microsoft Surface X*, you can build using the ARM64 platform for desktop as well.
+
 # Tour of the code
 
 ## Constructor
@@ -113,6 +115,11 @@ m_deviceResources = std::make_unique<DX::DeviceResources>(DXGI_FORMAT_B8G8R8A8_U
 ```
 
 The ``minFeatureLevel`` defaults to 11 which is the lowest Direct3D Feature Level supported by DirectX 12 drivers. You can specify a higher hardware level if you want to take a hard dependency on additional capabilities.
+
+```cpp
+m_deviceResources = std::make_unique<DX::DeviceResources>(DXGI_FORMAT_B8G8R8A8_UNORM,
+    DXGI_FORMAT_D32_FLOAT, 2, D3D_FEATURE_LEVEL_12_0);
+```
 
 ## Initialize
 When the application first starts, execution is passed to the **Initialize** method. The TODO here by default leaves the applications [StepTimer](https://github.com/Microsoft/DirectXTK/wiki/StepTimer) in the 'variable length' mode. You uncomment the code if you want StepTimer in the 'fixed-step' mode. We'll explain this more once we get to ``Update``.
