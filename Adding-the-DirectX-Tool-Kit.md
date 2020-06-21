@@ -48,7 +48,7 @@ Then add to the new project's ``CMakeLists.txt`` after the ``add_executable`` st
 add_subdirectory(${CMAKE_SOURCE_DIR}/DirectXTK12 ${CMAKE_BINARY_DIR}/bin/CMake/DirectXTK12)
 ```
 
-Also add the ``DirectXTK`` library to the ``target_link_libraries`` statement:
+Also add the ``DirectXTK12`` library to the ``target_link_libraries`` statement:
 
 ```
 target_link_libraries(${PROJECT_NAME} PRIVATE
