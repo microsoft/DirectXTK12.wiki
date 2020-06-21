@@ -112,6 +112,8 @@ m_deviceResources = std::make_unique<DX::DeviceResources>(DXGI_FORMAT_B8G8R8A8_U
     DXGI_FORMAT_UNKNOWN);
 ```
 
+The ``minFeatureLevel`` defaults to 11 which is the lowest Direct3D Feature Level supported by DirectX 12 drivers. You can specify a higher hardware level if you want to take a hard dependency on additional capabilities.
+
 ## Initialize
 When the application first starts, execution is passed to the **Initialize** method. The TODO here by default leaves the applications [StepTimer](https://github.com/Microsoft/DirectXTK/wiki/StepTimer) in the 'variable length' mode. You uncomment the code if you want StepTimer in the 'fixed-step' mode. We'll explain this more once we get to ``Update``.
 
