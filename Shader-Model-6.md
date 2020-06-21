@@ -52,6 +52,25 @@ if (FAILED(hr))
 
 > Note that a number of Shader Model levels were defined originally as 'experimental' so were not supported by the released ``DXC`` compiler or production drivers until later releases of Windows.
 
+# Using Shader Model 6 shaders for DirectX Tool Kit
+
+By default shaders are built with ``FXC`` for Shader Model 5.1 (using Root Signature 1.1). To use Shader Model 6, invoke the ``CompileScripts.cmd`` with ``dxil``:
+
+> CompileShaders dxil
+
+Be sure your application verifies that Shader Model 6 is supported before using the *DirectX Tool Kit* effects, SpriteBatch, or any other shader-using class or you will get runtime errors/C++ exceptions that may be harder to diagnose.
+
+If you wish to modify the Visual Studio ``vcxproj`` that invokes the shader build to use DXIL, modify the ``Exec`` statement near the bottom of the file as follows:
+
+```xml
+<Target Name="ATGEnsureShaders" BeforeTargets="PrepareForBuild">
+    <Exec Condition="!Exists('src/Shaders/Compiled/SpriteEffect_SpriteVertexShader.inc')"
+          WorkingDirectory="$(ProjectDir)src/Shaders"
+          Command="CompileShaders dxil" 
+          EnvironmentVariables="WindowsSdkVerBinPath=$(WDKBinRoot)" />
+</Target>
+```
+
 # Visual Studio HLSL integration
 
 > **UNDER CONSTRUCTION**
