@@ -120,6 +120,8 @@ Then (b) use the *Additional Options* area to provide the correct target paramet
 
 [Microsoft Docs: Shader Model 6](https://docs.microsoft.com/en-us/windows/win32/direct3dhlsl/shader-model-6-0)
 
+[GitHub: wiki](https://github.com/microsoft/DirectXShaderCompiler/wiki/Using-dxc.exe-and-dxcompiler.dll)
+
 [Announcing Microsoft DirectX Raytracing!](https://devblogs.microsoft.com/directx/announcing-microsoft-directx-raytracing/) (requires Shader Model 6.3 or later)
 
 [Direct Machine Learning (DirectML)](https://docs.microsoft.com/en-us/windows/win32/direct3d12/dml) (requires Shader Model 6.4 or later)
