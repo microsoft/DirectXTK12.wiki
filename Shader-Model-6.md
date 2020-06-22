@@ -112,7 +112,7 @@ If you need to build with a higher shader model or a shader type that is not sup
 
 ![Shader Model 6.3 set in General property page](https://github.com/Microsoft/DirectXTK12/wiki/images/ShaderModel6_3.PNG)
 
-Then use the *Additional Options* area to provide the correct target parameter (here we are building a Shader Model 6.5 Mesh Shader):
+Then (b) use the *Additional Options* area to provide the correct target parameter (here we are building a Shader Model 6.5 Mesh Shader):
 
 ![Shader Model 6.5 set in Additional Options property page](https://github.com/Microsoft/DirectXTK12/wiki/images/ShaderModel6_5MS.PNG)
 
