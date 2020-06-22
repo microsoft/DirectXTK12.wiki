@@ -76,7 +76,45 @@ If you wish to modify the Visual Studio ``vcxproj`` that invokes the shader buil
 
 # Visual Studio HLSL integration
 
-> **UNDER CONSTRUCTION**
+The ``FXCCompile`` task in Visual Studio is used automatically for ``.hlsl`` files. If set to Shader Model 6 or later, MSBuild will invoke the ``DXC.EXE`` compiler rather than ``FXC.EXE``.
+
+If you plan to use Shader Model 6 in your project, it's a good idea to edit your ``vcxproj`` file in a text editor and update the ``ItemDefinitionGroup`` entries each platform to set a reasonable default value:
+
+```xml
+<ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Link>
+...
+    </Link>
+    <ClCompile>
+...
+    </ClCompile>
+    <FXCompile>
+      <ShaderModel>6.0</ShaderModel>
+      <EnableDebuggingInformation>true</EnableDebuggingInformation>
+      <AdditionalOptions>/Fd "$(OutDir)%(Filename).pdb" %(AdditionalOptions)</AdditionalOptions>
+    </FXCompile>
+/ItemDefinitionGroup>
+```
+
+Be sure to update all the configurations in your project (``Release|x64``, ``Debug|Win32``, ``Release|Win32``, etc.).
+
+## External PDBs
+
+The ``FXC.EXE`` compiler defaulted to putting the shader debug information inside the shader blob which is simple, but can lead to 'bloaty' shader blobs. The recommendation is to use external PDBs instead, and the newer versions of ``DXC.EXE`` will generate warnings if you use embedded symbols. The ``/Fd`` statement above supports external PDBs above.
+
+> Be careful about name collisions between shader files and C/C++ source files. While ``MyFile.cso`` and ``MyFile.obj`` won't collide, their corresponding ``MyFile.pdb`` will collide which can result in very weird linker/debug symbol errors.
+
+## Shader Model levels
+
+VS 2017 supports setting Shader Model 6.0, 6.1, 6.2, or 6.3.  VS 2019 supports 6.0 - 6.4. They support Vertex Shader, Pixel Shader, Geometry Shader, Hull Shader, Domain Shader, and Compute Shader.
+
+If you need to build with a higher shader model or a shader type that is not supported by the property pages, the workaround is to (a) set the highest level supported (such as Shader Model 6.3 for a VS 2017 project):
+
+![Shader Model 6.3 set in General property page](https://github.com/Microsoft/DirectXTK12/wiki/images/ShaderModel6_3.PNG)
+
+Then use the *Additional Options* area to provide the correct target parameter (here we are building a Shader Model 6.5 Mesh Shader):
+
+![Shader Model 6.5 set in Additional Options property page](https://github.com/Microsoft/DirectXTK12/wiki/images/ShaderModel6_5MS.PNG)
 
 # Further reading
 
