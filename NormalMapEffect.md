@@ -23,18 +23,14 @@ EffectPipelineStateDescription pd(
     CommonStates::CullCounterClockwise,
     rtState);
 
-effect = std::make_unique<NormalMapEffect>(device, EffectFlags::None, pd);
+effect = std::make_unique<NormalMapEffect>(device, EffectFlags::Specular, pd);
 ```
+
+In addition to the usual effect flags, this effect also supports ``EffectFlags::Specular``. If set, then **SetSpecularTexture** must be used, otherwise it is ignored.
 
 For exception safety, it is recommended you make use of the C++ [RAII](http://en.wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
 
-The constructor takes one additional optional parameter that controls use of a specular map. If set to true, then **SetSpecularTexture** must be used, otherwise it is ignored.
-
-```cpp
-NormalMapEffect(ID3D12Device* device, int effectFlags,
-    const EffectPipelineStateDescription& pipelineDescription,
-    bool specularMap = true);
-```
+> Older versions of the library used ``, bool specularMap = true);`` as the final parameter to the ctor. This is now replaced with an ``EffectFlags``. To get the equivalent of the old ctor defaults, use ``EffectFlags::Specular``.
 
 # Interfaces
 
