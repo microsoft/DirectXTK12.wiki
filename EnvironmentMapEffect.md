@@ -7,6 +7,8 @@ See also [[Effects]]
 #include <Effects.h>
 ```
 
+**Related tutorials:** [[Using advanced shaders]]
+
 # Initialization
 Construction requires a Direct3D 12 device, optional effect flags, and [[state description|EffectPipelineStateDescription]]:
 
