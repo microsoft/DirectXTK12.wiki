@@ -56,6 +56,13 @@ Effects flags supported for built-in shaders:
 * ``EffectFlags::Texture``: Enables use of texturing which requires texture coordinates in the input layout.
 * ``EffectFlags::BiasedVertexNormals``: Enables support for compressed vertex normals which require ``*2 - 1`` biasing at runtime.
 
+These are some special-use effect flags used by some of the built-in shaders:
+
+* ``EffectFlags::Specular``: Enable optional specular/specularMap feature (see [[EnvironmentMapEffect]] and [[NormalMapEffect]])
+* ``EffectFlags::Emissive``: Enable optional emissive/emissiveMap feature (see [[PBREffect]])
+* ``EffectFlags::Fresnel``: Enable optional Fresnel feature (see [[EnvironmentMapEffect]])
+* ``EffectFlags::Velocity``: Enable optional velocity feature (see [[PBREffect]])
+
 ## Textures and samplers
 
 When you set a texture for an effect, you provide a texture descriptor and a sampler descriptor. Typically you make use of a [[DescriptorHeap]] for the texture descriptors and [[CommonStates]] for the sampler descriptors.
