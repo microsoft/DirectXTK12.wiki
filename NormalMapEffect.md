@@ -26,7 +26,7 @@ EffectPipelineStateDescription pd(
 effect = std::make_unique<NormalMapEffect>(device, EffectFlags::Specular, pd);
 ```
 
-In addition to the usual effect flags, this effect also supports ``EffectFlags::Specular``. If set, then **SetSpecularTexture** must be used, otherwise it is ignored.
+In addition to the usual effect flags, this effect also supports ``EffectFlags::Specular``.
 
 For exception safety, it is recommended you make use of the C++ [RAII](http://en.wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
 
@@ -59,7 +59,7 @@ This effect requires ``SV_Position``, ``NORMAL``, and ``TEXCOORD0``. If per-vert
 
 * **SetNormalTexture**: Associates a normal map texture for the effect. Uses the same sampler as **SetTexture**.
 
-* **SetSpecularTexture**: Associates a specular texture with the effect. Uses the same sampler as **SetTexture**.
+* **SetSpecularTexture**: Associates a specular texture with the effect. Uses the same sampler as **SetTexture**. Requires ``EffectFlags::Specular`` be set in the constructor, otherwise it is ignored.
 
 # Normal maps
 The normal-mapping textures used by this effect are tangent-space normal maps as opposed to object-space normal maps.
