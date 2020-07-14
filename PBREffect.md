@@ -54,7 +54,7 @@ This effect requires ``SV_Position``, ``NORMAL``, and ``TEXCOORD0``.
 
 > The RMA texture uses the [glTF2](https://github.com/KhronosGroup/glTF) standard order: The _metalness_ is in the B channel, _roughness_ in the G channel, and _ambient occlusion_ in the R channel. If there's no ambient occlusion, then the R channel should be set to all 1.
 
-* **SetEmissiveTexture**: Associates an emissive texture with the effect. Uses the same sampler as the albedo texture. This requires having enabled ``EffectFlags::Emissive`` in the constructor.
+* **SetEmissiveTexture**: Associates an emissive texture with the effect. Uses the same sampler as the albedo texture. This requires having enabled ``EffectFlags::Emissive`` in the constructor, otherwise it is ignored.
 
 * **SetSurfaceTextures**: Associates a albedo texture, normal texture, and roughness/metalness/ambient-occlusion (RMA) texture along with a sampler descriptor with the effect in one method.
 
