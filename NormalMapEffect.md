@@ -80,5 +80,17 @@ The ``EffectFlags::BiasedVertexNormals`` is supported by this effect. This flag 
 
 This effect always performs texturing, so if 'untextured' diffuse rendering is desired you must provide a 1x1 texture with white (1,1,1,1).
 
+## Diffuse map
+
+![Diffuse texture map](https://github.com/Microsoft/DirectXTK/wiki/images/diffusemap.png)
+
+## Normal map
+
+![Normal map](https://github.com/Microsoft/DirectXTK/wiki/images/normalmap.png)
+
+## Specular map
+
+![Specular map](https://github.com/Microsoft/DirectXTK/wiki/images/specularmap.png)
+
 # Further reading
 Christian Schüler, "Normal Mapping without Precomputed Tangents", *ShaderX 5*, Chapter 2.6, pp. 131 – 140 and [this blog post](http://www.thetenthplanet.de/archives/1180)
