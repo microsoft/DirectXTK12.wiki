@@ -1,4 +1,4 @@
-This is a native Direct3D 12 implementation of the built-in EnvironmentMapEffect from XNA Game Studio 4 (``Microsoft.Xna.Framework.Graphics.EnvironmentMapEffect``) which supports cubic environment mapping with texture mapping, vertex or per-pixel lighting, and fogging.
+This is a native Direct3D 12 implementation of the built-in EnvironmentMapEffect from XNA Game Studio 4 (``Microsoft.Xna.Framework.Graphics.EnvironmentMapEffect``) which supports environment mapping with texture mapping, vertex or per-pixel lighting, and fogging.
 
 See also [[Effects]]
 
@@ -23,18 +23,20 @@ EffectPipelineStateDescription pd(
     CommonStates::CullCounterClockwise,
     rtState);
 
-effect = std::make_unique<EnvironmentMapEffect>(device, EffectFlags::None, pd);
+effect = std::make_unique<EnvironmentMapEffect>(device, EffectFlags::Fresnel, pd);
 ```
 
-The constructor takes two additional optional parameters to select additional controls (see below).
+In addition to the usual effect flags, this effect also supports ``EffectFlags::Fresnel`` and ``EffectFlags::Specular``. There is an additional defaulted parameter to control the mapping of the environment texture as cubic, sphere, or dual-parabolic.
 
-```cpp
-EnvironmentMapEffect(ID3D12Device* device, int effectFlags,
+```
+EnvironmentMapEffect(_In_ ID3D12Device* device, uint32_t effectFlags,
     const EffectPipelineStateDescription& pipelineDescription,
-    bool fresnelEnabled = true, bool specularEnabled = false);
+    Mapping mapping = Mapping_Cube);
 ```
 
 For exception safety, it is recommended you make use of the C++ [RAII](http://en.wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
+
+> Older versions of the library used ``, bool fresnelEnabled = true, bool specularEnabled = false);`` as the final parameters to the ctor instead of ``Mapping mapping = Mapping_Cube)``. These are replaced with ``EffectFlags`` now. To get the equivalent of the old ctor defaults, use ``EffectFlags::Fresnel``.
 
 # Interfaces
 
@@ -59,12 +61,12 @@ This effect requires ``SV_Position``, ``NORMAL`` and ``TEXCOORD``.
 
 * **SetEnvironmentMapAmount**: Controls the diffuse vs. environment map blending percentage, and ranges from 0 to 1. It defaults to 1.
 
-* **SetEnvironmentMapSpecular**: Sets the specular color for the environment map if the constructor ``specularEnabled`` parameter was set to true. Defaults to black (0,0,0).
+* **SetEnvironmentMapSpecular**: Sets the specular color for the environment map if the instance was created with ``EffectFlags::Specular``. Defaults to black (0,0,0).
 
-* **SetFresnelFactor**: Sets the Frensel factor for the environment map if the constructor ``fresnelEnabled`` parameter was set to true. Defaults to 1.
+* **SetFresnelFactor**: Sets the Frensel factor for the environment map if the instance was created with ``EffectFlags::Fresnel``. Defaults to 1.
 
 # Remarks
-EnvironmentMapEffect computes all specular effects using the cubemap and specular factor, and always performs vertex (``EffectFlags::Lighting``) or per-pixel lighting (``EffectFlags::PerPixelLighting``).
+EnvironmentMapEffect computes all specular effects using the environment map and specular factor, and always performs vertex (``EffectFlags::Lighting``) or per-pixel lighting (``EffectFlags::PerPixelLighting``).
 
 The ``EffectFlags::BiasedVertexNormals`` is supported by this effect. This flag should be used if the vertex data contains normals encoded as biased data such as ``DXGI_FORMAT_R10G10B10A2_UNORM``.
 
