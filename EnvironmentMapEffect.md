@@ -57,7 +57,7 @@ This effect requires ``SV_Position``, ``NORMAL`` and ``TEXCOORD``.
 
 * **SetTexture**: Associates a texture and sampler descriptor with the effect for the diffuse layer. Can optionally include an alpha channel as well.
 
-* **SetEnvironmentMap**: Associates the cubemap texture and sampler descriptor with the effect.
+* **SetEnvironmentMap**: Associates the environment texture and sampler descriptor with the effect. For the cubic mapping (default), this should be a cubemap. For sphere mapping, this is a single texture. For dual-parabolic mapping, this is a 2D texture array with two items: front and back.
 
 * **SetEnvironmentMapAmount**: Controls the diffuse vs. environment map blending percentage, and ranges from 0 to 1. It defaults to 1.
 
