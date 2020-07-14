@@ -56,7 +56,7 @@ Effects flags supported for built-in shaders:
 * ``EffectFlags::Texture``: Enables use of texturing which requires texture coordinates in the input layout.
 * ``EffectFlags::BiasedVertexNormals``: Enables support for compressed vertex normals which require ``*2 - 1`` biasing at runtime.
 
-These are some special-use effect flags used by some of the built-in shaders:
+These are also special-use effect flags used by some of the built-in shaders:
 
 * ``EffectFlags::Specular``: Enable optional specular/specularMap feature (see [[EnvironmentMapEffect]] and [[NormalMapEffect]])
 * ``EffectFlags::Emissive``: Enable optional emissive/emissiveMap feature (see [[PBREffect]])
