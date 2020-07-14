@@ -66,7 +66,7 @@ EffectPipelineStateDescription pd(
     rtState);
 
 m_effect = std::make_unique<EnvironmentMapEffect>(m_d3dDevice.Get(),
-    EffectFlags::Lighting, pd);
+    EffectFlags::Lighting | EffectFlags::Fresnel, pd);
 m_effect->EnableDefaultLighting();
 
 m_effect->SetTexture(m_resourceDescriptors->GetGpuHandle(Descriptors::Wood),
