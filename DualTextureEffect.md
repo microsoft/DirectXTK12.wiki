@@ -2,6 +2,8 @@ This is a native Direct3D 12 implementation of the built-in DualTextureEffect fr
 
 See also [[Effects]]
 
+![Dual texture map](https://github.com/Microsoft/DirectXTK/wiki/images/DualTextureEffect.png)
+
 # Header
 ```cpp
 #include <Effects.h>
@@ -51,6 +53,11 @@ This effect requires ``SV_Position``, ``TEXCOORD0``, and  ``TEXCOORD1``. It requ
 Does not support lighting (``EffectFlags::Lighting`` or ``EffectsFlags::PerPixelLighting``) as it is assumed to be 'baked' into one of the two textures. The ``EffectFlags::BiasedVertexNormals`` flag is ignored by this effect.
 
 The ``EffectFlags::Texture`` flag is always enabled for this effect, so use or absence of this flag is ignored for this effect.
+
+## Lightmap
+
+![Diffuse texture map](https://github.com/Microsoft/DirectXTK/wiki/images/diffusemap.png)
+![Lightmap](https://github.com/Microsoft/DirectXTK/wiki/images/lightmap.png)
 
 # Further reading
 
