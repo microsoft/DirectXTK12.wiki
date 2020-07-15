@@ -54,10 +54,16 @@ Does not support lighting (``EffectFlags::Lighting`` or ``EffectsFlags::PerPixel
 
 The ``EffectFlags::Texture`` flag is always enabled for this effect, so use or absence of this flag is ignored for this effect.
 
-## Lightmap
-
-![Diffuse texture map](https://github.com/Microsoft/DirectXTK/wiki/images/diffusemap.png)
-![Lightmap](https://github.com/Microsoft/DirectXTK/wiki/images/lightmap.png)
+<table border=0>
+ <tr>
+  <td>Diffuse map</td>
+  <td>Light map</td>
+ </tr>
+ <tr>
+  <td><img src="https://github.com/Microsoft/DirectXTK/wiki/images/diffusemap.png"></td>
+  <td><img src="https://github.com/Microsoft/DirectXTK/wiki/images/lightmap.png"></td>
+ <tr>
+</table>
 
 # Further reading
 
