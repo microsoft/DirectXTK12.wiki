@@ -73,6 +73,34 @@ The ``EffectFlags::BiasedVertexNormals`` is supported by this effect. This flag 
 
 ``EffectFlags::Fog`` and ``EffectFlags::VertexColor`` are not supported by this effect.
 
+<table border=0>
+ <tr>
+  <td>Albedo (base color) map</td>
+  <td>Normal map</td>
+  <td>Emissive map</td>
+ </tr>
+ <tr>
+  <td><img src="https://github.com/Microsoft/DirectXTK/wiki/images/pbreffect_albedo.png"></td>
+  <td><img src="https://github.com/Microsoft/DirectXTK/wiki/images/pbreffect_normal.png"></td>
+  <td><img src="https://github.com/Microsoft/DirectXTK/wiki/images/pbreffect_emissive.png"></td>
+ <tr>
+</table>
+
+<table border=0>
+ <tr>
+  <td>Metalness (blue)</td>
+  <td>Roughness (green)</td>
+  <td>Ambient Occlusion (red)</td>
+  <td>Roughness/Metalness/Ambient-Occlusion map</td>
+ </tr>
+ <tr>
+  <td><img src="https://github.com/Microsoft/DirectXTK/wiki/images/pbreffect_metal.png"></td>
+  <td><img src="https://github.com/Microsoft/DirectXTK/wiki/images/pbreffect_roughness.png"></td>
+  <td><img src="https://github.com/Microsoft/DirectXTK/wiki/images/pbreffect_ao.png"></td>
+  <td><img src="https://github.com/Microsoft/DirectXTK/wiki/images/pbreffect_orm.png"></td>
+ <tr>
+</table>
+
 # Further reading
 [Basic Theory of Physically-Based Rendering](https://www.marmoset.co/toolbag/learn/pbr-theory)
 
