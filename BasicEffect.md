@@ -2,6 +2,8 @@ This is a native Direct3D 12 implementation of the built-in BasicEffect from XNA
 
 See also [[Effects]]
 
+![BasicEffect image](https://github.com/Microsoft/DirectXTK/wiki/images/BasicEffect.png)
+
 # Header
 ```cpp
 #include <Effects.h>
