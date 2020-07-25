@@ -132,6 +132,57 @@ Build and run and you will see our cup model rendered with default lighting:
 
 > The render function must set descriptor heaps using ``SetDescriptorHeaps``. This allows the application to use their own heaps instead of the ``EffectTextureFactory`` class for where the textures are in memory. You can freely mix and match heaps in the application, but remember that you can have only a single texture descriptor heap and a single sampler descriptor heap active at any given time.
 
+# Rendering with different states
+
+In *DirectX Tool Kit for DX12* materials/effects are kept as a distinct phase of loading from the geometry. This is because in DirectX 12, the Pipeline State Objects (PSOs) capture not only the shaders but also all rendering state including the rendering target. That means in practice you will need multiple sets of effects instances for a single model even if you are using the same shaders over again.
+
+In the **Game.h** file, add the following variable to the bottom of the Game class's private declarations:
+
+```cpp
+std::vector<std::shared_ptr<DirectX::IEffect>> m_modelWireframe;
+```
+
+In **Game.cpp**, add to the TODO of **CreateDevice** after you create the ``m_modelNormal`` effect array:
+
+```cpp
+EffectPipelineStateDescription pdWireframe(
+    nullptr,
+    CommonStates::Opaque,
+    CommonStates::DepthDefault,
+    CommonStates::Wireframe,
+    rtState);
+
+EffectPipelineStateDescription pdWireframeAlpha(
+    nullptr,
+    CommonStates::AlphaBlend,
+    CommonStates::DepthDefault,
+    CommonStates::Wireframe,
+    rtState);
+
+m_modelWireframe = m_model->CreateEffects(*m_fxFactory, pdWireframe, pdWireframeAlpha);
+```
+
+In **Game.cpp**, add to the TODO of **OnDeviceLost**:
+
+```cpp
+m_modelWireframe.clear();
+```
+
+In **Game.cpp**, modify the TODO of **Render**:
+
+```cpp
+ID3D12DescriptorHeap* heaps[] = { m_modelResources->Heap(), m_states->Heap() };
+m_commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+
+Model::UpdateEffectMatrices(m_modelWireframe, m_world, m_view, m_proj);
+
+m_model->Draw(m_commandList.Get(), m_modelWireframe.cbegin());
+```
+
+Build and run and you will see our cup model rendered with default lighting in wireframe mode:
+
+![Screenshot of fogged cup model](https://github.com/Microsoft/DirectXTK/wiki/images/screenshotCupWireframe.PNG)
+
 # Updating effects settings in a model
 
 The Model class creates effects for the loaded materials which are set to default lighting parameters. Because the effects system is flexible, we must first enable [C++ Run-Time Type Information](https://docs.microsoft.com/en-us/cpp/cpp/run-time-type-information) (RTTI) in order to safely discover the various interfaces supported at runtime. From the drop-down menu, select **Project** / **Properties**. Set to "All Configurations" / "All Platforms". On the left-hand tree view select **``C/C++``** / **Language**. Then set "Enable Run-Time Type Information" to "Yes". Click "OK".
@@ -144,7 +195,7 @@ In the **Game.h** file, add the following variable to the bottom of the Game cla
 std::vector<std::shared_ptr<DirectX::IEffect>> m_modelFog;
 ```
 
-In **Game.cpp**, add to the TODO of **CreateDevice** after you create the ``m_modelNormal`` effect array:
+In **Game.cpp**, add to the TODO of **CreateDevice** after you create the ``m_modelNormal`` / ``m_modelWireframe`` effect arrays:
 
 ```cpp
 m_fxFactory->EnableFogging(true);
@@ -198,7 +249,16 @@ Here we've made use to two C++ concepts:
 * The ``dynamic_cast`` operator allows us to safely determine if an effect in the model supports [[lighting|IEffectLights]] and/or [[fog|IEffectFog]] using the C++ run-time type checking. If the [[IEffect]] instance does not support the desired interface, the cast returns a nullptr and our code will skip those settings.
 * We used a [ranged-based for loop](http://en.cppreference.com/w/cpp/language/range-for) to run through the fog effects array.
 
-> In _DirectX Tool Kit for DirectX 11_ the effect would select the proper shaders to use when you called ``Apply``. With the Direct3D 12 _Pipeline State Object_, the shader configuration must be chosen when the effect is created. Therefore, we used ``EnableFogging`` and ``EnablePerPixelLighting`` on the effect factory to ensure the effects for ``m_modelFog`` were created with ``EffectFlags::PerPixelLighting |  EffectFlags::Fog``.
+In _DirectX Tool Kit for DirectX 11_ the effect would select the proper shaders to use when you called ``Apply``. With the Direct3D 12 _Pipeline State Object_, the shader configuration must be chosen when the effect is created. Therefore, we used ``EnableFogging`` and ``EnablePerPixelLighting`` on the effect factory to ensure the effects for ``m_modelFog`` were created with ``EffectFlags::PerPixelLighting |  EffectFlags::Fog``.
+
+In _DirectX Tool Kit for DirectX 11_, the model loading is all done in single function and is then ready to render. Because of the design of DirectX 12, model loading is actually done in distinct phases:
+
+1. Load the geometry into upload buffers, and load the texture/material information into system memory (``CreateFromSDKMESH``, ``CreateFromVBO``).
+1. Upload the geometry into video memory. This is optional, but is recommended for performance (``LoadStaticBuffers``) .
+1. Load required textures for the material information and upload them to video memory based on the texture information from step 1 (``LoadTextures``).
+1. Create one or more arrays of effect instances to generate the required PSOs based on the material information from step 1 (``CreateEffects``).
+
+This design also allows you to just use Model for the geometry and then render using our own materials/textures systems.
 
 **Next lesson:** [[Using advanced shaders]]
 
