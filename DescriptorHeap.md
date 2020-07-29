@@ -28,10 +28,12 @@ Then creates the heap to hold them:
 
 ```cpp
 resourceDescriptors = std::make_unique<DescriptorHeap>(device,
+    D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV,
+    D3D12_DESCRIPTOR_HEAP_FLAG_SHADER_VISIBLE,
     Descriptors::Count);
 ```
 
-Since this is the most common usage case, there's a simplified constructor version:
+Since this is the most common usage case (CBV/SRV/UAV heap with shader visibility), there's a simplified constructor version:
 
 ```cpp
 resourceDescriptors = std::make_unique<DescriptorHeap>(device, Descriptors::Count);
