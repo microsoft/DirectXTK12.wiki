@@ -23,3 +23,6 @@
 [Test Suite](https://github.com/walbourn/directxtk12test/wiki)
 
 [Content Exporter](https://github.com/walbourn/contentexporter)
+
+[DxCapsViewer](https://walbourn.github.io/directx-caps-viewer-update/)
+
