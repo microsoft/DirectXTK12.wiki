@@ -260,6 +260,10 @@ In _DirectX Tool Kit for DirectX 11_, the model loading is all done in single fu
 
 This design also allows you to just use Model for the geometry and then render using our own materials/textures systems.
 
+# More to explore
+
+* The Model class can also be used with a Physically-Based Rendering pipeline via [[PBREffectFactory|EffectFactory]]
+
 **Next lesson:** [[Using advanced shaders]]
 
 # Further reading
