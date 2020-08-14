@@ -91,7 +91,13 @@ In your application's solution, right-click on the Solution and use **Add \ Exis
   <td>DirectXTK_Windows10_2019</td>
   <td>Universal Windows Platform (UWP) apps building with VS 2019 with the latest installed Windows 10 SDK.</td>
  </tr>
+ <tr>
+  <td>DirectXTK_GDK_2019</td>
+  <td>Windows 10 and Xbox games building with VS 2019 using the Microsoft GDK.</td>
+ </tr>
 </table>
+
+> For VS 2019, use of the latest update is recommended.
 
 <table>
  <tr>
@@ -103,8 +109,12 @@ In your application's solution, right-click on the Solution and use **Add \ Exis
   <td>Universal Windows Platform (UWP) apps building with VS 2017 with the Windows 10 SDK (17763).</td>
  </tr>
  <tr>
+  <td>DirectXTK_GDK_2019</td>
+  <td>Windows 10 and Xbox games building with VS 2019 using the Microsoft GDK.</td>
+ </tr>
+ <tr>
   <td>DirectXTK_XboxOneXDK_2017</td>
-  <td>Xbox One exclusive apps building with VS 2017 using the Xbox One XDK (<I>June 2017 QFE 4 or later recommended</I>).</td>
+  <td>Xbox One games building with VS 2017 using the Xbox One XDK (<I>June 2017 QFE 4 or later recommended</I>).</td>
  </tr>
 </table>
 
