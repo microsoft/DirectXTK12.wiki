@@ -55,32 +55,9 @@ using namespace DirectX;
 This code is designed to build with Visual Studio 2017 or later. It requires the Windows 10 SDK, and makes no use of the legacy DirectX SDK. The expectation is that you are building with ``_WIN32_WINNT`` set to ``0x0A00``. See [Using the Windows Headers](https://docs.microsoft.com/en-us/windows/desktop/WinProg/using-the-windows-headers)
 
 ## HLSL shaders
-The distribution package comes with a set of `Src\Shader\*.inc` files containing the compiled HLSL shaders which are included into the DirectXTK static library. They can be rebuilt if using a newer HLSL ``FXC.EXE`` or if the ``.fx`` or ``.hlsl`` files in the library are modified.
-
-Open a Developer [Command Prompt](http://windows.microsoft.com/en-us/windows/command-prompt-faq) (installed with Visual Studio), and change to the directory containing ``compileShaders.cmd`` (i.e. `...\DirectXTK12\Src\Shaders`)
-
-Enter the following command-line after changing to the appropriate directory:
-
-    CompileShaders
-
-Then rebuild the DirectXTK library to update with the latest version of the shaders.
+The required Direct3D shaders are built as headers in `Src\Shader\Compiled\*.inc` and included into the DirectXTK static library. They are automatically built by the Visual Studio project if they are not present, and cleared by a Clean. They can also be manually rebuilt using the ``CompileShaders.cmd`` script (i.e. `...\DirectXTK12\Src\Shaders`)
 
 > *DirectX Tool Kit for DX12* uses Shader Model 5.1 by default with the ``FXC`` compiler for the broadest possible hardware support. You can also configure it to use [[Shader Model 6]].
-
-## Xbox
-Xbox developers using the Xbox One XDK or Microsoft GDK need to generate the `Src\Shaders\Compiled\*.inc` files to build the library, and they must be generated with the matching HLSL compiler for their version of the XDK/GDK. While they will continue to work if outdated, a mismatch will cause runtime compilation overhead that would otherwise be avoided.
-
-Open a Xbox _Command Prompt_, and change to the directory containing ``CompileShaders.cmd`` (i.e. `...\DirectXTK12\Src\Shaders`)
-
-Enter the following command-line after changing to the appropriate directory:
-
-    CompileShaders xbox
-
-or
-
-    CompileShaders gxdk
-
-> This is automatically invoked by the Visual Studio project and cleared by a Clean, but you can also manually update them if needed.
 
 # Adding to a VS solution
 ## Using project-to-project references
