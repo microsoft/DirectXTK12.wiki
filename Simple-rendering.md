@@ -363,7 +363,7 @@ Build and run, and you'll see the 2D triangle drawn with dynamic lighting effect
 texconv rocks_NM_height.dds -nmap l -nmapamp 4
 ```
 
-> In versions of the toolkit before August 2020, the creation of the normal map effect would be: ``m_effect = std::make_unique<NormalMapEffect>(device, EffectFlags::None, pd, false);`` The ``false`` on the ``NormalMapEffect`` constructor above is because we are not providing a specular map texture. With newer versions of the tool kit, this would be opt-in via the ``EffectFlags::Specular``.
+> In versions of the toolkit before August 2020, the creation of the normal map effect would be: ``m_effect = std::make_unique<NormalMapEffect>(device, EffectFlags::None, pd, false);`` The ``false`` on the ``NormalMapEffect`` constructor is because we are not providing a specular map texture. With newer versions of the tool kit, use of a specular map is instead opt-in via the ``EffectFlags::Specular``.
 
 **Next lesson:** [[Line drawing and anti-aliasing]]
 
