@@ -309,13 +309,15 @@ Then in **Game.cpp** modify **CreateDevice**:
 ```cpp
 ...
 
-m_effect = std::make_unique<NormalMapEffect>(device, EffectFlags::None, pd, false);
+m_effect = std::make_unique<NormalMapEffect>(device, EffectFlags::None, pd);
 m_effect->SetTexture(m_resourceDescriptors->GetGpuHandle(Descriptors::Rocks), m_states->LinearClamp());
 m_effect->SetNormalTexture(m_resourceDescriptors->GetGpuHandle(Descriptors::NormalMap));
 
 m_effect->EnableDefaultLighting();
 m_effect->SetLightDiffuseColor(0, Colors::Gray);
 ```
+
+> In version of the toolkit before August 2020, the creation of the environment map effect would be: ``m_effect = std::make_unique<NormalMapEffect>(device, EffectFlags::None, pd, false);``
 
 Then in **Game.cpp** add to **Update**:
 
