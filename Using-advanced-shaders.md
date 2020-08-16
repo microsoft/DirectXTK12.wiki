@@ -140,6 +140,11 @@ Build and run to see the effect of animating the Fresnel factor.
 
 ![Screenshot of teapot](https://github.com/Microsoft/DirectXTK/wiki/images/screenshotTeapot2.PNG)
 
+## Technical Notes
+
+> In versions of the tookit before August 2020, the creation of the environment map effect would be ``m_effect = std::make_unique<EnvironmentMapEffect>(m_d3dDevice.Get(), EffectFlags::Lighting, pd);`` or ``m_effect = std::make_unique<EnvironmentMapEffect>(m_d3dDevice.Get(), EffectFlags::Lighting, pd, true);``. In current verions, the defaulted bool parameters have been replaced with ``EffectFlags::Fresnel`` and ``EffectFlags::Specular``.
+
+
 # More to explore
 
 * The [[EnvironmentMapEffect]] also supports spherical environment maps (a [DirectX 9](https://docs.microsoft.com/en-us/windows/win32/direct3d9/spherical-environment-mapping) feature) and dual-parabolic environment maps.
