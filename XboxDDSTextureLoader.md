@@ -4,6 +4,8 @@ These pre-tiled resources are stored in a variant of the ``.DDS`` file format ma
 
 > To load legacy ``DDPIXELFORMAT`` or FourCC "DX10" ``DXGI_FORMAT`` variant DDS files, use [[DDSTextureLoader]]
 
+This function is only usable by [Xbox registered developers](https://www.xbox.com/en-US/developers) via the Xbox One XDK / Microsoft GDK.
+
 # Header
 ```cpp
 #include <XboxDDSTextureLoader.h>
@@ -83,4 +85,4 @@ DDS_HEADER_XBOX
 
 Other ``DDS`` loaders and viewers will fail to recognize this pixel format, and other ``DDS`` creation tools do not support creating it. See the **xtexconv** sample for more information on creating this variant form of DDS files.
 
-[DDS on MSDN](https://docs.microsoft.com/en-us/windows/desktop/direct3ddds/dx-graphics-dds)
+[DDS on Microsoft Docs](https://docs.microsoft.com/en-us/windows/desktop/direct3ddds/dx-graphics-dds)
