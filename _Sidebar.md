@@ -3,7 +3,7 @@
 * Windows desktop apps
 * Windows 10
 * Xbox One
-* Xbox Series X
+* Xbox Series S/X
 
 # For Development
 * Visual Studio 2019
