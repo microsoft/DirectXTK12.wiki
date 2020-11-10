@@ -123,7 +123,7 @@ The ``minFeatureLevel`` defaults to 11.0. This will work with all DirectX 12 cap
 
 * ``c_AllowTearing``: Enable variable refresh rate (a.k.a. NVIDIA’s G-SYNC, AMD’s FreeSync, and VESA DisplayPort Adaptive-Sync) if supported.
 * ``c_EnableHDR``: Enable HDR10 output if supported. See [below](https://github.com/Microsoft/DirectXTK/wiki/DeviceResources#wide-gamut-hdr-rendering).
-* ``c_Enable4K_UHD`` (Xbox One XDK only): Enable 4k swapchain if supported, otherwise use 1080p.
+* ``c_Enable4K_UHD`` (Xbox One XDK / Microsoft GDK only): Enable 4k swapchain if supported, otherwise use 1080p.
 
 # Threading model
 
