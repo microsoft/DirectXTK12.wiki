@@ -40,14 +40,19 @@ For debugging exceptions thrown by the _DirectX Tool Kit_, you should enable the
 # Audience
 These tutorials are written with game development in mind as the target application since games are an excellent fit for the 'immersive DirectX app' model. DirectX 12 can also be used for non-game applications. The reader is assumed to be familiar with Direct3D programming and have a basic understanding of the DirectX 12 API.
 
-# Software Setup
+# System requirements
+The DirectX Tool Kit for DirectX 12 tutorials assume you are using Windows 10. While a version of DirectX 12 is available for [Windows 7 SP1](https://devblogs.microsoft.com/directx/porting-directx-12-games-to-windows-7/) along with a [down-level XAudio 2.9](https://aka.ms/XAudio2Redist), this is not a good development environment for DirectX 12 applications. Tools like [PIX](https://devblogs.microsoft.com/pix/), the debug layer, etc. are only available on Windows 10, so you should use Windows 10 for development even if planning to utilize the Windows 7 support.
+
+For more information on Windows 7 support, see [GitHub](https://microsoft.github.io/DirectX-Specs/d3d/D3D12onWin7.html). *Note that there is no support for DirectX 12 on Windows 8.x*.
+
+# Software setup
 For learning purposes, these instructions are going to focus on the following setup:
 
 * Visual Studio 2017 ([15.9 update](https://walbourn.github.io/vs-2017-15-9-update/)) or Visual Studio 2019 Community, Professional, Premium, or Ultimate
 * Windows 10 SDK ([19041](https://walbourn.github.io/windows-10-may-2020-update-sdk/) is recommended)
 * Windows 10 (May 2020 Update a.k.a. Version 2004 is recommended)
 
-We will be using a Win32 desktop application project template, but all these techniques and APIs apply to Universal Windows Platform (UWP) apps and Xbox One XDK apps as well.
+We will be using a Win32 desktop application project template, but all these techniques and APIs apply to Universal Windows Platform (UWP) apps and Xbox as well.
 
 > There is no need to install the legacy DirectX SDK to use _DirectX Tool Kit_. The DirectX SDK is [deprecated](https://docs.microsoft.com/en-us/windows/desktop/directx-sdk--august-2009-), and has no DirectX 12 material. Since the DirectX Tool Kit for DirectX 12 projects are built with ``_WIN32_WINNT`` set to ``0x0A00``, _DirectX Tool Kit for Audio_ will make use of XAudio 2.9 which is included with Windows 10 and the Windows 10 SDK. There is also no need to use the ``DXSDK_DIR`` environment variable. This was only used by the legacy DirectX SDK and by an early DirectX 12 SDK Beta. The DirectX 12 headers & libraries are part of the standard Windows 10 SDK.
 
@@ -61,15 +66,11 @@ When using the [new lightweight installer](https://devblogs.microsoft.com/cppblo
 
 > Note that Xbox One XDK developers also need to include the optional component _Windows 8.1 SDK and UCRT SDK_
 
-## Windows 10 vs. Windows 7
-
-The DirectX Tool Kit for DirectX 12 tutorials assume you are using Windows 10. While a version of DirectX 12 is available for [Windows 7](https://devblogs.microsoft.com/directx/porting-directx-12-games-to-windows-7/) along with a [down-level XAudio 2.9](https://aka.ms/XAudio2Redist), this is not a good development environment for DirectX 12 applications. Tools like [PIX](https://devblogs.microsoft.com/pix/), the debug layer, etc. are only available on Windows 10, so you should use Windows 10 for development even if planning to utilize the Windows 7 support.
-
 # Utility Header
 
 The ``D3DX12.H`` utility header is not part of the Windows 10 SDK, nor is it a part of the *DirectX Tool Kit*. It's commonly used in DirectX 12 C++ programming, and is included as part of a number of templates including the [Direct3D Game Visual Studio templates](https://github.com/walbourn/directx-vs-templates/wiki) used for this tutorial. It's not actually required for DirectX 12 development, but it does contain useful helper code. You can obtain the latest version of this utility header from [GitHub](https://github.com/Microsoft/DirectX-Graphics-Samples/tree/master/Libraries/D3DX12). See the [wiki](https://github.com/Microsoft/DirectXTK12/wiki/DirectXHelpers#direct3d-12-core-helpers) for more details.
 
-> Note that for Xbox development, ``D3DX12_X.H`` is in the Xbox One XDK.
+> Note that for Xbox development, ``D3DX12_X.H`` and ``D3DX12_XS.H`` are in the Xbox One XDK / Microsoft GDK.
 
 # Samples
 
