@@ -7,7 +7,7 @@ All the functions in the library are in the **DirectX** C++ namespace.
 ```cpp
 using namespace DirectX;
 ```
-> The Xbox *XBoxDDSTextureLoader* functions are in the **Xbox** C++ namespace.
+> The *XBoxDDSTextureLoader* functions are in the **Xbox** C++ namespace.
 
 # Modules
 * [Audio*](https://github.com/Microsoft/DirectXTK/wiki/Audio) - low-level audio API using XAudio2
