@@ -185,6 +185,6 @@ void Game::Render()
 
 # Platform notes
 
-If you are using the DirectX Tool Kit with the Xbox One XDK, then you may need to build the Xbox One shaders that match your XDK release. Generally this is handled automatically, but if you run into problems you can build them directly from the Xbox One Developer Command prompt using ``CompileShaders.cmd xbox``
+If you are using the DirectX Tool Kit with the Xbox One XDK or Microsoft GDK, then you may need to build the Xbox shaders that match your release. Generally this is handled automatically, but if you run into problems you can build them directly from the Xbox Developer Command prompt using ``CompileShaders.cmd xbox``
 
 **Next lessons:** [[Sprites and textures]], [Game controller input](https://github.com/Microsoft/DirectXTK/wiki/Game-controller-input), [Using the SimpleMath library](https://github.com/Microsoft/DirectXTK/wiki/Using-the-SimpleMath-library), [Adding audio to your project](https://github.com/Microsoft/DirectXTK/wiki/Adding-audio-to-your-project)
