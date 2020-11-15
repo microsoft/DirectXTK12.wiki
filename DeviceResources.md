@@ -23,7 +23,7 @@ interface IDeviceNotify
 
 The ``Game`` class derives from this interface, and you should call **RegisterDeviceNotify** to provide the instance to the DR abstraction.
 
-> Xbox One XDK applications do not encounter "device removed" or "lost device" scenarios, so that version of DeviceResources does not have this interface.
+> Xbox titles do not encounter "device removed" or "lost device" scenarios, so that version of DeviceResources does not have this interface. [UWP on Xbox](https://walbourn.github.io/directx-and-uwp-on-xbox-one/) still requires supporting this scenario.
 
 # Initialization
 
@@ -58,11 +58,13 @@ void Game::Initialize(HWND window, int width, int height)
 
 The DeviceResources constructor takes a number of defaulted parameters to control ``backBufferFormat``, ``depthBufferFormat``, ``backBufferCount``, ``minFeatureLevel``, and option ``flags``. You can provide specific values to change them as needed.
 
-If ``depthBufferFormat`` is set to ``DXGI_FORMAT_UNKNOWN``, then no depth/stencil buffer is created.
+If ``depthBufferFormat`` is set to ``DXGI_FORMAT_UNKNOWN``, then no depth/stencil buffer is created. This defaults to ``DXGI_FORMAT_D32_FORMAT``.
 
 The ``backBufferCount`` defaults to 2, but in some cases you may want to override it to use 3. Larger numbers would be quite unusual and are not recommended.
 
 The ``minFeatureLevel`` defaults to 11.0. This will work with all DirectX 12 capable hardware. You can specify a higher [hardware level](https://docs.microsoft.com/en-us/windows/win32/direct3d12/hardware-feature-levels) if you want to take a hard dependency on additional capabilities.
+
+The ``flags`` parameter is covered below in *Device Options*.
 
 # Methods
 
@@ -81,6 +83,7 @@ The ``minFeatureLevel`` defaults to 11.0. This will work with all DirectX 12 cap
 * **Present**: Transitions the backbuffer to ``D3D12_RESOURCE_STATE_PRESENT``, Presents the current backbuffer, and swaps buffers. The ``beforeState`` defaults to ``D3D12_RESOURCE_STATE_RENDER_TARGET``. If you pass ``D3D12_RESOURCE_STATE_PRESENT``, then no transition barrier is inserted.
 
 # Accessors
+
 * **GetOutputSize**: Returns the output size of the presentation window associated with the device.
 
 * **GetD3DDevice**: Returns the Direct3D device.
@@ -117,7 +120,7 @@ The ``minFeatureLevel`` defaults to 11.0. This will work with all DirectX 12 cap
 
 * **GetColorSpace**: Returns the current color space of the window (used with ``c_EnableHDR``).
 
-* **GetDeviceOptions**: Returns the device options based on the ctor flags. If the system does not support the option, the flag will be cleared.
+* **GetDeviceOptions**: Returns the device options based on the ctor *flags*. If the system does not support the option, the flag will be cleared.
 
 # Device Options
 
@@ -184,7 +187,7 @@ If the ctor is created with the ``c_EnableHDR`` option flag, then the **GetColor
 
 The ``backBufferFormat`` for PC/UWP should be ``DXGI_FORMAT_R10G10B10A2_UNORM`` for rendering in HDR10 or ``DXGI_FORMAT_R16G16B16A16_FLOAT`` for rendering linear float values. The [[ToneMapPostProcess]] class supports the required color transformations for preparing an HDR10 signal, or tone-mapping for non-HDR displays.
 
-> For _Xbox One_, the ``backBufferFormat`` is actually the GameDVR SDR swapchain format which can be any 8:8:8:8 or 10:10:10:2 UNORM format. The HDR swapchain in this case is always ``DXGI_FORMAT_R10G10B10A2_UNORM`` using HDR10. You would typically use [[ToneMapPostProcess]] with the MRT mode enabled to generate both HDR10 and SDR signals at the same time.
+> For _Xbox_, the ``backBufferFormat`` is actually the GameDVR SDR swapchain format which can be any 8:8:8:8 or 10:10:10:2 UNORM format. The HDR swapchain in this case is always ``DXGI_FORMAT_R10G10B10A2_UNORM`` using HDR10. You would typically use [[ToneMapPostProcess]] with the MRT mode enabled to generate both HDR10 and SDR signals at the same time.
 
 See the tutorial [[Using HDR rendering]] for example usage.
 
