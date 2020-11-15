@@ -121,6 +121,8 @@ m_deviceResources = std::make_unique<DX::DeviceResources>(DXGI_FORMAT_B8G8R8A8_U
     DXGI_FORMAT_D32_FLOAT, 2, D3D_FEATURE_LEVEL_12_0);
 ```
 
+> There is one more defaulted parameter for enabling additional features such as such as [variable refresh rate](https://docs.microsoft.com/en-us/windows/win32/direct3ddxgi/variable-refresh-rate-displays) or [HDR10](https://docs.microsoft.com/en-us/windows/win32/direct3darticles/high-dynamic-range) output. See [[DeviceResources]] for details and usage.
+
 ## Initialize
 When the application first starts, execution is passed to the **Initialize** method. The TODO here by default leaves the applications [StepTimer](https://github.com/Microsoft/DirectXTK/wiki/StepTimer) in the 'variable length' mode. You uncomment the code if you want **StepTimer** in the 'fixed-step' mode. We'll explain this more once we get to ``Update``.
 
@@ -316,6 +318,9 @@ DX::ThrowIfFailed(evice->CreateCommandQueue(&queueDesc,
 
 The DR VS template variants include the enhanced version of [ThrowIfFailed](https://github.com/Microsoft/DirectXTK/wiki/ThrowIfFailed).
 
+# Gamma
+The DeviceResources implementation supports using ``DXGI_FORMAT_*_SRGB`` formats for the backbuffer, using the method compatible with modern swap effects. See [The Care and Feeding of Modern Swap Chains](https://walbourn.github.io/care-and-feeding-of-modern-swapchains/) for more details.
+
 # Tutorial series
 You can interchange the DR and non-DR variants by using these instructions:
 
@@ -359,6 +364,5 @@ When asked to use ``backBufferCount``, use ``m_deviceResources->GetBackBufferCou
 [Direct3D Win32 Game Visual Studio template](https://walbourn.github.io/direct3d-win32-game-visual-studio-template/)  
 [Direct3D Game Visual Studio templates (Redux)](https://walbourn.github.io/direct3d-game-visual-studio-templates-redux/)  
 [Anatomy of Direct3D 12 Create Device](https://walbourn.github.io/anatomy-of-direct3d-12-create-device/)   
-[The Care and Feeding of Modern Swap Chains](https://walbourn.github.io/care-and-feeding-of-modern-swapchains/)   
 [Manifest Madness](https://aka.ms/I6kdnw)  
 [64-bit programming for Game Developers](https://docs.microsoft.com/en-us/windows/desktop/DxTechArts/sixty-four-bit-programming-for-game-developers)
