@@ -343,6 +343,10 @@ If you don't use ``DXGI_FORMAT_R16G16B16A16_FLOAT`` you can simplify the code a 
 
 > If you have difficulty getting HDR10 output to work on your system, be sure to read [HDR and WCG color settings in Windows 10](https://support.microsoft.com/en-us/help/4040263/windows-10-hdr-advanced-color-settings)
 
+# More to explore
+
+* The same technique used here for HDR10 color conversion can be used for other post-processing effects such as bloom. See [[PostProcess]] and [[DualPostProcess]].
+
 **Next lessons:** [Game controller input](https://github.com/Microsoft/DirectXTK/wiki/Game-controller-input), [Using the SimpleMath library](https://github.com/Microsoft/DirectXTK/wiki/Using-the-SimpleMath-library), [Adding the DirectX Tool Kit for Audio](https://github.com/Microsoft/DirectXTK/wiki/Adding-the-DirectX-Tool-Kit-for-Audio)
 
 # Further reading
