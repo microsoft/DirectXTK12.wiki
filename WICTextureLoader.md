@@ -133,7 +133,7 @@ TransitionResource(commandList, tex.Get(),
     D3D12_RESOURCE_STATE_COPY_DEST, D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE);
 ```
 
-# Example
+# Examples
 This loads a bitmap, and [[ResourceUploadBatch]] performs the upload as well as generates mipmaps using a compute shader--non-DDS file formats do not include mipmap chains.
 
 ```cpp
@@ -201,6 +201,18 @@ CreateShaderResourceView(device, tex.Get(),
 ```
 
 Then to draw you use ``resourceDescriptors->GetGpuHandle(Descriptors::MyTexture)`` and set the descriptor heap with ``SetDescriptorHeaps``. See [[DescriptorHeap]] for more information.
+
+Here's a snippet for loading a texture forcing use of ``DXGI_FORMAT_*_SRGB`` via a loader flag, but is otherwise the same as the call above:
+
+```cpp
+DX::ThrowIfFailed(
+    CreateWICTextureFromFileEx(device, resourceUpload, L"texture.bmp",
+        0,
+        D3D12_RESOURCE_FLAG_NONE,
+        WIC_LOADER_FORCE_SRGB | WIC_LOADER_MIP_AUTOGEN,
+        tex.ReleaseAndGetAddressOf())
+);
+```
 
 # sRGB
 * While there is no explicit 'sRGB' pixel format defined for WIC, the load functions will check for known metadata tags and may return ``DXGI_FORMAT_*_SRGB`` formats if there are equivalents of the same size and channel configuration available. Setting _loadFlags_ to ``WIC_LOADER_IGNORE_SRGB`` will ignore this metadata.
