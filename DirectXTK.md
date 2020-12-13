@@ -174,6 +174,8 @@ The minimum [Direct3D Hardware Feature Level](https://aka.ms/Apsgrj) supported f
 # Platform support
 _DirectX Tool Kit for DirectX 12_ requires Windows 10. If you want support for Windows 8.x or Windows 7, you should use [DirectX Tool Kit for DirectX 11](https://github.com/Microsoft/DirectXTK). You cannot use both versions of the DirectX Tool Kit in the same application EXE/DLL as many of the names conflict. You are expected to use one or the other.
 
+There is a version of DirectX 12 available for [Windows 7 SP1](https://devblogs.microsoft.com/directx/porting-directx-12-games-to-windows-7/) along with a [down-level XAudio 2.9](https://aka.ms/XAudio2Redist), but this is not a scenario I've tested beyond enabling ``D3D12_DEBUG_FEATURE_EMULATE_WINDOWS7`` in my test suite. For more information on Windows 7 support, see [GitHub](https://microsoft.github.io/DirectX-Specs/d3d/D3D12onWin7.html). *Note that there is no support for DirectX 12 on Windows 8.x*.
+
 # Additional information
 [[Textures]]
 
