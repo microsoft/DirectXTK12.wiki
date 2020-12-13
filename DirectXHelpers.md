@@ -36,11 +36,12 @@ The ``d3dx12.h`` header provides a number of helper classes intended to simplify
 * ``CD3DX12_VERSIONED_ROOT_SIGNATURE_DESC``
 * ``CD3DX12_CPU_DESCRIPTOR_HANDLE``
 * ``CD3DX12_GPU_DESCRIPTOR_HANDLE``
-* ``CD3DX12_RESOURCE_DESC``
+* ``CD3DX12_RESOURCE_DESC`` / ``CD3DX12_RESOURCE_DESC1``
 * ``CD3DX12_VIEW_INSTANCING_DESC``
 * ``CD3DX12_RT_FORMAT_ARRAY``
 * ``CD3DX12_PIPELINE_STATE_STREAM_SUBOBJECT``
-* ``CD3DX12_PIPELINE_STATE_STREAM`` / ``CD3DX12_PIPELINE_STATE_STREAM1``
+* ``CD3DX12_PIPELINE_STATE_STREAM`` / ``CD3DX12_PIPELINE_STATE_STREAM1`` / ``CD3DX12_PIPELINE_STATE_STREAM2``
+* ``D3DX12_MESH_SHADER_PIPELINE_STATE_DESC``
 * ``D3D12CalcSubresource``
 * ``D3D12DecomposeSubresource``
 * ``D3D12GetFormatPlaneCount``
@@ -54,7 +55,7 @@ The ``d3dx12.h`` header provides a number of helper classes intended to simplify
 
 Note that ``d3dx12.h`` is not included in the Windows SDK, nor is it a part of the *DirectX Tool Kit*. It is included in the DirectX project templates built into Visual Studio and in the [Direct3D Game VS Templates](https://github.com/walbourn/directx-vs-templates). You can find the latest version on [GitHub](https://github.com/Microsoft/DirectX-Graphics-Samples/tree/master/Libraries/D3DX12).
 
-> For Xbox One development ``d3dx12_x.h`` is included in the Xbox One XDK
+> For Xbox One development ``d3dx12_x.h`` is included in the Xbox One XDK / Microsoft GDK; for Xbox Series X/S development you use ``d3dx12_xs.h``.
 
 # D3DX12 State Object Creation Helpers
 
@@ -65,7 +66,7 @@ Note that ``d3dx12.h`` is not included in the Windows SDK, nor is it a part of t
 * ``CD3DX12_DXIL_SUBOBJECT_TO_EXPORTS_ASSOCIATION``
 * ``CD3DX12_HIT_GROUP_SUBOBJECT``
 * ``CD3DX12_RAYTRACING_SHADER_CONFIG_SUBOBJECT``
-* ``CD3DX12_RAYTRACING_PIPELINE_CONFIG_SUBOBJECT``
+* ``CD3DX12_RAYTRACING_PIPELINE_CONFIG_SUBOBJECT`` / ``CD3DX12_RAYTRACING_PIPELINE_CONFIG1_SUBOBJECT``
 * ``CD3DX12_GLOBAL_ROOT_SIGNATURE_SUBOBJECT``
 * ``CD3DX12_LOCAL_ROOT_SIGNATURE_SUBOBJECT``
 * ``CD3DX12_STATE_OBJECT_CONFIG_SUBOBJECT``
