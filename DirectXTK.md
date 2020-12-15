@@ -127,6 +127,13 @@ Alternatively you can use[ NuGet](https://docs.microsoft.com/en-us/nuget/what-is
 
 You should use the NuGet interface to check for updates if you have an older version installed.
 
+## vcpkg
+The _DirectX Tool Kit_ is also available through [vcpkg](https://github.com/microsoft/vcpkg) C++ Library Manager.
+
+```
+.\vcpkg\vcpkg install directxtk12
+```
+
 ## Dependencies
 
 The _DirectX Tool Kit_ library assumes your binary is linking with the following system libraries:
