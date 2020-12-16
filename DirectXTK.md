@@ -140,6 +140,13 @@ For the 64-bit version of the library, use:
 .\vcpkg\vcpkg install directxtk12:x64-windows
 ```
 
+For the Universal Windows Platform (UWP) versions, use:
+
+```
+.\vcpkg\vcpkg install directxtk12:x86-uwp
+.\vcpkg\vcpkg install directxtk12:x64-uwp
+```
+
 ## Dependencies
 
 The _DirectX Tool Kit_ library assumes your binary is linking with the following system libraries:
