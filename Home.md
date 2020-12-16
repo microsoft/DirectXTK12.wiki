@@ -28,14 +28,6 @@ _DirectX Tool Kit for DirectX 11_ was formerly hosted on [CodePlex](https://dire
 # DirectX 12
 DirectX 12 is an expert API for Windows 10 which builds on knowing the ins & outs of DirectX 11. DirectX 12 is an extremely low-level API designed for graphic experts who have a solid understanding of the architecture of modern GPU hardware, and can essentially write the DirectX 11 Runtime from scratch. Both DirectX 11 and DirectX 12 provide access to the same hardware features on Windows 10, but drive the hardware in different ways which can allow a well-optimized DirectX 12 engine to achieve much lower CPU overhead than in DirectX 11.
 
-# NuGet
-DirectXTK12 is also available on NuGet
-* [Universal Windows Platform apps](https://www.nuget.org/packages/directxtk12_uwp)
-* [Windows desktop app using VS 2017 or VS 2019](https://www.nuget.org/packages/directxtk12_desktop_2017)
-
-## Archived
-* [Windows desktop app using VS 2015](https://www.nuget.org/packages/directxtk12_desktop_2015)
-
 # Credits
 The _DirectX Tool Kit for DirectX 11_ is the work of Shawn Hargreaves and Chuck Walbourn, with contributions from Aaron Rodriguez Hernandez, and Daniel Roman.
 
