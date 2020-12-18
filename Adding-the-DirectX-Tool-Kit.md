@@ -40,24 +40,18 @@ For more information see [[DirectXTK]] under _Adding to a VS solution_.
 
 ## CMake projects
 
-If using a CMake project, you should download the *DirectX Tool Kit* and place it into a folder (for this example I'm assuming it's put under the project directory as ``./DirectXTK12``).
-
-Then add to the new project's ``CMakeLists.txt`` after the ``add_executable`` statement.
+For a CMake project, the *DirectX Tool Kit* is available as a CMake package. You can either obtain it from [vcpkg](https://github.com/Microsoft/vcpkg) and add the ``CMAKE_TOOLCHAIN_FILE`` path to ``vcpkg.cmake`` -or- you can provide a path to the individual installed package per-configuration in the ``directxtk12_DIR`` variable.
 
 ```
-add_subdirectory(${CMAKE_SOURCE_DIR}/DirectXTK12 ${CMAKE_BINARY_DIR}/bin/CMake/DirectXTK12)
-```
+find_package(directxtk12 CONFIG REQUIRED)
 
-Also add the ``DirectXTK12`` library to the ``target_link_libraries`` statement:
-
-```
 target_link_libraries(${PROJECT_NAME} PRIVATE
     d3d12.lib dxgi.lib dxguid.lib uuid.lib
     kernel32.lib user32.lib
     comdlg32.lib advapi32.lib shell32.lib
     ole32.lib oleaut32.lib
     runtimeobject.lib
-    DirectXTK12
+    Microsoft::DirectXTK12
 )
 ```
 
