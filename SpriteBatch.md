@@ -45,7 +45,7 @@ And the resource descriptor heap for the sprite textures need to be set (see [[D
 
 ```cpp
 ID3D12DescriptorHeap* heaps[] = { resourceDescriptors->Heap() };
-commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+commandList->SetDescriptorHeaps(static_cast<UINT>(std::size(heaps)), heaps);
 ```
 
 Then use **Draw** to submit the work to the command-list:
@@ -117,7 +117,7 @@ When drawing with this sprite batch:
 
 ```cpp
 ID3D12DescriptorHeap* heaps[] = { resourceDescriptors->Heap(), states->Heap() };
-commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+commandList->SetDescriptorHeaps(static_cast<UINT>(std::size(heaps)), heaps);
 
 spriteBatch->Begin(commandList);
 
@@ -132,7 +132,7 @@ If created with a heap sampler, you can reassign a new sampler with an alternati
 
 ```cpp
 ID3D12DescriptorHeap* heaps[] = { resourceDescriptors->Heap(), states->Heap() };
-commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+commandList->SetDescriptorHeaps(static_cast<UINT>(std::size(heaps)), heaps);
 
 spriteBatch->Begin(commandList, states->PointClamp());
 

@@ -95,7 +95,7 @@ In order to render, you must set the descriptor heap to the command list:
 
 ```cpp
 ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap() };
-commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+commandList->SetDescriptorHeaps(static_cast<UINT>(std::size(heaps)), heaps);
 ```
 
 From there, the final step is to use the appropriate descriptor index for your root signature or [[Effects]].

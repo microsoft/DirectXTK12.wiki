@@ -124,7 +124,7 @@ In **Game.cpp**, modify the TODO section of **Render** to be:
 
 ```cpp
 ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap() };
-m_commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+m_commandList->SetDescriptorHeaps(static_cast<UINT>(std::size(heaps)), heaps);
 
 m_spriteBatch->Begin(m_commandList.Get());
 
@@ -152,7 +152,7 @@ In **Game.cpp**, modify the TODO section of **Render** to be:
 std::wstring output = std::wstring(L"Hello") + std::wstring(L" World");
 
 ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap() };
-m_commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+m_commandList->SetDescriptorHeaps(static_cast<UINT>(std::size(heaps)), heaps);
 
 m_spriteBatch->Begin(m_commandList.Get());
 
@@ -183,7 +183,7 @@ std::wstring_convert<std::codecvt_utf8<wchar_t>> converter;
 std::wstring output = converter.from_bytes(ascii);
 
 ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap() };
-m_commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+m_commandList->SetDescriptorHeaps(static_cast<UINT>(std::size(heaps)), heaps);
 
 m_spriteBatch->Begin(m_commandList.Get());
 
@@ -203,7 +203,7 @@ In **Game.cpp**, modify the TODO section of **Render** to be:
 
 ```cpp
 ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap() };
-m_commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+m_commandList->SetDescriptorHeaps(static_cast<UINT>(std::size(heaps)), heaps);
 
 m_spriteBatch->Begin(m_commandList.Get());
 
@@ -232,7 +232,7 @@ In **Game.cpp**, modify the TODO section of **Render** to be:
 
 ```cpp
 ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap() };
-m_commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+m_commandList->SetDescriptorHeaps(static_cast<UINT>(std::size(heaps)), heaps);
 
 m_spriteBatch->Begin(m_commandList.Get());
 

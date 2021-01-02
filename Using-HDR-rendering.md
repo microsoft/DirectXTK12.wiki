@@ -133,7 +133,7 @@ auto rtvDescriptor = m_deviceResources->GetRenderTargetView();
 commandList->OMSetRenderTargets(1, &rtvDescriptor, FALSE, nullptr);
 
 ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap() };
-commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+commandList->SetDescriptorHeaps(static_cast<UINT>(std::size(heaps)), heaps);
 
 m_toneMap->Process(commandList);
 
@@ -315,7 +315,7 @@ auto rtvDescriptor = m_deviceResources->GetRenderTargetView();
 commandList->OMSetRenderTargets(1, &rtvDescriptor, FALSE, nullptr);
 
 ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap() };
-commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+commandList->SetDescriptorHeaps(static_cast<UINT>(std::size(heaps)), heaps);
 
 switch (m_deviceResources->GetColorSpace())
 {

@@ -214,7 +214,7 @@ In **Game.cpp**, modify the TODO of **Render**:
 
 ```cpp
 ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap(), m_states->Heap() };
-commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+commandList->SetDescriptorHeaps(static_cast<UINT>(std::size(heaps)), heaps);
 
 m_effect->Apply(m_commandList.Get());
 
@@ -337,7 +337,7 @@ In **Game.cpp**, modify the TODO of **Render**:
 
 ```cpp
 ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap(), m_states->Heap() };
-commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+commandList->SetDescriptorHeaps(static_cast<UINT>(std::size(heaps)), heaps);
 
 m_effect->Apply(m_commandList.Get());
 

@@ -128,7 +128,7 @@ Then draw the shape using the effect:
 
 ```cpp
 ID3D12DescriptorHeap* heaps[] = { resourceDescriptors->Heap(), states->Heap() };
-commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+commandList->SetDescriptorHeaps(static_cast<UINT>(std::size(heaps)), heaps);
 
 effect->Apply(commandList);
 shape->Draw(commandList);
@@ -181,7 +181,7 @@ If you want to render using your own custom shaders, just set the appropriate st
 
 ```cpp
 ID3D12DescriptorHeap* heaps[] = { … };
-commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+commandList->SetDescriptorHeaps(static_cast<UINT>(std::size(heaps)), heaps);
 
 commandList->SetGraphicsRootSignature(m_rootSignature.Get());
 commandList->SetPipelineState(m_pipelineState.Get());

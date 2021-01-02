@@ -45,7 +45,7 @@ And the resource descriptor heap for the font texture(s) need to be set (see [[D
 
 ```cpp
 ID3D12DescriptorHeap* heaps[] = { resourceDescriptors->Heap() };
-commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+commandList->SetDescriptorHeaps(static_cast<UINT>(std::size(heaps)), heaps);
 ```
 
 Then use *DrawString* to output text:

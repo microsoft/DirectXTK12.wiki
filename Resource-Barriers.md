@@ -83,7 +83,7 @@ barriers[0] = CD3DX12_RESOURCE_BARRIER::Transition(uavBuffer,
     D3D12_RESOURCE_STATE_NON_PIXEL_SHADER_RESOURCE, D3D12_RESOURCE_STATE_UNORDERED_ACCESS);
 barriers[1] = CD3DX12_RESOURCE_BARRIER::Transition(texture,
     D3D12_RESOURCE_STATE_UNORDERED_ACCESS, D3D12_RESOURCE_STATE_COPY_SOURCE);
-commandList->ResourceBarrier(_countof(barriers), barriers);
+commandList->ResourceBarrier(static_cast<UINT>(_countof(barriers)), barriers);
 ```
 
 If you have a set of barriers you apply and then reverse, you may find [[DirectXHelpers]]'s **ScopedBarrier** class useful:

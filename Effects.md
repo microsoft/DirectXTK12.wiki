@@ -98,7 +98,7 @@ The **EnableDefaultLighting** method sets up a standard three light setup (key, 
 
 ```cpp
 ID3D12DescriptorHeap* heaps[] = { resourceDescriptors->Heap(), states->Heap() };
-commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+commandList->SetDescriptorHeaps(static_cast<UINT>(std::size(heaps)), heaps);
 
 effect->Apply(commandList);
 

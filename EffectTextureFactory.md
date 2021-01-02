@@ -58,14 +58,14 @@ When drawing with texture resources, if you used the first constructor that crea
 
 ```cpp
 ID3D12DescriptorHeap* heaps[] = { modelResources->Heap(), states->Heap() };
-commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+commandList->SetDescriptorHeaps(static_cast<UINT>(std::size(heaps)), heaps);
 ```
 
 Otherwise you need to use the usual method of setting a [[DescriptorHeap]]:
 
 ```cpp
 ID3D12DescriptorHeap* heaps[] = { resourceDescriptors->Heap(), states->Heap() };
-commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+commandList->SetDescriptorHeaps(static_cast<UINT>(std::size(heaps)), heaps);
 ```
 
 > For most built-in [[Effects]] you make use of heap texture samplers, which this code assumes is coming from [[CommonStates]]. If using ``EffectTextureFactory`` with ``SpriteBatch`` and the default static sampler, you could omit setting the states heap.

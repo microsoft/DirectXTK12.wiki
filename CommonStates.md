@@ -128,7 +128,7 @@ To use these you must provide the CommonStates **Heap** to the command-list. Usa
 
 ```cpp
 ID3D12DescriptorHeap* heaps[] = { resourceDescriptors->Heap(), states->Heap() };
-commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+commandList->SetDescriptorHeaps(static_cast<UINT>(std::size(heaps)), heaps);
 ```
 
 You can also refer to these heap sampler descriptors by index using ``SamplerIndex``

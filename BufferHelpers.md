@@ -54,7 +54,7 @@ ComPtr<ID3D12Resource> vb;
 DX::ThrowIfFailed(
   CreateStaticBuffer(device, resourceUpload,
     s_vertexData,                // const void *ptr
-    _countof(s_vertexData),      // size_t count
+    std:size(s_vertexData),      // size_t count
     sizeof(VertexPositionColor), // size_t stride
     D3D12_RESOURCE_STATE_VERTEX_AND_CONSTANT_BUFFER, &vb)
   );
@@ -69,7 +69,7 @@ When creating from an array using [[VertexTypes]], a template simplifies this to
 ComPtr<ID3D12Resource> vb;
 DX::ThrowIfFailed(
   CreateStaticBuffer(device, resourceUpload,
-     s_vertexData, _countof(s_vertexData),
+     s_vertexData, std::size(s_vertexData),
     D3D12_RESOURCE_STATE_VERTEX_AND_CONSTANT_BUFFER, &vb)
   );
 ```

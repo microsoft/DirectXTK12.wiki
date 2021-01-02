@@ -109,7 +109,7 @@ In **Game.cpp**, add to the TODO of **Render**:
 
 ```cpp
 ID3D12DescriptorHeap* heaps[] = { m_modelResources->Heap(), m_states->Heap() };
-m_commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+m_commandList->SetDescriptorHeaps(static_cast<UINT>(std::size(heaps)), heaps);
 
 Model::UpdateEffectMatrices(m_modelNormal, m_world, m_view, m_proj);
 
@@ -172,7 +172,7 @@ In **Game.cpp**, modify the TODO of **Render**:
 
 ```cpp
 ID3D12DescriptorHeap* heaps[] = { m_modelResources->Heap(), m_states->Heap() };
-m_commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+m_commandList->SetDescriptorHeaps(static_cast<UINT>(std::size(heaps)), heaps);
 
 Model::UpdateEffectMatrices(m_modelWireframe, m_world, m_view, m_proj);
 
@@ -233,7 +233,7 @@ In **Game.cpp**, modify the TODO of **Render**:
 
 ```cpp
 ID3D12DescriptorHeap* heaps[] = { m_modelResources->Heap(), m_states->Heap() };
-m_commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+m_commandList->SetDescriptorHeaps(static_cast<UINT>(std::size(heaps)), heaps);
 
 Model::UpdateEffectMatrices(m_modelFog, m_world, m_view, m_proj);
 

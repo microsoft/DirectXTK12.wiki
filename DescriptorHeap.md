@@ -85,7 +85,7 @@ To render, the descriptor heap must be made active on the current command list:
 
 ```cpp
 ID3D12DescriptorHeap* heaps[] = { resourceDescriptors->Heap() };
-commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+commandList->SetDescriptorHeaps(static_cast<UINT>(std::size(heaps)), heaps);
 ```
 
 References to elements on the heap are made using the client identifiers:
@@ -141,7 +141,7 @@ Texture samplers can be statically defined within the DirectX 12 root signature,
 
 ```cpp
 ID3D12DescriptorHeap* heaps[] = { resourceDescriptors->Heap(), states->Heap() };
-commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+commandList->SetDescriptorHeaps(static_cast<UINT>(std::size(heaps)), heaps);
 ```
 
 For a custom sampler heap:

@@ -152,7 +152,7 @@ The **Model::Draw** functions provides a high-level, easy to use method for draw
 
 ```cpp
 ID3D12DescriptorHeap* heaps[] = { modelResources->Heap(), states->Heap() };
-commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+commandList->SetDescriptorHeaps(static_cast<UINT>(std::size(heaps)), heaps);
 
 Model::UpdateEffectMatrices(modelEffects, world, view, projection);
 

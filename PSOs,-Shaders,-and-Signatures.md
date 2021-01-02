@@ -39,7 +39,7 @@ Microsoft::WRL::ComPtr<ID3D12RootSignature> rootSig;
     rootParameters[RootParameterIndex::TextureSampler].InitAsDescriptorTable(1, &textureSampler, D3D12_SHADER_VISIBILITY_PIXEL);
 
     // use all parameters
-    rsigDesc.Init(_countof(rootParameters), rootParameters, 0, nullptr, rootSignatureFlags);
+    rsigDesc.Init(static_cast<UINT>(std::size(rootParameters)), rootParameters, 0, nullptr, rootSignatureFlags);
 
     DX::ThrowIfFailed(CreateRootSignature(device, &rsigDesc, rootSig.GetAddressOf()));
 }
@@ -95,7 +95,7 @@ static const D3D12_INPUT_ELEMENT_DESC s_inputElementDesc[] =
        D3D12_INPUT_CLASSIFICATION_PER_VERTEX_DATA, 0 },
 };
 
-D3D12_INPUT_LAYOUT_DESC inputLayout = { s_inputElementDesc, _countof(s_inputElementDesc) };
+D3D12_INPUT_LAYOUT_DESC inputLayout = { s_inputElementDesc, static_cast<UINT>(std::size(s_inputElementDesc)) };
 ```
 
 > The [[VertexTypes]] header contains many common vertex formats with their associated ``D3D12_INPUT_LAYOUT_DESC``
@@ -129,7 +129,7 @@ Now for the payoff. Since almost all the state information was captured in the P
 ```cpp
 // Need to bind descriptor heaps for the texture and samplers
 ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap(), m_states->Heap() };
-commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+commandList->SetDescriptorHeaps(static_cast<UINT>(std::size(heaps)), heaps);
 
 // Bind the root signature we are using
 commandList->SetGraphicsRootSignature(rootSignature.Get());

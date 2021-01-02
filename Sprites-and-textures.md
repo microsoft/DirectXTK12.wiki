@@ -103,7 +103,7 @@ In **Game.cpp**, add to the TODO of **Render**:
 
 ```cpp
 ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap() };
-m_commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+m_commandList->SetDescriptorHeaps(static_cast<UINT>(std::size(heaps)), heaps);
 
 m_spriteBatch->Begin(m_commandList.Get());
 
@@ -189,7 +189,7 @@ In **Game.cpp**, modify the TODO of **Render**:
 float time = float(m_timer.GetTotalSeconds());
 
 ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap() };
-m_commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+m_commandList->SetDescriptorHeaps(static_cast<UINT>(std::size(heaps)), heaps);
 
 m_spriteBatch->Begin(m_commandList.Get());
 
@@ -212,7 +212,7 @@ In **Game.cpp**, modify the TODO of **Render**:
 float time = float(m_timer.GetTotalSeconds());
 
 ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap() };
-m_commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+m_commandList->SetDescriptorHeaps(static_cast<UINT>(std::size(heaps)), heaps);
 
 m_spriteBatch->Begin(m_commandList.Get());
 
@@ -233,7 +233,7 @@ In **Game.cpp**, modify the TODO of **Render**:
 
 ```cpp
 ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap() };
-m_commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+m_commandList->SetDescriptorHeaps(static_cast<UINT>(std::size(heaps)), heaps);
 
 m_spriteBatch->Begin(m_commandList.Get());
 
@@ -300,7 +300,7 @@ In the **Game.cpp** file, modify in the TODO section of **Render**:
 
 ```cpp
 ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap(), m_states->Heap() };
-m_commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+m_commandList->SetDescriptorHeaps(static_cast<UINT>(std::size(heaps)), heaps);
 
 m_spriteBatch->Begin(m_commandList.Get());
 
@@ -421,7 +421,7 @@ In **Game.cpp**, modify the TODO section of **Render** to be:
 
 ```cpp
 ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap() };
-m_commandList->SetDescriptorHeaps(_countof(heaps), heaps);
+m_commandList->SetDescriptorHeaps(static_cast<UINT>(std::size(heaps)), heaps);
 
 m_spriteBatch->Begin(m_commandList.Get());
 
