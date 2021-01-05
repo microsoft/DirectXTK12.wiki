@@ -4,6 +4,7 @@ Be sure to read the [Implementation](https://github.com/Microsoft/DirectXTK/wiki
 * Naming conventions
 * Type usage
 * Unicode
+* Error reporting
 * The pImpl idiom
 * Calling-conventions
 * Default constructors/assignment operators
@@ -65,7 +66,7 @@ Audio\*.cpp
 Src\AlignedNew.h
 Src\Bezier.h
 Src\BinaryReader.*
-Src\dds.h
+Src\DDS.h
 Src\DemandCreate.h
 Src\GamePad.cpp
 Src\Geometry.*
