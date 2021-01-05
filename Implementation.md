@@ -66,7 +66,7 @@ Audio\*.cpp
 Src\AlignedNew.h
 Src\Bezier.h
 Src\BinaryReader.*
-Src\dds.h
+Src\DDS.h
 Src\DemandCreate.h
 Src\GamePad.cpp
 Src\Geometry.*
