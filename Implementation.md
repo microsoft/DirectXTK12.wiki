@@ -4,7 +4,7 @@ Be sure to read the [Implementation](https://github.com/Microsoft/DirectXTK/wiki
 * Naming conventions
 * Type usage
 * Unicode
-# Error reporting
+* Error reporting
 * The pImpl idiom
 * Calling-conventions
 * Default constructors/assignment operators
