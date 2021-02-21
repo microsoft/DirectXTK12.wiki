@@ -149,6 +149,19 @@ commandList->SetPipelineState(pso.Get());
 
 In _DirectX Tool Kit for DirectX 12_, the individual [[Effects]], [[PostProcess]], and [[SpriteBatch]] objects include per-device *root signature* and a per-instance *pipeline state object*. These are bound to a command-list when the **Apply** method is invoked.
 
+# State Management
+
+A DirectX 12 *Pipeline State Object* is immutable and contains *all* the state that DirectX 11 managed through the input layout object, blend state object, rasterizer state object, depth/stencil state object, and sampler state objects. The only dynamic data you can provide at render time are some of the control values:
+
+Value|DirectX 11|DirectX12
+-|-|-
+FLOAT BlendFactor[4]|OMSetBlendState|OMSetBlendFactor
+UINT StencilRef|OMSetDepthStencilState|OMSetStencilRef
+
+You can set the primitive topology with ``IASetPrimitiveTopology``, but you are limited to the values that are compatible the active PSO's ``D3D12_GRAPHICS_PIPELINE_STATE_DESC.PrimitiveTopologyType`` setting.
+
+You also have dynamic control over the viewport setting via ``RSSetViewports`` but you need to explicitly set ``RSSetScissorRects`` as well.
+
 # Further reading
 
 SimpleTriangle12 sample for [PC](https://aka.ms/atgsplsimpletrianglepc12), [UWP](https://aka.ms/atgsplsimpletriangleuwp12), [Xbox One XDK](https://aka.ms/atgsplsimpletriangle12)
