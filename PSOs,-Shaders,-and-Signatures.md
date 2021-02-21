@@ -162,6 +162,8 @@ You can set the primitive topology with ``IASetPrimitiveTopology``, but you are 
 
 You also have dynamic control over the viewport setting via ``RSSetViewports`` but you need to explicitly set ``RSSetScissorRects`` as well.
 
+> Note that when you ``Close`` and a command-list and then ``Reset`` it later for re-use, *all* state is reset to defaults. As such, you need to set all required state every render frame.
+
 # Further reading
 
 SimpleTriangle12 sample for [PC](https://aka.ms/atgsplsimpletrianglepc12), [UWP](https://aka.ms/atgsplsimpletriangleuwp12), [Xbox One XDK](https://aka.ms/atgsplsimpletriangle12)
