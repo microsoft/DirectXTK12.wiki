@@ -147,7 +147,7 @@ commandList->SetPipelineState(pso.Get());
 
 # Using Effects
 
-In _DirectX Tool Kit for DirectX 12_, the individual [[Effects]] objects include per-device *root signature* and a per-instance *pipeline state object*. These are bound to a command-list when the **Apply** method is invoked.
+In _DirectX Tool Kit for DirectX 12_, the individual [[Effects]], [[PostProcess]], and [[SpriteBatch]] objects include per-device *root signature* and a per-instance *pipeline state object*. These are bound to a command-list when the **Apply** method is invoked.
 
 # Further reading
 
