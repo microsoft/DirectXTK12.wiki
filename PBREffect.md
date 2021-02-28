@@ -119,3 +119,6 @@ _The Comprehensive PBR Guide_, Allegorithmic [website](https://www.allegorithmic
 Christian Schüler, "Normal Mapping without Precomputed Tangents", *ShaderX 5*, Chapter 2.6, pp. 131 – 140 and [this blog post](http://www.thetenthplanet.de/archives/1180)
 
 [Art Pipeline for glTF](https://www.khronos.org/blog/art-pipeline-for-gltf)
+
+J.M.P. van Waveren and Ignacio Castaño, "Real-Time Normal Map DXT Compression", id Software, February 2008 [PDF](http://developer.download.nvidia.com/whitepapers/2008/real-time-normal-map-dxt-compression.pdf)
+
