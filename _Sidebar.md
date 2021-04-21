@@ -27,3 +27,7 @@
 [Content Exporter](https://github.com/walbourn/contentexporter)
 
 [DxCapsViewer](https://github.com/microsoft/DxCapsViewer)
+
+# See also
+
+[DirectX Landing Page](https://devblogs.microsoft.com/directx/landing-page/)
