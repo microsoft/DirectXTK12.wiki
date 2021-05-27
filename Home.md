@@ -5,7 +5,9 @@ http://go.microsoft.com/fwlink/?LinkID=615561
 [![Nuget UWP](https://img.shields.io/nuget/dt/directxtk12_uwp?label=NuGet%20%28UWP%29&style=for-the-badge)](https://www.nuget.org/packages/directxtk12_uwp/) [![Nuget Win32](https://img.shields.io/nuget/dt/directxtk12_desktop_2017?label=NuGet%20%28Win32%29&style=for-the-badge)](https://www.nuget.org/packages/directxtk12_desktop_2017/)
 
 ![GitHub last commit](https://img.shields.io/github/last-commit/Microsoft/DirectXTK12?style=for-the-badge)
-![Azure DevOps build](https://img.shields.io/azure-devops/build/mscodehub/277d2b26-d083-4ea6-b14c-bc4331b6d93b/1145?style=for-the-badge)
+
+![Azure DevOps Win32](https://img.shields.io/azure-devops/build/mscodehub/277d2b26-d083-4ea6-b14c-bc4331b6d93b/1145?label=BUILD%20%28Win32%29&style=for-the-badge)
+![Azure DevOps CMake](https://img.shields.io/azure-devops/build/mscodehub/277d2b26-d083-4ea6-b14c-bc4331b6d93b/1665?label=BUILD%20%28CMake%29&style=for-the-badge)
 ![Azure DevOps test suite build](https://img.shields.io/azure-devops/build/mscodehub/277d2b26-d083-4ea6-b14c-bc4331b6d93b/1156?label=BUILD%20%28TEST%20SUITE%29&style=for-the-badge)
 
 ![DirectX Logo](https://github.com/Microsoft/DirectXTK12/wiki/X_jpg.jpg)The **DirectX Tool Kit** (aka **DirectXTK12**) is a collection of helper classes for writing **DirectX 12** code in C++.
