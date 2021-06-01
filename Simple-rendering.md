@@ -107,6 +107,7 @@ Build and run to get the same image, but if you resize the window the triangle w
 * Internally, both SpriteBatch and PrimitiveBatch make use of a _dynamic_ rather than _static_ vertex buffer object.
 * In Direct3D 12, all shader and state choices must be made when the pipeline state object is created. If you want to use different states or a different render target format you need to create a new [[IEffect]] instance.
 * Since we haven't used any textures yet, we don't need a descriptor heap
+* The basic game loop already includes the call to set the ``SetViewport`` state that tells Direct3D how to map the '-1 to +1' coordinates to the pixel size of your render target. The transformation above does the *reverse* of that that transformation.
 
 # State Objects
 
