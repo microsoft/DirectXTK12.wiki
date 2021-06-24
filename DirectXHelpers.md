@@ -55,7 +55,7 @@ The ``d3dx12.h`` header provides a number of helper classes intended to simplify
 
 Note that ``d3dx12.h`` is not included in the Windows SDK, nor is it a part of the *DirectX Tool Kit*. It is included in the DirectX project templates built into Visual Studio and in the [Direct3D Game VS Templates](https://github.com/walbourn/directx-vs-templates). You can find the latest version on [GitHub](https://github.com/Microsoft/DirectX-Graphics-Samples/tree/master/Libraries/D3DX12).
 
-> For Xbox One development ``d3dx12_x.h`` is included in the Xbox One XDK / Microsoft GDK; for Xbox Series X|S development you use ``d3dx12_xs.h``.
+> For Xbox One development ``d3dx12_x.h`` is included in the Xbox One XDK / Microsoft GDKX; for Xbox Series X|S development you use ``d3dx12_xs.h``.
 
 # D3DX12 State Object Creation Helpers
 

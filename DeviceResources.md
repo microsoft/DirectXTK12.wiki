@@ -126,7 +126,7 @@ The ``flags`` parameter is covered below in *Device Options*.
 
 * ``c_AllowTearing``: Enable [variable refresh rate](https://docs.microsoft.com/en-us/windows/win32/direct3ddxgi/variable-refresh-rate-displays) (a.k.a. NVIDIA’s G-SYNC, AMD’s FreeSync, and VESA DisplayPort Adaptive-Sync) if supported.
 * ``c_EnableHDR``: Enable [HDR10 output](https://docs.microsoft.com/en-us/windows/win32/direct3darticles/high-dynamic-range) if supported. See [below](https://github.com/Microsoft/DirectXTK/wiki/DeviceResources#wide-gamut-hdr-rendering).
-* ``c_Enable4K_UHD`` (Xbox One XDK / Microsoft GDK only): Enable 4k swapchain if supported, otherwise use 1080p.
+* ``c_Enable4K_UHD`` (Xbox One XDK / Microsoft GDKX only): Enable 4k swapchain if supported, otherwise use 1080p.
 
 # Threading model
 
@@ -163,7 +163,7 @@ This platform also uses an additional methods:
 ## Xbox
 The Xbox One XDK version of **DeviceResources** does not include the 'device lost' handling, and always uses a fixed back-buffer size. The DR version for Xbox One also uses ``DXGIX_SWAP_CHAIN_FLAG_QUANTIZATION_RGB_FULL`` rather than ``DXGIX_SWAP_CHAIN_MATCH_XBOX360_AND_PC``.
 
-The Microsoft GDK version of **DeviceResources** is included in the standard project templates. As with the Xbox One XDK version, there's no 'device lost' handling required for Xbox.
+The Microsoft GDKX version of **DeviceResources** is included in the standard project templates. As with the Xbox One XDK version, there's no 'device lost' handling required for Xbox.
 
 # Notes
 Since the ``DeviceResources`` class is now in it's own file and no longer directly impacts the readability of the rest of the template, it has a few enhancements compared to the handling in non-DR templates.
