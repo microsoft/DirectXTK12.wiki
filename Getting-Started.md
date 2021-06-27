@@ -41,7 +41,7 @@ For debugging exceptions thrown by the _DirectX Tool Kit_, you should enable the
 These tutorials are written with game development in mind as the target application since games are an excellent fit for the 'immersive DirectX app' model. DirectX 12 can also be used for non-game applications. The reader is assumed to be familiar with Direct3D programming and have a basic understanding of the DirectX 12 API.
 
 # System requirements
-The DirectX Tool Kit for DirectX 12 tutorials assume you are using Windows 10. You also need a graphics card with DirectX 12 capable drivers. The *DirectX Tool Kit* only requires the ``D3D_FEATURE_LEVEL_11_0`` Direct3D hardware feature level.
+The DirectX Tool Kit for DirectX 12 tutorials assume you are using Windows 10. You also need a graphics card with DirectX 12 capable drivers. The *DirectX Tool Kit* only requires the ``D3D_FEATURE_LEVEL_11_0`` Direct3D hardware feature level with Shader Model 6 support.
 
 While a version of DirectX 12 is available for [Windows 7 SP1](https://devblogs.microsoft.com/directx/porting-directx-12-games-to-windows-7/) along with a [down-level XAudio 2.9](https://aka.ms/XAudio2Redist), this is not a good development environment for DirectX 12 applications. Tools like [PIX](https://devblogs.microsoft.com/pix/), the debug layer, etc. are only available on Windows 10, so you should use Windows 10 for development even if planning to utilize the Windows 7 support.
 
