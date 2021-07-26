@@ -330,7 +330,7 @@ The various ``CreateFrom*`` methods have a defaulted parameter to provide additi
 See [Geometry formats](https://github.com/Microsoft/DirectXMesh/wiki/Geometry-formats) for more information.
 
 ## SDKMESH
-The ``.SDKMESH`` [Samples Content Exporter](http://go.microsoft.com/fwlink/?LinkId=226208) uses Autodesk FBX 2013.3.1 or later.
+The ``.SDKMESH`` [Samples Content Exporter](https://aka.ms/dxsdkcontentexporter) uses Autodesk FBX 2013.3.1 or later.
 
 ## VBO
 A ``.VBO`` file does not contain any material or attribute information.
