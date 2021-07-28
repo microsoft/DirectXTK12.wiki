@@ -344,7 +344,7 @@ If you don't use ``DXGI_FORMAT_R16G16B16A16_FLOAT`` you can simplify the code a 
 
 * The same technique used here for tone-mapping and HDR10 color conversion can be used for other post-processing effects such as bloom. See [[PostProcess]] and [[DualPostProcess]].
 
-* For HDR10 output, you can select different colorspace transformations for different color grading effects such as using DCI-P3-D65 instead of Rec.709 colorspace as your source or target color primaries. See [[ToneMapPostProcess]] for details.
+* For HDR10 output, you can select different colorspace transformations for different color grading effects such as using DCI-P3-D65 instead of Rec.709 colorspace as your source or target color primaries. You can also provide a custom color primary rotation matrix. See [[ToneMapPostProcess]] for details.
 
 **Next lessons:** [Game controller input](https://github.com/Microsoft/DirectXTK/wiki/Game-controller-input), [Using the SimpleMath library](https://github.com/Microsoft/DirectXTK/wiki/Using-the-SimpleMath-library), [Adding the DirectX Tool Kit for Audio](https://github.com/Microsoft/DirectXTK/wiki/Adding-the-DirectX-Tool-Kit-for-Audio)
 
