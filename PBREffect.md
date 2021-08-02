@@ -84,6 +84,8 @@ The ``EffectFlags::BiasedVertexNormals`` is supported by this effect. This flag 
 
 ``EffectFlags::Fog`` and ``EffectFlags::VertexColor`` are not supported by this effect.
 
+This effect does *not* support both ``EffectFlags::Instancing`` and ``EffectFlags::Velocity`` at the same time.
+
 <table border=0>
  <tr>
   <td>Albedo (base color) map</td>
