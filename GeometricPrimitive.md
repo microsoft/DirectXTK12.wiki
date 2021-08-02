@@ -275,6 +275,34 @@ customBox = GeometricPrimitive::CreateCustom( vertices, indices ) );
 
 > You can also use this 'two-stage' creation of the geometric primitive to compute a bounding volume from ``vertices``, although for many geometric primitives (i.e. sphere, box, etc.) you can directly create the bounding volume from the same parameters
 
+# Instancing
+
+If you create a [[NormalMapEffect]], [[PBREffect]], or [[DebugEffect]] effect that supports GPU instancing, you can use the following input layout in combination with the **DrawInstanced** method:
+
+```cpp
+static const D3D12_INPUT_ELEMENT_DESC s_InputElements[] =
+{
+    // GeometricPrimitive::VertexType
+    { "SV_Position", 0, DXGI_FORMAT_R32G32B32_FLOAT,    0, D3D12_APPEND_ALIGNED_ELEMENT, D3D12_INPUT_CLASSIFICATION_PER_VERTEX_DATA,   0 },
+    { "NORMAL",      0, DXGI_FORMAT_R32G32B32_FLOAT,    0, D3D12_APPEND_ALIGNED_ELEMENT, D3D12_INPUT_CLASSIFICATION_PER_VERTEX_DATA,   0 },
+    { "TEXCOORD",    0, DXGI_FORMAT_R32G32_FLOAT,       0, D3D12_APPEND_ALIGNED_ELEMENT, D3D12_INPUT_CLASSIFICATION_PER_VERTEX_DATA,   0 },
+    // XMFLOAT3X4
+    { "InstMatrix",  0, DXGI_FORMAT_R32G32B32A32_FLOAT, 1, D3D12_APPEND_ALIGNED_ELEMENT, D3D12_INPUT_CLASSIFICATION_PER_INSTANCE_DATA, 1 },
+    { "InstMatrix",  1, DXGI_FORMAT_R32G32B32A32_FLOAT, 1, D3D12_APPEND_ALIGNED_ELEMENT, D3D12_INPUT_CLASSIFICATION_PER_INSTANCE_DATA, 1 },
+    { "InstMatrix",  2, DXGI_FORMAT_R32G32B32A32_FLOAT, 1, D3D12_APPEND_ALIGNED_ELEMENT, D3D12_INPUT_CLASSIFICATION_PER_INSTANCE_DATA, 1 },
+};
+```
+
+You have to explicitly bind the per-instance data in a second Vertex Buffer before drawing:
+
+```cpp
+D3D12_VERTEX_BUFFER_VIEW vbInst= {};
+vbInst.BufferLocation = ...
+vbInst.SizeInBytes = ...
+vbInst.StrideInBytes = sizeof(XMFLOAT3X4);
+commandList->IASetVertexBuffers(1, 1, &vbInst);
+```
+
 # Custom vertex format
 
 If you want to create a vertex format other than ``VertexPositionNormalTexture``, you can use the ``GeometricPrimitive`` custom geometry methods to generate the shape data, but you'll need implement the creation of the VB/IB and rendering in your own code (i.e. the ``GeometricPrimitive::CreateCustom`` method only supports ``VertexPositionNormalTexture``).
