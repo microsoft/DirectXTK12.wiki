@@ -1,4 +1,4 @@
-This effect implements a Disney-style (Roughness/Metalness workflow) Physically-Based Renderer ([PBR](https://en.wikipedia.org/wiki/Physically_based_rendering)) effect using Image-Based Lighting ([IBL](https://en.wikipedia.org/wiki/Image-based_lighting)) in combination with up to three directional lights.
+This effect implements a Disney-style (Roughness/Metalness workflow) Physically-Based Renderer ([PBR](https://en.wikipedia.org/wiki/Physically_based_rendering)) effect using Image-Based Lighting ([IBL](https://en.wikipedia.org/wiki/Image-based_lighting)) in combination with up to three directional lights. This effect also supports GPU instancing.
 
 See also [[Effects]], [[PBREffectFactory|EffectFactory]]
 
@@ -39,6 +39,15 @@ PBREffect supports [[IEffect]], [[IEffectMatrices]], and [[IEffectLights]].
 
 # Input layout
 This effect requires ``SV_Position``, ``NORMAL``, and ``TEXCOORD0``.
+
+
+If instancing is enabled (``EffectFlags::Instancing``), this effect also requires these vertex elements:
+
+```
+"InstMatrix",  0, DXGI_FORMAT_R32G32B32A32_FLOAT
+"InstMatrix",  1, DXGI_FORMAT_R32G32B32A32_FLOAT
+"InstMatrix",  2, DXGI_FORMAT_R32G32B32A32_FLOAT
+```
 
 # Properties
 
