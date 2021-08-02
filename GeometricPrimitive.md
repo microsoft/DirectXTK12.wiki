@@ -296,11 +296,23 @@ static const D3D12_INPUT_ELEMENT_DESC s_InputElements[] =
 You have to explicitly bind the per-instance data in a second Vertex Buffer before drawing:
 
 ```cpp
-D3D12_VERTEX_BUFFER_VIEW vbInst= {};
-vbInst.BufferLocation = ...
-vbInst.SizeInBytes = ...
+XMFLOAT3X4 s_instanceTransforms[c_instanceCount] = { ... };
+
+const size_t instBytes = c_instanceCount * sizeof(XMFLOAT3X4);
+
+GraphicsResource inst = m_graphicsMemory->Allocate(instBytes);
+memcpy(inst.Memory(), s_instanceTransforms, instBytes);
+
+D3D12_VERTEX_BUFFER_VIEW vbInst = {};
+vbInst.BufferLocation = inst.GpuAddress();
+vbInst.SizeInBytes = static_cast<UINT>(instBytes);
 vbInst.StrideInBytes = sizeof(XMFLOAT3X4);
 commandList->IASetVertexBuffers(1, 1, &vbInst);
+
+...
+
+effect->Apply(commandList);
+shape->DrawInstanced(commandList, c_instanceCount);
 ```
 
 # Custom vertex format
