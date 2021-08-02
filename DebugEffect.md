@@ -1,4 +1,4 @@
-This effect provides a way to visualize normals, tangents, and binormals/bitangents for debugging purposes.
+This effect provides a way to visualize normals, tangents, and binormals/bitangents for debugging purposes. This effect also supports GPU instancing.
 
 See also [[Effects]]
 
@@ -56,6 +56,14 @@ PBREffect supports [[IEffect]] and [[IEffectMatrices]].
 
 # Input layout
 This effect requires ``SV_Position``, ``NORMAL``, and ``TEXCOORD0``. If per-vertex colors are enabled (``EffectFlags::VertexColor``), it also requires ``COLOR``.
+
+If instancing is enabled (``EffectFlags::Instancing``), this effect also requires these vertex elements:
+
+```
+"InstMatrix",  0, DXGI_FORMAT_R32G32B32A32_FLOAT
+"InstMatrix",  1, DXGI_FORMAT_R32G32B32A32_FLOAT
+"InstMatrix",  2, DXGI_FORMAT_R32G32B32A32_FLOAT
+```
 
 # Properties
 
