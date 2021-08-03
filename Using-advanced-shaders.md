@@ -126,7 +126,7 @@ float time = float(timer.GetTotalSeconds());
 m_world = Matrix::CreateRotationZ(cosf(time) * 2.f);
 ```
 
-Build and run to see the teapot rendered with a fancy material.
+Build and run to see the teapot rendered with a 'glossy' material.
 
 ![Screenshot of teapot](https://github.com/Microsoft/DirectXTK/wiki/images/screenshotTeapot.PNG)
 
@@ -142,8 +142,68 @@ Build and run to see the effect of animating the Fresnel factor.
 
 ## Technical Notes
 
-> In versions of the tookit before August 2020, the creation of the environment map effect would be ``m_effect = std::make_unique<EnvironmentMapEffect>(m_d3dDevice.Get(), EffectFlags::Lighting, pd);`` or ``m_effect = std::make_unique<EnvironmentMapEffect>(m_d3dDevice.Get(), EffectFlags::Lighting, pd, true);``. In current verions, the defaulted bool parameters have been replaced with ``EffectFlags::Fresnel`` and ``EffectFlags::Specular``.
+> In versions of the tookit before August 2020, the creation of the environment map effect would be ``m_effect = std::make_unique<EnvironmentMapEffect>(m_d3dDevice.Get(), EffectFlags::Lighting, pd);`` or ``m_effect = std::make_unique<EnvironmentMapEffect>(m_d3dDevice.Get(), EffectFlags::Lighting, pd, true);``. In current versions, the defaulted bool parameters have been replaced with ``EffectFlags::Fresnel`` and ``EffectFlags::Specular``.
 
+# Normal mapping
+
+[[NormalMapEffect]] is similar to the [[BasicEffect]] with the addition of a [normal texture map](https://en.wikipedia.org/wiki/Normal_mapping) and an optional [specular texture map](https://en.wikipedia.org/wiki/Specularity).
+
+Starting with the project from the exercise above, download [normalMap.dds](https://github.com/Microsoft/DirectXTK/wiki/media/normalMap.dds) into your project's directory, and then from the top menu select **Project / Add Existing Item....** Select "normalMap.dds" and click "OK".
+
+In the **Game.h** file, add the following variables to the bottom of the Game class's private declarations:
+
+```cpp
+Microsoft::WRL::ComPtr<ID3D12Resource> m_normalTexture;
+```
+
+Modify the Descriptors enum:
+
+```cpp
+enum Descriptors : size_t
+{
+    Wood,
+    EnvMap,
+    NormalMap,
+    Count
+};
+```
+
+Also change the definition of **m_effect**:
+
+```cpp
+std::unique_ptr<DirectX::NormalMapEffect> m_effect;
+```
+
+In **Game.cpp**, add to the TODO of **CreateDevice** with the other texture loading:
+
+```cpp
+DX::ThrowIfFailed(
+    CreateDDSTextureFromFile(device, resourceUpload, L"normalMap.dds",
+        m_normalTexture.ReleaseAndGetAddressOf(), false));
+
+CreateShaderResourceView(device, m_normalTexture.Get(),
+    m_resourceDescriptors->GetCpuHandle(Descriptors::NormalMap));
+```
+
+And change the creation of the effect:
+
+```cpp
+m_effect = std::make_unique<NormalMapEffect>(m_d3dDevice.Get(), EffectFlags::None, pd);
+
+m_effect->SetNormalTexture(m_resourceDescriptors->GetGpuHandle(Descriptors::NormalMap));
+```
+
+You'll also need to comment out the calls to **SetEnvironmentMap** and **SetFresnelFactor**.
+
+In **Game.cpp**, add to the TODO of **OnDeviceLost**:
+
+```cpp
+m_normalTexture.Reset();
+```
+
+Build and run to see the normal mapped effect rendering a bumpy teapot:
+
+![Screenshot of teapot](https://github.com/Microsoft/DirectXTK/wiki/images/screenshotTeapot3.PNG)
 
 # More to explore
 
