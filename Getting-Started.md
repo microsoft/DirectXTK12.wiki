@@ -61,12 +61,12 @@ We will be using a Win32 desktop application project template, but all these tec
 ## Visual Studio 2017 / 2019
 When using the [new lightweight installer](https://devblogs.microsoft.com/cppblog/the-lightweight-visual-studio-15-installer/) be sure to select the appropriate workloads. Here are the recommended options to select:
 
-* Workload: _Game development with C++_
-* Workload: _Desktop development with C++_
+* Workload: _Game development with C++_ or _Desktop development with C++_
+
+For UWP apps, include:
+
 * Workload: _Universal Windows Platform development_
 * Optional component: _C++ Universal Windows Platform tools_
-
-> Note that Xbox One XDK developers also need to include the optional component _Windows 8.1 SDK and UCRT SDK_
 
 # Utility Header
 
