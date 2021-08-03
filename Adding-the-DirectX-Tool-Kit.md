@@ -14,7 +14,7 @@ The easiest way to achieve this is to use the [NuGet package manager](https://do
 
 You can check for updates to the NuGet package by selecting "Updates" in the top tab.
 
-> Both **directxtk12_desktop_2017** and **directxtk12_uwp** support VS 2019 as well since they are all [binary compatible](https://docs.microsoft.com/en-us/cpp/porting/binary-compat-2015-2017).
+> Both **directxtk12_desktop_2017** and **directxtk12_uwp** support VS 2019 and VS 2022 Preview as well since they are all [binary compatible](https://docs.microsoft.com/en-us/cpp/porting/binary-compat-2015-2017).
 
 # Project-to-project references
 Another option rather than using NuGet is to use Visual Studio's [project-to-project references](https://devblogs.microsoft.com/cppblog/flexible-project-to-project-references/). This approach is a little more setup, but it does ensure that you are building the full DirectX Tool Kit library as part of your solution, and allows you to make changes directly to the tool kit if desired as well.
