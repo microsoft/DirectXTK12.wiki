@@ -193,6 +193,12 @@ void Game::Render()
 }
 ```
 
+In **Game.cpp**, add to the TODO of **OnDeviceLost**:
+
+```cpp
+m_graphicsMemory.reset();
+```
+
 # Platform notes
 
 If you are using the DirectX Tool Kit with the Xbox One XDK or Microsoft GDKX, then you may need to build the Xbox shaders that match your release. Generally this is handled automatically, but if you run into problems you can build them directly from the Xbox Developer Command prompt using ``CompileShaders.cmd xbox`` or ``CompileShaders.cmd gxdk`` / ``CompileShaders.cmd gxdk scarlett``.
