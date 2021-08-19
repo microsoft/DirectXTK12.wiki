@@ -244,7 +244,8 @@ void MSAAHelper::ReleaseDevice()
 }
 
 
-void MSAAHelper::Prepare(_In_ ID3D12GraphicsCommandList* commandList, D3D12_RESOURCE_STATES beforeState)
+void MSAAHelper::Prepare(_In_ ID3D12GraphicsCommandList* commandList,
+    D3D12_RESOURCE_STATES beforeState)
 {
     D3D12_RESOURCE_BARRIER barrier = CD3DX12_RESOURCE_BARRIER::Transition(
         m_msaaRenderTarget.Get(),
@@ -254,8 +255,10 @@ void MSAAHelper::Prepare(_In_ ID3D12GraphicsCommandList* commandList, D3D12_RESO
 }
 
 
-void MSAAHelper::Resolve(_In_ ID3D12GraphicsCommandList* commandList, _In_ ID3D12Resource* backBuffer,
-                             D3D12_RESOURCE_STATES beforeState, D3D12_RESOURCE_STATES afterState)
+void MSAAHelper::Resolve(_In_ ID3D12GraphicsCommandList* commandList,
+    _In_ ID3D12Resource* backBuffer,
+    D3D12_RESOURCE_STATES beforeState,
+    D3D12_RESOURCE_STATES afterState)
 {
     D3D12_RESOURCE_BARRIER barriers[2] =
     {
