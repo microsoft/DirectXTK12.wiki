@@ -5,7 +5,7 @@
 
 See also [DirectXTK Model Viewer](https://github.com/walbourn/directxtk12modelviewer).
 
-The DirectX 12 samples on [Xbox-ATG-Samples](https://github.com/Microsoft/Xbox-ATG-Samples) make use of _DirectX Tool Kit_
+The DirectX 12 samples on [Xbox-GDK-Samples](https://github.com/microsoft/Xbox-GDK-Samples) and [Xbox-ATG-Samples](https://github.com/Microsoft/Xbox-ATG-Samples) make use of _DirectX Tool Kit_
 
 # Universal Windows Platform apps
 
