@@ -70,30 +70,30 @@ Vector3 xaxis(2.f, 0.f, 0.f);
 Vector3 yaxis(0.f, 0.f, 2.f);
 Vector3 origin = Vector3::Zero;
 
-size_t divisions = 20;
+constexpr size_t divisions = 20;
 
-for( size_t i = 0; i <= divisions; ++i )
+for (size_t i = 0; i <= divisions; ++i)
 {
     float fPercent = float(i) / float(divisions);
-    fPercent = ( fPercent * 2.0f ) - 1.0f;
+    fPercent = (fPercent * 2.0f) - 1.0f;
 
     Vector3 scale = xaxis * fPercent + origin;
 
-    VertexPositionColor v1( scale - yaxis, Colors::White );
-    VertexPositionColor v2( scale + yaxis, Colors::White );
-    m_batch->DrawLine( v1, v2 );
+    VertexPositionColor v1(scale - yaxis, Colors::White);
+    VertexPositionColor v2(scale + yaxis, Colors::White);
+    m_batch->DrawLine(v1, v2);
 }
 
-for( size_t i = 0; i <= divisions; i++ )
+for (size_t i = 0; i <= divisions; i++)
 {
     float fPercent = float(i) / float(divisions);
-    fPercent = ( fPercent * 2.0f ) - 1.0f;
+    fPercent = (fPercent * 2.0f) - 1.0f;
 
     Vector3 scale = yaxis * fPercent + origin;
 
-    VertexPositionColor v1( scale - xaxis, Colors::White );
-    VertexPositionColor v2( scale + xaxis, Colors::White );
-    m_batch->DrawLine( v1, v2 );
+    VertexPositionColor v1(scale - xaxis, Colors::White);
+    VertexPositionColor v2(scale + xaxis, Colors::White);
+    m_batch->DrawLine(v1, v2);
 }
 
 m_batch->End();
@@ -299,9 +299,9 @@ The ability to create an MSAA DXGI swap chain is only supported for the older "b
 
 * See the **SimpleMSAA12** [Win32](https://github.com/microsoft/Xbox-ATG-Samples/tree/master/PCSamples/IntroGraphics/SimpleMSAA_PC12) | [UWP](https://github.com/Microsoft/Xbox-ATG-Samples/tree/master/UWPSamples/IntroGraphics/SimpleMSAA_UWP12) sample.
 
-* PrimitiveBatch is ideally suited for drawing debug displays such as visualizing bounding volumes, collision data, etc. For more on this, see [DebugDraw](https://github.com/microsoft/DirectXTK/wiki/DebugDraw).
+* The [[MSAAHelper]] utility can be used to simplify the implementation of the MSAA rendering above.
 
-* This tutorial uses the standard 3D graphics "world -> view -> projection" transformation pipeline. If you are unfamiliar with this pipeline and/or matrix transformations, see the [math tutorial](https://github.com/microsoft/DirectXTK/wiki/Using-the-SimpleMath-library) for additional learning resources.
+* PrimitiveBatch is ideally suited for drawing debug displays such as visualizing bounding volumes, collision data, etc. For more on this, see [DebugDraw](https://github.com/microsoft/DirectXTK/wiki/DebugDraw).
 
 **Next lesson:** [[3D shapes]]
 

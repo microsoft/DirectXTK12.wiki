@@ -1,4 +1,4 @@
-Here we learn how to render a triangle and a grid in 3D.
+Here we learn how to render a 2D triangle and the use of the built-in basic effects.
 
 # Setup
 First create a new project using the instructions from the first two lessons: [[The basic game loop]] and
@@ -68,7 +68,7 @@ Build and run to see a simple yellow triangle rendered in 2D.
 
 ![Screenshot of triangle](https://github.com/Microsoft/DirectXTK/wiki/images/screenshotTriangle.PNG)
 
-> You don't have to use a type alias here like ``VertexType`` and you can just use ``DirectX::VertexPositionColor`` for the header and ``VertexPositionColor`` in the cpp file directly. I use the alias to simplify the tutorial a bit later on.
+> You don't have to use a type alias here like ``VertexType`` and you can just use ``DirectX::VertexPositionColor`` for the header and ``VertexPositionColor`` in the cpp file directly. I use the alias here to simplify the tutorial a bit later on.
 
 ## Pixel vs. normalized coordinates
 The image above is drawn using coordinates that are independent of the screen resolution and range from ``-1`` to ``+1``.  Resizing the window will result in the same image scaled to the new window. If instead you want to draw using screen pixel coordinates (which match the coordinate system used by [[SpriteBatch]]), then:
@@ -83,6 +83,8 @@ m_effect->SetProjection(proj);
 ```
 
 > The projection matrix can also be created with ``Matrix::CreateOrthographicOffCenter(0.f, float(backBufferWidth), float(backBufferHeight), 0.f, 0.f, 1.f);``
+
+If you are not familiar with transformation matrices used in computer graphics, you may want to review [Using the SimpleMath library](https://github.com/Microsoft/DirectXTK/wiki/Using-the-SimpleMath-library) now and return to this tutorial. In simple terms, all the code above does is create a matrix to: (1) shift the 0,0 origin to the upper-right corner, (2) flip the y-axis so 0 is the top instead of bottom of the screen, and (3) scale the size in pixels to take up the entire -1 to 1 range (i.e. 2) in each axis.
 
 In **Game.cpp**, modify the TODO of **Render**:
 
@@ -138,6 +140,26 @@ Then build & run you will see the triangle reappear.
 For 'closed' objects, you typically use [backface culling](https://en.wikipedia.org/wiki/Back-face_culling) to speed up rendering which can quickly reject triangles that are not facing the viewer and avoids the need to run the pixel shader for those pixels.
 
 > The culling mode does not affect points or lines.
+
+# Drawing with per-vertex colors
+
+In the rendering above, we used 'per-vertex' colors, but we used the same in all three corners. You can also use different colors which will blend smoothly between the vertices.
+
+In **Game.cpp**, modify the TODO of **Render**:
+
+```cpp
+...
+
+VertexPositionColor v1(Vector3(400.f, 150.f, 0.f), Colors::Red);
+VertexPositionColor v2(Vector3(600.f, 450.f, 0.f), Colors::Green);
+VertexPositionColor v3(Vector3(200.f, 450.f, 0.f), Colors::Blue);
+
+...
+```
+
+Build and run to see a simple RGB triangle rendered in 2D.
+
+![Screenshot of triangle](https://github.com/Microsoft/DirectXTK/wiki/images/screenshotTriangleRGB.PNG)
 
 # Drawing with textures
 
@@ -301,6 +323,8 @@ using VertexType = DirectX::VertexPositionNormalTexture;
 
 Also change the type of effect. Since we are using a flat 2D triangle, the lighting is not going to be very interesting so we are going to add some simple normal mapping to give the texture some definition.
 
+> If you are not familiar with 'lighting' in the computer graphics sense, you should review some of the basic material on the web or in a standard book. Most of the built-in effects use simple "dot-product" style lighting where the 'light value' is scaled by a value of 0 (not lit) to 1 (fully lit) computed from the angle between the vector to the light (i.e. the inverse of the light direction) and the normal vector at the surface.
+
 ```cpp
 std::unique_ptr<DirectX::NormalMapEffect> m_effect;
 ```
@@ -365,6 +389,8 @@ texconv rocks_NM_height.dds -nmap l -nmapamp 4
 ```
 
 > In versions of the toolkit before August 2020, the creation of the normal map effect would be: ``m_effect = std::make_unique<NormalMapEffect>(device, EffectFlags::None, pd, false);`` The ``false`` on the ``NormalMapEffect`` constructor is because we are not providing a specular map texture. With newer versions of the tool kit, use of a specular map is instead opt-in via the ``EffectFlags::Specular``.
+
+* For the *DirectX Tool Kit* normal map effect above, we did *not* need to provide precomputed per-vertex tangents or bi-tangents. See the **Further Reading** section of the [[NormalMapEffect]] page for details.
 
 **Next lesson:** [[Line drawing and anti-aliasing]]
 

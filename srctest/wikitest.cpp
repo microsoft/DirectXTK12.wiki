@@ -4,6 +4,7 @@
 #include <d3d12.h>
 #include <dxgiformat.h>
 
+#include "MSAAHelper.h"
 #include "RenderTexture.h"
 #include "TextConsole.h"
 

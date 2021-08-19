@@ -26,6 +26,7 @@ endif()
 
 add_executable(${PROJECT_NAME}
     wikitest.cpp
+    ../MSAAHelper.cpp
     ../RenderTexture.cpp
     ../TextConsole.cpp
     pch.h)
