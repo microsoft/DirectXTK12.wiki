@@ -159,6 +159,8 @@ semantics.
 
 # Remark
 
+The memory managed by **GraphicsMemory** is a ``D3D12_HEAP_TYPE_UPLOAD`` heap.
+
 The **Allocate** method takes an _alignment_ optional parameter that defaults to 16-byte (paragraph) alignment. Graphics memory allocations should always use 4-byte (DWORD) alignment or greater.
 
 **AllocateConstant** will always use an alignment of ``D3D12_CONSTANT_BUFFER_DATA_PLACEMENT_ALIGNMENT``.
