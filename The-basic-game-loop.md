@@ -15,7 +15,7 @@ Our starting point is to use the **Direct3D12 Win32 Game** or the **Direct3D12 U
 
 ![Create New Project](https://github.com/Microsoft/DirectXTK12/wiki/images/CreateNewProject.png)
 
-## Visual Studio 2019
+## Visual Studio 2019 / 2022
 * From the drop-down menu, select **File** and then **New** -> **Project...** or on the startup dialog select **Create a new project**
 * Select "Games" on the project types filter. You can optionally type "Win32" or "UWP" in the search box as well.
 * Select "Direct3D12 Win32 Game" or "Direct3D12 UWP Game".
@@ -65,7 +65,7 @@ While the UWP version will have:
 
 ## CMake projects
 
-If you prefer to make use of VS 2019's integrated [CMake](https://docs.microsoft.com/en-us/cpp/build/cmake-projects-in-visual-studio?view=vs-2019) support or a standalone install of CMake, there are ``CMakeLists.txt`` and ``CMakeSettings.json`` files available for download on [directx-vs-templates](https://github.com/walbourn/directx-vs-templates/wiki#cmake-projects).
+If you prefer to make use of Visual Studio's integrated [CMake](https://docs.microsoft.com/en-us/cpp/build/cmake-projects-in-visual-studio?view=vs-2019) support or a standalone install of CMake, there are ``CMakeLists.txt`` and ``CMakeSettings.json`` files available for download on [directx-vs-templates](https://github.com/walbourn/directx-vs-templates/wiki#cmake-projects).
 
 The simplest way to use these is to open up PowerShell, change to the ``directx-vs-templates/VSIX`` directory, and run the following script which will create a fresh instance of the template set up for CMake development:
 
