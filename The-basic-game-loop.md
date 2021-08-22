@@ -1,7 +1,7 @@
 The first lesson in the [[Getting Started]] guide is to create a basic game loop.
 
 # Setup
-Our starting point is to use the **Direct3D12 Win32 Game** or the **Direct3D12 UWP Game** project template. Install the [VS 2017/2019](https://github.com/walbourn/directx-vs-templates/raw/master/VSIX/Direct3DUWPGame.vsix) VSIX on your development system, and then start (or restart) Visual Studio.
+Our starting point is to use the **Direct3D12 Win32 Game** or the **Direct3D12 UWP Game** project template. Install the [VS 2017/2019/2022](https://github.com/walbourn/directx-vs-templates/raw/master/VSIX/Direct3DUWPGame.vsix) VSIX on your development system, and then start (or restart) Visual Studio.
 
 # Creating a new project
 
