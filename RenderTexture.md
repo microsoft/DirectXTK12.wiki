@@ -296,7 +296,7 @@ commandList->OMSetRenderTargets(1, &rtvDescriptor, FALSE, nullptr);
 ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap() };
 commandList->SetDescriptorHeaps(static_cast<UINT>(std::size(heaps)), heaps);
 
-m_spriteBatch->Begin();
+m_spriteBatch->Begin(commandList);
 
 m_spriteBatch->Draw(
     m_resourceDescriptors->GetGpuHandle(Descriptors::SceneTex),
