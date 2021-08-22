@@ -154,8 +154,6 @@ void MSAAHelper::SetDevice(ID3D12Device* device)
     ThrowIfFailed(device->CreateDescriptorHeap(&rtvDescriptorHeapDesc,
         IID_GRAPHICS_PPV_ARGS(m_rtvDescriptorHeap.ReleaseAndGetAddressOf())));
 
-    m_rtvDescriptorHeap->SetName(L"MSAAHelper");
-
     if (m_depthBufferFormat != DXGI_FORMAT_UNKNOWN)
     {
         D3D12_DESCRIPTOR_HEAP_DESC dsvDescriptorHeapDesc = {};
@@ -164,8 +162,6 @@ void MSAAHelper::SetDevice(ID3D12Device* device)
 
         ThrowIfFailed(device->CreateDescriptorHeap(&dsvDescriptorHeapDesc,
             IID_GRAPHICS_PPV_ARGS(m_dsvDescriptorHeap.ReleaseAndGetAddressOf())));
-
-        m_dsvDescriptorHeap->SetName(L"MSAAHelper");
     }
 
     m_device = device;
@@ -214,8 +210,6 @@ void MSAAHelper::SizeResources(size_t width, size_t height)
         &msaaOptimizedClearValue,
         IID_GRAPHICS_PPV_ARGS(m_msaaRenderTarget.ReleaseAndGetAddressOf())
     ));
-
-    m_msaaRenderTarget->SetName( L"MSAA Render Target" );
 
     D3D12_RENDER_TARGET_VIEW_DESC rtvDesc = {};
     rtvDesc.Format = m_backBufferFormat;

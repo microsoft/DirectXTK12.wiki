@@ -350,4 +350,4 @@ If you don't use ``DXGI_FORMAT_R16G16B16A16_FLOAT`` you can simplify the code a 
 
 # Further reading
 
-DirectX Tool Kit docs [[PostProcess]] and [[ToneMapPostProcess]]
+DirectX Tool Kit docs [[PostProcess]], [[ToneMapPostProcess]], and [[RenderTexture]]
