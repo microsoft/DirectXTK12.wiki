@@ -54,6 +54,10 @@ Build and run the application which will still not be displaying anything but th
 
 > _Troubleshooting:_ If you get a runtime exception, then you may have the "cat.png" in the wrong folder, have modified the "Working Directory" in the "Debugging" configuration settings, or otherwise changed the expected paths at runtime of the application. You should set a break-point on ``CreateWICTextureFromFile`` and step into the code to find the exact problem.
 
+## Technical notes
+
+In DirectX 12 the application is responsible for managing video memory, including uploading resources from 'shared memory' to 'dedicated video memory'. The **ResourceUploadBatch** class is a helper for managing this process. When the **End** method is called, it creates a C++11 "future" which allows the upload process to happen potentially on another thread. You must **wait** on the C++11 future at the end of ``CreateDeviceDependentResources`` to ensure it completes the upload before continuing. For more, see [Wikipedia](https://en.wikipedia.org/wiki/Futures_and_promises) and [cppreference.com](https://en.cppreference.com/w/cpp/thread/future).
+
 # Drawing a sprite
 
 In the **Game.h** file, add the following variables to the bottom of the Game class's private declarations:
