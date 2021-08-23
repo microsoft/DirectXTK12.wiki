@@ -1,7 +1,9 @@
-The first lesson in the [[Getting Started]] guide is to create a basic game loop.
+The first lesson in the [[Getting Started]] guide is to create a basic game loop which creates a Direct3D device, swapchain, and update/render loop.
 
 # Setup
 Our starting point is to use the **Direct3D12 Win32 Game** or the **Direct3D12 UWP Game** project template. Install the [VS 2017/2019/2022](https://github.com/walbourn/directx-vs-templates/raw/master/VSIX/Direct3DUWPGame.vsix) VSIX on your development system, and then start (or restart) Visual Studio.
+
+> For the *Microsoft GDK* on Xbox, the equivalent to these templates the is [**SimpleDeviceAndSwapChain**](https://github.com/microsoft/Xbox-GDK-Samples/tree/main/Samples/IntroGraphics/SimpleDeviceAndSwapChain) sample.
 
 # Creating a new project
 
@@ -67,7 +69,7 @@ While the UWP version will have:
 
 If you prefer to make use of Visual Studio's integrated [CMake](https://docs.microsoft.com/en-us/cpp/build/cmake-projects-in-visual-studio?view=vs-2019) support or a standalone install of CMake, there are ``CMakeLists.txt`` and ``CMakeSettings.json`` files available for download on [directx-vs-templates](https://github.com/walbourn/directx-vs-templates/wiki#cmake-projects).
 
-The simplest way to use these is to open up PowerShell, change to the ``directx-vs-templates/VSIX`` directory, and run the following script which will create a fresh instance of the template set up for CMake development:
+The simplest way to use these is to clone *directx-vs-templates*, open up PowerShell, change to the ``directx-vs-templates/VSIX`` directory, and run the following script which will create a fresh instance of the template set up for CMake development:
 
 ```
 .\createcmake.ps1 ../d3d12game_win32 Direct3DGame $Env:USERPROFILE\source\Direct3D12Game
@@ -77,7 +79,7 @@ The simplest way to use these is to open up PowerShell, change to the ``directx-
 
 The Win32 and UWP templates ensure that COM is initialized. This is required for *DirectX Tool Kit* when using Windows Imaging Component ([WIC](https://docs.microsoft.com/en-us/windows/win32/wic/-wic-lh)) functionality. The Win32 and UWP templates also initialize the Windows Runtime, which is required to use ``Windows.Gaming.Input``.
 
-> **Microsoft GDK**: You'll need to add a call to ``CoInitializeEx(nullptr, COINIT_MULTITHREADED);`` to ``Main.cpp`` to support WIC.
+> For the *Microsoft GDK* sample: You'll need to add a call to ``CoInitializeEx(nullptr, COINIT_MULTITHREADED);`` to ``Main.cpp`` to support WIC.
 
 # Running the application
 Visual Studio will default to the _x64_ platform / _Debug_ configuration which builds an x64 (64-bit) application with debugging enabled. The template contains both _Debug_ and _Release_ configurations for both _x86_ (32-bit) and _x64_ (x64 native 64-bit) platforms, with UWP also including the ARM/ARM64 platforms.

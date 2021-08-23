@@ -1,4 +1,4 @@
-After creating a new project in the [[The basic game loop]] or [[Using DeviceResources]], the next step is to add the _DirectX Tool Kit_ to the project so we can make use of it in our code.
+After creating a new project in [[Using DeviceResources]], the next step is to add the _DirectX Tool Kit_ to the project so we can make use of it in our code.
 
 # NuGet package manager
 The easiest way to achieve this is to use the [NuGet package manager](https://docs.microsoft.com/en-us/nuget/what-is-nuget) built into Visual Studio.
@@ -36,7 +36,7 @@ Another option rather than using NuGet is to use Visual Studio's [project-to-pro
 
 For more information see [[DirectXTK]] under _Adding to a VS solution_.
 
-> For Xbox One XDK apps, you have to use project-to-project references instead of NuGet to ensure the built library matches the XDK edition specific headers and shader generation.
+> For Xbox One XDK and Microsoft GDK on Xbox apps, you have to use project-to-project references instead of NuGet to ensure the built library matches the XDK/GDK edition specific headers and shader generation.
 
 ## CMake projects
 
@@ -139,10 +139,11 @@ To finish off setup, in the **Game.h** file, add the following variable to the b
 std::unique_ptr<DirectX::GraphicsMemory> m_graphicsMemory;
 ```
 
-In **Game.cpp**, add to the TODO of **CreateDevice**:
+In **Game.cpp**, add to the TODO of **CreateDeviceDependentResources**:
 
 ```cpp
-m_graphicsMemory = std::make_unique<GraphicsMemory>(m_d3dDevice.Get());
+auto device = m_deviceResources->GetD3DDevice();
+m_graphicsMemory = std::make_unique<GraphicsMemory>(device);
 ```
 
 In **Game.cpp**, in **Render** add a call to [[GraphicsMemory]] ``Commit`` right after the present:
@@ -157,36 +158,14 @@ void Game::Render()
     }
 
     // Prepare the command list to render a new frame.
+    m_deviceResources->Prepare();
+
+    auto commandList = m_deviceResources->GetCommandList();
+
     Clear();
 
     // TODO: Add your rendering code here.
 
-    // Show the new frame.
-    Present();
-    m_graphicsMemory->Commit(m_commandQueue.Get());
-}
-```
-
-In **Game.cpp**, add to the TODO of **OnDeviceLost**:
-
-```cpp
-m_graphicsMemory.reset();
-```
-
-## DeviceResources variant
-If using the [[DeviceResources]] variant of the template, the code above would be for **CreateDeviceDependentResources** instead of **CreateDevice**:
-
-```cpp
-auto device = m_deviceResources->GetD3DDevice();
-m_graphicsMemory = std::make_unique<GraphicsMemory>(device);
-```
-
-and for **Render**:
-
-```cpp
-void Game::Render()
-{
-...
     // Show the new frame.
     m_deviceResources->Present();
     m_graphicsMemory->Commit(m_deviceResources->GetCommandQueue());
@@ -201,6 +180,6 @@ m_graphicsMemory.reset();
 
 # Platform notes
 
-If you are using the DirectX Tool Kit with the Xbox One XDK or Microsoft GDKX, then you may need to build the Xbox shaders that match your release. Generally this is handled automatically, but if you run into problems you can build them directly from the Xbox Developer Command prompt using ``CompileShaders.cmd xbox`` or ``CompileShaders.cmd gxdk`` / ``CompileShaders.cmd gxdk scarlett``.
+If you are using the DirectX Tool Kit with the Xbox One XDK or Microsoft GDK for Xbox, then you may need to build the Xbox shaders that match your release. Generally this is handled automatically, but if you run into problems you can build them directly from the Xbox Developer Command prompt using ``CompileShaders.cmd xbox`` or ``CompileShaders.cmd gxdk`` / ``CompileShaders.cmd gxdk scarlett``.
 
 **Next lessons:** [[Sprites and textures]], [Game controller input](https://github.com/Microsoft/DirectXTK/wiki/Game-controller-input), [Using the SimpleMath library](https://github.com/Microsoft/DirectXTK/wiki/Using-the-SimpleMath-library), [Adding audio to your project](https://github.com/Microsoft/DirectXTK/wiki/Adding-audio-to-your-project)

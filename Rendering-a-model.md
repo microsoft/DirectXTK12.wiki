@@ -1,7 +1,7 @@
 This lesson loads and draws models in 3D.
 
 # Setup
-First create a new project using the instructions from the first two lessons: [[The basic game loop]] and
+First create a new project using the instructions from the earlier lessons: [[Using DeviceResources]] and
 [[Adding the DirectX Tool Kit]] which we will use for this lesson.
 
 # Creating a model
@@ -21,8 +21,8 @@ meshconvert cup._obj -sdkmesh -nodds -y -flipu
 Then from the top menu in Visual Studio select **Project** / **Add Existing Item...**. Select [cup.sdkmesh](https://github.com/Microsoft/DirectXTK12/wiki/cup.sdkmesh) and click "OK".
 
 ## Technical notes
-* The switch ``-sdkmesh`` selects the output type. The **meshconvert** command-line tool also supports ``-cmo`` and ``-vbo``. See [Geometry formats](https://directxmesh.codeplex.com/wikipage?title=Geometry%20formats) for more information.
-* The switch ``-nods`` causes any texture file name references in the material information of the source file to stay in their original file format (such as ``.png`` or ``.jpg``). Otherwise, it assumes you will be converting all the needed texture files to a ``.dds`` instead.
+* The switch ``-sdkmesh`` selects the output type. The **meshconvert** command-line tool also supports ``-sdkmesh2``, ``-cmo``, and ``-vbo``. See [Geometry formats](https://directxmesh.codeplex.com/wikipage?title=Geometry%20formats) for more information.
+* The switch ``-nodds`` causes any texture file name references in the material information of the source file to stay in their original file format (such as ``.png`` or ``.jpg``). Otherwise, it assumes you will be converting all the needed texture files to a ``.dds`` instead.
 * The ``-flipu`` flips the direction of the texture coordinates. Since [SimpleMath](https://github.com/Microsoft/DirectXTK/wiki/SimpleMath) and these tutorials assume we are using _right-handed viewing coordinates_ and the model was created using _left-handed viewing coordinates_ we have to flip them to get the text in the texture to appear correctly.
 * The switch `-y` indicates that it is ok to overwrite the output file in case you run it multiple times.
 
@@ -44,28 +44,28 @@ std::unique_ptr<DirectX::Model> m_model;
 std::vector<std::shared_ptr<DirectX::IEffect>> m_modelNormal;
 ```
 
-In **Game.cpp**, add to the TODO of **CreateDevice** right after you create ``m_graphicsMemory``:
+In **Game.cpp**, add to the TODO of **CreateDeviceDependentResources** right after you create ``m_graphicsMemory``:
 
 ```cpp
-m_states = std::make_unique<CommonStates>(m_d3dDevice.Get());
+m_states = std::make_unique<CommonStates>(device);
 
-m_model = Model::CreateFromSDKMESH(m_d3dDevice.Get(), L"cup.sdkmesh");
+m_model = Model::CreateFromSDKMESH(device, L"cup.sdkmesh");
 
-ResourceUploadBatch resourceUpload(m_d3dDevice.Get());
+ResourceUploadBatch resourceUpload(device);
 
 resourceUpload.Begin();
 
-m_model->LoadStaticBuffers(m_d3dDevice.Get(), resourceUpload);
-
-m_modelResources = m_model->LoadTextures(m_d3dDevice.Get(), resourceUpload);
+m_modelResources = m_model->LoadTextures(device, resourceUpload);
 
 m_fxFactory = std::make_unique<EffectFactory>(m_modelResources->Heap(), m_states->Heap());
 
-auto uploadResourcesFinished = resourceUpload.End(m_commandQueue.Get());
+auto uploadResourcesFinished = resourceUpload.End(
+    m_deviceResources->GetCommandQueue());
 
 uploadResourcesFinished.wait();
 
-RenderTargetState rtState(DXGI_FORMAT_B8G8R8A8_UNORM, DXGI_FORMAT_D32_FLOAT);
+RenderTargetState rtState(m_deviceResources->GetBackBufferFormat(),
+    m_deviceResources->GetDepthBufferFormat());
 
 EffectPipelineStateDescription pd(
     nullptr,
@@ -74,25 +74,22 @@ EffectPipelineStateDescription pd(
     CommonStates::CullClockwise,
     rtState);
 
-EffectPipelineStateDescription pdAlpha(
-    nullptr,
-    CommonStates::AlphaBlend,
-    CommonStates::DepthDefault,
-    CommonStates::CullClockwise,
-    rtState);
-
-m_modelNormal = m_model->CreateEffects(*m_fxFactory, pd, pdAlpha);
+m_modelNormal = m_model->CreateEffects(*m_fxFactory, pd, pd);
 
 m_world = Matrix::Identity;
 ```
 
-In **Game.cpp**, add to the TODO of **CreateResources**:
+> Our model doesn't use alpha-blending which is why we have used ``pd`` twice in the call to ``CreateEffects``. See below for more details.
+
+In **Game.cpp**, add to the TODO of **CreateWindowSizeDependentResources**:
 
 ```cpp
+auto size = m_deviceResources->GetOutputSize();
+
 m_view = Matrix::CreateLookAt(Vector3(2.f, 2.f, 2.f),
     Vector3::Zero, Vector3::UnitY);
 m_proj = Matrix::CreatePerspectiveFieldOfView(XM_PI / 4.f,
-    float(backBufferWidth) / float(backBufferHeight), 0.1f, 10.f);
+    float(size.right) / float(size.bottom), 0.1f, 10.f);
 ```
 
 In **Game.cpp**, add to the TODO of **OnDeviceLost**:
@@ -109,17 +106,17 @@ In **Game.cpp**, add to the TODO of **Render**:
 
 ```cpp
 ID3D12DescriptorHeap* heaps[] = { m_modelResources->Heap(), m_states->Heap() };
-m_commandList->SetDescriptorHeaps(static_cast<UINT>(std::size(heaps)), heaps);
+commandList->SetDescriptorHeaps(static_cast<UINT>(std::size(heaps)), heaps);
 
 Model::UpdateEffectMatrices(m_modelNormal, m_world, m_view, m_proj);
 
-m_model->Draw(m_commandList.Get(), m_modelNormal.cbegin());
+m_model->Draw(commandList, m_modelNormal.cbegin());
 ```
 
 In **Game.cpp**, add to the TODO of **Update**:
 
 ```cpp
-float time = float(timer.GetTotalSeconds());
+auto time = static_cast<float>(timer.GetTotalSeconds());
 
 m_world = Matrix::CreateRotationZ(cosf(time) * 2.f);
 ```
@@ -132,9 +129,46 @@ Build and run and you will see our cup model rendered with default lighting:
 
 > The render function must set descriptor heaps using ``SetDescriptorHeaps``. This allows the application to use their own heaps instead of the ``EffectTextureFactory`` class for where the textures are in memory. You can freely mix and match heaps in the application, but remember that you can have only a single texture descriptor heap and a single sampler descriptor heap active at any given time.
 
+# Optimizing vertex & index buffers
+
+By default, the Model loaders create the vertex and index buffers using ``GraphicsMemory`` which is "upload heap" memory. You can render directly from this, but it has the same performance as the 'dynamic' VBs/IBs. We can improve rendering performance by transferring the VBs/IBs to dedicated video memory with a call to **LoadStaticBuffers**.
+
+In **Game.cpp** modify the TODO of **CreateDeviceDependentResources**:
+
+```cpp
+...
+m_model = Model::CreateFromSDKMESH(device, L"cup.sdkmesh");
+
+ResourceUploadBatch resourceUpload(device);
+
+resourceUpload.Begin();
+
+m_model->LoadStaticBuffers(device, resourceUpload);
+
+m_modelResources = m_model->LoadTextures(device, resourceUpload);
+...
+```
+
+# Rendering with alpha-blending
+
+To support rendering with proper blending, the Model class maintains two lists of ' parts' for each mesh in the model. One list contains all the opaque parts which use the first ``EffectPipelineDescription`` instance and are drawn first. The other list contains all the parts that require alpha-blending.
+
+The model we are using does not have alpha-blended materials, so we can use the same ``EffectPipelineDescription`` twice above. The more general pattern is to provide one description with opaque settings and one with alpha settings. Assuming we are using non-premultipled alpha for your alpha-blended textures, you'd use:
+
+```cpp
+EffectPipelineStateDescription pdAlpha(
+    nullptr,
+    CommonStates::NonPremultiplied,
+    CommonStates::DepthDefault,
+    CommonStates::CullClockwise,
+    rtState);
+
+m_modelNormal = m_model->CreateEffects(*m_fxFactory, pd, pdAlpha);
+```
+
 # Rendering with different states
 
-In *DirectX Tool Kit for DX12* materials/effects are kept as a distinct phase of loading from the geometry. This is because in DirectX 12, the Pipeline State Objects (PSOs) capture not only the shaders but also all rendering state including the rendering target. That means in practice you will need multiple sets of effects instances for a single model even if you are using the same shaders over again.
+In *DirectX Tool Kit for DX12* materials/effects are kept as a distinct phase of loading from the geometry. This is because in DirectX 12, the Pipeline State Objects (PSOs) capture not only the shaders but also all rendering state including the render target format and configuration. That means in practice you will need multiple sets of effects instances for a single model even if you are using the same shaders over again.
 
 In the **Game.h** file, add the following variable to the bottom of the Game class's private declarations:
 
@@ -142,24 +176,17 @@ In the **Game.h** file, add the following variable to the bottom of the Game cla
 std::vector<std::shared_ptr<DirectX::IEffect>> m_modelWireframe;
 ```
 
-In **Game.cpp**, add to the TODO of **CreateDevice** after you create the ``m_modelNormal`` effect array:
+In **Game.cpp**, add to the TODO of **CreateDeviceDependentResources** after you create the ``m_modelNormal`` effect array:
 
 ```cpp
-EffectPipelineStateDescription pdWireframe(
+EffectPipelineStateDescription pdWire(
     nullptr,
     CommonStates::Opaque,
     CommonStates::DepthDefault,
     CommonStates::Wireframe,
     rtState);
 
-EffectPipelineStateDescription pdWireframeAlpha(
-    nullptr,
-    CommonStates::AlphaBlend,
-    CommonStates::DepthDefault,
-    CommonStates::Wireframe,
-    rtState);
-
-m_modelWireframe = m_model->CreateEffects(*m_fxFactory, pdWireframe, pdWireframeAlpha);
+m_modelWireframe = m_model->CreateEffects(*m_fxFactory, pdWire, pdWire);
 ```
 
 In **Game.cpp**, add to the TODO of **OnDeviceLost**:
@@ -172,11 +199,11 @@ In **Game.cpp**, modify the TODO of **Render**:
 
 ```cpp
 ID3D12DescriptorHeap* heaps[] = { m_modelResources->Heap(), m_states->Heap() };
-m_commandList->SetDescriptorHeaps(static_cast<UINT>(std::size(heaps)), heaps);
+commandList->SetDescriptorHeaps(static_cast<UINT>(std::size(heaps)), heaps);
 
 Model::UpdateEffectMatrices(m_modelWireframe, m_world, m_view, m_proj);
 
-m_model->Draw(m_commandList.Get(), m_modelWireframe.cbegin());
+m_model->Draw(commandList, m_modelWireframe.cbegin());
 ```
 
 Build and run and you will see our cup model rendered with default lighting in wireframe mode:
@@ -185,7 +212,7 @@ Build and run and you will see our cup model rendered with default lighting in w
 
 # Updating effects settings in a model
 
-The Model class creates effects for the loaded materials which are set to default lighting parameters. Because the effects system is flexible, we must first enable [C++ Run-Time Type Information](https://docs.microsoft.com/en-us/cpp/cpp/run-time-type-information) (RTTI) in order to safely discover the various interfaces supported at runtime. From the drop-down menu, select **Project** / **Properties**. Set to "All Configurations" / "All Platforms". On the left-hand tree view select **``C/C++``** / **Language**. Then set "Enable Run-Time Type Information" to "Yes". Click "OK".
+The Model class **CreateEffects** method creates effects for the loaded materials which are set to default lighting parameters. Because the effects system is flexible, we must first enable [C++ Run-Time Type Information](https://docs.microsoft.com/en-us/cpp/cpp/run-time-type-information) (RTTI) in order to safely discover the various interfaces supported at runtime. From the drop-down menu, select **Project** / **Properties**. Set to "All Configurations" / "All Platforms". On the left-hand tree view select **``C/C++``** / **Language**. Then set "Enable Run-Time Type Information" to "Yes". Click "OK".
 
 ![Screenshot C++ RTTI settings](https://github.com/Microsoft/DirectXTK12/wiki/images/settingsRTTI.PNG)
 
@@ -195,12 +222,12 @@ In the **Game.h** file, add the following variable to the bottom of the Game cla
 std::vector<std::shared_ptr<DirectX::IEffect>> m_modelFog;
 ```
 
-In **Game.cpp**, add to the TODO of **CreateDevice** after you create the ``m_modelNormal`` / ``m_modelWireframe`` effect arrays:
+In **Game.cpp**, add to the TODO of **CreateDeviceDependentResources** after you create the ``m_modelNormal`` / ``m_modelWireframe`` effect arrays:
 
 ```cpp
 m_fxFactory->EnableFogging(true);
 m_fxFactory->EnablePerPixelLighting(true);
-m_modelFog = m_model->CreateEffects(*m_fxFactory, pd, pdAlpha);
+m_modelFog = m_model->CreateEffects(*m_fxFactory, pd, pd);
 
 for (auto& effect : m_modelFog)
 {
@@ -233,11 +260,11 @@ In **Game.cpp**, modify the TODO of **Render**:
 
 ```cpp
 ID3D12DescriptorHeap* heaps[] = { m_modelResources->Heap(), m_states->Heap() };
-m_commandList->SetDescriptorHeaps(static_cast<UINT>(std::size(heaps)), heaps);
+commandList->SetDescriptorHeaps(static_cast<UINT>(std::size(heaps)), heaps);
 
 Model::UpdateEffectMatrices(m_modelFog, m_world, m_view, m_proj);
 
-m_model->Draw(m_commandList.Get(), m_modelFog.cbegin());
+m_model->Draw(commandList, m_modelFog.cbegin());
 ```
 
 Build and run to get our cup with a colored light, per-pixel rather than vertex lighting, and fogging enabled.

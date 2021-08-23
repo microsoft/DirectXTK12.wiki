@@ -1,7 +1,8 @@
 This lesson covers the basics of HDR rendering, tone-mapping, and adding HDR10 wide color gamut rendering with _DirectX Tool Kit_.
 
 # Setup
-First create a new project. For this lesson, use the [[DeviceResources]] variant described in [[Using DeviceResources]], then use the instructions in [[Adding the DirectX Tool Kit]].
+First create a new project using the instructions from the previous lessons: [[Using DeviceResources]] and
+[[Adding the DirectX Tool Kit]] which we will use for this lesson.
 
 # Setting up an HDR render target
 
@@ -37,10 +38,12 @@ enum RTDescriptors
 In the **Game.cpp** file, modify the Game class constructor:
 
 ```cpp
-m_deviceResources = std::make_unique<DX::DeviceResources>(DXGI_FORMAT_R10G10B10A2_UNORM);
+m_deviceResources = std::make_unique<DX::DeviceResources>(
+    DXGI_FORMAT_R10G10B10A2_UNORM);
 m_deviceResources->RegisterDeviceNotify(this);
 
-m_hdrScene = std::make_unique<DX::RenderTexture>(DXGI_FORMAT_R16G16B16A16_FLOAT);
+m_hdrScene = std::make_unique<DX::RenderTexture>(
+    DXGI_FORMAT_R16G16B16A16_FLOAT);
 
 XMVECTORF32 color;
 color.v = XMColorSRGBToRGB(Colors::CornflowerBlue);
@@ -204,7 +207,7 @@ m_shape->Draw(commandList);
 In **Game.cpp**, add to the TODO of **Update**:
 
 ```cpp
-float time = float(timer.GetTotalSeconds());
+auto time = static_cast<float>(timer.GetTotalSeconds());
 
 m_world = Matrix::CreateRotationZ(cosf(time) * 2.f);
 

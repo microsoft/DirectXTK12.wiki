@@ -1,7 +1,7 @@
 Here we learn how to render a 2D triangle and the use of the built-in basic effects.
 
 # Setup
-First create a new project using the instructions from the first two lessons: [[The basic game loop]] and
+First create a new project using the instructions from the earlier lessons: [[Using DeviceResources]] and
 [[Adding the DirectX Tool Kit]] which we will use for this lesson.
 
 # Background
@@ -24,12 +24,13 @@ std::unique_ptr<DirectX::BasicEffect> m_effect;
 std::unique_ptr<DirectX::PrimitiveBatch<VertexType>> m_batch;
 ```
 
-In **Game.cpp**, add to the TODO of **CreateDevice** after where you have created ``m_graphicsMemory``:
+In **Game.cpp**, add to the TODO of **CreateDeviceDependentResources** after where you have created ``m_graphicsMemory``:
 
 ```cpp
-m_batch = std::make_unique<PrimitiveBatch<VertexType>>(m_d3dDevice.Get());
+m_batch = std::make_unique<PrimitiveBatch<VertexType>>(device);
 
-RenderTargetState rtState(DXGI_FORMAT_B8G8R8A8_UNORM, DXGI_FORMAT_D32_FLOAT);
+RenderTargetState rtState(m_deviceResources->GetBackBufferFormat(),
+    m_deviceResources->GetDepthBufferFormat());
 
 EffectPipelineStateDescription pd(
     &VertexType::InputLayout,
@@ -38,7 +39,7 @@ EffectPipelineStateDescription pd(
     CommonStates::CullNone,
     rtState);
 
-m_effect = std::make_unique<BasicEffect>(m_d3dDevice.Get(), EffectFlags::VertexColor, pd);
+m_effect = std::make_unique<BasicEffect>(device, EffectFlags::VertexColor, pd);
 ```
 
 In **Game.cpp**, add to the TODO of **OnDeviceLost**:
@@ -51,9 +52,9 @@ m_batch.reset();
 In **Game.cpp**, add to the TODO of **Render**:
 
 ```cpp
-m_effect->Apply(m_commandList.Get());
+m_effect->Apply(commandList);
 
-m_batch->Begin(m_commandList.Get());
+m_batch->Begin(commandList);
 
 VertexPositionColor v1(Vector3(0.f, 0.5f, 0.5f), Colors::Yellow);
 VertexPositionColor v2(Vector3(0.5f, -0.5f, 0.5f), Colors::Yellow);
@@ -73,12 +74,14 @@ Build and run to see a simple yellow triangle rendered in 2D.
 ## Pixel vs. normalized coordinates
 The image above is drawn using coordinates that are independent of the screen resolution and range from ``-1`` to ``+1``.  Resizing the window will result in the same image scaled to the new window. If instead you want to draw using screen pixel coordinates (which match the coordinate system used by [[SpriteBatch]]), then:
 
-In **Game.cpp**, add to the TODO of **CreateResources**:
+In **Game.cpp**, add to the TODO of **CreateWindowSizeDependentResources**:
 
 ```cpp
-Matrix proj = Matrix::CreateScale( 2.f/float(backBufferWidth),
-   -2.f/float(backBufferHeight), 1.f)
-   * Matrix::CreateTranslation( -1.f, 1.f, 0.f );
+auto size = m_deviceResources->GetOutputSize();
+
+Matrix proj = Matrix::CreateScale(2.f / float(size.right),
+    -2.f / float(size.bottom), 1.f)
+    * Matrix::CreateTranslation(-1.f, 1.f, 0.f);
 m_effect->SetProjection(proj);
 ```
 
@@ -89,9 +92,9 @@ If you are not familiar with transformation matrices used in computer graphics, 
 In **Game.cpp**, modify the TODO of **Render**:
 
 ```cpp
-m_effect->Apply(m_commandList.Get());
+m_effect->Apply(commandList);
 
-m_batch->Begin(m_commandList.Get());
+m_batch->Begin(commandList);
 
 VertexPositionColor v1(Vector3(400.f, 150.f, 0.f), Colors::Yellow);
 VertexPositionColor v2(Vector3(600.f, 450.f, 0.f), Colors::Yellow);
@@ -105,7 +108,7 @@ m_batch->End();
 Build and run to get the same image, but if you resize the window the triangle will not change in the second version *if* your window size is 800 by 600.
 
 ## Technical notes
-* The BasicEffect family of shader classes uses shader code built in to the ``DirectXTK.lib`` as static data so there's no need to compile shaders at runtime or to load data files from disk.
+* The BasicEffect family of shader classes uses shader code built in to the ``DirectXTK12.lib`` as static data so there's no need to compile shaders at runtime or to load data files from disk.
 * Internally, both SpriteBatch and PrimitiveBatch make use of a _dynamic_ rather than _static_ vertex buffer object.
 * In Direct3D 12, all shader and state choices must be made when the pipeline state object is created. If you want to use different states or a different render target format you need to create a new [[IEffect]] instance.
 * Since we haven't used any textures yet, we don't need a descriptor heap
@@ -113,7 +116,7 @@ Build and run to get the same image, but if you resize the window the triangle w
 
 # State Objects
 
-The use of ``CullNone`` for our rasterizer state above allows triangles and quads--which in Direct3D are just two triangles--to be drawn with arbitrary winding order. If you modify **CreateDevice** above as follows:
+The use of ``CullNone`` for our rasterizer state above allows triangles and quads--which in Direct3D are just two triangles--to be drawn with arbitrary winding order. If you modify **CreateDeviceDependentResources** above as follows:
 
 ```cpp
 EffectPipelineStateDescription pd(
@@ -178,24 +181,25 @@ enum Descriptors
 };
 ```
 
-In **Game.cpp**, add to the TODO of **CreateDevice** after where you have created ``m_graphicsMemory``:
+In **Game.cpp**, add to the TODO of **CreateDeviceDependentResources** after where you have created ``m_graphicsMemory``:
 
 ```cpp
-m_resourceDescriptors = std::make_unique<DescriptorHeap>(m_d3dDevice.Get(),
+m_resourceDescriptors = std::make_unique<DescriptorHeap>(device,
     Descriptors::Count);
 
-ResourceUploadBatch resourceUpload(m_d3dDevice.Get());
+ResourceUploadBatch resourceUpload(device);
 
 resourceUpload.Begin();
 
 DX::ThrowIfFailed(
-    CreateWICTextureFromFile(m_d3dDevice.Get(), resourceUpload, L"rocks.jpg",
+    CreateWICTextureFromFile(device, resourceUpload, L"rocks.jpg",
     m_texture.ReleaseAndGetAddressOf()));
 
-CreateShaderResourceView(m_d3dDevice.Get(), m_texture.Get(),
+CreateShaderResourceView(device, m_texture.Get(),
     m_resourceDescriptors->GetCpuHandle(Descriptors::Rocks));
 
-auto uploadResourcesFinished = resourceUpload.End(m_commandQueue.Get());
+auto uploadResourcesFinished = resourceUpload.End(
+    m_deviceResources->GetCommandQueue());
 
 uploadResourcesFinished.wait();
 ```
@@ -221,15 +225,15 @@ std::unique_ptr<DirectX::CommonStates> m_states;
 In **Game.cpp**, add to the TODO of **CreateResources**:
 
 ```cpp
-m_states = std::make_unique<CommonStates>(m_d3dDevice.Get());
+m_states = std::make_unique<CommonStates>(device);
 ```
 
-Then in **Game.cpp** modify **CreateDevice**:
+Then in **Game.cpp** modify **CreateDeviceDependentResources**:
 
 ```cpp
 ...
 
-m_effect = std::make_unique<BasicEffect>(m_d3dDevice.Get(), EffectFlags::Texture, pd);
+m_effect = std::make_unique<BasicEffect>(device, EffectFlags::Texture, pd);
 m_effect->SetTexture(m_resourceDescriptors->GetGpuHandle(Descriptors::Rocks), m_states->LinearClamp());
 ```
 
@@ -239,9 +243,9 @@ In **Game.cpp**, modify the TODO of **Render**:
 ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap(), m_states->Heap() };
 commandList->SetDescriptorHeaps(static_cast<UINT>(std::size(heaps)), heaps);
 
-m_effect->Apply(m_commandList.Get());
+m_effect->Apply(commandList);
 
-m_batch->Begin(m_commandList.Get());
+m_batch->Begin(commandList);
 
 VertexPositionTexture v1(Vector3(400.f, 150.f, 0.f), Vector2(.5f, 0));
 VertexPositionTexture v2(Vector3(600.f, 450.f, 0.f), Vector2(1, 1));
@@ -281,28 +285,30 @@ enum Descriptors
 };
 ```
 
-In **Game.cpp**, update the TODO of **CreateDevice**:
+In **Game.cpp**, update the TODO of **CreateDeviceDependentResources**:
 
 ```cpp
-ResourceUploadBatch resourceUpload(m_d3dDevice.Get());
+ResourceUploadBatch resourceUpload(device);
 
 resourceUpload.Begin();
 
 DX::ThrowIfFailed(
-    CreateWICTextureFromFile(m_d3dDevice.Get(), resourceUpload, L"rocks.jpg",
+    CreateWICTextureFromFile(device, resourceUpload, L"rocks.jpg",
     m_texture.ReleaseAndGetAddressOf()));
 
-CreateShaderResourceView(m_d3dDevice.Get(), m_texture.Get(),
+CreateShaderResourceView(device, m_texture.Get(),
     m_resourceDescriptors->GetCpuHandle(Descriptors::Rocks));
 
 DX::ThrowIfFailed(
-    CreateDDSTextureFromFile(m_d3dDevice.Get(), resourceUpload, L"rocks_normalmap.dds",
+    CreateDDSTextureFromFile(device, resourceUpload,
+    L"rocks_normalmap.dds",
     m_normalMap.ReleaseAndGetAddressOf()));
 
-CreateShaderResourceView(m_d3dDevice.Get(), m_normalMap.Get(),
+CreateShaderResourceView(device, m_normalMap.Get(),
     m_resourceDescriptors->GetCpuHandle(Descriptors::NormalMap));
 
-auto uploadResourcesFinished = resourceUpload.End(m_commandQueue.Get());
+auto uploadResourcesFinished = resourceUpload.End(
+    m_deviceResources->GetCommandQueue());
 
 uploadResourcesFinished.wait();
 ```
@@ -329,14 +335,16 @@ Also change the type of effect. Since we are using a flat 2D triangle, the light
 std::unique_ptr<DirectX::NormalMapEffect> m_effect;
 ```
 
-Then in **Game.cpp** modify **CreateDevice**:
+Then in **Game.cpp** modify **CreateDeviceDependentResources**:
 
 ```cpp
 ...
 
 m_effect = std::make_unique<NormalMapEffect>(device, EffectFlags::None, pd);
-m_effect->SetTexture(m_resourceDescriptors->GetGpuHandle(Descriptors::Rocks), m_states->LinearClamp());
-m_effect->SetNormalTexture(m_resourceDescriptors->GetGpuHandle(Descriptors::NormalMap));
+m_effect->SetTexture(m_resourceDescriptors->GetGpuHandle(
+    Descriptors::Rocks), m_states->LinearClamp());
+m_effect->SetNormalTexture(m_resourceDescriptors->GetGpuHandle(
+    Descriptors::NormalMap));
 
 m_effect->EnableDefaultLighting();
 m_effect->SetLightDiffuseColor(0, Colors::Gray);
@@ -364,9 +372,9 @@ In **Game.cpp**, modify the TODO of **Render**:
 ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap(), m_states->Heap() };
 commandList->SetDescriptorHeaps(static_cast<UINT>(std::size(heaps)), heaps);
 
-m_effect->Apply(m_commandList.Get());
+m_effect->Apply(commandList);
 
-m_batch->Begin(m_commandList.Get());
+m_batch->Begin(commandList);
 
 VertexPositionNormalTexture v1(Vector3(400.f, 150.f, 0.f), -Vector3::UnitZ, Vector2(.5f, 0));
 VertexPositionNormalTexture v2(Vector3(600.f, 450.f, 0.f), -Vector3::UnitZ, Vector2(1, 1));

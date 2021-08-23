@@ -1,6 +1,8 @@
-In [[the basic game loop]] lesson, we made use of the **Direct3D12 Game** VS template which has all the relevant Direct3D code in the ``Game`` class including creating the device and swap chain. This makes it easy to teach with, and for the reader to see all the code in one place. This, however, does result in a lot of 'boiler-plate' code in the main ``Game`` class which could be distracting.
+In [[the basic game loop]] lesson, we made use of the **Direct3D12 Game** VS template which has all the relevant Direct3D code in the ``Game`` class including creating the device and swap chain. This makes it easy to teach with, and for the reader to see all the code in one place. This, however, does result in a lot of 'boiler-plate' code in the main ``Game`` class which is distracting for the remainder of our tutorial lessons.
 
-There is therefore a "DR" variant of each of the Direct3D Game VS template in the [VS 2017/2019/2022](https://github.com/walbourn/directx-vs-templates/raw/master/VSIX/Direct3DUWPGame.vsix) VSIX package which adds [[DeviceResources]].
+There is therefore a "DR" variant of each of the Direct3D Game VS templates in the [VS 2017/2019/2022](https://github.com/walbourn/directx-vs-templates/raw/master/VSIX/Direct3DUWPGame.vsix) VSIX package which adds [[DeviceResources]].
+
+> If using the *Microsoft GDK*, then you can use the **Direct3D 12 Desktop Game** or **Direct3D 12 Xbox Game** template for any of the remaining tutorial lessons.
 
 > The standard Universal Windows Platform app ``DirectX12App`` VS templates make use of a similar ``DeviceResources`` abstraction.
 
@@ -70,17 +72,19 @@ While the UWP version will have:
 
 If you prefer to make use of Visual Studio's integrated [CMake](https://docs.microsoft.com/en-us/cpp/build/cmake-projects-in-visual-studio?view=vs-2019) support or a standalone install of CMake, there are ``CMakeLists.txt`` and ``CMakeSettings.json`` files available for download on [directx-vs-templates](https://github.com/walbourn/directx-vs-templates/wiki#cmake-projects).
 
-The simplest way to use these is to open up PowerShell, change to the ``directx-vs-templates/VSIX`` directory, and run the following script which will create a fresh instance of the template set up for CMake development:
+The simplest way to use these is to clone *directx-vs-templates*, open up PowerShell, change to the ``directx-vs-templates/VSIX`` directory, and run the following script which will create a fresh instance of the template set up for CMake development:
 
 ```
 .\createcmake.ps1 ../d3d12game_win32_dr Direct3DGame $Env:USERPROFILE\source\Direct3D12GameDR
 ```
 
+> If using the *Microsoft GDK* and wanting to make use of CMake, see the [**CMakeExample**](https://github.com/microsoft/Xbox-GDK-Samples/tree/main/Samples/Tools/CMakeExample) and [**CMakeGDKExample**](https://github.com/microsoft/Xbox-GDK-Samples/tree/main/Samples/Tools/CMakeGDKExample) samples.
+
 ## COM
 
 The Win32 and UWP templates ensure that COM is initialized. This is required for *DirectX Tool Kit* when using Windows Imaging Component ([WIC](https://docs.microsoft.com/en-us/windows/win32/wic/-wic-lh)) functionality. The Win32 and UWP templates also initialize the Windows Runtime, which is required to use ``Windows.Gaming.Input``.
 
-> **Microsoft GDK**: You'll need to add a call to ``CoInitializeEx(nullptr, COINIT_MULTITHREADED);`` to ``Main.cpp`` to support WIC.
+> When using the *Microsoft GDK* 'Game' templates: You'll need to add a call to ``CoInitializeEx(nullptr, COINIT_MULTITHREADED);`` to ``Main.cpp`` to support WIC.
 
 # Running the application
 Visual Studio will default to the _x64_ platform / _Debug_ configuration which builds an x64 (64-bit) application with debugging enabled. The template contains both _Debug_ and _Release_ configurations for both _x86_ (32-bit) and _x64_ (x64 native 64-bit) platforms, with UWP also including the ARM platforms.
@@ -170,8 +174,6 @@ void Game::CreateDeviceDependentResources()
 }
 ```
 
-> Instead of using the class variable ``m_d3dDevice`` we have to obtain the device interface from the ``DeviceResources`` object. See ``Render`` for how you get the graphics command list from ``DeviceResources``.
-
 The second Game method ``Initialize`` calls is **CreateWindowSizeDependentResources** for creation of objects that depend on the size of the rendering window. Note that this function could be creating these objects for the first time, it could be re-creating already existing objects due to a window-size change, or could be creating 'fresh' objects after a Direct3D device-removed or device-reset case.
 
 ```cpp
@@ -231,8 +233,6 @@ void Game::Render()
     PIXEndEvent(m_deviceResources->GetCommandQueue());
 }
 ```
-
-> Instead of using the class variable ``m_commandList`` we have to obtain the graphics command list interface from the ``DeviceResources`` object. See ``CreateDeviceDependentResources`` for how you get the device from ``DeviceResources``.
 
 ### Prepare
 In the non-DR versions of the template, the ``Clear`` method would perform the initial command list and allocator reset, as well as transition the render target to the proper state which is required to begin rendering a new frame. In the DeviceResources version, this is handled by the ``DeviceResources::Prepare`` method while ``Clear`` still performs the actual render target and depth/stencil buffer clear.
@@ -295,6 +295,8 @@ void Game::Clear()
 
 In DirectX 12, the application is responsible for implementing the swapping of the back buffer. The ``DeviceResources::Present`` method of inserts a barrier to transition the render target to the present state, closes and executes the command list, presents the current frame, and then advances to the next frame. If needed, any fencing or blocking of rendering due to too many queued frames takes place here as well.
 
+It also checks for "device removed" scenarios.
+
 ## Events
 The template includes a number of message handlers that are called for process state changes: **OnActivated**, **OnDeactivated**, **OnSuspending**, **OnResuming**, and **OnWindowSizeChanged**. The UWP version also includes **ValidateDevice**, and display orientation is provided long with the window size.
 
@@ -322,8 +324,14 @@ Many Direct3D functions return an ``HRESULT`` which is the standard for COM APIs
 The Win32 game template makes use of the helper function [ThrowIfFailed](https://github.com/Microsoft/DirectXTK/wiki/ThrowIfFailed) in the ``DX`` C++ namespace declared in ``pch.h``. This is the same helper that is used by the Windows Store and Windows phone VS templates. This helper throws a C++ exception if the standard ``FAILED`` macro returns true for a given ``HRESULT``. This is used for [fail fast](https://en.wikipedia.org/wiki/Fail-fast) error handling.
 
 ```cpp
-DX::ThrowIfFailed(evice->CreateCommandQueue(&queueDesc,
-    IID_PPV_ARGS(m_commandQueue.ReleaseAndGetAddressOf())));
+DX::ThrowIfFailed(device->CreateCommittedResource(
+    &heapProperties,
+    D3D12_HEAP_FLAG_NONE,
+    &depthStencilDesc,
+    D3D12_RESOURCE_STATE_DEPTH_WRITE,
+    &depthOptimizedClearValue,
+    IID_PPV_ARGS(m_depthStencil.ReleaseAndGetAddressOf())
+    ));
 ```
 
 > Do not use ``hr == S_OK`` to check for success. Use ``SUCCEEDED(hr)`` instead.
@@ -337,43 +345,6 @@ The DeviceResources implementation supports using ``DXGI_FORMAT_*_SRGB`` formats
 # Fullscreen
 
 The Win32 desktop and UWP templates implement [immersive fullscreen](https://walbourn.github.io/care-and-feeding-of-modern-swap-chains-3/). You can toggle this using the traditional hotkey ``ALT+Enter``. If you want to default to full-screen at startup, see the ``TODO`` comments in ``Main.cpp``.
-
-# Tutorial series
-You can interchange the DR and non-DR variants by using these instructions:
-
-When directed to add something to ``CreateDevice``, add it to ``CreateDeviceDependentResources`` instead.
-
-When asked to add something to ``CreateResources``, add it to ``CreateWindowSizeDependentResources`` instead.
-
-Anywhere you are asked to use ``m_d3dDevice.Get()``, use ``m_deviceResources->GetD3DDevice()`` instead:
-
-```cpp
-auto device = m_deviceResources->GetD3DDevice();
-m_states = std::make_unique<CommonStates>(device);
-```
-
-Anywhere you are asked to use ``m_d3dCommandList.Get()``, use ``m_deviceResources->GetCommandList()`` instead:
-
-```cpp
-auto commandList = m_deviceResources->GetCommandList();
-m_spriteBatch->Begin(commandList);
-```
-
-Anywhere you are asked to use ``m_commandQueue.Get()``, use ``m_deviceResources->GetCommandQueue()`` instead:
-
-```cpp
-m_graphicsMemory->Commit(m_deviceResources->GetCommandQueue());
-```
-
-When asked to use ``backBufferWidth`` or ``backBufferHeight``, use ``m_deviceResources->GetOutputSize()`` instead:
-
-```cpp
-auto size = m_deviceResources->GetOutputSize();
-m_screenPos.x = size.right / 2.f;
-m_screenPos.y = size.bottom / 2.f;
-```
-
-When asked to use ``backBufferCount``, use ``m_deviceResources->GetBackBufferCount()`` instead.
 
 **Next lesson**: [[Adding the DirectX Tool Kit]]
 

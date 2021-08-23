@@ -76,7 +76,7 @@ The ``D3DX12.H`` utility header is not part of the Windows 10 SDK, nor is it a p
 
 # Samples
 
-For a quick introduction to DirectX 12 programming, take a look at the [Introductory Graphics](https://github.com/Microsoft/Xbox-ATG-Samples#introductory-graphics) samples on [Xbox-ATG-Samples](https://github.com/Microsoft/Xbox-ATG-Samples).
+For a quick introduction to DirectX 12 programming, take a look at the [Introductory Graphics](https://github.com/Microsoft/Xbox-ATG-Samples#introductory-graphics) samples on [Xbox-ATG-Samples](https://github.com/Microsoft/Xbox-ATG-Samples). For the *Microsoft GDK*, these samples are available on [Xbox-GDK-Samples](https://github.com/microsoft/Xbox-GDK-Samples#intrographics).
 
 * Basic drawing: *SimpleTriangle12*
 * Basic texturing: *SimpleTexture12*

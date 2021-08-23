@@ -3,7 +3,7 @@ This lesson covers drawing text using bitmap fonts and the sprite renderer.
 > For a DirectX 12 application, you can also rely on Direct2D/DirectWrite being available which is recommended for true vector-font features such as high quality across a wide range of scales, for complex layouts, or large-alphabet fonts. SpriteFont is intended for low-overhead bitmap-font rendering using a font that can be captured to a single texture. Note UWP on the Xbox One device family does support Direct2D/DirectWrite, but Xbox One XDK does not.
 
 # Setup
-First create a new project using the instructions from the first two lessons: [[The basic game loop]] and
+First create a new project using the instructions from the earlier lessons: [[Using DeviceResources]] and
 [[Adding the DirectX Tool Kit]] which we will use for this lesson.
 
 # Creating a font
@@ -51,22 +51,23 @@ enum Descriptors
 };
 ```
 
-In **Game.cpp**, add to the TODO of **CreateDevice** after where you have created ``m_graphicsMemory``:
+In **Game.cpp**, add to the TODO of **CreateDeviceDependentResources** after where you have created ``m_graphicsMemory``:
 
 ```cpp
-m_resourceDescriptors = std::make_unique<DescriptorHeap>(m_d3dDevice.Get(),
+m_resourceDescriptors = std::make_unique<DescriptorHeap>(device,
     Descriptors::Count);
 
-ResourceUploadBatch resourceUpload(m_d3dDevice.Get());
+ResourceUploadBatch resourceUpload(device);
 
 resourceUpload.Begin();
 
-m_font = std::make_unique<SpriteFont>(m_d3dDevice.Get(), resourceUpload,
+m_font = std::make_unique<SpriteFont>(device, resourceUpload,
     L"myfile.spritefont",
     m_resourceDescriptors->GetCpuHandle(Descriptors::MyFont),
     m_resourceDescriptors->GetGpuHandle(Descriptors::MyFont));
 
-auto uploadResourcesFinished = resourceUpload.End(m_commandQueue.Get());
+auto uploadResourcesFinished = resourceUpload.End(
+    m_deviceResources->GetCommandQueue());
 
 uploadResourcesFinished.wait();
 ```
@@ -91,28 +92,28 @@ std::unique_ptr<DirectX::SpriteBatch> m_spriteBatch;
 DirectX::SimpleMath::Vector2 m_fontPos;
 ```
 
-In **Game.cpp**, modify TODO of **CreateDevice** to include after ``resourceUpload.Begin`` and before the ``resourceUpload.End``:
+In **Game.cpp**, modify TODO of **CreateDeviceDependentResources** to include after ``resourceUpload.Begin`` and before the ``resourceUpload.End``:
 
 ```cpp
-RenderTargetState rtState(DXGI_FORMAT_B8G8R8A8_UNORM, DXGI_FORMAT_D32_FLOAT);
+RenderTargetState rtState(m_deviceResources->GetBackBufferFormat(),
+    m_deviceResources->GetDepthBufferFormat());
 
 SpriteBatchPipelineStateDescription pd(rtState);
-m_spriteBatch = std::make_unique<SpriteBatch>(m_d3dDevice.Get(), resourceUpload, pd);
+m_spriteBatch = std::make_unique<SpriteBatch>(device, resourceUpload, pd);
 ```
 
-In **Game.cpp**, add to the TODO of **CreateResources**:
+In **Game.cpp**, add to the TODO of **CreateWindowSizeDependentResources**:
 
 ```cpp
-D3D12_VIEWPORT viewport = { 0.0f, 0.0f,
-    static_cast<float>(backBufferWidth), static_cast<float>(backBufferHeight),
-    D3D12_MIN_DEPTH, D3D12_MAX_DEPTH };
+auto viewport = m_deviceResources->GetScreenViewport();
 m_spriteBatch->SetViewport(viewport);
 
-m_fontPos.x = backBufferWidth / 2.f;
-m_fontPos.y = backBufferHeight / 2.f;
+auto size = m_deviceResources->GetOutputSize();
+m_fontPos.x = float(size.right) / 2.f;
+m_fontPos.y = float(size.bottom) / 2.f;
 ```
 
-> If using the UWP template, you also need to add ``m_spriteBatch->SetRotation(m_outputRotation);`` to handle display orientation changes.
+> If using the UWP template, you also need to add ``m_spriteBatch->SetRotation(m_deviceResources->GetRotation());`` to handle display orientation changes.
 
 In **Game.cpp**, add to the TODO of **OnDeviceLost**:
 
@@ -124,9 +125,9 @@ In **Game.cpp**, modify the TODO section of **Render** to be:
 
 ```cpp
 ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap() };
-m_commandList->SetDescriptorHeaps(static_cast<UINT>(std::size(heaps)), heaps);
+commandList->SetDescriptorHeaps(static_cast<UINT>(std::size(heaps)), heaps);
 
-m_spriteBatch->Begin(m_commandList.Get());
+m_spriteBatch->Begin(commandList);
 
 const wchar_t* output = L"Hello World";
 
@@ -146,15 +147,21 @@ Build and run to see our text string centered in the middle of the rendering win
 
 # Using ``std::wstring`` for text
 
+In **pch.h** after the other ``#include`` statements, add:
+
+```cpp
+#include <string>
+```
+
 In **Game.cpp**, modify the TODO section of **Render** to be:
 
 ```cpp
 std::wstring output = std::wstring(L"Hello") + std::wstring(L" World");
 
 ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap() };
-m_commandList->SetDescriptorHeaps(static_cast<UINT>(std::size(heaps)), heaps);
+commandList->SetDescriptorHeaps(static_cast<UINT>(std::size(heaps)), heaps);
 
-m_spriteBatch->Begin(m_commandList.Get());
+m_spriteBatch->Begin(commandList);
 
 Vector2 origin = m_font->MeasureString(output.c_str()) / 2.f;
 
@@ -171,8 +178,8 @@ Build and run to see our text string centered in the middle of the rendering win
 In **pch.h** after the other ``#include`` statements, add:
 
 ```cpp
-#include <locale>
 #include <codecvt>
+#include <locale>
 ```
 
 In **Game.cpp**, modify the TODO section of **Render** to be:
@@ -183,9 +190,9 @@ std::wstring_convert<std::codecvt_utf8<wchar_t>> converter;
 std::wstring output = converter.from_bytes(ascii);
 
 ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap() };
-m_commandList->SetDescriptorHeaps(static_cast<UINT>(std::size(heaps)), heaps);
+commandList->SetDescriptorHeaps(static_cast<UINT>(std::size(heaps)), heaps);
 
-m_spriteBatch->Begin(m_commandList.Get());
+m_spriteBatch->Begin(commandList);
 
 Vector2 origin = m_font->MeasureString(output.c_str()) / 2.f;
 
@@ -203,9 +210,9 @@ In **Game.cpp**, modify the TODO section of **Render** to be:
 
 ```cpp
 ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap() };
-m_commandList->SetDescriptorHeaps(static_cast<UINT>(std::size(heaps)), heaps);
+commandList->SetDescriptorHeaps(static_cast<UINT>(std::size(heaps)), heaps);
 
-m_spriteBatch->Begin(m_commandList.Get());
+m_spriteBatch->Begin(commandList);
 
 const wchar_t* output = L"Hello World";
 
@@ -232,9 +239,9 @@ In **Game.cpp**, modify the TODO section of **Render** to be:
 
 ```cpp
 ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap() };
-m_commandList->SetDescriptorHeaps(static_cast<UINT>(std::size(heaps)), heaps);
+commandList->SetDescriptorHeaps(static_cast<UINT>(std::size(heaps)), heaps);
 
-m_spriteBatch->Begin(m_commandList.Get());
+m_spriteBatch->Begin(commandList);
 
 const wchar_t* output = L"Hello World";
 

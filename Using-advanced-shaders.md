@@ -1,7 +1,7 @@
-In this lesson we learn about other built-in shader types and some of their uses.
+In this lesson we learn about additional built-in shader types and some of their uses.
 
 # Setup
-First create a new project using the instructions from the first two lessons: [[The basic game loop]] and
+First create a new project using the instructions from the earlier lessons: [[Using DeviceResources]] and
 [[Adding the DirectX Tool Kit]] which we will use for this lesson.
 
 # Environment mapping
@@ -16,10 +16,12 @@ In the **Game.h** file, add the following variables to the bottom of the Game cl
 DirectX::SimpleMath::Matrix m_world;
 DirectX::SimpleMath::Matrix m_view;
 DirectX::SimpleMath::Matrix m_proj;
+
 std::unique_ptr<DirectX::CommonStates> m_states;
 std::unique_ptr<DirectX::GeometricPrimitive> m_shape;
 std::unique_ptr<DirectX::EnvironmentMapEffect> m_effect;
 std::unique_ptr<DirectX::DescriptorHeap> m_resourceDescriptors;
+
 Microsoft::WRL::ComPtr<ID3D12Resource> m_texture;
 Microsoft::WRL::ComPtr<ID3D12Resource> m_cubemap;
 
@@ -31,34 +33,35 @@ enum Descriptors
 };
 ```
 
-In **Game.cpp**, add to the TODO of **CreateDevice** after where you have created ``m_graphicsMemory``:
+In **Game.cpp**, add to the TODO of **CreateDeviceDependentResources** after where you have created ``m_graphicsMemory``:
 
 ```cpp
-RenderTargetState rtState(DXGI_FORMAT_B8G8R8A8_UNORM, DXGI_FORMAT_D32_FLOAT);
+RenderTargetState rtState(m_deviceResources->GetBackBufferFormat(),
+    m_deviceResources->GetDepthBufferFormat());
 
-m_resourceDescriptors = std::make_unique<DescriptorHeap>(m_d3dDevice.Get(),
+m_resourceDescriptors = std::make_unique<DescriptorHeap>(device,
     Descriptors::Count);
 
-ResourceUploadBatch resourceUpload(m_d3dDevice.Get());
+ResourceUploadBatch resourceUpload(device);
 
 resourceUpload.Begin();
 
 DX::ThrowIfFailed(
-    CreateDDSTextureFromFile(m_d3dDevice.Get(), resourceUpload, L"wood.dds",
+    CreateDDSTextureFromFile(device, resourceUpload, L"wood.dds",
         m_texture.ReleaseAndGetAddressOf(), false));
 
-CreateShaderResourceView(m_d3dDevice.Get(), m_texture.Get(),
+CreateShaderResourceView(device, m_texture.Get(),
     m_resourceDescriptors->GetCpuHandle(Descriptors::Wood));
 
 bool isCubeMap = false;
 DX::ThrowIfFailed(
-    CreateDDSTextureFromFile(m_d3dDevice.Get(), resourceUpload, L"cubemap.dds",
+    CreateDDSTextureFromFile(device, resourceUpload, L"cubemap.dds",
         m_cubemap.ReleaseAndGetAddressOf(), false, 0, nullptr, &isCubeMap));
 
-CreateShaderResourceView(m_d3dDevice.Get(), m_cubemap.Get(),
+CreateShaderResourceView(device, m_cubemap.Get(),
     m_resourceDescriptors->GetCpuHandle(Descriptors::EnvMap), isCubeMap);
 
-m_states = std::make_unique<CommonStates>(m_d3dDevice.Get());
+m_states = std::make_unique<CommonStates>(device);
 
 EffectPipelineStateDescription pd(
     &GeometricPrimitive::VertexType::InputLayout,
@@ -67,7 +70,7 @@ EffectPipelineStateDescription pd(
     CommonStates::CullNone,
     rtState);
 
-m_effect = std::make_unique<EnvironmentMapEffect>(m_d3dDevice.Get(),
+m_effect = std::make_unique<EnvironmentMapEffect>(device,
     EffectFlags::Lighting | EffectFlags::Fresnel, pd);
 m_effect->EnableDefaultLighting();
 
@@ -80,21 +83,25 @@ m_shape = GeometricPrimitive::CreateTeapot();
 
 m_world = Matrix::Identity;
 
-auto uploadResourcesFinished = resourceUpload.End(m_commandQueue.Get());
+auto uploadResourcesFinished = resourceUpload.End(
+    m_deviceResources->GetCommandQueue());
 
 uploadResourcesFinished.wait();
 ```
 
-In **Game.cpp**, add to the TODO of **CreateResources**:
+In **Game.cpp**, add to the TODO of **CreateWindowSizeDependentResources**:
 
 ```cpp
+auto size = m_deviceResources->GetOutputSize();
+
 m_view = Matrix::CreateLookAt(Vector3(2.f, 2.f, 2.f),
     Vector3::Zero, Vector3::UnitY);
 m_proj = Matrix::CreatePerspectiveFieldOfView(XM_PI / 4.f,
-    float(backBufferWidth) / float(backBufferHeight), 0.1f, 10.f);
+    float(size.right) / float(size.bottom), 0.1f, 10.f);
 
 m_effect->SetView(m_view);
 m_effect->SetProjection(m_proj);
+
 ```
 
 In **Game.cpp**, add to the TODO of **OnDeviceLost**:
@@ -112,18 +119,18 @@ In **Game.cpp**, add to the TODO of **Render**:
 
 ```cpp
 ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap(), m_states->Heap() };
-m_commandList->SetDescriptorHeaps(static_cast<UINT>(std::size(heaps)), heaps);
+commandList->SetDescriptorHeaps(static_cast<UINT>(std::size(heaps)), heaps);
 
 m_effect->SetWorld(m_world);
-m_effect->Apply(m_commandList.Get());
+m_effect->Apply(commandList);
 
-m_shape->Draw(m_commandList.Get());
+m_shape->Draw(commandList);
 ```
 
 In **Game.cpp**, add to the TODO of **Update**:
 
 ```cpp
-float time = float(timer.GetTotalSeconds());
+auto time = static_cast<float>(timer.GetTotalSeconds());
 
 m_world = Matrix::CreateRotationZ(cosf(time) * 2.f);
 ```
@@ -144,7 +151,11 @@ Build and run to see the effect of animating the Fresnel factor.
 
 ## Technical Notes
 
-> In versions of the tookit before August 2020, the creation of the environment map effect would be ``m_effect = std::make_unique<EnvironmentMapEffect>(m_d3dDevice.Get(), EffectFlags::Lighting, pd);`` or ``m_effect = std::make_unique<EnvironmentMapEffect>(m_d3dDevice.Get(), EffectFlags::Lighting, pd, true);``. In current versions, the defaulted bool parameters have been replaced with ``EffectFlags::Fresnel`` and ``EffectFlags::Specular``.
+The EnvironmentMapEffect shader is computing a 3D reflection vector from the eye direction determined from the view matrix and the normal vector of the pixel. The result is used to index into the cubemap. This results in the 'mirror-like' appearance of the material.
+
+For dynamic environments, you can generate the cubemap at runtime by rendering the scene using six camera directions around a sample-point and capturing the result in a low-resolution cubemap. Since this requires additional rendering passes, this is typically done occasionally rather than every frame.
+
+> In versions of the tookit before August 2020, the creation of the environment map effect would be ``m_effect = std::make_unique<EnvironmentMapEffect>(device, EffectFlags::Lighting, pd);`` or ``m_effect = std::make_unique<EnvironmentMapEffect>(device, EffectFlags::Lighting, pd, true);``. In current versions, the defaulted bool parameters have been replaced with ``EffectFlags::Fresnel`` and ``EffectFlags::Specular``.
 
 # Normal mapping
 
@@ -176,7 +187,7 @@ Also change the definition of **m_effect**:
 std::unique_ptr<DirectX::NormalMapEffect> m_effect;
 ```
 
-In **Game.cpp**, add to the TODO of **CreateDevice** with the other texture loading:
+In **Game.cpp**, add to the TODO of **CreateDeviceDependentResources** with the other texture loading:
 
 ```cpp
 DX::ThrowIfFailed(
@@ -190,9 +201,10 @@ CreateShaderResourceView(device, m_normalTexture.Get(),
 And change the creation of the effect:
 
 ```cpp
-m_effect = std::make_unique<NormalMapEffect>(m_d3dDevice.Get(), EffectFlags::None, pd);
+m_effect = std::make_unique<NormalMapEffect>(device, EffectFlags::None, pd);
 
-m_effect->SetNormalTexture(m_resourceDescriptors->GetGpuHandle(Descriptors::NormalMap));
+m_effect->SetNormalTexture(
+    m_resourceDescriptors->GetGpuHandle(Descriptors::NormalMap));
 ```
 
 You'll also need to comment out the calls to **SetEnvironmentMap** and **SetFresnelFactor**.
@@ -222,7 +234,7 @@ std::unique_ptr<DirectX::DebugEffect> m_effect;
 In **Game.cpp**, change the creation of the effect:
 
 ```cpp
-m_effect = std::make_unique<DebugEffect>(m_d3dDevice.Get());
+m_effect = std::make_unique<DebugEffect>(device);
 
 m_effect->SetHemisphericalAmbientColor(Colors::DarkBlue, Colors::Purple);
 ```
@@ -241,7 +253,9 @@ Build and run to see the debug effect rendering a blue/purple gradient teapot:
 
 * [[DualTextureEffect]] is used to render a material with two textures applied. This requires the input layout to contain a second set of _texture coordinates_. This does not perform vertex or per-pixel lighting, as the second texture is most often a [lightmap](https://en.wikipedia.org/wiki/Lightmap) with statically computed lighting information.  ``.SDKMESH`` and the [Content Exporter](https://aka.ms/dxsdkcontentexporter) support exporting light-mapped models which utilize this effect (see ``-lightmaps``).
 
-* The [[AlphaTestEffect]] is used to perform pixel rejection based on an alpha reference value and function selection. It's primarily to implement techniques that relied on legacy Direct3D 9 alpha testing render state. This effect is independent of the depth/stencil tests set in ``D3D12_DEPTH_STENCIL_DESC.DepthFunc`` and ``StencilFunc``.
+* The [[AlphaTestEffect]] is used to perform pixel rejection based on an alpha reference value and function selection. It's primarily to implement techniques that relied on [legacy Direct3D 9 alpha testing](https://docs.microsoft.com/en-us/windows/win32/direct3d9/alpha-testing-state) render state. This effect is independent of the depth/stencil tests set in ``D3D12_DEPTH_STENCIL_DESC.DepthFunc`` and ``StencilFunc``.
+
+> *DGSLEffect* is not supported for DirectX Tool Kit for DirectX 12 since it's specific to Shader Model 4.0.
 
 **Next lessons:** [[Using HDR rendering]]
 
