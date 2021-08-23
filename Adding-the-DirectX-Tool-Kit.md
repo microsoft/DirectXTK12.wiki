@@ -178,6 +178,10 @@ In **Game.cpp**, add to the TODO of **OnDeviceLost**:
 m_graphicsMemory.reset();
 ```
 
+## Technical notes
+
+In DirectX 12, the application must manage the lifetime of all video memory resources. The **GraphicsMemory** class is a helper for managing allocations and lifetimes for an 'upload heap'. This is used for constant buffers, dynamic vertex & index buffers, and as a source for copying data to 'dedicated video memory' on the GPU. Lifetime is managed by 'fences' which are injected once per frame, in combination with reference counts. The **Commit** method must be called once-per-frame to ensure proper tracking and cleanup.
+
 # Platform notes
 
 If you are using the DirectX Tool Kit with the Xbox One XDK or Microsoft GDK for Xbox, then you may need to build the Xbox shaders that match your release. Generally this is handled automatically, but if you run into problems you can build them directly from the Xbox Developer Command prompt using ``CompileShaders.cmd xbox`` or ``CompileShaders.cmd gxdk`` / ``CompileShaders.cmd gxdk scarlett``.
