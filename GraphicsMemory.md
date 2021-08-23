@@ -159,7 +159,7 @@ semantics.
 
 # Remark
 
-The memory managed by **GraphicsMemory** is a ``D3D12_HEAP_TYPE_UPLOAD`` heap, and is allocated with ``D3D12_HEAP_FLAG_NONE``.
+The memory managed by **GraphicsMemory** is a ``D3D12_HEAP_TYPE_UPLOAD`` heap, and is allocated with ``D3D12_HEAP_FLAG_NONE``. Each allocation is created with ``D3D12_RESOURCE_FLAG_NONE``.
 
 The **Allocate** method takes an _alignment_ optional parameter that defaults to 16-byte (paragraph) alignment. Graphics memory allocations should always use 4-byte (DWORD) alignment or greater.
 
