@@ -74,7 +74,7 @@ In your application's solution, right-click on the Solution and use **Add \ Exis
  </tr>
  <tr>
   <td>DirectXTK_GDK_2019</td>
-  <td>Windows 10 and Xbox games building with VS 2019 using the <a href="https://github.com/microsoft/gdk">Microsoft GDK</a>.</td>
+  <td>Windows 10 and Xbox games building with VS 2019 using the <a href="http://aka.ms/gamedevdocs">Microsoft GDK</a>.</td>
  </tr>
 </table>
 
@@ -91,7 +91,7 @@ In your application's solution, right-click on the Solution and use **Add \ Exis
  </tr>
  <tr>
   <td>DirectXTK_GDK_2019</td>
-  <td>Windows 10 and Xbox games building with VS 2019 using the <a href="https://github.com/microsoft/gdk">Microsoft GDK</a>.</td>
+  <td>Windows 10 and Xbox games building with VS 2019 using the <a href="http://aka.ms/gamedevdocs">Microsoft GDK</a>.</td>
  </tr>
  <tr>
   <td>DirectXTK_XboxOneXDK_2017</td>
