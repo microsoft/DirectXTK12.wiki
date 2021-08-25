@@ -46,7 +46,7 @@ BasicPostProcess can be configured to use various pixel shaders when creating th
 
 # Example
 
-If drawing a single texture which fills the render viewport, then using the **Copy** operation above is faster than using [[SpriteBatch]].
+If drawing a single texture which fills the render viewport, then using the **Copy** effect above is faster than using [[SpriteBatch]].
 
 ```cpp
 std::unique_ptr<BasicPostProcess> postProcess;
