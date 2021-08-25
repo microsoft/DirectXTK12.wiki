@@ -445,6 +445,10 @@ Build and run to see our cat drawing over a sunset background.
 
 ![Screenshot of cat sprite](https://github.com/Microsoft/DirectXTK/wiki/images/screenshotSpriteCat5.PNG)
 
+## Technical note
+
+If we were only drawing the background (i.e. a single 'sprite' that fills an entire viewport), then using [[BasicPostProcess]]'s Copy operation is faster than ``SpriteBatch``.
+
 # More to explore
 
 * The various techniques demonstrated in the [DirectX 11 tutorials](https://github.com/microsoft/DirectXTK/wiki/More-tricks-with-sprites) all apply to DirectX 12 ``SpriteBatch`` as well such as animated sprites and scrolling backgrounds.
