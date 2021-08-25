@@ -257,7 +257,7 @@ Build and run to see the debug effect rendering a blue/purple gradient teapot:
 
 > *DGSLEffect* is not supported for DirectX Tool Kit for DirectX 12 since it's specific to Shader Model 4.0.
 
-**Next lessons:** [[Using HDR rendering]]
+**Next lessons:** [[Multistream rendering and instancing]]
 
 # Further reading
 
