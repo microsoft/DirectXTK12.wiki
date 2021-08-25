@@ -103,6 +103,7 @@ The official samples for DirectX 12 are available on [GitHub](https://github.com
 * [[3D shapes]]
 * [[Rendering a model]]
 * [[Using advanced shaders]]
+* [[Multistream rendering and instancing]]
 * [[Using HDR rendering]]
 
 ## Input, Math, Audio
