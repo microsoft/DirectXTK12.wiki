@@ -77,7 +77,7 @@ Here the first vertex buffer has enough data for *one* instance, and the second 
 
 # More to explore
 
-GPU instancing is also supported by [[DebugEffect]] and [[PBREffect]]
+* GPU instancing is also supported by [[DebugEffect]] and [[PBREffect]]
 
 **Next lessons:** [[Using HDR rendering]]
 
