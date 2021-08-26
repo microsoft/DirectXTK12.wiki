@@ -2,6 +2,8 @@ This effect implements a Disney-style (Roughness/Metalness workflow) Physically-
 
 See also [[Effects]], [[PBREffectFactory|EffectFactory]]
 
+**Related tutorials:** [[Multistream rendering and instancing]]
+
 ![PBR effect](https://github.com/Microsoft/DirectXTK/wiki/images/pbreffect.png)
 
 # Header
@@ -28,7 +30,7 @@ EffectPipelineStateDescription pd(
 effect = std::make_unique<PBREffect>(device, EffectFlags::None, pd);
 ```
 
-In addition to the usual effect flags, this effect also supports ``EffectFlags::Emissive`` and ``EffectFlags::Velocity``. 
+In addition to the usual effect flags, this effect also supports ``EffectFlags::Emissive`` and ``EffectFlags::Velocity``.
 
 For exception safety, it is recommended you make use of the C++ [RAII](http://en.wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
 
@@ -132,4 +134,3 @@ Christian Schüler, "Normal Mapping without Precomputed Tangents", *ShaderX 5*,
 [Art Pipeline for glTF](https://www.khronos.org/blog/art-pipeline-for-gltf)
 
 J.M.P. van Waveren and Ignacio Castaño, "Real-Time Normal Map DXT Compression", id Software, February 2008 [PDF](http://developer.download.nvidia.com/whitepapers/2008/real-time-normal-map-dxt-compression.pdf) (note: BC5 is "tangent-space 3Dc")
-
