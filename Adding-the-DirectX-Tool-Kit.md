@@ -142,7 +142,6 @@ std::unique_ptr<DirectX::GraphicsMemory> m_graphicsMemory;
 In **Game.cpp**, add to the TODO of **CreateDeviceDependentResources**:
 
 ```cpp
-auto device = m_deviceResources->GetD3DDevice();
 m_graphicsMemory = std::make_unique<GraphicsMemory>(device);
 ```
 
