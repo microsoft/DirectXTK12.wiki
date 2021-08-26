@@ -314,7 +314,7 @@ If manipulating ``XMFLOAT3X4`` directly, the translation is in ``_14``, ``_24``,
 
 # Instanced Models
 
-To render **Model** with instancing, you must create the effects with instancing enabled, update the PSOs with the instancing input layout, and call ``DrawInstanced`` for each **ModelMeshPart**.
+To render **Model** with instancing, you must create the effects with instancing enabled, create the PSOs with the instancing input layout, and call ``DrawInstanced`` for each **ModelMeshPart**.
 
 Here's a basic outline of implementing this:
 
