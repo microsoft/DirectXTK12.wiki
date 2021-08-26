@@ -324,6 +324,48 @@ instancedModel = Model::CreateFromSDKMESH(device, L"mymodel.sdkmesh");
 // mymodel.sdkmesh must have vertex normals, vertex texture coordinates, and
 // define normal maps in the materials so it uses NormalMapEffect or PBREffect.
 
+static const D3D12_INPUT_ELEMENT_DESC s_instElements[] =
+{
+    // XMFLOAT3X4
+    { "InstMatrix",  0, DXGI_FORMAT_R32G32B32A32_FLOAT, 1, D3D12_APPEND_ALIGNED_ELEMENT, D3D12_INPUT_CLASSIFICATION_PER_INSTANCE_DATA, 1 },
+    { "InstMatrix",  1, DXGI_FORMAT_R32G32B32A32_FLOAT, 1, D3D12_APPEND_ALIGNED_ELEMENT, D3D12_INPUT_CLASSIFICATION_PER_INSTANCE_DATA, 1 },
+    { "InstMatrix",  2, DXGI_FORMAT_R32G32B32A32_FLOAT, 1, D3D12_APPEND_ALIGNED_ELEMENT, D3D12_INPUT_CLASSIFICATION_PER_INSTANCE_DATA, 1 },
+};
+
+for (auto mit = m_cubeInst->meshes.begin(); mit != m_cubeInst->meshes.end(); ++mit)
+{
+    auto mesh = mit->get();
+    assert(mesh != 0);
+
+    for (auto it = mesh->opaqueMeshParts.begin(); it != mesh->opaqueMeshParts.end(); ++it)
+    {
+        auto part = it->get();
+        assert(part != 0);
+
+        auto il = part->vbDecl;
+
+        // Since vbDecl can be a shared pointer, make sure we don't add this multiple times.
+        bool foundInst = false;
+        for (const auto& fit : *il)
+        {
+            if (_stricmp(fit.SemanticName, "InstMatrix") == 0)
+            {
+                foundInst = true;
+            }
+        }
+
+        if (!foundInst)
+        {
+            il->push_back(s_instElements[0]);
+            il->push_back(s_instElements[1]);
+            il->push_back(s_instElements[2]);
+        }
+    }
+
+    // Skipping alphaMeshParts for this model since we know it's empty...
+    assert(mesh->alphaMeshParts.empty());
+}
+
 modelResources = instancedModel->LoadTextures(device, resourceUpload);
 
 EffectPipelineStateDescription pd(
