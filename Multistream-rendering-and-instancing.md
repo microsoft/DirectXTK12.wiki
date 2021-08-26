@@ -304,7 +304,7 @@ Build and run to see the spheres moving individually.
 
 ## Technical note
 
-The ``XMFLOAT3X4`` data type is a little different than the other **DirectXMath** / [[SimpleMath]] types used in *DirectX Tool Kit*. It's a column-major transformation matrix. Normally we use row-major in DirectX samples, and when moving to a shader we transpose it as we set it into the Constant Buffer to  fit into HLSL's default of column-major.
+The ``XMFLOAT3X4`` data type is a little different than the other **DirectXMath** / [SimpleMath](https://github.com/microsoft/DirectXTK/wiki/SimpleMath) types used in *DirectX Tool Kit*. It's a column-major transformation matrix. Normally we use row-major in DirectX samples, and when moving to a shader we transpose it as we set it into the Constant Buffer to  fit into HLSL's default of column-major.
 
 The ``XMFLOAT3X4`` data type was introduced in [DirectXMath version 3.13](https://walbourn.github.io/directxmath-3-13/) to support DirectX Raytracing which used this column-major form in the API. It's a compact way to encode a '4x3' matrix where the last column is ``0, 0, 0, 1`` (i.e. a matrix which can encode affine 3D transformations like translation, scale, and rotation but *not* perspective projection). We transpose it to column-major and it fits neatly into three ``XMVECTOR`` values as the last row is implicitly ``0 0 0 1``. As you see above, we build a row-major ``XMMATRIX`` transformation matrix and then you can use ``XMStoreFloat3x4`` which will transpose it as it's written to the buffer.
 
