@@ -332,14 +332,14 @@ static const D3D12_INPUT_ELEMENT_DESC s_instElements[] =
     { "InstMatrix",  2, DXGI_FORMAT_R32G32B32A32_FLOAT, 1, D3D12_APPEND_ALIGNED_ELEMENT, D3D12_INPUT_CLASSIFICATION_PER_INSTANCE_DATA, 1 },
 };
 
-for (auto mit = instancedModel->meshes.begin(); mit != instancedModel->meshes.end(); ++mit)
+for (auto& mit : instancedModel->meshes)
 {
-    auto mesh = mit->get();
+    auto mesh = mit.get();
     assert(mesh != 0);
 
-    for (auto it = mesh->opaqueMeshParts.begin(); it != mesh->opaqueMeshParts.end(); ++it)
+    for (auto& it : mesh->opaqueMeshParts)
     {
-        auto part = it->get();
+        auto part = it.get();
         assert(part != 0);
 
         auto il = part->vbDecl;
@@ -395,12 +395,12 @@ vertexBufferInst.SizeInBytes = static_cast<UINT>(instBytes);
 vertexBufferInst.StrideInBytes = sizeof(XMFLOAT3X4);
 commandList->IASetVertexBuffers(1, 1, &vertexBufferInst);
 
-for (auto mit = instancedModel->meshes.cbegin(); mit != instancedModel->meshes.cend(); ++mit)
+for (const auto& mit : instancedModel->meshes)
 {
-    auto mesh = mit->get();
+    auto mesh = mit.get();
     assert(mesh != 0);
 
-    for (auto it = mesh->opaqueMeshParts.cbegin(); it != mesh->opaqueMeshParts.cend(); ++it)
+    for (const auto& it : mesh->opaqueMeshParts)
     {
         auto part = it->get();
         assert(part != 0);

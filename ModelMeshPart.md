@@ -68,12 +68,12 @@ void DrawInstanced(ID3D12GraphicsCommandList* commandList,
 Here's an example of custom drawing for a Model:
 
 ```cpp
-for (auto mit = model->meshes.cbegin(); mit != model->meshes.cend(); ++mit)
+for (const auto& mit : model->meshes)
 {
-    auto mesh = mit->get();
+    auto mesh = mit.get();
     assert(mesh != 0);
 
-    for (auto it = mesh->opaqueMeshParts.cbegin(); it != mesh->opaqueMeshParts.cend(); ++it)
+    for (const auto& it : mesh->opaqueMeshParts)
     {
         auto part = it->get();
         assert(part != 0);

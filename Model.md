@@ -156,7 +156,7 @@ commandList->SetDescriptorHeaps(static_cast<UINT>(std::size(heaps)), heaps);
 
 Model::UpdateEffectMatrices(modelEffects, world, view, projection);
 
-model->Draw(commandList, modelEffects.begin());
+model->Draw(commandList, modelEffects.cbegin());
 ```
 
 > To provide flexibility, setting the proper descriptor heaps to render with via ``SetDescriptorHeaps`` is left to the caller. You can create as many heaps as you wish in your application, but remember that you can have only a single texture descriptor heap and a single sampler descriptor heap active at a given time.
@@ -180,18 +180,18 @@ The standard Draw method invokes the ``DrawOpaque`` and ``DrawAlpha`` template f
 std::list<std::unique_ptr<Model>> models;
 
 // Draw opaque parts
-for( auto mit = models.cbegin(); mit != models.cend(); ++mit )
+for(const auto& mit : models)
 {
-    auto model = mit->get();
+    auto model = mit.get();
     assert( model != 0 );
 
     model->DrawOpaque(commandList, /*effect array for this model*/);
 }
 
 // Draw alpha parts (should really be done in back-to-front sorted order)
-for( auto mit = models.cbegin(); mit != models.cend(); ++mit )
+for(const auto& mit : models)
 {
-    auto model = mit->get();
+    auto model = mit.get();
     assert( model != 0 );
 
     model->DrawAlpha(commandList, /*effect array for this model*/);
