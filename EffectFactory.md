@@ -84,13 +84,15 @@ fxFactory->ReleaseCache();
 # Effects options
 Because of the DirectX 12 Pipeline State Object (PSO) model, all effect options must be determined at the time the effect is created.
 
-* **EnableInstancing** is used to determine if ``EffectFlags::Instancing`` will be used for the effects that support it. _This method is only supported by EffectFactory._
+> These methods are specific to EffectFactory and are not part of the ``IEffectFactory`` interface.
 
-* **EnablePerPixelLighting** is used to determine if ``EffectFlags::PerPixelLighting`` will be used. This defaults to true. _This method is only supported by EffectFactory._
+* **EnableInstancing** is used to determine if ``EffectFlags::Instancing`` will be used for the effects that support it.
 
-* **EnableNormalMapEffect** is used to determine of [[NormalMapEffect]] is used for models containing normal-map textures. This defaults to true. If set to false, it will use [[BasicEffect]] instead for these materials. _This method is only supported by EffectFactory._
+* **EnablePerPixelLighting** is used to determine if ``EffectFlags::PerPixelLighting`` will be used. This defaults to true.
 
-* **EnableFogging** is used to determine if ``EffectFlags::Fog`` will be used. This defaults to false. _This method is only supported by EffectFactory._
+* **EnableNormalMapEffect** is used to determine of [[NormalMapEffect]] is used for models containing normal-map textures. This defaults to true. If set to false, it will use [[BasicEffect]] instead for these materials.
+
+* **EnableFogging** is used to determine if ``EffectFlags::Fog`` will be used. This defaults to false.
 
 # Threading model
 Creation of resources is fully asynchronous, so you can create many effects at the same time.
