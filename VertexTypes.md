@@ -1,14 +1,16 @@
-The VertexTypes.h header defines these commonly used vertex data structures:
+The **VertexTypes.h** header defines these commonly used vertex data structures:
 
-* VertexPosition
-* VertexPositionColor
-* VertexPositionTexture
-* VertexPositionDualTexture
-* VertexPositionNormal
-* VertexPositionColorTexture
-* VertexPositionNormalColor
-* VertexPositionNormalTexture
-* VertexPositionNormalColorTexture
+| Structure | Stride |
+|---|---
+| VertexPosition | 12 bytes |
+| VertexPositionColor | 28 bytes |
+| VertexPositionTexture | 20 bytes |
+| VertexPositionDualTexture | 28 bytes |
+| VertexPositionNormal | 24 bytes |
+| VertexPositionColorTexture  | 36 bytes |
+| VertexPositionNormalColor | 40 bytes |
+| VertexPositionNormalTexture | 32 bytes |
+| VertexPositionNormalColorTexture  |  48 bytes |
 
 # Header
 ```cpp
@@ -62,4 +64,8 @@ The ``.SDKMESH`` format describes input layouts as Direct3D 9 style vertex decls
 
 # Remarks
 
-The DirectX 11 version of _DirectX Tool Kit_ also defines ``VertexPositionNormalTangentColorTexture`` and ``VertexPositionNormalTangentColorTextureSkinning`` created to support the Visual Studio DGSL/CMO content pipeline which is not implemented for DirectX 12.
+* The DirectX 11 version of _DirectX Tool Kit_ also defines ``VertexPositionNormalTangentColorTexture`` and ``VertexPositionNormalTangentColorTextureSkinning`` created to support the Visual Studio DGSL/CMO content pipeline which is not implemented for DirectX 12.
+
+* *DirectX Tool Kit* built-in [[Effects]] that require a tangent-space compute the tangent/bi-tangent in the shader from the normal and texture coordinates to simplify usage.
+
+Christian Schüler, "Normal Mapping without Precomputed Tangents", *ShaderX 5*, Chapter 2.6, pp. 131 – 140 and [this blog post](http://www.thetenthplanet.de/archives/1180)
