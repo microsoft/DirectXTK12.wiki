@@ -49,7 +49,6 @@ ppMerge = std::make_unique<DualPostProcess>(device, rtstate, DualPostProcess::Me
 
 // Both must be in D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE state
 
-ppMerge->SetEffect(DualPostProcess::Merge);
 ppMerge->SetSourceTexture(m_resourceDescriptors->GetGpuHandle(Descriptors::Texture1));
 ppMerge->SetSourceTexture2(m_resourceDescriptors->GetGpuHandle(Descriptors::Texture2));
 
