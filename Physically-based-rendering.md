@@ -20,6 +20,10 @@ Another important aspect of PBR is that real world lighting is not well modeled 
 
 > **UNDER CONSTRUCTION**
 
+# More to explore
+
+* See the **SimplePBR12** sample for [UWP](https://github.com/microsoft/Xbox-ATG-Samples/tree/master/UWPSamples/Graphics/SimplePBR12_UWP) / [Xbox](https://github.com/microsoft/Xbox-ATG-Samples/tree/master/XDKSamples/Graphics/SimplePBR12_Xbox) for more details on the shader implementation used by the tool kit.
+
 **Next lessons:** [Game controller input](https://github.com/Microsoft/DirectXTK/wiki/Game-controller-input), [Using the SimpleMath library](https://github.com/Microsoft/DirectXTK/wiki/Using-the-SimpleMath-library), [Adding the DirectX Tool Kit for Audio](https://github.com/Microsoft/DirectXTK/wiki/Adding-the-DirectX-Tool-Kit-for-Audio)
 
 # Further Reading
