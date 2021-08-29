@@ -35,3 +35,26 @@ DualPostProcess can be configured to use various pixel shaders when creating the
 * ``SetMergeParameters`` is used to set the two weights for the _Merge_ shader. Setting these to 0.5,0.5 will blend two images, while setting them both to 1.0 will add the two images together.
 
 * ``SetBloomCombineParameters`` sets the various parameters for the _BloomCombine_ shader as the final pass of implementing a bloom effect.
+
+# Example
+
+A simple use of the *Merge* effect would be to dissolve between two textures (either or both of which could be render textures):
+
+```cpp
+ppMerge = std::make_unique<DualPostProcess>(device, rtstate, DualPostProcess::Merge);
+
+// Texture1 is SRV descriptor for the first texture
+
+// Texture2 is SRV descriptor for the second texture
+
+// Both must be in D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE state
+
+ppMerge->SetEffect(DualPostProcess::Merge);
+ppMerge->SetSourceTexture(m_resourceDescriptors->GetGpuHandle(Descriptors::Texture1));
+ppMerge->SetSourceTexture2(m_resourceDescriptors->GetGpuHandle(Descriptors::Texture2));
+
+// Smoothly animate the value t from 0.0 to 1.0 over the time you want the dissolve to take.
+
+ppMerge->SetMergeParameters(t, 1.f - t);
+ppMerge->Process(commandList);
+```
