@@ -23,7 +23,7 @@ postProcess = std::make_unique<BasicPostProcess>(device, rtState, BasicPostProce
 
 # Usage
 
-To make use of post-processing, you typically render the scene to a offscreen render texture.
+To make use of post-processing, you typically render the scene to a offscreen render texture--see [[RenderTexture]] helper.
 
 ```cpp
 auto heapProperties = CD3DX12_HEAP_PROPERTIES(D3D12_HEAP_TYPE_DEFAULT);
@@ -91,6 +91,112 @@ The post-processing system provides a ``IPostProcess`` interface to simplify use
 
 ```cpp
 void Process(ID3D12GraphicsCommandList* commandList);
+```
+
+# Example
+
+A Bloom or Glow post-processing effect can be achieved with the following series of post-processing passes:
+
+```cpp
+ppBloomExtract = std::make_unique<BasicPostProcess>(device, rtState,
+    BasicPostProcess::BloomExtract);
+
+ppBloomBlur = std::make_unique<BasicPostProcess>(device, rtState,
+    BasicPostProcess::BloomBlur);
+
+ppBloomCombine = std::make_unique<DualPostProcess>(device, rtState,
+    DualPostProcess::BloomCombine);
+
+// The scene is rendered to a render texture sceneTex with the
+// SceneTex SRV descriptor
+
+// blur1Tex, blur1Tex, Blur1RT is a render texture typically half-sized
+// in both width & height of the original scene to save memory
+
+// Blur2Tex, blur2Tex, Blur2RT is another half-sized render texture
+
+{
+    auto barrier = CD3DX12_RESOURCE_BARRIER::Transition(sceneTex.Get(),
+        D3D12_RESOURCE_STATE_RENDER_TARGET,
+        D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE, 0);
+    commandList->ResourceBarrier(1, &barrier);
+}
+
+// Pass 1 (scene -> blur1)
+ppBloomExtract->SetSourceTexture(resourceDescriptors->GetGpuHandle(Descriptors::SceneTex), sceneTex.Get());
+ppBloomExtract->SetBloomExtractParameter(0.25f);
+
+auto blurRT1 = rtvDescriptors->GetCpuHandle(RTDescriptors::Blur1RT);
+commandList->OMSetRenderTargets(1, &blurRT1, FALSE, nullptr);
+
+ppBloomExtract->Process(commandList);
+
+{
+    auto barrier = CD3DX12_RESOURCE_BARRIER::Transition(blur1Tex.Get(),
+        D3D12_RESOURCE_STATE_RENDER_TARGET,
+        D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE, 0);
+    commandList->ResourceBarrier(1, &barrier);
+}
+
+// Pass 2 (blur1 -> blur2)
+ppBloomBlur->SetSourceTexture(resourceDescriptors->GetGpuHandle(Descriptors::Blur1Tex), blur1Tex.Get());
+ppBloomBlur->SetBloomBlurParameters(true, 4.f, 1.f);
+
+auto blurRT2 = rtvDescriptors->GetCpuHandle(RTDescriptors::Blur2RT);
+commandList->OMSetRenderTargets(1, &blurRT2, FALSE, nullptr);
+
+ppBloomBlur->Process(commandList);
+
+{
+    CD3DX12_RESOURCE_BARRIER barriers[2] =
+    {
+        CD3DX12_RESOURCE_BARRIER::Transition(blur1Tex.Get(),
+        D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE,
+        D3D12_RESOURCE_STATE_RENDER_TARGET, 0),
+        CD3DX12_RESOURCE_BARRIER::Transition(blur2Tex.Get(),
+        D3D12_RESOURCE_STATE_RENDER_TARGET,
+        D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE, 0),
+    };
+    commandList->ResourceBarrier(2, barriers);
+}
+
+// Pass 3 (blur2 -> blur1)
+ppBloomBlur->SetSourceTexture(resourceDescriptors->GetGpuHandle(Descriptors::Blur2Tex), blur2Tex.Get());
+ppBloomBlur->SetBloomBlurParameters(false, 4.f, 1.f);
+
+commandList->OMSetRenderTargets(1, &blurRT1, FALSE, nullptr);
+
+ppBloomBlur->Process(commandList);
+
+{
+    auto barrier = CD3DX12_RESOURCE_BARRIER::Transition(blur1Tex.Get(),
+        D3D12_RESOURCE_STATE_RENDER_TARGET,
+        D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE, 0);
+    commandList->ResourceBarrier(1, &barrier);
+}
+
+// Pass 4 (scene+blur1 -> rt)
+ppBloomCombine->SetSourceTexture(resourceDescriptors->GetGpuHandle(Descriptors::SceneTex));
+ppBloomCombine->SetSourceTexture2(resourceDescriptors->GetGpuHandle(Descriptors::Blur1Tex));
+ppBloomCombine->SetBloomCombineParameters(1.25f, 1.f, 1.f, 1.f);
+
+auto rtvDescriptor = deviceResources->GetRenderTargetView();
+commandList->OMSetRenderTargets(1, &rtvDescriptor, FALSE, nullptr);
+
+ppBloomCombine->Process(commandList);
+
+{
+    CD3DX12_RESOURCE_BARRIER barriers[2] =
+    {
+        CD3DX12_RESOURCE_BARRIER::Transition(blur1Tex.Get(),
+            D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE,
+            D3D12_RESOURCE_STATE_RENDER_TARGET, 0),
+        CD3DX12_RESOURCE_BARRIER::Transition(blur2Tex.Get(),
+            D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE,
+            D3D12_RESOURCE_STATE_RENDER_TARGET, 0),
+    };
+    commandList->ResourceBarrier(2, barriers);
+}
 ```
 
 # Remarks
