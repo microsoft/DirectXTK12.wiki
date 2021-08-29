@@ -23,7 +23,7 @@ postProcess = std::make_unique<BasicPostProcess>(device, rtState, BasicPostProce
 
 # Usage
 
-To make use of post-processing, you typically render the scene to a offscreen render texture--see [[RenderTexture]] helper.
+To make use of post-processing, you typically render the scene to a offscreen render texture.
 
 ```cpp
 auto heapProperties = CD3DX12_HEAP_PROPERTIES(D3D12_HEAP_TYPE_DEFAULT);
@@ -75,7 +75,8 @@ Then you render the scene as normal. When the scene is fully rendered, you then 
     commandList->OMSetRenderTargets(1, &rtvDescriptor, FALSE, nullptr);
 }
 
-postProcess->SetSourceTexture(resourceDescriptors->GetGpuHandle(Descriptors::SceneTex), sceneTex.Get());
+postProcess->SetSourceTexture(resourceDescriptors->GetGpuHandle(Descriptors::SceneTex),
+    sceneTex.Get());
 postProcess->Process(commandList);
 ```
 
@@ -123,7 +124,8 @@ ppBloomCombine = std::make_unique<DualPostProcess>(device, rtState,
 }
 
 // Pass 1 (scene -> blur1)
-ppBloomExtract->SetSourceTexture(resourceDescriptors->GetGpuHandle(Descriptors::SceneTex), sceneTex.Get());
+ppBloomExtract->SetSourceTexture(resourceDescriptors->GetGpuHandle(Descriptors::SceneTex),
+    sceneTex.Get());
 ppBloomExtract->SetBloomExtractParameter(0.25f);
 
 auto blurRT1 = rtvDescriptors->GetCpuHandle(RTDescriptors::Blur1RT);
@@ -139,7 +141,8 @@ ppBloomExtract->Process(commandList);
 }
 
 // Pass 2 (blur1 -> blur2)
-ppBloomBlur->SetSourceTexture(resourceDescriptors->GetGpuHandle(Descriptors::Blur1Tex), blur1Tex.Get());
+ppBloomBlur->SetSourceTexture(resourceDescriptors->GetGpuHandle(Descriptors::Blur1Tex),
+    blur1Tex.Get());
 ppBloomBlur->SetBloomBlurParameters(true, 4.f, 1.f);
 
 auto blurRT2 = rtvDescriptors->GetCpuHandle(RTDescriptors::Blur2RT);
@@ -161,7 +164,8 @@ ppBloomBlur->Process(commandList);
 }
 
 // Pass 3 (blur2 -> blur1)
-ppBloomBlur->SetSourceTexture(resourceDescriptors->GetGpuHandle(Descriptors::Blur2Tex), blur2Tex.Get());
+ppBloomBlur->SetSourceTexture(resourceDescriptors->GetGpuHandle(Descriptors::Blur2Tex),
+    blur2Tex.Get());
 ppBloomBlur->SetBloomBlurParameters(false, 4.f, 1.f);
 
 commandList->OMSetRenderTargets(1, &blurRT1, FALSE, nullptr);
