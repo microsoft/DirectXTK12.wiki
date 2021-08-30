@@ -30,6 +30,11 @@ Build and run to see the sphere rendered with a reflective metal appearance:
 
 ![Screenshot of textured sphere](https://github.com/Microsoft/DirectXTK/wiki/images/screenshotSphere2PBR.PNG)
 
+
+## Technical note
+
+The use of the emissive texture is optional and controlled by the ``EffectFlags::Emissive`` flag. Any textured use of **PBREffect** requires albeto, normal, and roughness/metalness/ambient-occlusion maps.
+
 # Rendering a PBR Model
 
 *DirectX Tool Kit* supports "SDKMESH version 2", which is the venerable DirectX SDK sample mesh file format updated with PBR-style materials information. Follow the instructions from [[Rendering a model]] with these differences:
