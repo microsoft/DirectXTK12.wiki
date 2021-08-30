@@ -183,7 +183,11 @@ In DirectX 12, the application must manage the lifetime of all video memory reso
 
 # Shader Model 6
 
-As of the **June 2021** release of *DirectX Tool Kit for DX12*, the library requires Shader Model 6 support. The May 2021 or later version of the [directx-vs-templates]() for DirectX 12 already include the relevant ``CheckFeatureSupport`` to validate this at startup. For more details, see [[Shader Model 6]].
+As of the **June 2021** release of *DirectX Tool Kit for DX12*, the library requires Shader Model 6 support. The May 2021 or later version of the [directx-vs-templates]() for DirectX 12 already include the relevant ``CheckFeatureSupport`` to validate this at startup. For more details, see [[Shader Model 6]]. If you see this debug message in your output window running this template, then you should see if your hardware has newer drivers and that you are on Windows 10 (14393) or later:
+
+```
+ERROR: Shader Model 6.0 is not supported
+```
 
 # Platform notes
 
