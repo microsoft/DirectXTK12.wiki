@@ -181,6 +181,10 @@ m_graphicsMemory.reset();
 
 In DirectX 12, the application must manage the lifetime of all video memory resources. The **GraphicsMemory** class is a helper for managing allocations and lifetimes for an 'upload heap'. This is used for constant buffers, dynamic vertex & index buffers, and as a source for copying data to 'dedicated video memory' on the GPU. Lifetime is managed by 'fences' which are injected once per frame, in combination with reference counts. The **Commit** method must be called once-per-frame to ensure proper tracking and cleanup.
 
+# Shader Model 6
+
+As of the **June 2021** release of *DirectX Tool Kit for DX12*, the library requires Shader Model 6 support. The May 2021 or later version of the [directx-vs-templates]() for DirectX 12 already include the relevant ``CheckFeatureSupport`` to validate this at startup. For more details, see [[Shader Model 6]].
+
 # Platform notes
 
 If you are using the DirectX Tool Kit with the Xbox One XDK or Microsoft GDK for Xbox, then you may need to build the Xbox shaders that match your release. Generally this is handled automatically, but if you run into problems you can build them directly from the Xbox Developer Command prompt using ``CompileShaders.cmd xbox`` or ``CompileShaders.cmd gxdk`` / ``CompileShaders.cmd gxdk scarlett``.
