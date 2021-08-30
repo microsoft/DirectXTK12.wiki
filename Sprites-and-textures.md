@@ -465,7 +465,7 @@ If we were only drawing the background (i.e. a single 'sprite' that fills an ent
 
 * You can use [custom texture sampler states](https://github.com/Microsoft/DirectXTK12/wiki/SpriteBatch#texture-sampler) for special effects utilizing [texture addressing](https://docs.microsoft.com/en-us/windows/win32/api/d3d12/ne-d3d12-d3d12_texture_address_mode). You can also achieve a 'pixel art' look by using ``CommonStates::PointClamp``.
 
-* Since all DirectX 12 hardware is at least Feature Level 11.0, you can count on BC4, BC5, BC6, and BC7 compression format support.
+* Since all DirectX 12 hardware is at least Feature Level 11.0, you can count on BC4, BC5, BC6, and BC7 compression format support, as well as texture arrays, for your texture resources.
 
 **Next lesson:** [[Drawing text]]
 
