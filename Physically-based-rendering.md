@@ -296,20 +296,32 @@ DX::ThrowIfFailed(
         L"Sphere2Mat_baseColor.png",
         m_albetoMap.ReleaseAndGetAddressOf()));
 
+CreateShaderResourceView(device, m_albetoMap.Get(),
+    m_resourceDescriptors->GetCpuHandle(Descriptors::AlbetoMap));
+
 DX::ThrowIfFailed(
     CreateWICTextureFromFile(device, resourceUpload,
         L"Sphere2Mat_normal.png",
         m_normalMap.ReleaseAndGetAddressOf()));
+
+CreateShaderResourceView(device, m_normalMap.Get(),
+    m_resourceDescriptors->GetCpuHandle(Descriptors::NormalMap));
 
 DX::ThrowIfFailed(
     CreateWICTextureFromFile(device, resourceUpload,
         L"Sphere2Mat_occlusionRoughnessMetallic.png",
         m_rmaMap.ReleaseAndGetAddressOf()));
 
+CreateShaderResourceView(device, m_rmaMap.Get(),
+    m_resourceDescriptors->GetCpuHandle(Descriptors::RMAMap));
+
 DX::ThrowIfFailed(
     CreateWICTextureFromFile(device, resourceUpload,
         L"Sphere2Mat_emissive.png",
         m_emissiveMap.ReleaseAndGetAddressOf()));
+
+CreateShaderResourceView(device, m_emissiveMap.Get(),
+    m_resourceDescriptors->GetCpuHandle(Descriptors::EmissiveMap));
 ```
 
 In **Game.cpp**, add to the TODO of **CreateDeviceDependentResources**:
