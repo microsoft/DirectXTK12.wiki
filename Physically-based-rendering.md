@@ -12,9 +12,23 @@ The proponents of PBR rendering have gone back to the foundational [rendering eq
 
 Another important aspect of PBR is that real world lighting is not well modeled by trivial point, directional, or spot light sources. Area lighting or other global illumination systems are expensive and/or complex to implement in real-time systems, so for the purposes of *DirectX Tool Kit*'s PBR implementation we make of [image-based lighting](https://en.wikipedia.org/wiki/Image-based_lighting). Specifically the ambient lighting environment consists of two specially formulated cubemaps, in addition to direct lighting from up to 3 directional lights.
 
-# PBREffect
+# Setup
+First create a new project using the instructions from the previous lessons: [[Using DeviceResources]] and
+[[Adding the DirectX Tool Kit]] which we will use for this lesson.
+
+# A simple PBR+HDR test scene
 
 > **UNDER CONSTRUCTION**
+
+Build and run to see the sphere rendered with a reflective metal appearance:
+
+![Screenshot of sphere](https://github.com/Microsoft/DirectXTK/wiki/images/screenshotSpherePBR.PNG)
+
+# Adding PBR Textures
+
+> **UNDER CONSTRUCTION**
+
+![Screenshot of textured sphere](https://github.com/Microsoft/DirectXTK/wiki/images/screenshotSphere2PBR.PNG)
 
 # Rendering a PBR Model
 
@@ -49,6 +63,8 @@ for (auto& it : modelNormal)
 
 * See the **SimplePBR12** sample for [UWP](https://github.com/microsoft/Xbox-ATG-Samples/tree/master/UWPSamples/Graphics/SimplePBR12_UWP) / [Xbox](https://github.com/microsoft/Xbox-ATG-Samples/tree/master/XDKSamples/Graphics/SimplePBR12_Xbox) for more details on the shader implementation used by the tool kit.
 
+* **PBREffect** supports [[GPU Instancing|Multistream rendering and instancing]].
+
 **Next lessons:** [Game controller input](https://github.com/Microsoft/DirectXTK/wiki/Game-controller-input), [Using the SimpleMath library](https://github.com/Microsoft/DirectXTK/wiki/Using-the-SimpleMath-library), [Adding the DirectX Tool Kit for Audio](https://github.com/Microsoft/DirectXTK/wiki/Adding-the-DirectX-Tool-Kit-for-Audio)
 
 # Further Reading
@@ -64,4 +80,3 @@ Burley et al. "Physically-Based Shading at Disney", SIGGRAPH 2012 Course: Practi
 SIGGRAPH Course: [2012](http://blog.selfshadow.com/publications/s2012-shading-course/) [2013](http://blog.selfshadow.com/publications/s2013-shading-course/) [2014](http://blog.selfshadow.com/2014/08/12/physically-based-shading-at-siggraph-2014/) [2015](http://blog.selfshadow.com/publications/s2015-shading-course/) [2016](http://blog.selfshadow.com/publications/s2016-shading-course/) [2017](https://blog.selfshadow.com/publications/s2017-shading-course/) [2020](https://blog.selfshadow.com/publications/s2020-shading-course/)
 
 [Art Pipeline for glTF](https://www.khronos.org/blog/art-pipeline-for-gltf)
-
