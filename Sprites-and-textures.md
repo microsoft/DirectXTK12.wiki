@@ -179,7 +179,7 @@ Build and run we are rendering our 'clean' cat with premultiplied alpha:
 ## Technical notes
 
 * The switch ``-pmalpha`` causes the **texconv** command-line tool to convert the image to premultiplied alpha before saving the ``.dds`` file. This assumes the source image is in straight-alpha.
-* The switch ``-m 1`` disables the generation of _mipmaps_ for the image. By default, the tool generates a full set of mipmaps when converting to a ``.dds``, but since our source image is not a power of two in width & height, it also generates a warning message about use with feature level 9.x devices. For standard sprites, we typically do not make use of _mipmaps_.
+* The switch ``-m 1`` disables the generation of _mipmaps_ for the image. By default, the tool generates a full set of mipmaps when converting to a ``.dds``, but since our source image is not a power of two in width & height, it also generates a warning message about use with feature level 9.x devices. For standard sprites, we typically do not make use of _mipmaps_. For DirectX 12, you can also use ``-fl 11.0``.
 * The switch ``-f BC3_UNORM`` selects the ``DXGI_FORMAT_BC3_UNORM`` format for the resulting ``.dds`` file. In combination with the ``-pmalpha`` switch, this results in the "DXT4" [block-compression format](https://walbourn.github.io/direct3d-11-textures-and-block-compression/) being used.
 
 # Rotating a sprite
@@ -465,7 +465,7 @@ If we were only drawing the background (i.e. a single 'sprite' that fills an ent
 
 * You can use [custom texture sampler states](https://github.com/Microsoft/DirectXTK12/wiki/SpriteBatch#texture-sampler) for special effects utilizing [texture addressing](https://docs.microsoft.com/en-us/windows/win32/api/d3d12/ne-d3d12-d3d12_texture_address_mode). You can also achieve a 'pixel art' look by using ``CommonStates::PointClamp``.
 
-* Since all DirectX 12 hardware is at least Feature Level 11.0, you can count on BC4, BC5, BC6, and BC7 compression format support, as well as texture and cubemap arrays, for your texture resources.
+* Since all DirectX 12 hardware is at least Hardware Feature Level 11.0, you can count on BC4, BC5, BC6, and BC7 compression format support, as well as texture and cubemap arrays, for your texture resources.
 
 **Next lesson:** [[Drawing text]]
 
