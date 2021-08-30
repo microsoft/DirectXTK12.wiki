@@ -18,7 +18,32 @@ Another important aspect of PBR is that real world lighting is not well modeled 
 
 # Rendering a PBR Model
 
-> **UNDER CONSTRUCTION**
+*DirectX Tool Kit* supports "SDKMESH version 2", which is the venerable DirectX SDK sample mesh file format updated with PBR-style materials information. Follow the instructions from [[Rendering a model]] with these differences:
+
+* The [meshconvert](http://go.microsoft.com/fwlink/?LinkID=324981) and [DirectX SDK Samples Content Exporter](https://github.com/walbourn/contentexporter) utilities both support a ``-sdkmesh2`` command-line switch to export PBR materials information.
+
+* You need an HDR render setup per [[Using HDR rendering]].
+
+* Make use of **PBREffectFactory** instead of ``EffectFactory`` which will create ``PBREffect`` instances.
+
+* Be sure to set the IBL textures before rendering:
+
+```cpp
+auto radianceTex = m_resourceDescriptors->GetGpuHandle(Descriptors::RadianceIBL);
+auto diffuseDesc = m_radiance->GetDesc();
+auto irradianceTex = m_resourceDescriptors->GetGpuHandle(Descriptors::IrradianceIBL);
+
+for (auto& it : modelNormal)
+{
+    auto pbr = dynamic_cast<PBREffect*>(it.get());
+    if (pbr)
+    {
+        pbr->SetIBLTextures(radianceTex,
+            diffuseDesc.MipLevels, irradianceTex,
+            m_states->AnisotropicClamp());
+    }
+}
+```
 
 # More to explore
 
