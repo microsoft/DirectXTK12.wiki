@@ -245,10 +245,98 @@ Build and run to see the sphere rendered with a reflective metal appearance:
 
 # Adding PBR Textures
 
-> **UNDER CONSTRUCTION**
+While **PBREffect** does have a basic 'constant' shader, the real impact of PBR materials requires the use of texture maps. Save the files [Sphere2Mat_baseColor.png](https://github.com/Microsoft/DirectXTK/wiki/media/Sphere2Mat_baseColor.png), [Sphere2Mat_normal.png](https://github.com/Microsoft/DirectXTK/wiki/media/Sphere2Mat_normal.png), [Sphere2Mat_occlusionRoughnessMetallic.png](https://github.com/Microsoft/DirectXTK/wiki/media/Sphere2Mat_occlusionRoughnessMetallic.png), and [Sphere2Mat_emissive.png](https://github.com/Microsoft/DirectXTK/wiki/media/Sphere2Mat_emissive.png) to your project directory and add them to your project.
+
+In the **Game.h** file, add the following variable to the bottom of the Game class's private declarations:
+
+```cpp
+Microsoft::WRL::ComPtr<ID3D12Resource> m_albetoMap;
+Microsoft::WRL::ComPtr<ID3D12Resource> m_normalMap;
+Microsoft::WRL::ComPtr<ID3D12Resource> m_rmaMap;
+Microsoft::WRL::ComPtr<ID3D12Resource> m_emissiveMap;
+```
+
+In the **Game.h** file, modify the Descriptors enum:
+
+```cpp
+enum Descriptors
+{
+    SceneTex,
+    RadianceIBL,
+    IrradianceIBL,
+    AlbetoMap,
+    NormalMap,
+    RMAMap,
+    EmissiveMap,
+    Count
+};
+```
+
+In **Game.cpp**, modify the effect creation in **CreateDeviceDependentResources**:
+
+```cpp
+{
+    EffectPipelineStateDescription pd(
+        &GeometricPrimitive::VertexType::InputLayout,
+        CommonStates::Opaque,
+        CommonStates::DepthDefault,
+        CommonStates::CullCounterClockwise,
+        hdrState);
+
+    m_effect = std::make_unique<PBREffect>(device,
+        EffectFlags::Texture | EffectFlags::Emissive, pd);
+}
+```
+
+In **Game.cpp**, add to the TODO of **CreateDeviceDependentResources** in the scope of the ``ResourceUploadBatch``:
+
+```cpp
+DX::ThrowIfFailed(
+    CreateWICTextureFromFile(device, resourceUpload,
+        L"Sphere2Mat_baseColor.png",
+        m_albetoMap.ReleaseAndGetAddressOf()));
+
+DX::ThrowIfFailed(
+    CreateWICTextureFromFile(device, resourceUpload,
+        L"Sphere2Mat_normal.png",
+        m_normalMap.ReleaseAndGetAddressOf()));
+
+DX::ThrowIfFailed(
+    CreateWICTextureFromFile(device, resourceUpload,
+        L"Sphere2Mat_occlusionRoughnessMetallic.png",
+        m_rmaMap.ReleaseAndGetAddressOf()));
+
+DX::ThrowIfFailed(
+    CreateWICTextureFromFile(device, resourceUpload,
+        L"Sphere2Mat_emissive.png",
+        m_emissiveMap.ReleaseAndGetAddressOf()));
+```
+
+In **Game.cpp**, add to the TODO of **CreateDeviceDependentResources**:
+
+```cpp
+m_effect->SetSurfaceTextures(
+    m_resourceDescriptors->GetGpuHandle(Descriptors::AlbetoMap),
+    m_resourceDescriptors->GetGpuHandle(Descriptors::NormalMap),
+    m_resourceDescriptors->GetGpuHandle(Descriptors::RMAMap),
+    m_states->AnisotropicClamp());
+
+m_effect->SetEmissiveTexture(
+    m_resourceDescriptors->GetGpuHandle(Descriptors::EmissiveMap));
+```
+
+In **Game.cpp**, add to the TODO of **OnDeviceLost**:
+
+```cpp
+m_albetoMap.Reset();
+m_normalMap.Reset();
+m_rmaMap.Reset();
+m_emissiveMap.Reset();
+```
+
+Build and run to see the sphere rendered a more complex material.
 
 ![Screenshot of textured sphere](https://github.com/Microsoft/DirectXTK/wiki/images/screenshotSphere2PBR.PNG)
-
 
 ## Technical note
 
