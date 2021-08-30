@@ -14,7 +14,7 @@ Add to the **Game.h** file to the ``#include`` section:
 #include "RenderTexture.h"
 ```
 
-In the **Game.h** file, add the following variable to the bottom of the Game class's private declarations:
+In the **Game.h** file, add the following variable to the bottom of the Game class's private declarations (right after the ``m_graphicsMemory`` variable you already added as part of setup):
 
 ```cpp
 std::unique_ptr<DX::RenderTexture> m_hdrScene;
@@ -50,9 +50,9 @@ color.v = XMColorSRGBToRGB(Colors::CornflowerBlue);
 m_hdrScene->SetClearColor(color);
 ```
 
-> We are using ``DXGI_FORMAT_R16G16B16A16_FLOAT`` for the HDR render target. Other reasonable options include ``DXGI_FORMAT_R32G32B32A32_FLOAT``, or ``DXGI_FORMAT_R11G1B10_FLOAT``. ``DXGI_FORMAT_R32G32B32_FLOAT`` (a 96 bits-per-pixel format) support is often optional for various rendering operations, so might not be supported by your GPU. ``DXGI_FORMAT_R9G9B9E5_SHAREDEXP`` is not typically supported for render targets.
+> We are using ``DXGI_FORMAT_R16G16B16A16_FLOAT`` for the HDR render target. Other reasonable options include ``DXGI_FORMAT_R32G32B32A32_FLOAT`` or ``DXGI_FORMAT_R11G1B10_FLOAT``. ``DXGI_FORMAT_R32G32B32_FLOAT`` (a 96 bits-per-pixel format) support is often optional for various rendering operations, so might not be supported by your GPU. ``DXGI_FORMAT_R9G9B9E5_SHAREDEXP`` is not typically supported for render targets.
 
-In **Game.cpp**, add to the TODO of **CreateDeviceDependentResources**:
+In **Game.cpp**, add to the TODO of **CreateDeviceDependentResources** after where you have created ``m_graphicsMemory`:
 
 ```cpp
 m_resourceDescriptors = std::make_unique<DescriptorHeap>(device,
@@ -86,7 +86,7 @@ auto sceneTex = m_resourceDescriptors->GetGpuHandle(Descriptors::SceneTex);
 m_toneMap->SetHDRSourceTexture(sceneTex);
 ```
 
-In **Game.cpp**, add to the TODO of **OnDeviceLost**:
+In **Game.cpp**, add to the TODO of **OnDeviceLost** where you added ``m_graphicsMemory.reset()``:
 
 ```cpp
 m_hdrScene->ReleaseDevice();
@@ -103,8 +103,8 @@ auto rtvDescriptor = m_renderDescriptors->GetCpuHandle(RTDescriptors::HDRScene);
 auto dsvDescriptor = m_deviceResources->GetDepthStencilView();
 
 commandList->OMSetRenderTargets(1, &rtvDescriptor, FALSE, &dsvDescriptor);
-
 m_hdrScene->Clear(commandList);
+commandList->ClearDepthStencilView(dsvDescriptor, D3D12_CLEAR_FLAG_DEPTH, 1.0f, 0, 0, nullptr);
 ...
 ```
 
@@ -286,7 +286,6 @@ m_toneMapHDR10 = std::make_unique<ToneMapPostProcess>(device,
 m_toneMapLinear = std::make_unique<ToneMapPostProcess>(device,
     rtState,
     ToneMapPostProcess::None, ToneMapPostProcess::Linear);
-
 ...
 ```
 
