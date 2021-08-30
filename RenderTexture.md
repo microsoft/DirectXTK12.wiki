@@ -275,6 +275,11 @@ Rendering to the offscreen rendering texture, update the **Clear** method as fol
 ...
 auto rtvDescriptor = m_renderDescriptors->GetCpuHandle(
     RTDescriptors::OffScreenRT);
+auto dsvDescriptor = m_deviceResources->GetDepthStencilView();
+
+commandList->OMSetRenderTargets(1, &rtvDescriptor, FALSE, &dsvDescriptor);
+m_renderTexture->Clear(commandList);
+commandList->ClearDepthStencilView(dsvDescriptor, D3D12_CLEAR_FLAG_DEPTH, 1.0f, 0, 0, nullptr);
 ```
 
 In the **Render** function, our scene is rendered to the offscreen texture. To see it, we need to render using it to the swapchain. For example, you could use a [[SpriteBatch]]:
