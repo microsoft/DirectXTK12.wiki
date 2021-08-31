@@ -43,7 +43,7 @@ auto uploadResourcesFinished = resourceUpload.End(
 uploadResourcesFinished.wait();
 ```
 
-In **Game.cpp**, add to the TODO of **OnDeviceLost**:
+In **Game.cpp**, add to the TODO of **OnDeviceLost** where you added ``m_graphicsMemory.reset()``:
 
 ```cpp
 m_texture.Reset();

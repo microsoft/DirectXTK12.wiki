@@ -288,7 +288,7 @@ In **Game.cpp**, modify the effect creation in **CreateDeviceDependentResources*
 }
 ```
 
-In **Game.cpp**, add to the TODO of **CreateDeviceDependentResources** in the scope of the ``ResourceUploadBatch``:
+In **Game.cpp**, add to the TODO of **CreateDeviceDependentResources** after ``resourceUpload.Begin`` and before the ``resourceUpload.End``:
 
 ```cpp
 DX::ThrowIfFailed(

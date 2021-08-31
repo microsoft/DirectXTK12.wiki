@@ -92,7 +92,7 @@ m_proj = Matrix::CreatePerspectiveFieldOfView(XM_PI / 4.f,
     float(size.right) / float(size.bottom), 0.1f, 10.f);
 ```
 
-In **Game.cpp**, add to the TODO of **OnDeviceLost**:
+In **Game.cpp**, add to the TODO of **OnDeviceLost** where you added ``m_graphicsMemory.reset()``:
 
 ```cpp
 m_states.reset();

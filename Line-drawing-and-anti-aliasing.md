@@ -6,7 +6,7 @@ First create a new project using the instructions from the earlier lessons: [[Us
 
 # Drawing a grid
 
-In the **Game.h** file, add the following variables to the bottom of the Game class's private declarations:
+In the **Game.h** file, add the following variables to the bottom of the Game class's private declarations (right after the ``m_graphicsMemory`` variable you already added as part of setup):
 
 ```cpp
 std::unique_ptr<DirectX::BasicEffect> m_effect;
@@ -19,7 +19,7 @@ DirectX::SimpleMath::Matrix m_view;
 DirectX::SimpleMath::Matrix m_proj;
 ```
 
-In **Game.cpp**, add to the TODO of **CreateDeviceDependentResources**:
+In **Game.cpp**, add to the TODO of **CreateDeviceDependentResources** after where you have created ``m_graphicsMemory``:
 
 ```cpp
 m_batch = std::make_unique<PrimitiveBatch<VertexPositionColor>>(device);
@@ -56,7 +56,7 @@ m_effect->SetView(m_view);
 m_effect->SetProjection(m_proj);
 ```
 
-In **Game.cpp**, add to the TODO of **OnDeviceLost**:
+In **Game.cpp**, add to the TODO of **OnDeviceLost** where you added ``m_graphicsMemory.reset()``:
 
 ```cpp
 m_effect.reset();

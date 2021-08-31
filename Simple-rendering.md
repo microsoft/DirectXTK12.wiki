@@ -42,7 +42,7 @@ EffectPipelineStateDescription pd(
 m_effect = std::make_unique<BasicEffect>(device, EffectFlags::VertexColor, pd);
 ```
 
-In **Game.cpp**, add to the TODO of **OnDeviceLost**:
+In **Game.cpp**, add to the TODO of **OnDeviceLost** where you added ``m_graphicsMemory.reset()``:
 
 ```cpp
 m_effect.reset();
@@ -168,7 +168,7 @@ Build and run to see a simple RGB triangle rendered in 2D.
 
 Start by saving [rocks.jpg](https://github.com/Microsoft/DirectXTK/wiki/media/rocks.jpg) into your new project's directory, and then from the top menu select **Project** / **Add Existing Item...**. Select "rocks.jpg" and click "OK".
 
-In the **Game.h** file, add the following variable to the bottom of the Game class's private declarations (right after the ``m_graphicsMemory`` variable you already added as part of setup):
+In the **Game.h** file, add the following variable to the bottom of the Game class's private declarations:
 
 ```cpp
 std::unique_ptr<DirectX::DescriptorHeap> m_resourceDescriptors;
@@ -181,7 +181,7 @@ enum Descriptors
 };
 ```
 
-In **Game.cpp**, add to the TODO of **CreateDeviceDependentResources** after where you have created ``m_graphicsMemory``:
+In **Game.cpp**, add to the TODO of **CreateDeviceDependentResources**:
 
 ```cpp
 m_resourceDescriptors = std::make_unique<DescriptorHeap>(device,

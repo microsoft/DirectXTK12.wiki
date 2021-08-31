@@ -57,7 +57,7 @@ m_effect->SetView(m_view);
 m_effect->SetProjection(m_proj);
 ```
 
-In **Game.cpp**, add to the TODO of **OnDeviceLost**:
+In **Game.cpp**, add to the TODO of **OnDeviceLost** where you added ``m_graphicsMemory.reset()``:
 
 ```cpp
 m_shape.reset();

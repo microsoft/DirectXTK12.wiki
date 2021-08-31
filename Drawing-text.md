@@ -1,6 +1,8 @@
 This lesson covers drawing text using bitmap fonts and the sprite renderer.
 
-> For a DirectX 12 application, you can also rely on Direct2D/DirectWrite being available which is recommended for true vector-font features such as high quality across a wide range of scales, for complex layouts, or large-alphabet fonts. SpriteFont is intended for low-overhead bitmap-font rendering using a font that can be captured to a single texture. Note UWP on the Xbox One device family does support Direct2D/DirectWrite, but Microsoft GDKX and Xbox One XDK do not.
+> For a DirectX 12 application, you can also rely on Direct2D/DirectWrite being available which is recommended for true vector-font features such as high quality across a wide range of scales, for complex layouts, or large-alphabet fonts. SpriteFont is intended for low-overhead bitmap-font rendering using a font that can be captured to a single texture.
+
+> [UWP on the Xbox](https://walbourn.github.io/directx-and-uwp-on-xbox-one/) does support Direct2D/DirectWrite, but Microsoft GDKX and Xbox One XDK do not.
 
 # Setup
 First create a new project using the instructions from the earlier lessons: [[Using DeviceResources]] and
@@ -72,7 +74,7 @@ auto uploadResourcesFinished = resourceUpload.End(
 uploadResourcesFinished.wait();
 ```
 
-In **Game.cpp**, add to the TODO of **OnDeviceLost**:
+In **Game.cpp**, add to the TODO of **OnDeviceLost** where you added ``m_graphicsMemory.reset()``:
 
 ```cpp
 m_font.reset();
