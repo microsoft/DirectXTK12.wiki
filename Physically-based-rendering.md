@@ -10,7 +10,7 @@ The proponents of PBR rendering have gone back to the foundational [rendering eq
 
 ## Image-Based Lighting (IBL)
 
-Another important aspect of PBR is that real world lighting is not well modeled by trivial point, directional, or spot light sources. Area lighting or other global illumination systems are expensive and/or complex to implement in real-time systems, so for the purposes of *DirectX Tool Kit*'s PBR implementation we make of [image-based lighting](https://en.wikipedia.org/wiki/Image-based_lighting). Specifically the ambient lighting environment consists of two specially formulated cubemaps, in addition to direct lighting from up to 3 directional lights.
+Another important aspect of PBR is that real world lighting is not well modeled by trivial point, directional, or spot light sources. Area lighting or other global illumination systems are expensive and/or complex to implement in real-time systems, so for the purposes of *DirectX Tool Kit*'s PBR implementation we make use of [image-based lighting](https://en.wikipedia.org/wiki/Image-based_lighting). Specifically the ambient lighting environment consists of two specially formulated cubemaps, in addition to direct lighting from up to 3 directional lights.
 
 # Setup
 First create a new project using the instructions from the previous lessons: [[Using DeviceResources]] and
@@ -250,7 +250,7 @@ While **PBREffect** does have a basic 'constant' shader, the real impact of PBR 
 In the **Game.h** file, add the following variable to the bottom of the Game class's private declarations:
 
 ```cpp
-Microsoft::WRL::ComPtr<ID3D12Resource> m_albetoMap;
+Microsoft::WRL::ComPtr<ID3D12Resource> m_albedoMap;
 Microsoft::WRL::ComPtr<ID3D12Resource> m_normalMap;
 Microsoft::WRL::ComPtr<ID3D12Resource> m_rmaMap;
 Microsoft::WRL::ComPtr<ID3D12Resource> m_emissiveMap;
@@ -264,7 +264,7 @@ enum Descriptors
     SceneTex,
     RadianceIBL,
     IrradianceIBL,
-    AlbetoMap,
+    AlbedoMap,
     NormalMap,
     RMAMap,
     EmissiveMap,
@@ -294,10 +294,10 @@ In **Game.cpp**, add to the TODO of **CreateDeviceDependentResources** after ``r
 DX::ThrowIfFailed(
     CreateWICTextureFromFile(device, resourceUpload,
         L"Sphere2Mat_baseColor.png",
-        m_albetoMap.ReleaseAndGetAddressOf()));
+        m_albedoMap.ReleaseAndGetAddressOf()));
 
-CreateShaderResourceView(device, m_albetoMap.Get(),
-    m_resourceDescriptors->GetCpuHandle(Descriptors::AlbetoMap));
+CreateShaderResourceView(device, m_albedoMap.Get(),
+    m_resourceDescriptors->GetCpuHandle(Descriptors::AlbedoMap));
 
 DX::ThrowIfFailed(
     CreateWICTextureFromFile(device, resourceUpload,
@@ -328,7 +328,7 @@ In **Game.cpp**, add to the TODO of **CreateDeviceDependentResources**:
 
 ```cpp
 m_effect->SetSurfaceTextures(
-    m_resourceDescriptors->GetGpuHandle(Descriptors::AlbetoMap),
+    m_resourceDescriptors->GetGpuHandle(Descriptors::AlbedoMap),
     m_resourceDescriptors->GetGpuHandle(Descriptors::NormalMap),
     m_resourceDescriptors->GetGpuHandle(Descriptors::RMAMap),
     m_states->AnisotropicClamp());
@@ -340,7 +340,7 @@ m_effect->SetEmissiveTexture(
 In **Game.cpp**, add to the TODO of **OnDeviceLost**:
 
 ```cpp
-m_albetoMap.Reset();
+m_albedoMap.Reset();
 m_normalMap.Reset();
 m_rmaMap.Reset();
 m_emissiveMap.Reset();
@@ -352,7 +352,7 @@ Build and run to see the sphere rendered a more complex material.
 
 ## Technical note
 
-The use of the emissive texture is optional and controlled by the ``EffectFlags::Emissive`` flag. Any textured use of **PBREffect** requires albeto, normal, and roughness/metalness/ambient-occlusion maps.
+The use of the emissive texture is optional and controlled by the ``EffectFlags::Emissive`` flag. Any textured use of **PBREffect** requires albedo, normal, and roughness/metalness/ambient-occlusion maps.
 
 # Rendering a PBR Model
 

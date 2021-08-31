@@ -55,7 +55,7 @@ The standard factory will create instances of [[BasicEffect]]. If _info.enableSk
 ## Creating PBR Effects
 The **PBREffectFactory** will create instances of [[PBREffect]], and is intended for use with the ``.SDKMESH`` version 2 file variant which defines PBR materials.
 
-The albeto (RGB) texture & alpha texture channel is provided in ``info.diffuseTextureIndex``, and the tangent-space normal map is provided in ``info.normalTextureIndex``.
+The albedo (RGB) texture & alpha texture channel is provided in ``info.diffuseTextureIndex``, and the tangent-space normal map is provided in ``info.normalTextureIndex``.
 
 The ``info.specularTextureIndex`` value is used to provide the Occlusion/Roughness/Metalness (ORM) texture for PBR models.
 
