@@ -123,7 +123,7 @@ void Present(
     D3D12_RESOURCE_STATES beforeState = D3D12_RESOURCE_STATE_RENDER_TARGET);
 ```
 
-The **Present** method will inject a resource barrier for the current back-buffer resource from *beforeState* to ``D3D12_RESOURCE_STATE_PRESENT``. It then calls ``Close`` on the current command-list and then calls ``ExecuteCommandLists`` on the command queue.
+The **Present** method will inject a resource barrier for the current back-buffer resource from *beforeState* to ``D3D12_RESOURCE_STATE_PRESENT``. It calls ``Close`` on the current command-list and then calls ``ExecuteCommandLists`` on the command queue.
 
 > Note if you call ``Prepare(D3D12_RESOURCE_STATE_PRESENT, D3D12_RESOURCE_STATE_PRESENT);`` or ``Present(D3D12_RESOURCE_STATE_PRESENT);``, then **DeviceResources** will not inject any resource barrier into the command-list and assumes you have already put the resource into the correct resource state.
 
