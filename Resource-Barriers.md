@@ -119,7 +119,7 @@ void Present(
     D3D12_RESOURCE_STATES beforeState = D3D12_RESOURCE_STATE_RENDER_TARGET);
 ```
 
-For **Present** the *afterState* is always ``D3D12_RESOURCE_STATE_PRESENT``.
+For **Present** the implicit *afterState* is always ``D3D12_RESOURCE_STATE_PRESENT``.
 
 # Further reading
 
