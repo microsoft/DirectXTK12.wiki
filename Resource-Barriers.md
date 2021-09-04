@@ -106,20 +106,24 @@ If you have a set of barriers you apply and then reverse, you may find [[DirectX
 
 # Swap-chain resource states
 
-The swap-chain is the collection of 2 or more render targets associated with display presentation. In order to display a backbuffer, it must be in the ``D3D12_RESOURCE_STATE_PRESENT`` state. In typical rendering scenario, the current backbuffer is in this state from the previous frame, and must be transitioned to the ``D3D12_RESOURCE_STATE_RENDER_TARGET`` at the start of the render frame, and then transitioned back just before Present.
+The swap-chain is the collection of 2 or more render targets associated with display presentation. In order to display a backbuffer, it must be in the ``D3D12_RESOURCE_STATE_PRESENT`` state. In typical rendering scenario, the current backbuffer is in this state from the previous frame, must be transitioned to the ``D3D12_RESOURCE_STATE_RENDER_TARGET`` at the start of the render frame, and then transitioned back just before Present.
 
 The [[DeviceResources]] abstraction supports these transitions via the default parameters to the **Prepare** and **Present** methods. You can provide different states to help optimize the backbuffer resource barriers for more complex scenes such as when doing post-processing.
 
-```
+```cpp
 void Prepare(
     D3D12_RESOURCE_STATES beforeState = D3D12_RESOURCE_STATE_PRESENT,
     D3D12_RESOURCE_STATES afterState = D3D12_RESOURCE_STATE_RENDER_TARGET);
+```
 
+The **Prepare** method will always ``Reset`` the command-allocator and a command-list for the new frame. It then injects a resource barrier for the current back-buffer resource from *beforeState* to *afterState*.
+
+```cpp
 void Present(
     D3D12_RESOURCE_STATES beforeState = D3D12_RESOURCE_STATE_RENDER_TARGET);
 ```
 
-For **Present** the implicit *afterState* is always ``D3D12_RESOURCE_STATE_PRESENT``.
+The **Present** method will injct a resource barrier for the current back-buffer resource from *beforeState* to ``D3D12_RESOURCE_STATE_PRESENT``. It then calls ``Close`` on the current command-list and then calls ``ExecuteCommandLists`` on the command queue.
 
 > Note if you call ``Prepare(D3D12_RESOURCE_STATE_PRESENT, D3D12_RESOURCE_STATE_PRESENT);`` or ``Present(D3D12_RESOURCE_STATE_PRESENT);``, then **DeviceResources** will not inject any resource barrier into the command-list and assumes you have already put the resource into the correct resource state.
 
