@@ -82,6 +82,8 @@ The ``flags`` parameter is covered below in *Device Options*.
 
 * **Present**: Transitions the backbuffer to ``D3D12_RESOURCE_STATE_PRESENT``, Presents the current backbuffer, and swaps buffers. The ``beforeState`` defaults to ``D3D12_RESOURCE_STATE_RENDER_TARGET``. If you pass ``D3D12_RESOURCE_STATE_PRESENT``, then no transition barrier is inserted.
 
+> See [[Resource Barriers]] for more on the parameters for **Prepare** and **Present**.
+
 # Accessors
 
 * **GetOutputSize**: Returns the output size of the presentation window associated with the device.
