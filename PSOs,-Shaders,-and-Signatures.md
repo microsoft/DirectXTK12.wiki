@@ -64,7 +64,9 @@ VSOutput VertexShader(VSInput vin)
 }
 ```
 
-> On the Xbox platform, it's best practice to do both programmatic root signatures and have matching HLSL root signatures to avoid triggering a second-phase compilation at runtime. On the PC/UWP platform, if you provide a programmatic root signature then any HLSL declared root signature is ignored.
+> On the Xbox platform, it's best practice to do HLSL root signatures to avoid triggering a second-phase compilation at runtime. On the PC/UWP platform, if you provide a programmatic root signature then any HLSL declared root signature is ignored.
+
+> For _DirectX Tool Kit_, we've adopted doing *both* programmatic root signatures and have matching HLSL rootsigs for built-in Effects as developer education for how to write both kinds.
 
 # Load or compile shaders
 
