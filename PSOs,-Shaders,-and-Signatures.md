@@ -64,7 +64,7 @@ VSOutput VertexShader(VSInput vin)
 }
 ```
 
-> On the Xbox One platform, it's best practice to do both programmatic root signatures and have matching HLSL root signatures to avoid triggering a second-phase compilation at runtime. On the PC/UWP platform, if you provide a programmatic root signature then any HLSL declared root signature is ignored.
+> On the Xbox platform, it's best practice to do both programmatic root signatures and have matching HLSL root signatures to avoid triggering a second-phase compilation at runtime. On the PC/UWP platform, if you provide a programmatic root signature then any HLSL declared root signature is ignored.
 
 # Load or compile shaders
 
@@ -166,6 +166,6 @@ You also have dynamic control over the viewport setting via ``RSSetViewports`` b
 
 # Further reading
 
-SimpleTriangle12 sample for [PC](https://aka.ms/atgsplsimpletrianglepc12), [UWP](https://aka.ms/atgsplsimpletriangleuwp12), [Xbox One XDK](https://aka.ms/atgsplsimpletriangle12)
+SimpleTriangle12 sample for [PC](https://aka.ms/atgsplsimpletrianglepc12), [UWP](https://aka.ms/atgsplsimpletriangleuwp12), [Microsoft GDK for Xbox](https://github.com/microsoft/Xbox-GDK-Samples/tree/main/Samples/IntroGraphics/SimpleTriangle), and [Xbox One XDK](https://aka.ms/atgsplsimpletriangle12)
 
 [Root Signatures](https://docs.microsoft.com/en-us/windows/desktop/direct3d12/specifying-root-signatures-in-hlsl)
