@@ -413,7 +413,7 @@ for (const auto& mit : instancedModel->meshes)
 
 * GPU instancing is also supported by [[DebugEffect]] and [[PBREffect]].
 
-* While **BasicEffect** does not support instancing, you can use **NormalMapEffect** to emulate **BasicEffect** by providing a [default 1x1 white](https://github.com/Microsoft/DirectXTK/wiki/media/default.dds) texture (i.e. RGBA32 value ``0xFFFFFFFF``) and/or a [smooth 1x1 normal map](https://github.com/Microsoft/DirectXTK/wiki/media/smoothMap.dds) texture (i.e. RGBA32 value ``0x8080FFFF``).
+* While **BasicEffect** does not support instancing, you can use **NormalMapEffect** to emulate **BasicEffect** by providing a [default 1x1 white](https://github.com/Microsoft/DirectXTK/wiki/media/default.dds) texture (i.e. ``DXGI_FORMAT_R8G8B8A8_UNORM`` value ``0xFFFFFFFF``) and/or a [smooth 1x1 normal map](https://github.com/Microsoft/DirectXTK/wiki/media/smoothMap.dds) texture (i.e. ``DXGI_FORMAT_R8G8_UNORM`` value ``0x7F7F``).
 
 **Next lessons:** [[Using HDR rendering]]
 
