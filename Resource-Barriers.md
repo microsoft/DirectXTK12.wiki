@@ -121,6 +121,8 @@ void Present(
 
 For **Present** the implicit *afterState* is always ``D3D12_RESOURCE_STATE_PRESENT``.
 
+> Note if you call ``Prepare(D3D12_RESOURCE_STATE_PRESENT, D3D12_RESOURCE_STATE_PRESENT);`` or ``Present(D3D12_RESOURCE_STATE_PRESENT);``, then **DeviceResources** will not inject any resource barrier into the command-list and assumes you have already put the resource into the correct resource state.
+
 # Further reading
 
 [Using Resource Barriers to Synchronize Resource States in Direct3D 12](https://docs.microsoft.com/en-us/windows/win32/direct3d12/using-resource-barriers-to-synchronize-resource-states-in-direct3d-12)
