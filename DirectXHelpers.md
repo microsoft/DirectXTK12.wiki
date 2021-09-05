@@ -76,6 +76,8 @@ Note that ``d3dx12.h`` is not included in the Windows SDK, nor is it a part of t
 
 # Resource barrier helpers
 
+The ``DirectXHelpers.h`` header includes the following helpers in the **DirectX** namespace:
+
 * **TransitionResource**: Inserts a resource barrier into the command list if the before and after state parameters are not the same.
 
 * **ScopedBarrier**: RAII-style class for applying resource barriers to a graphics command list, and then reversing them.
@@ -83,8 +85,6 @@ Note that ``d3dx12.h`` is not included in the Windows SDK, nor is it a part of t
 For more information, see [[Resource Barriers]].
 
 # Misc helpers
-
-The ``DirectXHelpers.h`` header includes the following helpers in the **DirectX** namespace:
 
 * **CreateShaderResourceView**: Simplifies creating a texture heap descriptor from a resource. See [[DDSTextureLoader]] and [[WICTextureLoader]] for example usage. The main difference between this and providing a ``nullptr`` description is that this helper supports cubemaps.
 
