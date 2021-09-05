@@ -88,7 +88,7 @@ The ``DirectXHelpers.h`` header includes the following helpers in the **DirectX*
 
 * **CreateShaderResourceView**: Simplifies creating a texture heap descriptor from a resource. See [[DDSTextureLoader]] and [[WICTextureLoader]] for example usage. The main difference between this and providing a ``nullptr`` description is that this helper supports cubemaps.
 
-* **CreateRootSignature**: Combines the ``D3D12SerializeRootSignature`` and ``CreateRootSignature`` calls which are typically used together.
+* **CreateRootSignature**: Combines the ``D3D12SerializeRootSignature`` and ``CreateRootSignature`` calls which are typically used together. See [[PSOs, Shaders, and Signatures]] for more information.
 
 * **GetTextureSize**: Returns the width and height of the texture resource as a ``XMUINT2`` for simplified use with [[SpriteBatch]].
 
