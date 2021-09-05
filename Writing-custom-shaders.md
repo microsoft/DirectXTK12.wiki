@@ -174,7 +174,7 @@ Save the files [Bloom.hlsli](https://github.com/Microsoft/DirectXTK12/wiki/Bloom
 
 View **Properties** on each of the ``.hlsl`` files ("BloomCombine.hlsl", "BloomExtract.hlsl", and "GaussianBlur.hlsl") and for "All Configurations" and "All Platforms", set the "Shader Type" to "Pixel Shader (/ps)" and select "OK". For "SpriteVertexShader.hlsl", set it to "Vertex Shader (/vs)".
 
-![HLSL Compiler Settings](https://github.com/Microsoft/DirectXTK12/wiki/images/settingsHLSL.PNG)
+<img src="https://github.com/Microsoft/DirectXTK12/wiki/images/settingsHLSL.PNG" width="657" height="454" alt="HLSL Compiler Settings">
 
 In **pch.h** add after the other ``#include`` statements:
 
@@ -380,7 +380,109 @@ Add to the **Game.h** file to the ``#include`` section:
 #include "RenderTexture.h"
 ```
 
-> **UNDER CONSTRUCTION**
+In the **Game.h** file, add the following variables to the bottom of the Game class's private declarations:
+
+```cpp
+std::unique_ptr<DirectX::DescriptorHeap> m_renderDescriptors;
+
+std::unique_ptr<DX::RenderTexture> m_offscreenTexture;
+std::unique_ptr<DX::RenderTexture> m_renderTarget1;
+std::unique_ptr<DX::RenderTexture> m_renderTarget2;
+
+RECT m_bloomRect;
+
+enum RTDescriptors
+{
+    OffscreenRT,
+    Blur1RT,
+    Blur2RT,
+    RTCount
+};
+```
+
+
+Then add the following method to the Game class's private declarations:
+
+```cpp
+void PostProcess((_In_ ID3D12GraphicsCommandList* commandList);
+```
+
+In **Game.cpp**, update the constructor:
+
+```cpp
+Game::Game() noexcept(false) :
+    m_fullscreenRect{},
+    m_bloomRect{}
+{
+    m_deviceResources = std::make_unique<DX::DeviceResources>();
+    m_deviceResources->RegisterDeviceNotify(this);
+
+    const auto format = m_deviceResources->GetBackBufferFormat();
+    m_offscreenTexture = std::make_unique<DX::RenderTexture>(format);
+    m_renderTarget1 = std::make_unique<DX::RenderTexture>(format);
+    m_renderTarget2 = std::make_unique<DX::RenderTexture>(format);
+}
+```
+
+In **Game.cpp**, add to the TODO of **CreateDeviceDependentResources**:
+
+```cpp
+m_renderDescriptors = std::make_unique<DescriptorHeap>(device,
+    D3D12_DESCRIPTOR_HEAP_TYPE_RTV,
+    D3D12_DESCRIPTOR_HEAP_FLAG_NONE,
+    RTDescriptors::RTCount);
+
+m_offscreenTexture->SetDevice(device,
+    m_resourceDescriptors->GetCpuHandle(SceneTex),
+    m_renderDescriptors->GetCpuHandle(OffscreenRT));
+
+m_renderTarget1->SetDevice(device,
+    m_resourceDescriptors->GetCpuHandle(BlurTex1),
+    m_renderDescriptors->GetCpuHandle(Blur1RT));
+
+m_renderTarget2->SetDevice(device,
+    m_resourceDescriptors->GetCpuHandle(BlurTex2),
+    m_renderDescriptors->GetCpuHandle(Blur2RT));
+```
+
+In **Game.cpp**, add to the TODO of **CreateWindowSizeDependentResources**:
+
+```cpp
+m_offscreenTexture->SetWindow(size);
+
+// Half-size blurring render targets
+m_bloomRect = { 0, 0, size.right / 2, size.bottom / 2 };
+
+m_renderTarget1->SetWindow(m_bloomRect);
+m_renderTarget2->SetWindow(m_bloomRect);
+```
+
+In **Game.cpp**, add to the TODO of **OnDeviceLost**:
+
+```cpp
+m_offscreenTexture->ReleaseDevice();
+m_renderTarget1->ReleaseDevice();
+m_renderTarget2->ReleaseDevice();
+m_resourceDescriptors.reset();
+```
+
+In **Game.cpp**, add to **Render** just before the call to ``Present``:
+
+```cpp
+PostProcess(commandList);
+```
+
+In **Game.cpp**, modify **Clear** to use ``m_offscreenTexture`` instead of the swap chain render target view:
+
+```cpp
+auto rtvDescriptor = m_renderDescriptors->GetCpuHandle(OffscreenRT);
+```
+
+In **Game.cpp**, add the new method **PostProcess**
+
+```cpp
+// **UNDER CONSTRUCTION**
+```
 
 Build and run to see the bloom in action:
 
