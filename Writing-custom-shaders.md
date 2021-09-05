@@ -54,6 +54,52 @@ Game::Game() noexcept(false) :
 In **Game.cpp**, add to the TODO of **CreateDeviceDependentResources** after where you have created ``m_graphicsMemory``:
 
 ```cpp
+m_states = std::make_unique<CommonStates>(device);
+m_shape = GeometricPrimitive::CreateTorus();
+
+m_resourceDescriptors = std::make_unique<DescriptorHeap>(device,
+    Descriptors::Count);
+
+ResourceUploadBatch resourceUpload(device);
+
+resourceUpload.Begin();
+
+m_shape->LoadStaticBuffers(device, resourceUpload);
+
+RenderTargetState sceneState(m_deviceResources->GetBackBufferFormat(),
+    m_deviceResources->GetDepthBufferFormat());
+
+{
+    EffectPipelineStateDescription pd(
+        &GeometricPrimitive::VertexType::InputLayout,
+        CommonStates::Opaque,
+        CommonStates::DepthDefault,
+        CommonStates::CullCounterClockwise,
+        sceneState);
+
+    m_effect = std::make_unique<BasicEffect>(device, EffectFlags::Lighting, pd);
+    m_effect->EnableDefaultLighting();
+}
+
+{
+    SpriteBatchPipelineStateDescription pd(sceneState);
+    m_spriteBatch = std::make_unique<SpriteBatch>(device, resourceUpload, pd);
+}
+
+DX::ThrowIfFailed(CreateWICTextureFromFile(device, resourceUpload,
+    L"sunset.jpg",
+    m_background.ReleaseAndGetAddressOf()));
+
+CreateShaderResourceView(device, m_background.Get(),
+    m_resourceDescriptors->GetCpuHandle(Descriptors::Background));
+
+auto uploadResourcesFinished = resourceUpload.End(
+    m_deviceResources->GetCommandQueue());
+
+uploadResourcesFinished.wait();
+
+m_view = Matrix::CreateLookAt(Vector3(0.f, 3.f, -3.f),
+    Vector3::Zero, Vector3::UnitY);
 ```
 
 In **Game.cpp**, add to the TODO of **CreateWindowSizeDependentResources**:
@@ -62,17 +108,22 @@ In **Game.cpp**, add to the TODO of **CreateWindowSizeDependentResources**:
 auto size = m_deviceResources->GetOutputSize();
 m_fullscreenRect = size;
 
+auto vp = m_deviceResources->GetScreenViewport();
+m_spriteBatch->SetViewport(vp);
+
 m_projection = Matrix::CreatePerspectiveFieldOfView(XM_PIDIV4,
     float(size.right) / float(size.bottom), 0.01f, 100.f);
 ```
 
-In **Game.cpp**, add to the TODO of **OnDeviceLost**:
+In **Game.cpp**, add to the TODO of **OnDeviceLost** where you added ``m_graphicsMemory.reset()``:
 
 ```cpp
 m_states.reset();
 m_spriteBatch.reset();
 m_shape.reset();
+m_effect.reset();
 m_background.Reset();
+m_renderDescriptors.reset();
 ```
 
 In **Game.cpp**, add to the TODO of **Update**:
@@ -88,11 +139,28 @@ m_world = Matrix::CreateRotationZ(totalTime / 2.f)
 In **Game.cpp**, add to the TODO of **Render**:
 
 ```cpp
+ID3D12DescriptorHeap* heaps[] = { m_resourceDescriptors->Heap(), m_states->Heap() };
+commandList->SetDescriptorHeaps(static_cast<UINT>(std::size(heaps)), heaps);
+
+m_spriteBatch->Begin(commandList);
+m_spriteBatch->Draw(
+    m_resourceDescriptors->GetGpuHandle(Descriptors::Background),
+    GetTextureSize(m_background.Get()),
+    m_fullscreenRect);
+m_spriteBatch->End();
+
+m_effect->SetMatrices(m_world, m_view, m_projection);
+m_effect->Apply(commandList);
+m_shape->Draw(commandList);
 ```
 
-> **UNDER CONSTRUCTION**
+In **Game.cpp**, modify **Clear** to remove the call to ``ClearRenderTargetView`` since we are drawing a full-screen sprite first which sets every pixel--we still need to clear the depth/stencil buffer of course:
 
-
+```cpp
+commandList->OMSetRenderTargets(1, &rtvDescriptor, FALSE, &dsvDescriptor);
+commandList->ClearDepthStencilView(dsvDescriptor,
+    D3D12_CLEAR_FLAG_DEPTH, 1.0f, 0, 0, nullptr);
+```
 
 Build and run to see our initial scene.
 
@@ -113,6 +181,193 @@ In **pch.h** add after the other ``#include`` statements:
 ```cpp
 #include "ReadData.h"
 ```
+
+In the **Game.h** file, add the following variables to the bottom of the Game class's private declarations:
+
+```cpp
+std::unique_ptr<DirectX::SpriteBatch> m_bloomExtract;
+std::unique_ptr<DirectX::SpriteBatch> m_bloomCombine;
+std::unique_ptr<DirectX::SpriteBatch> m_gaussianBlur;
+Microsoft::WRL::ComPtr<ID3D12RootSignature> m_rootSig;
+
+DirectX::GraphicsResource m_blurParamsWidth;
+DirectX::GraphicsResource m_blurParamsHeight;
+```
+
+At the top of the **Game.cpp** file after the using namespace statements, add the following:
+
+```cpp
+namespace
+{
+    struct VS_BLOOM_PARAMETERS
+    {
+        float bloomThreshold;
+        float blurAmount;
+        float bloomIntensity;
+        float baseIntensity;
+        float bloomSaturation;
+        float baseSaturation;
+        uint8_t na[8];
+    };
+
+    static_assert(!(sizeof(VS_BLOOM_PARAMETERS) % 16),
+        "VS_BLOOM_PARAMETERS needs to be 16 bytes aligned");
+
+    struct VS_BLUR_PARAMETERS
+    {
+        static constexpr size_t SAMPLE_COUNT = 15;
+
+        XMFLOAT4 sampleOffsets[SAMPLE_COUNT];
+        XMFLOAT4 sampleWeights[SAMPLE_COUNT];
+
+        void SetBlurEffectParameters(float dx, float dy,
+            const VS_BLOOM_PARAMETERS& params)
+        {
+            sampleWeights[0].x = ComputeGaussian(0, params.blurAmount);
+            sampleOffsets[0].x = sampleOffsets[0].y = 0.f;
+
+            float totalWeights = sampleWeights[0].x;
+
+            // Add pairs of additional sample taps, positioned
+            // along a line in both directions from the center.
+            for (size_t i = 0; i < SAMPLE_COUNT / 2; i++)
+            {
+                // Store weights for the positive and negative taps.
+                float weight = ComputeGaussian( float(i + 1.f), params.blurAmount);
+
+                sampleWeights[i * 2 + 1].x = weight;
+                sampleWeights[i * 2 + 2].x = weight;
+
+                totalWeights += weight * 2;
+
+                // To get the maximum amount of blurring from a limited number of
+                // pixel shader samples, we take advantage of the bilinear filtering
+                // hardware inside the texture fetch unit. If we position our texture
+                // coordinates exactly halfway between two texels, the filtering unit
+                // will average them for us, giving two samples for the price of one.
+                // This allows us to step in units of two texels per sample, rather
+                // than just one at a time. The 1.5 offset kicks things off by
+                // positioning us nicely in between two texels.
+                float sampleOffset = float(i) * 2.f + 1.5f;
+
+                Vector2 delta = Vector2(dx, dy) * sampleOffset;
+
+                // Store texture coordinate offsets for the positive and negative taps.
+                sampleOffsets[i * 2 + 1].x = delta.x;
+                sampleOffsets[i * 2 + 1].y = delta.y;
+                sampleOffsets[i * 2 + 2].x = -delta.x;
+                sampleOffsets[i * 2 + 2].y = -delta.y;
+            }
+
+            for (size_t i = 0; i < SAMPLE_COUNT; i++)
+            {
+                sampleWeights[i].x /= totalWeights;
+            }
+        }
+
+    private:
+        float ComputeGaussian(float n, float theta)
+        {
+            return (float)((1.0 / sqrtf(2 * XM_PI * theta))
+                * expf(-(n * n) / (2 * theta * theta)));
+        }
+    };
+
+    static_assert(!(sizeof(VS_BLUR_PARAMETERS) % 16),
+        "VS_BLUR_PARAMETERS needs to be 16 bytes aligned");
+
+    enum BloomPresets
+    {
+        Default = 0,
+        Soft,
+        Desaturated,
+        Saturated,
+        Blurry,
+        Subtle,
+        None
+    };
+
+    BloomPresets g_Bloom = Default;
+
+    static const VS_BLOOM_PARAMETERS g_BloomPresets[] =
+    {
+        //Thresh  Blur Bloom  Base  BloomSat BaseSat
+        { 0.25f,  4,   1.25f, 1,    1,       1 }, // Default
+        { 0,      3,   1,     1,    1,       1 }, // Soft
+        { 0.5f,   8,   2,     1,    0,       1 }, // Desaturated
+        { 0.25f,  4,   2,     1,    2,       0 }, // Saturated
+        { 0,      2,   1,     0.1f, 1,       1 }, // Blurry
+        { 0.5f,   2,   1,     1,    1,       1 }, // Subtle
+        { 0.25f,  4,   1.25f, 1,    1,       1 }, // None
+    };
+}
+```
+
+In **Game.cpp**, add to the TODO of **CreateDeviceDependentResources**:
+
+```cpp
+{
+    RenderTargetState rtState(m_deviceResources->GetBackBufferFormat(),
+        DXGI_FORMAT_UNKNOWN);
+
+    SpriteBatchPipelineStateDescription pd(rtState);
+
+    auto vsBlob = DX::ReadData(L"SpriteVertexShader.cso");
+
+    DX::ThrowIfFailed(
+        device->CreateRootSignature(0, vsBlob.data(), vsBlob.size(),
+            IID_PPV_ARGS(m_rootSig.ReleaseAndGetAddressOf())));        
+
+    pd.customRootSignature = m_rootSig.Get();
+    pd.customVertexShader = { vsBlob.data(), vsBlob.size() };
+
+    auto blob = DX::ReadData(L"BloomExtract.cso");
+    pd.customPixelShader = { blob.data(), blob.size() };
+    m_bloomExtract = std::make_unique<SpriteBatch>(device, resourceUpload, pd);
+
+    blob = DX::ReadData(L"BloomCombine.cso");
+    pd.customPixelShader = { blob.data(), blob.size() };
+    m_bloomCombine = std::make_unique<SpriteBatch>(device, resourceUpload, pd);
+
+    blob = DX::ReadData(L"GaussianBlur.cso");
+    pd.customPixelShader = { blob.data(), blob.size() };
+    m_gaussianBlur = std::make_unique<SpriteBatch>(device, resourceUpload, pd);
+}
+```
+
+In **Game.cpp**, add to the TODO of **CreateWindowSizeDependentResources**:
+
+```cpp
+auto context = m_deviceResources->GetD3DDeviceContext();
+
+VS_BLUR_PARAMETERS blurData = {};
+blurData.SetBlurEffectParameters(1.f / (float(size.right) / 2), 0,
+    g_BloomPresets[g_Bloom]);
+context->UpdateSubresource(m_blurParamsWidth.Get(), 0, nullptr,
+    &blurData, sizeof(VS_BLUR_PARAMETERS), 0);
+
+blurData.SetBlurEffectParameters(0, 1.f / (float(size.bottom) / 2),
+    g_BloomPresets[g_Bloom]);
+context->UpdateSubresource(m_blurParamsHeight.Get(), 0, nullptr,
+    &blurData, sizeof(VS_BLUR_PARAMETERS), 0);
+```
+
+In **Game.cpp**, add to the TODO of **OnDeviceLost** *before* ``m_graphicsMemory.reset()``:
+
+```cpp
+m_blurParamsWidth.Reset();
+m_blurParamsHeight.Reset();
+```
+
+Also add to the TODO:
+
+```cpp
+m_bloomExtract.reset();
+m_bloomCombine.reset();
+m_gaussianBlur.reset();
+m_rootSig.Reset();
+```
+
 > **UNDER CONSTRUCTION**
 
 Build and run. The scene is unchanged, but we've loaded our new shaders.
