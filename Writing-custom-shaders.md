@@ -1,20 +1,73 @@
 This lesson covers the basics of writing your own [HLSL shaders](https://en.wikipedia.org/wiki/High-Level_Shading_Language) and using them with _DirectX Tool Kit_, in particular to customize **SpriteBatch**.
 
+# Setup
+First create a new project using the instructions from the previous lessons: [[Using DeviceResources]] and
+[[Adding the DirectX Tool Kit]] which we will use for this lesson.
+
 # Creating custom shaders with HLSL
 
 The general approach is to author your own shaders in HLSL and compile them. For this lesson, we'll focus on writing a custom pixel shader and rely on the built-in vertex shader for [[SpriteBatch]], but the same basic principles apply to all HLSL shaders: _vertex shaders_, _pixel shaders_, _geometry shaders_, _hull shaders_, _domain shaders_, and even _compute shaders_.
 
 # Setting up our test scene
 
+Save the file [sunset.jpg](https://github.com/Microsoft/DirectXTK/wiki/images/sunset.jpg) to your new project's folder. Using to the top menu and select **Project** / **Add Existing Item....** Select "sunset.jpg" and hit "OK".
+
 > **UNDER CONSTRUCTION**
+
+Build and run to see our initial scene.
+
+![Screenshot of Torus](https://github.com/Microsoft/DirectXTK/wiki/images/screenshotTorus1.PNG)
+
+> _Troubleshooting:_ If you get a runtime exception, then you may have the "sunset.jpg" in the wrong folder, have modified the "Working Directory" in the "Debugging" configuration settings, or otherwise changed the expected paths at runtime of the application. You should set a break-point on ``CreateWICTextureFromFile`` and step into the code to find the exact problem.
 
 # Compiling and loading shaders
 
+Save the files [Bloom.hlsli](https://github.com/Microsoft/DirectXTK12/wiki/Bloom.hlsli), [BloomCombine.hlsl](https://github.com/Microsoft/DirectXTK12/wiki/BloomCombine.hlsl), [BloomExtract.hlsl](https://github.com/Microsoft/DirectXTK12/wiki/BloomExtract.hlsl), [GaussianBlur.hlsl](https://github.com/Microsoft/DirectXTK12/wiki/GaussianBlur.hlsl), [SpriteVertexShader.hlsl](https://github.com/Microsoft/DirectXTK12/wiki/SpriteVertexShader.hlsl), and [ReadData.h](https://github.com/Microsoft/DirectXTK/wiki/ReadData.h) to your new project's folder. Using to the top menu and select **Project** / **Add Existing Item....** Select "Bloom.hlsli" and hit "OK". Repeat for "BloomCombine.hlsl", "BloomExtract.hlsl", "GaussianBlur.hlsl", "SpriteVertexShader.hlsl", and "ReadData.h".
+
+View **Properties** on each of the ``.hlsl`` files ("BloomCombine.hlsl", "BloomExtract.hlsl", and "GaussianBlur.hlsl") and for "All Configurations" and "All Platforms", set the "Shader Type" to "Pixel Shader (/ps)" and select "OK". For "SpriteVertexShader.hlsl", set it to "Vertex Shader (/vs)".
+
+![HLSL Compiler Settings](https://github.com/Microsoft/DirectXTK12/wiki/images/settingsHLSL.PNG)
+
+In **pch.h** add after the other ``#include`` statements:
+
+```cpp
+#include "ReadData.h"
+```
 > **UNDER CONSTRUCTION**
+
+Build and run. The scene is unchanged, but we've loaded our new shaders.
+
+> _Troubleshooting_: If you get a runtime exception, then the shaders are not getting built as expected by Visual Studio. The ``ReadData`` helper looks in the same directory as the EXE for the compiled shader files (since they are built for each configuration Debug, Release, etc.). See if the files ``BloomExtract.cso``, ``BloomCombine.cso``, ``GaussianBlur.cso``, and ``SpriteVertexShader.cso`` are present in the directory where the project's EXE is built. If one or more of them is missing, check the properties on each of the HLSL files as above, and double-check the general settings for those files as well.
+
+![HLSL Compiler Settings](https://github.com/Microsoft/DirectXTK/wiki/images/settingsHLSLg.PNG)
 
 # Implementing a post processing effect
 
+Save the files [RenderTexture.h](https://github.com/Microsoft/DirectXTK12/wiki/RenderTexture.h) and [RenderTexture.cpp](https://github.com/Microsoft/DirectXTK12/wiki/RenderTexture.cpp) to your new project's folder. Using to the top menu and select **Project** / **Add Existing Item....** Select "RenderTexture.h" and hit "OK". Repeat for "RenderTexture.cpp".
+
+Add to the **Game.h** file to the ``#include`` section:
+
+```cpp
+#include "RenderTexture.h"
+```
+
 > **UNDER CONSTRUCTION**
+
+Build and run to see the bloom in action:
+
+![Screenshot of Torus](https://github.com/Microsoft/DirectXTK/wiki/images/screenshotTorus2.PNG)
+
+Change the value in **Game.cpp** for ``g_Bloom`` to "Saturated" instead of "Default":
+
+```cpp
+BloomPresets g_Bloom = Saturated;
+```
+
+Build and run to see a different set of bloom settings in action:
+
+![Screenshot of Torus](https://github.com/Microsoft/DirectXTK/wiki/images/screenshotTorus3.PNG)
+
+Change the value in **Game.cpp** for ``g_Bloom`` to "None" to render our original scene without bloom.
 
 ## CMake
 For this tutorial, we make use of the built-in Visual Studio HLSL build rules which handles building our shaders automatically. If you are using CMake instead, then you need to build the shaders using a custom target.
@@ -121,7 +174,7 @@ float4 main(float4 color : COLOR0, float2 texCoord : TEXCOORD0) : SV_Target0
 
 * See  [[BasicPostProcess]] and [[DualPostProcess]] for additional built-in post-processing effects.
 
-**Next lesson:** * [[Using HDR rendering]]
+**Next lesson:** [[Using HDR rendering]]
 
 # Further reading
 
