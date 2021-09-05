@@ -91,12 +91,14 @@ If you have a set of barriers you apply and then reverse, you may find [[DirectX
 
 ```cpp
 {
-    D3D12_RESOURCE_BARRIER barriers[2];
-    barriers[0] = CD3DX12_RESOURCE_BARRIER::Transition(uavBuffer,
-        D3D12_RESOURCE_STATE_NON_PIXEL_SHADER_RESOURCE, D3D12_RESOURCE_STATE_UNORDERED_ACCESS);
-    barriers[1] = CD3DX12_RESOURCE_BARRIER::Transition(texture,
-        D3D12_RESOURCE_STATE_UNORDERED_ACCESS, D3D12_RESOURCE_STATE_COPY_SOURCE);
-    ScopedBarrier rb(commandList, barriers);
+    ScopedBarrier rb(commandList,
+    {
+        CD3DX12_RESOURCE_BARRIER::Transition(uavBuffer,
+        D3D12_RESOURCE_STATE_NON_PIXEL_SHADER_RESOURCE, D3D12_RESOURCE_STATE_UNORDERED_ACCESS),
+
+        CD3DX12_RESOURCE_BARRIER::Transition(texture,
+        D3D12_RESOURCE_STATE_UNORDERED_ACCESS, D3D12_RESOURCE_STATE_COPY_SOURCE)
+    });
 
     ...
 
