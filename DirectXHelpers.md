@@ -118,7 +118,3 @@ The ``DirectXHelpers.h`` header provides a ``ScopedPixEvent`` class if either ``
 #include <pix3.h>
 #include "DirectXHelpers.h"
 ```
-
-# Further reading
-
-[[Resource Barriers]]
