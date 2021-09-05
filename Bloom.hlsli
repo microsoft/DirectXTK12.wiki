@@ -16,6 +16,7 @@ cbuffer VS_BLOOM_PARAMETERS : register(b0)
 "DescriptorTable ( SRV(t0), visibility = SHADER_VISIBILITY_PIXEL ),"\
 "DescriptorTable ( SRV(t1), visibility = SHADER_VISIBILITY_PIXEL ),"\
 "CBV(b0), "\
+"CBV(b1), "\
 "StaticSampler(s0,"\
 "           filter = FILTER_MIN_MAG_MIP_LINEAR,"\
 "           addressU = TEXTURE_ADDRESS_CLAMP,"\

@@ -5,7 +5,7 @@ sampler TextureSampler : register(s0);
 
 #define SAMPLE_COUNT 15
 
-cbuffer VS_BLUR_PARAMETERS : register(b0)
+cbuffer VS_BLUR_PARAMETERS : register(b1)
 {
     float2 SampleOffsets[SAMPLE_COUNT];
     float SampleWeights[SAMPLE_COUNT];
