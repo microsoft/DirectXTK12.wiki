@@ -91,7 +91,7 @@ If you have a set of barriers you apply and then reverse, you may find [[DirectX
 
 ```cpp
 {
-    ScopedBarrier rb(commandList,
+    ScopedBarrier barriers(commandList,
     {
         CD3DX12_RESOURCE_BARRIER::Transition(uavBuffer,
         D3D12_RESOURCE_STATE_NON_PIXEL_SHADER_RESOURCE, D3D12_RESOURCE_STATE_UNORDERED_ACCESS),
