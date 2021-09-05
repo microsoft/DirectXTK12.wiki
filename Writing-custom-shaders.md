@@ -119,9 +119,9 @@ In **Game.cpp**, add to the TODO of **OnDeviceLost** where you added ``m_graphic
 
 ```cpp
 m_states.reset();
-m_spriteBatch.reset();
 m_shape.reset();
 m_effect.reset();
+m_spriteBatch.reset();
 m_background.Reset();
 m_renderDescriptors.reset();
 ```
@@ -338,18 +338,14 @@ In **Game.cpp**, add to the TODO of **CreateDeviceDependentResources**:
 In **Game.cpp**, add to the TODO of **CreateWindowSizeDependentResources**:
 
 ```cpp
-auto context = m_deviceResources->GetD3DDeviceContext();
-
 VS_BLUR_PARAMETERS blurData = {};
 blurData.SetBlurEffectParameters(1.f / (float(size.right) / 2), 0,
     g_BloomPresets[g_Bloom]);
-context->UpdateSubresource(m_blurParamsWidth.Get(), 0, nullptr,
-    &blurData, sizeof(VS_BLUR_PARAMETERS), 0);
+m_blurParamsWidth = m_graphicsMemory->AllocateConstant(blurData);
 
 blurData.SetBlurEffectParameters(0, 1.f / (float(size.bottom) / 2),
     g_BloomPresets[g_Bloom]);
-context->UpdateSubresource(m_blurParamsHeight.Get(), 0, nullptr,
-    &blurData, sizeof(VS_BLUR_PARAMETERS), 0);
+m_blurParamsHeight = m_graphicsMemory->AllocateConstant(blurData);
 ```
 
 In **Game.cpp**, add to the TODO of **OnDeviceLost** *before* ``m_graphicsMemory.reset()``:
@@ -367,8 +363,6 @@ m_bloomCombine.reset();
 m_gaussianBlur.reset();
 m_rootSig.Reset();
 ```
-
-> **UNDER CONSTRUCTION**
 
 Build and run. The scene is unchanged, but we've loaded our new shaders.
 
