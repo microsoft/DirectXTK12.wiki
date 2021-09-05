@@ -12,7 +12,87 @@ The general approach is to author your own shaders in HLSL and compile them. For
 
 Save the file [sunset.jpg](https://github.com/Microsoft/DirectXTK/wiki/images/sunset.jpg) to your new project's folder. Using to the top menu and select **Project** / **Add Existing Item....** Select "sunset.jpg" and hit "OK".
 
+In the **Game.h** file, add the following variable to the bottom of the Game class's private declarations (right after the ``m_graphicsMemory`` variable you already added as part of setup):
+
+```cpp
+DirectX::SimpleMath::Matrix m_world;
+DirectX::SimpleMath::Matrix m_view;
+DirectX::SimpleMath::Matrix m_projection;
+
+std::unique_ptr<DirectX::CommonStates> m_states;
+std::unique_ptr<DirectX::GeometricPrimitive> m_shape;
+std::unique_ptr<DirectX::BasicEffect> m_effect;
+std::unique_ptr<DirectX::SpriteBatch> m_spriteBatch;
+
+Microsoft::WRL::ComPtr<ID3D12Resource> m_background;
+
+std::unique_ptr<DirectX::DescriptorHeap> m_resourceDescriptors;
+
+enum Descriptors
+{
+    SceneTex,
+    Background,
+    BlurTex1,
+    BlurTex2,
+    Count
+};
+
+RECT m_fullscreenRect;
+```
+
+In **Game.cpp**, update the constructor:
+
+```cpp
+Game::Game() noexcept(false) :
+    m_fullscreenRect{}
+{
+    m_deviceResources = std::make_unique<DX::DeviceResources>();
+    m_deviceResources->RegisterDeviceNotify(this);
+}
+```
+
+In **Game.cpp**, add to the TODO of **CreateDeviceDependentResources** after where you have created ``m_graphicsMemory``:
+
+```cpp
+```
+
+In **Game.cpp**, add to the TODO of **CreateWindowSizeDependentResources**:
+
+```cpp
+auto size = m_deviceResources->GetOutputSize();
+m_fullscreenRect = size;
+
+m_projection = Matrix::CreatePerspectiveFieldOfView(XM_PIDIV4,
+    float(size.right) / float(size.bottom), 0.01f, 100.f);
+```
+
+In **Game.cpp**, add to the TODO of **OnDeviceLost**:
+
+```cpp
+m_states.reset();
+m_spriteBatch.reset();
+m_shape.reset();
+m_background.Reset();
+```
+
+In **Game.cpp**, add to the TODO of **Update**:
+
+```cpp
+auto totalTime = static_cast<float>(timer.GetTotalSeconds());
+
+m_world = Matrix::CreateRotationZ(totalTime / 2.f)
+    * Matrix::CreateRotationY(totalTime)
+    * Matrix::CreateRotationX(totalTime * 2.f);
+```
+
+In **Game.cpp**, add to the TODO of **Render**:
+
+```cpp
+```
+
 > **UNDER CONSTRUCTION**
+
+
 
 Build and run to see our initial scene.
 
