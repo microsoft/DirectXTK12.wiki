@@ -100,6 +100,14 @@ The ``DirectXHelpers.h`` header includes the following helpers in the **DirectX*
 
 To help track down resource leaks, the Direct3D 12 debug layer allows you to provide debug names to Direct3D 12 objects. The ``SetDebugObjectName`` template simplifies this for static debug name strings.
 
+```cpp
+DX::ThrowIfFailed(
+    device->CreateComputePipelineState(&desc, IID_PPV_ARGS(m_pipelineState.GetAddressOf()))
+);
+
+SetDebugObjectName(m_pipelineState.Get(), L"FancyEffectPSO");
+```
+
 # PIX events
 
 The Windows SDK header ``pix.h`` defines various standard PIX events for use with Visual Studio Graphics Diagnostics. This header has been deprecated for DirectX 12. For Direct3D 12 on Windows, you should use the latest version of [PIX](https://blogs.msdn.microsoft.com/pix/), ``#include <pix3.h>`` instead of ``pix.h``, and add the [WinPixEventRuntime](https://www.nuget.org/packages/WinPixEventRuntime/) NuGet package to your project.
