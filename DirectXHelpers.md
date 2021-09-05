@@ -74,6 +74,14 @@ Note that ``d3dx12.h`` is not included in the Windows SDK, nor is it a part of t
 
 > If you define ``D3DX12_NO_STATE_OBJECT_HELPERS`` before including ``d3dx12.h`` you prevent the definition of these types which require the use of Standard C++ Library.
 
+# Resource barrier helpers
+
+* **TransitionResource**: Inserts a resource barrier into the command list if the before and after state parameters are not the same.
+
+* **ScopedBarrier**: RAII-style class for applying resource barriers to a graphics command list, and then reversing them.
+
+For more information, see [[Resource Barriers]].
+
 # Misc helpers
 
 The ``DirectXHelpers.h`` header includes the following helpers in the **DirectX** namespace:
@@ -83,10 +91,6 @@ The ``DirectXHelpers.h`` header includes the following helpers in the **DirectX*
 * **CreateRootSignature**: Combines the ``D3D12SerializeRootSignature`` and ``CreateRootSignature`` calls which are typically used together.
 
 * **GetTextureSize**: Returns the width and height of the texture resource as a ``XMUINT2`` for simplified use with [[SpriteBatch]].
-
-* **TransitionResource**: Inserts a resource barrier into the command list if the before and after state parameters are not the same.
-
-* **ScopedBarrier**: RAII-style class for applying resource barriers to a graphics command list, and then reversing them.
 
 * **IsPowerOf2**: Tests if a value a power of 2.
 * **AlignDown**: Aligns a value down to the next power of 2.
