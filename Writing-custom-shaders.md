@@ -303,7 +303,7 @@ namespace
 }
 ```
 
-In **Game.cpp**, add to the TODO of **CreateDeviceDependentResources**:
+In **Game.cpp**, add to the TODO of **CreateDeviceDependentResources** after ``resourceUpload.Begin`` and before the ``resourceUpload.End``:
 
 ```cpp
 {
@@ -389,8 +389,6 @@ std::unique_ptr<DX::RenderTexture> m_offscreenTexture;
 std::unique_ptr<DX::RenderTexture> m_renderTarget1;
 std::unique_ptr<DX::RenderTexture> m_renderTarget2;
 
-RECT m_bloomRect;
-
 enum RTDescriptors
 {
     OffscreenRT,
@@ -398,13 +396,14 @@ enum RTDescriptors
     Blur2RT,
     RTCount
 };
-```
 
+RECT m_bloomRect;
+```
 
 Then add the following method to the Game class's private declarations:
 
 ```cpp
-void PostProcess((_In_ ID3D12GraphicsCommandList* commandList);
+void PostProcess(_In_ ID3D12GraphicsCommandList* commandList);
 ```
 
 In **Game.cpp**, update the constructor:
@@ -481,7 +480,28 @@ auto rtvDescriptor = m_renderDescriptors->GetCpuHandle(OffscreenRT);
 In **Game.cpp**, add the new method **PostProcess**
 
 ```cpp
-// **UNDER CONSTRUCTION**
+if (g_Bloom == None)
+{
+    auto renderTarget = m_deviceResources->GetRenderTarget();
+    auto offscreenTarget = m_offscreenTexture->GetResource();
+
+    ScopedBarrier barriers(commandList,
+        {
+            CD3DX12_RESOURCE_BARRIER::Transition(renderTarget,
+                D3D12_RESOURCE_STATE_PRESENT,
+                D3D12_RESOURCE_STATE_COPY_DEST, 0),
+            CD3DX12_RESOURCE_BARRIER::Transition(offscreenTarget,
+                D3D12_RESOURCE_STATE_RENDER_TARGET,
+                D3D12_RESOURCE_STATE_COPY_SOURCE, 0)
+        });
+
+    // Pass-through test
+    commandList->CopyResource(renderTarget, offscreenTarget);
+}
+else
+{
+    // **UNDER CONSTRUCTION**
+}
 ```
 
 Build and run to see the bloom in action:
