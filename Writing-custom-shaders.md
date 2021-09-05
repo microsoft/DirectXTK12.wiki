@@ -346,6 +346,14 @@ m_blurParamsWidth = m_graphicsMemory->AllocateConstant(blurData);
 blurData.SetBlurEffectParameters(0, 1.f / (float(size.bottom) / 2),
     g_BloomPresets[g_Bloom]);
 m_blurParamsHeight = m_graphicsMemory->AllocateConstant(blurData);
+
+m_bloomCombine->SetViewport(vp);
+
+auto halfvp = vp;
+halfvp.Height /= 2.;
+halfvp.Width /= 2.;
+m_bloomExtract->SetViewport(halfvp);
+m_gaussianBlur->SetViewport(halfvp);
 ```
 
 In **Game.cpp**, add to the TODO of **OnDeviceLost** *before* ``m_graphicsMemory.reset()``:
