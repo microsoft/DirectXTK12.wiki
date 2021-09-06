@@ -7,20 +7,52 @@ If your system requirements are Windows 8 or later, then you can make use of the
 * [xbcompress](https://github.com/microsoft/Xbox-GDK-Samples/tree/main/Samples/Tools/xbcompress) command-line tool which generates a SZDD/KWAJ-style compressed file using the *Compression API*.
 * **ReadCompressedData** [.cpp](https://github.com/microsoft/Xbox-GDK-Samples/blob/main/Kits/ATGTK/ReadCompressedData.cpp) / [.h](https://github.com/microsoft/Xbox-GDK-Samples/blob/main/Kits/ATGTK/ReadCompressedData.h) which loads these compressed binary blob files and expands them.
 
-# DirectX 11
+## Example
 
+Compressing a ``bin`` file:
 
-# DirectX 12
-
-* [CompressedTextureFactory](https://github.com/microsoft/Xbox-GDK-Samples/blob/main/Kits/ATGTK/CompressedTextureFactory.h) which is a simple implementation of [[EffectTextureFactory]] for DirectX 12 which looks for compressed ``DDS`` files as part of the model loading process.
-
-## Examples
+```
+xbcompress mylargedata.bin
+```
 
 Loading a 'compressed' ``bin`` file:
 
 ```cpp
 auto blob = DX::ReadCompressedData(L"mylargedata.bi_");
 ```
+
+> Note that the *Compression API* is optimized for compression ratio and decompression performance, not compression time.
+
+# DirectX 11
+
+## Examples
+
+Loading a 'compressed' ``SDKMESH`` file:
+
+```cpp
+{
+    auto modelBlob = DX::ReadCompressedData(L"AbstractCathedral.sdkmes_");
+    m_model = Model::CreateFromSDKMESH(device, modelBlob.data(), modelBlob.size(), fxFactory);
+}
+```
+
+Loading a 'compressed' ``DDS`` file:
+
+```cpp
+{
+    auto ddsBlob = DX::ReadCompressedData(L"Map3DColor.dd_");
+    DX::ThrowIfFailed(
+        CreateDDSTextureFromMemory(device,
+            ddsBlob.data(), ddsBlob.size(),
+            nullptr, m_map.ReleaseAndGetAddressOf()));
+}
+```
+
+# DirectX 12
+
+* [CompressedTextureFactory](https://github.com/microsoft/Xbox-GDK-Samples/blob/main/Kits/ATGTK/CompressedTextureFactory.h) which is a simple extension of [[EffectTextureFactory]] for DirectX 12 which looks for compressed ``DDS`` files as part of the model loading process.
+
+## Examples
 
 Loading a 'compressed' ``SDKMESH`` file:
 
