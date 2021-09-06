@@ -6,9 +6,15 @@ If your system requirements are Windows 8 or later, then you can make use of the
 
 * [xbcompress](https://github.com/microsoft/Xbox-GDK-Samples/tree/main/Samples/Tools/xbcompress) command-line tool which generates a SZDD/KWAJ-style compressed file using the *Compression API*.
 * **ReadCompressedData** [.cpp](https://github.com/microsoft/Xbox-GDK-Samples/blob/main/Kits/ATGTK/ReadCompressedData.cpp) / [.h](https://github.com/microsoft/Xbox-GDK-Samples/blob/main/Kits/ATGTK/ReadCompressedData.h) which loads these compressed binary blob files and expands them.
+
+# DirectX 11
+
+
+# DirectX 12
+
 * [CompressedTextureFactory](https://github.com/microsoft/Xbox-GDK-Samples/blob/main/Kits/ATGTK/CompressedTextureFactory.h) which is a simple implementation of [[EffectTextureFactory]] for DirectX 12 which looks for compressed ``DDS`` files as part of the model loading process.
 
-# Examples
+## Examples
 
 Loading a 'compressed' ``bin`` file:
 
@@ -54,5 +60,4 @@ File offset|Field length|Description
 11|2|Last character (UTF-16LE) that was changed to ``_`` when the compressed name was determined. This value is 0 if ``._`` was added instead.
 13|4|Size in bytes of the original uncompressed data block. To keep the code simple, this file format only supports up to 4 GB file sizes.
 
-
-
+> Keeping in the tradition of SZDD and KAWJ which are both the initials of the developers, the magic signature here refers to the four developers who have worked on the ATG Samples V-team over the years.
