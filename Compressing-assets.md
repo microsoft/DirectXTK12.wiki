@@ -50,7 +50,7 @@ Loading a 'compressed' ``DDS`` file:
 
 # DirectX 12
 
-* [CompressedTextureFactory](https://github.com/microsoft/Xbox-GDK-Samples/blob/main/Kits/ATGTK/CompressedTextureFactory.h) which is a simple extension of [[EffectTextureFactory]] for DirectX 12 which looks for compressed ``DDS`` files as part of the model loading process.
+* [CompressedTextureFactory](https://github.com/microsoft/Xbox-GDK-Samples/blob/main/Kits/ATGTK/CompressedTextureFactory.h) which is a simple extension of [[EffectTextureFactory]] for DirectX 12 which looks for compressed ``DDS`` files (which have the ``DD_`` extension) as part of the model loading process.
 
 ## Examples
 
@@ -80,7 +80,9 @@ For Windows 7 compatibility or just for personal preference, you can use open so
 
 # Credits
 
-The [SZDD/KWAJ](http://cabextract.org.uk/libmspack/doc/szdd_kwaj_format.html) file format has a long history, and dates back to the days of MS-DOS. The ``compress`` command would take a file like "myfile.exe" and compress it into "myfile.ex_". The ``uncompress`` tool did the opposite.
+The [SZDD/KWAJ](http://cabextract.org.uk/libmspack/doc/szdd_kwaj_format.html) file format has a long history, and dates back to the days of MS-DOS. The ``compress`` command would take a file like "myfile.exe" and compress it into "myfile.ex_". The ``expand`` tool did the opposite.
+
+> "SZDD" (1990) is the signature of the original MS-DOS COMPRESS.EXE / EXPAND.EXE file format. "KWAJ" (1993) is a similar format which supported additional compression methods.
 
 The **xbcompress** tool is inspired by this simple design.
 
