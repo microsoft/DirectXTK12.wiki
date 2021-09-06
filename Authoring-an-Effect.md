@@ -96,6 +96,116 @@ If using a programmatic signature, be sure to modify it to match.
 
 Save the file [ReadData.h](https://github.com/Microsoft/DirectXTK/wiki/ReadData.h) to your new project's folder. Using to the top menu and select **Project** / **Add Existing Item....** Select "ReadData.h" and hit "OK".
 
+Create a new file **SkyboxEffect.h** in your project:
+
+```cpp
+class SkyboxEffect : public DirectX::IEffect
+{
+public:
+    SkyboxEffect(ID3D12Device* device,
+        const DirectX::EffectPipelineStateDescription& pipelineStateDesc);
+
+    void Apply(ID3D12GraphicsCommandList* commandList) override;
+
+    void SetTextureD3D12_GPU_DESCRIPTOR_HANDLE srvDescriptor,
+        D3D12_GPU_DESCRIPTOR_HANDLE samplerDescriptor);
+
+private:
+    enum Descriptors
+    {
+        InputSRV,
+        InputSampler,
+        ConstantBuffer,
+        Count
+    };
+
+    Microsoft::WRL::ComPtr<ID3D12Device> m_device;
+    Microsoft::WRL::ComPtr<ID3D12RootSignature> m_rootSig;
+    Microsoft::WRL::ComPtr<ID3D12PipelineState> m_pso;
+
+    D3D12_GPU_DESCRIPTOR_HANDLE m_texture;
+    D3D12_GPU_DESCRIPTOR_HANDLE m_textureSampler;
+};
+```
+
+Create a new file **SkyboxEffect.cpp** in your project:
+
+```cpp
+#include "pch.h"
+#include "SkyboxEffect.h"
+#include "ReadData.h"
+
+SkyboxEffect::SkyboxEffect(
+    ID3D12Device* device,
+    const EffectPipelineStateDescription& pipelineStateDesc) :
+        m_device(device),
+        m_texture{},
+        m_textureSampler{}
+{
+    // Create root signature
+    D3D12_ROOT_SIGNATURE_FLAGS rootSignatureFlags =
+        D3D12_ROOT_SIGNATURE_FLAG_ALLOW_INPUT_ASSEMBLER_INPUT_LAYOUT |
+        D3D12_ROOT_SIGNATURE_FLAG_DENY_DOMAIN_SHADER_ROOT_ACCESS |
+        D3D12_ROOT_SIGNATURE_FLAG_DENY_GEOMETRY_SHADER_ROOT_ACCESS |
+        D3D12_ROOT_SIGNATURE_FLAG_DENY_HULL_SHADER_ROOT_ACCESS;
+
+    CD3DX12_DESCRIPTOR_RANGE textureSRVs(D3D12_DESCRIPTOR_RANGE_TYPE_SRV, 1, 0);
+    CD3DX12_DESCRIPTOR_RANGE textureSamplers(D3D12_DESCRIPTOR_RANGE_TYPE_SAMPLER, 1, 0);
+
+    CD3DX12_ROOT_PARAMETER rootParameters[Count] = {};
+    rootParameters[InputSRV].InitAsDescriptorTable(1, &textureSRVs);
+    rootParameters[InputSampler].InitAsDescriptorTable(1, &textureSamplers);
+    rootParameters[ConstantBuffer].InitAsConstantBufferView(0, 0, D3D12_SHADER_VISIBILITY_ALL);
+
+    CD3DX12_ROOT_SIGNATURE_DESC rsigDesc = {};
+    rsigDesc.Init(static_cast<UINT>(std::size(rootParameters)), rootParameters,
+        0, nullptr, rootSignatureFlags);
+
+    DX::ThrowIfFailed(
+        CreateRootSignature(device, &rsigDesc, m_rootSig.ReleaseAndGetAddressOf())
+    );
+
+    // Get shaders
+    auto vsBlob = DX::ReadData(L"SkyboxEffect_VS.cso");
+    D3D12_SHADER_BYTECODE vs = { vsBlob.data(), vsBlob.size() };
+
+    auto psBlob = DX::ReadData(L"SkyboxEffect_PS.cso");
+    D3D12_SHADER_BYTECODE ps = { psBlob.data(), psBlob.size() };
+
+    pipelineStateDesc.CreatePipelineState(device, m_rootSig.Get(), vs, ps,
+        m_pso.ReleaseAndGetAddressOf());
+}
+
+void SkyboxEffect::Apply(ID3D12GraphicsCommandList* commandList)
+{
+    // Set the root signature & parameters
+    commandList->SetGraphicsRootSignature(m_rootSig.Get());
+
+    if (!m_texture.ptr || !m_textureSampler.ptr)
+    {
+        throw std::runtime_error("SkyboxEffect");
+    }
+
+    commandList->SetGraphicsRootDescriptorTable(InputSRV, m_texture);
+    commandList->SetGraphicsRootDescriptorTable(InputSampler, m_textureSampler);
+
+    // Set the pipeline state
+    commandList->SetPipelineState(m_pso.Get());
+}
+
+void SkyboxEffect::SetTexture(
+    D3D12_GPU_DESCRIPTOR_HANDLE srvDescriptor,
+    D3D12_GPU_DESCRIPTOR_HANDLE samplerDescriptor)
+{
+    m_texture = srvDescriptor;
+    m_textureSampler = samplerDescriptor;
+}
+```
+
+> **UNDER CONSTRUCTION**
+
+# Adding camera settings
+
 > **UNDER CONSTRUCTION**
 
 # Rendering the sky
