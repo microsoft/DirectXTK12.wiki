@@ -28,6 +28,7 @@ add_executable(${PROJECT_NAME}
     wikitest.cpp
     ../MSAAHelper.cpp
     ../RenderTexture.cpp
+    ../SkyboxEffect.cpp
     ../TextConsole.cpp
     pch.h)
 

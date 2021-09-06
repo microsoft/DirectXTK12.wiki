@@ -10,6 +10,7 @@
 #pragma once
 
 #include <Effects.h>
+#include <GraphicsMemory.h>
 #include <SimpleMath.h>
 
 
