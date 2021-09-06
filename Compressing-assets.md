@@ -48,7 +48,7 @@ The **xbcompress** tool is inspired by this simple design.
 
 File offset|Field length|Description
 ----|----|----
-0|8|Magic byte sequence to uniquely identify file format.<br /><br /> The magic sequence is ``0x41, 0x46, 0x43, 0x57, 0x47, 0x50, 0x53, 0x4d``.
+0|8|Magic byte sequence to uniquely identify file format.<br /><br /> The magic sequence is ``0x41, 0x46, 0x43, 0x57, 0x47, 0x50, 0x53, 0x4d`` (AFCWGPSM).
 9|1|Compression mode. ``COMPRESS_ALGORITHM_LZMS`` (5) or ``COMPRESS_ALGORITHM_MSZIP`` (2)
 10|1|File format version. Currently 0x41 ('A')
 11|2|Last character (UTF-16LE) that was changed to '_' when the compressed name was determined. This value is 0 if '._' was added instead.
