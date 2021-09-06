@@ -62,7 +62,7 @@ Our *vertex shader* only makes use of the vertex position information, and gener
 
 Save these three files to your new project's directory, and then from the top menu select **Project** / **Add Existing Item...**. Select "SkyboxEffect_Common.hlsli", "SkyboxEffect_VS.hlsl", and "SkyboxEffect_PS.hlsl" and add them.
 
-View **Properties** on "SkyboxEffect_VS.hlsl" and for "All Configurations" and "All Platforms", set the "Shader Type" to "Vertex Shader (/ps)" and select "OK".
+View **Properties** on "SkyboxEffect_VS.hlsl" and for "All Configurations" and "All Platforms", set the "Shader Type" to "Vertex Shader (/vs)" and select "OK".
 
 View **Properties** on "SkyboxEffect_PS.hlsl" and for "All Configurations" and "All Platforms", set the "Shader Type" to "Pixel Shader (/ps)" and select "OK".
 
@@ -102,12 +102,14 @@ Create a new file **SkyboxEffect.h** in your project:
 class SkyboxEffect : public DirectX::IEffect
 {
 public:
-    SkyboxEffect(ID3D12Device* device,
+    SkyboxEffect(
+        ID3D12Device* device,
         const DirectX::EffectPipelineStateDescription& pipelineStateDesc);
 
     void Apply(ID3D12GraphicsCommandList* commandList) override;
 
-    void SetTexture(D3D12_GPU_DESCRIPTOR_HANDLE srvDescriptor,
+    void SetTexture(
+        D3D12_GPU_DESCRIPTOR_HANDLE srvDescriptor,
         D3D12_GPU_DESCRIPTOR_HANDLE samplerDescriptor);
 
 private:
@@ -142,7 +144,7 @@ SkyboxEffect::SkyboxEffect(
         m_texture{},
         m_textureSampler{}
 {
-    // Create root signature
+    // Create root signature via code (matches HLSL signature above for use on Xbox)
     D3D12_ROOT_SIGNATURE_FLAGS rootSignatureFlags =
         D3D12_ROOT_SIGNATURE_FLAG_ALLOW_INPUT_ASSEMBLER_INPUT_LAYOUT |
         D3D12_ROOT_SIGNATURE_FLAG_DENY_DOMAIN_SHADER_ROOT_ACCESS |
@@ -176,7 +178,8 @@ SkyboxEffect::SkyboxEffect(
         m_pso.ReleaseAndGetAddressOf());
 }
 
-void SkyboxEffect::Apply(ID3D12GraphicsCommandList* commandList)
+void SkyboxEffect::Apply(
+    ID3D12GraphicsCommandList* commandList)
 {
     // Set the root signature & parameters
     commandList->SetGraphicsRootSignature(m_rootSig.Get());
@@ -202,7 +205,11 @@ void SkyboxEffect::SetTexture(
 }
 ```
 
-> **UNDER CONSTRUCTION**
+For a *DirectX Tool Kit* effect, only **Apply** is required. We added **SetTexture** as a way to set the texture SRV descriptor and texture sampler descriptor which can be changed dynamically.
+
+> Many of the *DirectX Tool Kit* built-in effects support a number of properties which influence the selection of the VS/PS shader combination which are selected in the constructor creating the **pipeline state object**. Therefore, built-in effects take an ``EffectFlags`` value to provide a compact description of all properties. Since we only have one shader combination, we don't need any additional parameters in the ctor.
+
+> Note that built-in effects also generally create the root signature on-demand shared with all instances of the same effect. Since we only expect to have one 'sky' at any given time, we don't use this optimization.
 
 # Adding camera settings
 
