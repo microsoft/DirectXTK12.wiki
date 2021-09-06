@@ -207,6 +207,8 @@ void SkyboxEffect::SetTexture(
 
 For a *DirectX Tool Kit* effect, only **Apply** is required. We added **SetTexture** as a way to set the texture SRV descriptor and texture sampler descriptor which can be changed dynamically.
 
+Build and make sure it compiles.
+
 > Many of the *DirectX Tool Kit* built-in effects support a number of properties which influence the selection of the VS/PS shader combination which are selected in the constructor creating the **pipeline state object**. Therefore, built-in effects take an ``EffectFlags`` value to provide a compact description of all properties. Since we only have one shader combination, we don't need any additional parameters in the ctor.
 
 > Note that built-in effects also generally create the root signature on-demand shared with all instances of the same effect. Since we only expect to have one 'sky' at any given time, we don't use this optimization.
@@ -226,6 +228,61 @@ D3D12_SHADER_BYTECODE vs = { vsBlob.data(), vsBlob.size() };
 ```
 
 # Adding camera settings
+
+While we've implemented the basic effect, we are missing a key bit of information. The *vertex shader* makes use of a constant buffer to provide the transformation matrix. While we could just add another effect-specific method to control this, we will instead add the standard [[IEffectMatrices]] interface to our skybox effect.
+
+In **SkyboxEffect.h**, modify your class's declaration to add the additional interface:
+
+```cpp
+class SkyboxEffect : public DirectX::IEffect, public DirectX::IEffectMatrices
+```
+
+Then add to the ``public`` section:
+
+```cpp
+void XM_CALLCONV SetWorld(DirectX::FXMMATRIX value) override;
+void XM_CALLCONV SetView(DirectX::FXMMATRIX value) override;
+void XM_CALLCONV SetProjection(DirectX::FXMMATRIX value) override;
+void XM_CALLCONV SetMatrices(DirectX::FXMMATRIX world, DirectX::CXMMATRIX view, DirectX::CXMMATRIX projection) override;
+```
+
+And finally add to the ``private`` section (note we have a good reason for not having a ``m_world`` matrix variable which we will get to shortly):
+
+```cpp
+DirectX::SimpleMath::Matrix m_view;
+DirectX::SimpleMath::Matrix m_proj;
+DirectX::SimpleMath::Matrix m_worldViewProj;
+```
+
+In  **SkyboxEffect.cpp**, add these methods:
+
+```cpp
+void SkyboxEffect::SetWorld(FXMMATRIX /*value*/)
+{
+    // Skybox doesn't use the world matrix by design.
+}
+
+void SkyboxEffect::SetView(FXMMATRIX value)
+{
+    m_view = value;
+}
+
+void SkyboxEffect::SetProjection(FXMMATRIX value)
+{
+    m_proj = value;
+}
+
+void SkyboxEffect::SetMatrices(FXMMATRIX /*world*/, CXMMATRIX view, CXMMATRIX projection)
+{
+    // Skybox doesn't use the world matrix by design.
+    m_view = view;
+    m_proj = projection;
+}
+```
+
+> It should be noted that we are very careful in the use of C++ multiple-inheritance only for interfaces. See [C++ Core Guidelines](http://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#c135-use-multiple-inheritance-to-represent-multiple-distinct-interfaces).
+
+# Managing the constant buffer
 
 > **UNDER CONSTRUCTION**
 
