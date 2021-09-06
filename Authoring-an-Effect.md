@@ -144,7 +144,7 @@ SkyboxEffect::SkyboxEffect(
         m_texture{},
         m_textureSampler{}
 {
-    // Create root signature via code (matches HLSL signature above for use on Xbox)
+    // Create root signature via code (matches HLSL signature above)
     D3D12_ROOT_SIGNATURE_FLAGS rootSignatureFlags =
         D3D12_ROOT_SIGNATURE_FLAG_ALLOW_INPUT_ASSEMBLER_INPUT_LAYOUT |
         D3D12_ROOT_SIGNATURE_FLAG_DENY_DOMAIN_SHADER_ROOT_ACCESS |
@@ -210,6 +210,20 @@ For a *DirectX Tool Kit* effect, only **Apply** is required. We added **SetTextu
 > Many of the *DirectX Tool Kit* built-in effects support a number of properties which influence the selection of the VS/PS shader combination which are selected in the constructor creating the **pipeline state object**. Therefore, built-in effects take an ``EffectFlags`` value to provide a compact description of all properties. Since we only have one shader combination, we don't need any additional parameters in the ctor.
 
 > Note that built-in effects also generally create the root signature on-demand shared with all instances of the same effect. Since we only expect to have one 'sky' at any given time, we don't use this optimization.
+
+## Technical note
+
+Instead of creating a programmatic root signature to match the HLSL root-signature in the shader, you can just use the vertex shader blob to create the root shader directly:
+
+```cpp
+auto vsBlob = DX::ReadData(L"SkyboxEffect_VS.cso");
+
+DX::ThrowIfFailed(
+    device->CreateRootSignature(0, vsBlob.data(), vsBlob.size(),
+        IID_PPV_ARGS(m_rootSig.ReleaseAndGetAddressOf())));    
+
+D3D12_SHADER_BYTECODE vs = { vsBlob.data(), vsBlob.size() };
+```
 
 # Adding camera settings
 
