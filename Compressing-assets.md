@@ -42,7 +42,7 @@ For Windows 7 compatibility or just for personal preference, you can use open so
 
 # Credits
 
-The SZDD/KWAJ-style file format has a long history, and dates back to the days of MS-DOS. The ``compress`` command would take a file like "myfile.exe" and compress it into "myfile.ex_". The ``uncompress`` tool did the opposite.
+The [SZDD/KWAJ](http://cabextract.org.uk/libmspack/doc/szdd_kwaj_format.html) file format has a long history, and dates back to the days of MS-DOS. The ``compress`` command would take a file like "myfile.exe" and compress it into "myfile.ex_". The ``uncompress`` tool did the opposite.
 
 The **xbcompress** tool is inspired by this simple design.
 
