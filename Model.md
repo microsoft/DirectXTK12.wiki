@@ -335,6 +335,8 @@ The ``.SDKMESH`` [Samples Content Exporter](https://aka.ms/dxsdkcontentexporter)
 ## VBO
 A ``.VBO`` file does not contain any material or attribute information.
 
+> ``SDKMESH`` and ``VBO`` are 'uncompressed' formats meaning that all the vertex buffer and index buffer data is the same size on disk as it is in memory. For simple applications, samples, and demos this is perfectly acceptable. For very large models, however, the disk-space usage becomes a concern. For more, see [[Compressing assets]].
+
 # Threading model
 The ModelMeshPart is tied to a device, but not a command-list. This means that Model creation/loading is ‘free threaded’. Drawing can be done on any command-list, but keep in mind command lists are not ‘free threaded’. See [[EffectTextureFactory]] for threading restrictions on texture upload.
 
