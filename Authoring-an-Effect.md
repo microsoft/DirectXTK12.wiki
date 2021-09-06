@@ -107,7 +107,7 @@ public:
 
     void Apply(ID3D12GraphicsCommandList* commandList) override;
 
-    void SetTextureD3D12_GPU_DESCRIPTOR_HANDLE srvDescriptor,
+    void SetTexture(D3D12_GPU_DESCRIPTOR_HANDLE srvDescriptor,
         D3D12_GPU_DESCRIPTOR_HANDLE samplerDescriptor);
 
 private:
