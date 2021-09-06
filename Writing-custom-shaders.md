@@ -382,6 +382,8 @@ Build and run. The scene is unchanged, but we've loaded our new shaders.
 
 Our vertex shader does exactly what the standard **SpriteBatch** vertex shader does, and *in theory* you could just not set ``pd.customVertexShader``. It's, however, challenging to make sure your custom shader has the same Shader Model and root signature definition as the library. In fact, our "BloomCombine.hlsl" can't use the standard root signature because it has two textures. Therefore, we just use our own custom rootsig and vertex shader to match for all three of our PSOs.
 
+Also, because we are customizing **SpriteBatch**, we must have ``t0`` in the first root signature parameter, and ``b0`` in the second. Otherwise the code in the library will mismatch with our custom root signature. This limitation doesn't apply when writing our own effects such as in our next lesson.
+
 See [[PSOs, Shaders, and Signatures]] for more information on root signatures.
 
 # Implementing a post processing effect
@@ -541,6 +543,10 @@ Build and run to see a different set of bloom settings in action:
 ![Screenshot of Torus](https://github.com/Microsoft/DirectXTK/wiki/images/screenshotTorus3.PNG)
 
 Change the value in **Game.cpp** for ``g_Bloom`` to "None" to render our original scene without bloom.
+
+## Technical note
+
+We are relying on the [[RenderTexture]] helper to insert the resource barriers for transitioning it's resource between ``D3D12_RESOURCE_STATE_RENDER_TARGET`` and ``D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE`` for simplicity. If running this sample project in [PIX](https://devblogs.microsoft.com/pix/introduction/), you will get warnings because we don't combine all our resource barriers into a single call.
 
 ## CMake
 For this tutorial, we make use of the built-in Visual Studio HLSL build rules which handles building our shaders automatically. If you are using CMake instead, then you need to build the shaders using a custom target.
