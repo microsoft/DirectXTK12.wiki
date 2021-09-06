@@ -20,6 +20,9 @@ For samples, I've created a number of utility headers that help fill in gaps bet
  <tr><td><a href="/microsoft/DirectXTK12/wiki/RenderTexture.h">RenderTexture.h</a></td>
      <td><a href="/microsoft/DirectXTK12/wiki/RenderTexture.cpp">RenderTexture.cpp</a></td>
      <td>Helper for implementing render to texture. See <a href="/microsoft/DirectXTK12/wiki/RenderTexture">wiki</a>.</td></tr>
+ <tr><td><a href="/microsoft/DirectXTK12/wiki/SkyboxEffect.h">SkyboxEffect.h</a></td>
+     <td><a href="/microsoft/DirectXTK12/wiki/SkyboxEffect.cpp">SkyboxEffect.cpp</a></td>
+     <td>Simple 3D skybox (requires <a href="/microsoft/DirectXTK12/wiki/shaders/SkyboxEffect_VS.hlsl">VS</a>, <a href="/microsoft/DirectXTK12/wiki/shaders/SkyboxEffect_PS.hlsl">PS</a>, and <a href="/microsoft/DirectXTK12/wiki/shaders/SkyboxEffect_Common.hlsli">hlsli</a> shader files as well). See the <a href="/microsoft/DirectXTK12/wiki/Authoring-an-Effect">wiki</a>.</td></tr>
  <tr><td><a href="/microsoft/DirectXTK12/wiki/TextConsole.h">TextConsole.h</a></td>
      <td><a href="/microsoft/DirectXTK12/wiki/TextConsole.cpp">TextConsole.cpp</a></td>
      <td>Helper for a terminal-style printf text output on a graphics surface using SpriteFont. See <a href="/microsoft/DirectXTK12/wiki/TextConsole">wiki</a>.</td>
