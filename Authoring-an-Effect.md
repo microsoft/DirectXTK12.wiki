@@ -72,6 +72,26 @@ Build and run your project. It will have the same blank scene as before, but sho
 
 We are using an HLSL-based root signature for our new effect. For more information see, [[PSOs, Shaders, and Signatures]].
 
+For this lesson, we are using a heap-based texture sampler rather than a static sampler in the root signature such as the one used in [[Writing custom shaders]]. This is consistent with most of the ``Effect`` implementations in the *DirectX Tool Kit*. If desired, you could change it to a static sampler as follows:
+
+```cpp
+#define SkyboxRS \
+"RootFlags ( ALLOW_INPUT_ASSEMBLER_INPUT_LAYOUT |" \
+"            DENY_DOMAIN_SHADER_ROOT_ACCESS |" \
+"            DENY_GEOMETRY_SHADER_ROOT_ACCESS |" \
+"            DENY_HULL_SHADER_ROOT_ACCESS )," \
+"StaticSampler(s0,"\
+"           filter = FILTER_MIN_MAG_MIP_LINEAR,"\
+"           addressU = TEXTURE_ADDRESS_CLAMP,"\
+"           addressV = TEXTURE_ADDRESS_CLAMP,"\
+"           addressW = TEXTURE_ADDRESS_CLAMP,"\
+"           visibility = SHADER_VISIBILITY_PIXEL ),"\
+"DescriptorTable ( Sampler(s0) )," \
+"CBV(b0)"
+```
+
+If using a programmatic signature, be sure to modify it to match.
+
 # Implementing the SkyboxEffect
 
 Save the file [ReadData.h](https://github.com/Microsoft/DirectXTK/wiki/ReadData.h) to your new project's folder. Using to the top menu and select **Project** / **Add Existing Item....** Select "ReadData.h" and hit "OK".
