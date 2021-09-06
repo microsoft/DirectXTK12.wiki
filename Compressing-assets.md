@@ -51,7 +51,7 @@ File offset|Field length|Description
 0|8|Magic byte sequence to uniquely identify file format.<br /><br /> The magic sequence is ``0x41, 0x46, 0x43, 0x57, 0x47, 0x50, 0x53, 0x4d`` (AFCWGPSM).
 9|1|Compression mode. ``COMPRESS_ALGORITHM_LZMS`` (5) or ``COMPRESS_ALGORITHM_MSZIP`` (2)
 10|1|File format version. Currently 0x41 ('A')
-11|2|Last character (UTF-16LE) that was changed to '_' when the compressed name was determined. This value is 0 if '._' was added instead.
+11|2|Last character (UTF-16LE) that was changed to ``_`` when the compressed name was determined. This value is 0 if ``._`` was added instead.
 13|4|Size in bytes of the original uncompressed data block. To keep the code simple, this file format only supports up to 4 GB file sizes.
 
 
