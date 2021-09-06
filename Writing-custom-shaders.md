@@ -633,7 +633,7 @@ float4 main(float4 color : COLOR0, float2 texCoord : TEXCOORD0) : SV_Target0
 
 * See  [[BasicPostProcess]] and [[DualPostProcess]] for additional built-in post-processing effects.
 
-**Next lesson:** [[Using HDR rendering]]
+**Next lesson:** [[Authoring an Effect]]
 
 # Further reading
 
