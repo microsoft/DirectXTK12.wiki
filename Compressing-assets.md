@@ -38,7 +38,7 @@ Loading a 'compressed' ``DDS`` file:
 
 # Remarks
 
-For Windows 7 compatibility or just for personal preference, you can use open source solutions like zlib, zopfli, etc. in the same basic way.
+For Windows 7 compatibility or just for personal preference, you can use open source solutions like zlib, zopfli, etc.
 
 # Credits
 
