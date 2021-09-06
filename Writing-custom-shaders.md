@@ -378,6 +378,12 @@ Build and run. The scene is unchanged, but we've loaded our new shaders.
 
 ![HLSL Compiler Settings](https://github.com/Microsoft/DirectXTK/wiki/images/settingsHLSLg.PNG)
 
+## Technical note
+
+Our vertex shader does exactly what the standard **SpriteBatch** vertex shader does, and *in theory* you could just not set ``pd.customVertexShader``. It's, however, challenging to make sure your custom shader has the same Shader Model and root signature definition as the library. In fact, our "BloomCombine.hlsl" can't use the standard root signature because it has two textures. Therefore, we just use our own custom rootsig and vertex shader to match for all three of our PSOs.
+
+See [[PSOs, Shaders, and Signatures]] for more information on root signatures.
+
 # Implementing a post processing effect
 
 Save the files [RenderTexture.h](https://github.com/Microsoft/DirectXTK12/wiki/RenderTexture.h) and [RenderTexture.cpp](https://github.com/Microsoft/DirectXTK12/wiki/RenderTexture.cpp) to your new project's folder. Using to the top menu and select **Project** / **Add Existing Item....** Select "RenderTexture.h" and hit "OK". Repeat for "RenderTexture.cpp".
@@ -473,9 +479,17 @@ m_renderTarget2->ReleaseDevice();
 m_resourceDescriptors.reset();
 ```
 
+In **Game.cpp**, add to **Render** at the TODO before any other statements:
+
+```cpp
+m_offscreenTexture->BeginScene(commandList);
+````
+
 In **Game.cpp**, add to **Render** just before the call to ``Present``:
 
 ```cpp
+m_offscreenTexture->EndScene(commandList);
+
 PostProcess(commandList);
 ```
 
@@ -499,7 +513,7 @@ if (g_Bloom == None)
                 D3D12_RESOURCE_STATE_PRESENT,
                 D3D12_RESOURCE_STATE_COPY_DEST, 0),
             CD3DX12_RESOURCE_BARRIER::Transition(offscreenTarget,
-                D3D12_RESOURCE_STATE_RENDER_TARGET,
+                D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE,
                 D3D12_RESOURCE_STATE_COPY_SOURCE, 0)
         });
 
