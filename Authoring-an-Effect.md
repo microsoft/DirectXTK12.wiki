@@ -10,6 +10,15 @@ A skybox is a shape like a sphere or a cube that surrounds the render scene givi
 
 [SkyboxEffect_Common.hlsli](https://github.com/Microsoft/DirectXTK12/wiki/shaders/SkyboxEffect_Common.hlsli)
 ```cpp
+#define SkyboxRS \
+"RootFlags ( ALLOW_INPUT_ASSEMBLER_INPUT_LAYOUT |" \
+"            DENY_DOMAIN_SHADER_ROOT_ACCESS |" \
+"            DENY_GEOMETRY_SHADER_ROOT_ACCESS |" \
+"            DENY_HULL_SHADER_ROOT_ACCESS )," \
+"DescriptorTable ( SRV(t0) ),"\
+"DescriptorTable ( Sampler(s0) )," \
+"CBV(b0)"
+
 cbuffer SkyboxConstants : register(b0)
 {
     float4x4 WorldViewProj;
@@ -24,6 +33,7 @@ struct VSOutput
 
 [SkyboxEffect_VS.hlsl](https://github.com/Microsoft/DirectXTK12/wiki/shaders/SkyboxEffect_VS.hlsl)
 ```cpp
+[RootSignature(SkyboxRS)]
 VSOutput main(float4 position : SV_Position)
 {
     VSOutput vout;
@@ -38,6 +48,7 @@ VSOutput main(float4 position : SV_Position)
 
 [SkyboxEffect_PS.hlsl](https://github.com/Microsoft/DirectXTK12/wiki/shaders/SkyboxEffect_PS.hlsl)
 ```cpp
+[RootSignature(SkyboxRS)]
 TextureCube<float4> CubeMap : register(t0);
 SamplerState Sampler        : register(s0);
 
