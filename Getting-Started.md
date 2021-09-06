@@ -105,6 +105,7 @@ The official samples for DirectX 12 are available on [GitHub](https://github.com
 * [[Using advanced shaders]]
 * [[Multistream rendering and instancing]]
 * [[Writing custom shaders]]
+* [[Authoring an Effect]]
 * [[Using HDR rendering]]
 * [[Physically-based rendering]]
 
