@@ -63,13 +63,15 @@ spriteBatch->End();
 The **Draw** method has many overloads with parameters controlling:
 
 * Specify screen position as ``XMFLOAT2``, ``XMVECTOR`` or ``RECT`` (in units of pixels if using default transformation)
-* Optional source rectangle (in units of pixels) for drawing just part of a sprite sheet
-* Tint color
+* Optional source rectangle (in units of pixels) for drawing just part of a texture (i.e. a sprite sheet)
+* Tint color (defaults to 1,1,1,1 which means 'no tinting')
 * Rotation (in radians)
 * Origin point (in units of pixels if using the default transformation): position, scaling and rotation are relative to this
 * Scale
 * SpriteEffects enum (for horizontal or vertical mirroring)
 * Layer depth (for sorting)
+
+> The source rectangle is used to compute the texture coordinates for the sprite on the texture. The position, rotation, origin, and scale are used to compute the sprite triangle's drawing location.
 
 > To provide flexibility, setting the proper descriptor heaps to render with via ``SetDescriptorHeaps`` is left to the caller. You can create as many heaps as you wish in your application, but remember that you can have only a single texture descriptor heap and a single sampler descriptor heap active at a given time.
 
