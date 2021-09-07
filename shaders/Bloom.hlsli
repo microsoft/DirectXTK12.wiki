@@ -1,4 +1,4 @@
-cbuffer VS_BLOOM_PARAMETERS : register(b0)
+cbuffer VS_BLOOM_PARAMETERS : register(b1)
 {
     float BloomThreshold;
     float BlurAmount;
