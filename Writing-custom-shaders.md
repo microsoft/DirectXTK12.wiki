@@ -743,7 +743,7 @@ float4 main(float4 color : COLOR0, float2 texCoord : TEXCOORD0) : SV_Target0
 
 # More to explore
 
-* See [[PostProcess]] for a Bloom example using the built-in post-processing shaders. *If you are targeting Direct3D Hardware Feature Level 9.x, the PostProcess class is not supported for you so you should use the sprite batch solution above.*
+* See [[PostProcess]] for a Bloom example using the built-in post-processing shaders.
 
 * See  [[BasicPostProcess]] and [[DualPostProcess]] for additional built-in post-processing effects.
 
