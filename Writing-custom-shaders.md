@@ -192,6 +192,7 @@ Microsoft::WRL::ComPtr<ID3D12RootSignature> m_rootSig;
 
 DirectX::GraphicsResource m_blurParamsWidth;
 DirectX::GraphicsResource m_blurParamsHeight;
+DirectX::GraphicsResource m_bloomParams;
 ```
 
 At the top of the **Game.cpp** file after the using namespace statements, add the following:
@@ -347,6 +348,7 @@ blurData.SetBlurEffectParameters(0, 1.f / (float(size.bottom) / 2),
     g_BloomPresets[g_Bloom]);
 m_blurParamsHeight = m_graphicsMemory->AllocateConstant(blurData);
 
+m_bloomParams = m_graphicsMemory->AllocateConstant(g_BloomPresets[g_Bloom]);
 m_bloomCombine->SetViewport(vp);
 
 auto halfvp = vp;
@@ -361,6 +363,7 @@ In **Game.cpp**, add to the TODO of **OnDeviceLost** *before* ``m_graphicsMemory
 ```cpp
 m_blurParamsWidth.Reset();
 m_blurParamsHeight.Reset();
+m_bloomParams.Reset();
 ```
 
 Also add to the TODO:
@@ -504,27 +507,118 @@ auto rtvDescriptor = m_renderDescriptors->GetCpuHandle(OffscreenRT);
 In **Game.cpp**, add the new method **PostProcess**
 
 ```cpp
-if (g_Bloom == None)
+void Game::PostProcess(
+     ID3D12GraphicsCommandList* commandList)
 {
-    auto renderTarget = m_deviceResources->GetRenderTarget();
-    auto offscreenTarget = m_offscreenTexture->GetResource();
+    if (g_Bloom == None)
+    {
+        auto renderTarget = m_deviceResources->GetRenderTarget();
+        auto offscreenTarget = m_offscreenTexture->GetResource();
 
-    ScopedBarrier barriers(commandList,
+        ScopedBarrier barriers(commandList,
+            {
+                CD3DX12_RESOURCE_BARRIER::Transition(renderTarget,
+                    D3D12_RESOURCE_STATE_PRESENT,
+                    D3D12_RESOURCE_STATE_COPY_DEST, 0),
+                CD3DX12_RESOURCE_BARRIER::Transition(offscreenTarget,
+                    D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE,
+                    D3D12_RESOURCE_STATE_COPY_SOURCE, 0)
+            });
+
+        // Pass-through test
+        commandList->CopyResource(renderTarget, offscreenTarget);
+    }
+    else
+    {
+        enum RootParameterIndex
         {
-            CD3DX12_RESOURCE_BARRIER::Transition(renderTarget,
-                D3D12_RESOURCE_STATE_PRESENT,
-                D3D12_RESOURCE_STATE_COPY_DEST, 0),
-            CD3DX12_RESOURCE_BARRIER::Transition(offscreenTarget,
-                D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE,
-                D3D12_RESOURCE_STATE_COPY_SOURCE, 0)
-        });
+            TextureSRV,
+            ConstantBuffer,
+            Texture2SRV,
+            MyConstantBuffer,
+        };
 
-    // Pass-through test
-    commandList->CopyResource(renderTarget, offscreenTarget);
-}
-else
-{
-    // **UNDER CONSTRUCTION**
+        // scene -> RT1 (downsample)
+        m_renderTarget1->BeginScene(commandList);
+
+        auto rtvDescriptor = m_renderDescriptors->GetCpuHandle(Blur1RT);
+        commandList->OMSetRenderTargets(1, &rtvDescriptor, FALSE, nullptr);
+
+        auto vp = m_deviceResources->GetScreenViewport();
+
+        Viewport halfvp(vp);
+        halfvp.height /= 2.;
+        halfvp.width /= 2.;
+        commandList->RSSetViewports(1, halfvp.Get12());
+
+        m_bloomExtract->Begin(commandList, SpriteSortMode_Immediate);
+        commandList->SetGraphicsRootConstantBufferView(RootParameterIndex::MyConstantBuffer,
+            m_bloomParams.GpuAddress());
+        auto sceneTex = m_resourceDescriptors->GetGpuHandle(SceneTex);
+        m_bloomExtract->Draw(sceneTex,
+            GetTextureSize(m_offscreenTexture->GetResource()),
+            m_bloomRect);
+        m_bloomExtract->End();
+
+        m_renderTarget1->EndScene(commandList);
+
+        // RT1 -> RT2 (blur horizontal)
+        m_renderTarget2->BeginScene(commandList);
+
+        rtvDescriptor = m_renderDescriptors->GetCpuHandle(Blur2RT);
+        commandList->OMSetRenderTargets(1, &rtvDescriptor, FALSE, nullptr);
+
+        m_gaussianBlur->Begin(commandList, SpriteSortMode_Immediate);
+        commandList->SetGraphicsRootConstantBufferView(RootParameterIndex::MyConstantBuffer,
+            m_blurParamsWidth.GpuAddress());
+        auto blur1Tex = m_resourceDescriptors->GetGpuHandle(BlurTex1);
+        m_gaussianBlur->Draw(blur1Tex,
+            GetTextureSize(m_renderTarget1->GetResource()),
+            m_bloomRect);
+        m_gaussianBlur->End();
+
+        m_renderTarget2->EndScene(commandList);
+
+        // RT2 -> RT1 (blur vertical)
+        m_renderTarget1->BeginScene(commandList);
+
+        rtvDescriptor = m_renderDescriptors->GetCpuHandle(Blur1RT);
+        commandList->OMSetRenderTargets(1, &rtvDescriptor, FALSE, nullptr);
+
+        m_gaussianBlur->Begin(commandList, SpriteSortMode_Immediate);
+        commandList->SetGraphicsRootConstantBufferView(RootParameterIndex::MyConstantBuffer,
+            m_blurParamsHeight.GpuAddress());
+        auto blur2Tex = m_resourceDescriptors->GetGpuHandle(BlurTex2);
+        m_gaussianBlur->Draw(blur2Tex,
+            GetTextureSize(m_renderTarget2->GetResource()),
+            m_bloomRect);
+        m_gaussianBlur->End();
+
+        m_renderTarget1->EndScene(commandList);
+
+        // RT1 + scene
+        TransitionResource(commandList, m_deviceResources->GetRenderTarget(),
+            D3D12_RESOURCE_STATE_PRESENT,
+            D3D12_RESOURCE_STATE_RENDER_TARGET);
+
+        rtvDescriptor = m_deviceResources->GetRenderTargetView();
+        commandList->OMSetRenderTargets(1, &rtvDescriptor, FALSE, nullptr);
+
+        commandList->RSSetViewports(1, &vp);
+
+        m_bloomCombine->Begin(commandList, SpriteSortMode_Immediate);
+        commandList->SetGraphicsRootConstantBufferView(RootParameterIndex::MyConstantBuffer,
+            m_bloomParams.GpuAddress());
+        commandList->SetGraphicsRootDescriptorTable(RootParameterIndex::Texture2SRV, blur1Tex);
+        m_bloomCombine->Draw(sceneTex,
+            GetTextureSize(m_offscreenTexture->GetResource()),
+            m_fullscreenRect);
+        m_bloomCombine->End();
+
+        TransitionResource(commandList, m_deviceResources->GetRenderTarget(),
+            D3D12_RESOURCE_STATE_RENDER_TARGET,
+            D3D12_RESOURCE_STATE_PRESENT);
+    }
 }
 ```
 
