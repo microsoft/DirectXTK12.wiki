@@ -453,7 +453,7 @@ If we were only drawing the background (i.e. a single 'sprite' that fills an ent
 
 * SpriteBatch can be used to draw "filled color rectangles" extremely easily. Just use a 1x1 white texture, and draw it as a sprite with optional tinting. This allows you to easily batch-up solid rectangles with other sprite drawing as well.
 
-* The various techniques demonstrated in the [DirectX 11 tutorials](https://github.com/microsoft/DirectXTK/wiki/More-tricks-with-sprites) all apply to DirectX 12 ``SpriteBatch`` as well such as animated sprites and scrolling backgrounds.
+* The various techniques demonstrated in the [DirectX 11 tutorials](https://github.com/microsoft/DirectXTK/wiki/More-tricks-with-sprites) all apply to DirectX 12 ``SpriteBatch`` as well such as animated sprites, scrolling backgrounds, and sprite sheets.
 
 * SpriteBatch can perform sorting of the sprites in a number of different modes. We've used the default *sortMode* of ``SpriteSortMode_Deferred`` for ``Begin``. If drawing with lots of different textures, you should try ``SpriteSortMode_Texture``. If you are making use of the *layerDepth* parameter to sort your sprites correctly, use ``SpriteSortMode_BackToFront`` or ``SpriteSortMode_FrontToBack``. For all these modes, the actual drawing does not happen until you call ``End``--or you exceed the internal vertex buffer size. If you use ``SpriteSortMode_Immediate``, then the sprite is drawn as soon as you call ``Draw``.
 
