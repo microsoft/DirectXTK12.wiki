@@ -21,8 +21,8 @@ namespace DX
     public:
         SkyboxEffect(_In_ ID3D12Device* device, const DirectX::EffectPipelineStateDescription& pipelineStateDesc);
 
-        SkyboxEffect(SkyboxEffect&&) = default;
-        SkyboxEffect& operator= (SkyboxEffect&&) = default;
+        SkyboxEffect(SkyboxEffect&&) = delete;
+        SkyboxEffect& operator= (SkyboxEffect&&) = delete;
 
         SkyboxEffect(SkyboxEffect const&) = delete;
         SkyboxEffect& operator= (SkyboxEffect const&) = delete;
