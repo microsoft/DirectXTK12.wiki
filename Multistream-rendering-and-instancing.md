@@ -367,6 +367,8 @@ fxFactory->EnableInstancing(true);
 instancedModelEffects = instancedModel->CreateEffects(*fxFactory, pd, pd);
 ```
 
+> In *DirectX Tool Kit*, a ``Collection`` type is an alias for a ``std::vector<>``. In this case, it's a vector of ``D3D12_INPUT_ELEMENT_DESC`` structures (i.e. ``std::vector<D3D12_INPUT_ELEMENT_DESC>``).
+
 ```cpp
 // Drawing the model with instancing
 ID3D12DescriptorHeap* heaps[] = { modelResources->Heap(), m_states->Heap() };
