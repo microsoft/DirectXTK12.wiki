@@ -60,7 +60,7 @@ uploadResourcesFinished.wait();
 Creation of the effects requires providing all state description and either a default or explicit [[EffectFactory]]:
 
 ```cpp
-std::vector<std::shared_ptr<DirectX::IEffect>> modelEffects;
+DirectX::Model::EffectCollection modelEffects;
 
 std::unique_ptr<DirectX::CommonStates> states = std::make_unique<CommonStates>(device);
 
