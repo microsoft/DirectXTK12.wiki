@@ -44,6 +44,8 @@ std::unique_ptr<DirectX::Model> m_model;
 DirectX::Model::EffectCollection m_modelNormal;
 ```
 
+> In *DirectX Tool Kit*, a ``Collection`` type is an alias for a ``std::vector<>``. In this case, it's a vector of shared-pointers to ``IEffect`` interface instances (i.e. ``std::vector<std::shared_ptr<IEffect>>``).
+
 In **Game.cpp**, add to the TODO of **CreateDeviceDependentResources** right after you create ``m_graphicsMemory``:
 
 ```cpp
