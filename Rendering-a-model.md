@@ -41,7 +41,7 @@ std::unique_ptr<DirectX::CommonStates> m_states;
 std::unique_ptr<DirectX::EffectFactory> m_fxFactory;
 std::unique_ptr<DirectX::EffectTextureFactory> m_modelResources;
 std::unique_ptr<DirectX::Model> m_model;
-std::vector<std::shared_ptr<DirectX::IEffect>> m_modelNormal;
+DirectX::Model::EffectCollection m_modelNormal;
 ```
 
 In **Game.cpp**, add to the TODO of **CreateDeviceDependentResources** right after you create ``m_graphicsMemory``:
@@ -173,7 +173,7 @@ In *DirectX Tool Kit for DX12* materials/effects are kept as a distinct phase of
 In the **Game.h** file, add the following variable to the bottom of the Game class's private declarations:
 
 ```cpp
-std::vector<std::shared_ptr<DirectX::IEffect>> m_modelWireframe;
+DirectX::Model::EffectCollection m_modelWireframe;
 ```
 
 In **Game.cpp**, add to the TODO of **CreateDeviceDependentResources** after you create the ``m_modelNormal`` effect array:
@@ -219,7 +219,7 @@ The Model class **CreateEffects** method creates effects for the loaded material
 In the **Game.h** file, add the following variable to the bottom of the Game class's private declarations:
 
 ```cpp
-std::vector<std::shared_ptr<DirectX::IEffect>> m_modelFog;
+DirectX::Model::EffectCollection m_modelFog;
 ```
 
 In **Game.cpp**, add to the TODO of **CreateDeviceDependentResources** after you create the ``m_modelNormal`` / ``m_modelWireframe`` effect arrays:
