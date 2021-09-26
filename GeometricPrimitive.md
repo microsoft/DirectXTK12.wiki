@@ -264,8 +264,8 @@ sky = GeometricPrimitive::CreateSphere( 100.f, true, true);
 There are equivalent static methods for each of the factory methods that return the vertex and index buffer data as ``std::vector``. These values can be modified, and then used to create a customized geometric primitive or drawn through some other mechanism.
 
 ```cpp
-std::vector<VertexPositionNormalTexture> vertices;
-std::vector<uint16_t> indices;
+GeometricPrimitive::VertexCollection vertices;
+GeometricPrimitive::IndexCollection indices;
 GeometricPrimitive::CreateBox( vertices, indices,
     XMFLOAT3(1.f/2.f, 2.f/2.f, 3.f/2.f) );
 
@@ -339,11 +339,11 @@ Microsoft::WRL::ComPtr<ID3D12Resource> indexBuffer;
 
 ```cpp
 // Create shape data
-std::vector<VertexPositionNormalTexture> vertices;
-std::vector<uint16_t> indices;
+GeometricPrimitive::VertexCollection vertices;
+GeometricPrimitive::IndexCollection indices;
 GeometricPrimitive::CreateSphere(vertices, indices);
 
-std::vector<VertexPositionColor> newVerts;
+GeometricPrimitive::VertexCollection newVerts;
 newVerts.reserve(vertices.size());
 for (auto it : vertices)
 {
