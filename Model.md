@@ -31,6 +31,16 @@ The ``.VBO`` file format is a very simple geometry format containing a index buf
 auto ship = Model::CreateFromVBO( device, L"ship.vbo" );
 ```
 
+# Type aliases
+
+* **Model::EffectCollection** is an alias for ``std::vector<std::shared_ptr<IEffect>>``.
+
+* **Model::ModelMaterialInfo** is an alias for ``IEffectFactory::EffectInfo``.
+
+* **Model::ModelMaterialInfoCollection** is an alias for ``std::vector<ModelMaterialInfo>``.
+
+* **Model::TextureCollection** is an alias for ``std::vector<std::wstring>``.
+
 # Materials
 
 In order to draw a loaded model, you must provide the effects and textures required to render. First, loading textures described in the model requires the use of [[ResourceUploadBatch]] and makes use of either a default or explicit [[EffectTextureFactory]]:

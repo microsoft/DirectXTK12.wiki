@@ -54,6 +54,14 @@ For exception safety, the factory functions return a ``std::unique_ptr``.
 
 * **CreateTorus**( float diameter = 1, float thickness = 0.333f, size_t tessellation = 32): Creates a [torus](http://en.wikipedia.org/wiki/Torus) of given diameter, thickness, and tessellation factor.
 
+# Type aliases
+
+* **GeometricPrimitive::VertexType** is an alias for [[VertexPositionNormalTexture|VertexTypes]]
+
+* **GeometricPrimitive::VertexCollection** is an alias for ``std::vector<VertexType>``.
+
+* **GeometricPrimitive::IndexCollection** is an alias for ``std::vector<uint16_t>``.
+
 # Vertex and index buffers
 
 The factory functions place the vertex and index buffer data needed to render into an upload heap managed by [[GraphicsMemory]] which can be used to render directly. This is equivalent to having the VBs/IBs in ``D3D11_USAGE_DYNAMIC`` memory. For better rendering performance, you can also use this upload heap memory to initialize VB/IB resources that are equivalent to ``D3D11_USAGE_DEFAULT`` memory using [[ResourceUploadBatch]] with the **LoadStaticBuffers** method:
@@ -87,7 +95,7 @@ shape->Transition(commandList,
 
 ```cpp
 // If using a compute queue for the upload, the VB is in the correct state, but
-// the IB is set to D3D12_RESOURCE_STATE_COPY_DEST 
+// the IB is set to D3D12_RESOURCE_STATE_COPY_DEST
 shape->Transition(commandList,
     D3D12_RESOURCE_STATE_VERTEX_AND_CONSTANT_BUFFER, D3D12_RESOURCE_STATE_VERTEX_AND_CONSTANT_BUFFER,
     D3D12_RESOURCE_STATE_COPY_DEST, D3D12_RESOURCE_STATE_INDEX_BUFFER);
@@ -133,8 +141,6 @@ commandList->SetDescriptorHeaps(static_cast<UINT>(std::size(heaps)), heaps);
 effect->Apply(commandList);
 shape->Draw(commandList);
 ```
-
-> Note that ``GeometricPrimitive::VertexType`` is an alias for [[VertexPositionNormalTexture|VertexTypes]]
 
 > To provide flexibility, setting the proper descriptor heaps to render with via ``SetDescriptorHeaps`` is left to the caller. You can create as many heaps as you wish in your application, but remember that you can have only a single texture descriptor heap and a single sampler descriptor heap active at a given time.
 
