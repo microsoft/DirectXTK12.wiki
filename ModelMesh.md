@@ -51,7 +51,13 @@ You can also manage you rendering by drawing individual submeshes. See [[ModelMe
 
 # Skinned drawing
 
-The ``Model::DrawSkinned`` template takes an array of bone transformation matrices and renders using skinning effects--this is applied if the effect supports the [[IEffectSkinning]] interface. This calls **DrawSkinnedOpaque** and **DrawSkinnedAlpha** on all the meshes. If the ModelMeshPart's effect supports skinning and the *boneInfluences* array is empty, then direct-mapped skinned animation is used. If the ModelMeshPart's effect supports skinning and the *boneInfluences* array is non-empty, it will use a subset of bones for the effect. If the ModelMeshPart's effect does not support skinning, but *boneIndex* is valid, it will use that transformation as the local matrix for that mesh.
+The ``Model::DrawSkinned`` template takes an array of bone transformation matrices and renders using skinning effects--this is applied if the effect supports the [[IEffectSkinning]] interface. This calls **DrawSkinnedOpaque** and **DrawSkinnedAlpha** on all the meshes.
+
+If the ModelMeshPart's effect supports skinning and the *boneInfluences* array is empty, then direct-mapped skinned animation is used.
+
+If the ModelMeshPart's effect supports skinning and the *boneInfluences* array is non-empty, it will use a subset of bones for the effect.
+
+If the ModelMeshPart's effect does not support skinning, but *boneIndex* is valid, it will use that transformation as the local matrix for that mesh.
 
 # Metadata
 In addition to the list of ModelMeshPart instances that make up the mesh, a ModelMesh also includes a _name_ (a wide-character string) for tracking and application logic.
