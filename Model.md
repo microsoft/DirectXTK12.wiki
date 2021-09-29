@@ -187,10 +187,18 @@ auto tank = Model::CreateFromSDKMESH(device, L"tank.sdkmesh", ModelLoader_Includ
 
 //... Load textures, create effects, load static buffers, etc. ...
 
+// Find bone index for the turret model mesh and set a local rotation into
+// matching the boneMatrices array.
+uint32_t index = 0;
 for(auto it : tank->bones)
 {
-    // Find bone index for the turret model mesh and set a local rotation into
-    // matching the boneMatrices array.
+    if (_wcsicmp(L"turret", it.name.c_str()) == 0)
+    {
+        tank->boneMatrices[index] = ...;
+        break;
+    }
+
+    ++index;
 }
 
 size_t nbones = tank->bones.size();
