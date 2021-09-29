@@ -180,9 +180,7 @@ ship->Draw(commandList, shipEffect.get());
 ```
 
 # Rigid-body animation
-There is an overload of **Draw** which takes an array of transformation matrices. The *boneIndex* in each ModelMesh is used to index into this array to combine with the _world_ matrix for positioning.
-
-This is typically used for rigid-body animation using ModelBone data.
+There is an overload of **Draw** which takes an array of transformation matrices. The *boneIndex* in each ModelMesh is used to index into this array to combine with the _world_ matrix for positioning. This is typically used for rigid-body animation using ModelBone data.
 
 ```cpp
 auto tank = Model::CreateFromSDKMESH(device, L"tank.sdkmesh", ModelLoader_IncludeBones);
@@ -200,8 +198,8 @@ auto bones = ModelBone::MakeArray(nbones);
 tank->CopyAbsoluteBoneTransformsTo(nbones, bones.get());
 
 //... Set descriptor heap ...
-Model::UpdateEffectMatrices(tankNormal, world, view, projection);
-tank->Draw(commandList, nbones, bones.get(), world, tankNormal.cbegin());
+Model::UpdateEffectMatrices(tankEffects, world, view, projection);
+tank->Draw(commandList, nbones, bones.get(), world, tankEffects.cbegin());
 ```
 
 You can directly modify the *boneMatrices* in the Model instance, or you can create a distinct transformation array to work with:
@@ -218,8 +216,35 @@ auto bones = ModelBone::MakeArray(nbones);
 tank->CopyAbsoluteBoneTransforms(nbones, animBones.get(), bones.get());
 
 //... Set descriptor heap ...
-Model::UpdateEffectMatrices(tankNormal, world, view, projection);
-tank->Draw(commandList, nbones, bones.get(), world, tankNormal.cbegin());
+Model::UpdateEffectMatrices(tankEffects, world, view, projection);
+tank->Draw(commandList, nbones, bones.get(), world, tankEffects.cbegin());
+```
+
+# Skinned animation drawing
+The **DrawSkinned** method is used to draw with skinned effects--i.e. with effects that support the [[IEffectSkinning]] interface. This is typically used for skinned animation using ModelBone data.
+
+```cpp
+auto soldier = Model::CreateFromSDKMESH(device, L"soldier.sdkmesh", *m_fx, ModelLoader_IncludeBones);
+
+//... Load textures, create effects, load static buffers, etc. ...
+
+size_t nbones = soldier->bones.size();
+auto animBones = ModelBone::MakeArray(nbones);
+soldier->CopyBoneTransformsTo(nbones, animBones.get());
+
+// Apply local animation for given time to animBones transformation array
+
+auto bones = ModelBone::MakeArray(nbones);
+soldier->CopyAbsoluteBoneTransforms(nbones, animBones.get(), bones.get());
+
+for (size_t j = 0; j < nbones; ++j)
+{
+    bones[j] = XMMatrixMultiply(soldier->invBindPoseMatrices[j], bones[j]);
+}
+
+//... Set descriptor heap ...
+Model::UpdateEffectMatrices(soldierEffects, world, view, projection);
+soldier->DrawSkinned(commandList, nbones, bones.get(), world, soldierEffects.cbegin());
 ```
 
 # Advanced drawing
