@@ -179,6 +179,49 @@ shipEffect->SetMatrices(world, view, projection);
 ship->Draw(commandList, shipEffect.get());
 ```
 
+# Rigid-body animation
+There is an overload of **Draw** which takes an array of transformation matrices. The *boneIndex* in each ModelMesh is used to index into this array to combine with the _world_ matrix for positioning.
+
+This is typically used for rigid-body animation using ModelBone data.
+
+```cpp
+auto tank = Model::CreateFromSDKMESH(device, L"tank.sdkmesh", ModelLoader_IncludeBones);
+
+//... Load textures, create effects, load static buffers, etc. ...
+
+for(auto it : tank->bones)
+{
+    // Find bone index for the turret model mesh and set a local rotation into
+    // matching the boneMatrices array.
+}
+
+size_t nbones = tank->bones.size();
+auto bones = ModelBone::MakeArray(nbones);
+tank->CopyAbsoluteBoneTransformsTo(nbones, bones.get());
+
+//... Set descriptor heap ...
+Model::UpdateEffectMatrices(tankNormal, world, view, projection);
+tank->Draw(commandList, nbones, bones.get(), world, tankNormal.cbegin());
+```
+
+You can directly modify the *boneMatrices* in the Model instance, or you can create a distinct transformation array to work with:
+
+```cpp
+size_t nbones = tank->bones.size();
+
+auto animBones = ModelBone::MakeArray(nbones);
+tank->CopyBoneTransformsTo(nbones, animBones.get();
+
+// Modify the appropriate local transforms in animBones
+
+auto bones = ModelBone::MakeArray(nbones);
+tank->CopyAbsoluteBoneTransforms(nbones, animBones.get(), bones.get());
+
+//... Set descriptor heap ...
+Model::UpdateEffectMatrices(tankNormal, world, view, projection);
+tank->Draw(commandList, nbones, bones.get(), world, tankNormal.cbegin());
+```
+
 # Advanced drawing
 The standard Draw method invokes the ``DrawOpaque`` and ``DrawAlpha`` template function, which in turn calls the ``DrawOpaque`` and ``DrawAlpha`` methods of ModelMesh for each instance in the _meshes_ collection. One use would be to draw all the opaque parts of models, then draw all the alpha parts to get proper blending between models.
 
