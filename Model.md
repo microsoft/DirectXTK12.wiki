@@ -187,7 +187,7 @@ auto tank = Model::CreateFromSDKMESH(device, L"tank.sdkmesh", ModelLoader_Includ
 
 //... Load textures, create effects, load static buffers, etc. ...
 
-// Find bone index for the turret model mesh and set a local rotation into
+// Find bone index for the turret mesh and set a local rotation into
 // matching the boneMatrices array.
 uint32_t index = 0;
 for(auto it : tank->bones)
@@ -232,7 +232,7 @@ tank->Draw(commandList, nbones, bones.get(), world, tankEffects.cbegin());
 The **DrawSkinned** method is used to draw with skinned effects--i.e. with effects that support the [[IEffectSkinning]] interface. This is typically used for skinned animation using ModelBone data.
 
 ```cpp
-auto soldier = Model::CreateFromSDKMESH(device, L"soldier.sdkmesh", *m_fx, ModelLoader_IncludeBones);
+auto soldier = Model::CreateFromSDKMESH(device, L"soldier.sdkmesh", ModelLoader_IncludeBones);
 
 //... Load textures, create effects, load static buffers, etc. ...
 
