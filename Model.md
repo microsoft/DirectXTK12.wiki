@@ -180,7 +180,7 @@ ship->Draw(commandList, shipEffect.get());
 ```
 
 # Rigid-body animation
-There is an overload of **Draw** which takes an array of transformation matrices. The *boneIndex* in each ModelMesh is used to index into this array to combine with the _world_ matrix for positioning. This is typically used for rigid-body animation using ModelBone data.
+There is an overload of **Draw** which takes an array of transformation matrices. The *boneIndex* in each ModelMesh is used to index into this array to combine with the _world_ matrix for positioning. This is typically used for rigid-body animation using [[ModelBone]] data.
 
 ```cpp
 auto tank = Model::CreateFromSDKMESH(device, L"tank.sdkmesh", ModelLoader_IncludeBones);
@@ -229,7 +229,7 @@ tank->Draw(commandList, nbones, bones.get(), world, tankEffects.cbegin());
 ```
 
 # Skinned animation drawing
-The **DrawSkinned** method is used to draw with skinned effects--i.e. with effects that support the [[IEffectSkinning]] interface. This is typically used for skinned animation using ModelBone data.
+The **DrawSkinned** method is used to draw with skinned effects--i.e. with effects that support the [[IEffectSkinning]] interface. This is typically used for skinned animation using [[ModelBone]] data.
 
 ```cpp
 auto soldier = Model::CreateFromSDKMESH(device, L"soldier.sdkmesh", ModelLoader_IncludeBones);
