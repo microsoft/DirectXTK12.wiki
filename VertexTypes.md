@@ -64,7 +64,7 @@ The ``.SDKMESH`` format describes input layouts as Direct3D 9 style vertex decls
 
 # Remarks
 
-* The DirectX 11 version of _DirectX Tool Kit_ also defines ``VertexPositionNormalTangentColorTexture`` and ``VertexPositionNormalTangentColorTextureSkinning`` created to support the Visual Studio DGSL/CMO content pipeline which is not implemented for DirectX 12.
+* The DirectX 11 version of _DirectX Tool Kit_ also defines ``VertexPositionNormalTangentColorTexture`` and ``VertexPositionNormalTangentColorTextureSkinning`` created to support the Visual Studio Directed Graph Shader Language (DGSL) effects pipeline which are not implemented for DirectX 12.
 
 * *DirectX Tool Kit* built-in [[Effects]] that require a tangent-space compute the tangent/bi-tangent in the shader from the normal and texture coordinates to simplify usage.
 

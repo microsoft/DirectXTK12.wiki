@@ -27,7 +27,7 @@ using namespace DirectX;
 * [[GeometricPrimitive]] - draws basic shapes such as cubes and spheres
 * [[GraphicsMemory]] - helper for managing graphics memory allocation
 * [Keyboard*](https://github.com/Microsoft/DirectXTK/wiki/Keyboard) - keyboard state tracking helper
-* [[Model]] - draws simple meshes loaded from .SDKMESH or .VBO files
+* [[Model]] - draws meshes loaded from .CMO, .SDKMESH, or .VBO files
     * [[ModelMesh]], [[ModelMeshPart]], [[ModelBone]]
 * [Mouse*](https://github.com/Microsoft/DirectXTK/wiki/Mouse) - mouse helper
 * [[PostProcess]] - set of built-in shaders for common post-processing operations
