@@ -66,3 +66,5 @@ Thanks to Garrett Serack for his help in creating the NuGet packages for DirectX
 Thanks to Pete Lewis and Justin Saunders for the normal-mapped and PBR shaders implementation.
 
 Thanks for Travis Johnson for the mGPU support.
+
+Thanks to Roberto Sonnino for his help with the CMO and the VS Starter Kit animation.
