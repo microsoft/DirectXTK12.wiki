@@ -67,4 +67,4 @@ Thanks to Pete Lewis and Justin Saunders for the normal-mapped and PBR shaders i
 
 Thanks for Travis Johnson for the mGPU support.
 
-Thanks to Roberto Sonnino for his help with the CMO and the VS Starter Kit animation.
+Thanks to Roberto Sonnino for his help with the CMO format and the VS Starter Kit animation.
