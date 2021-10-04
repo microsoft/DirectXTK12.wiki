@@ -102,6 +102,8 @@ The official samples for DirectX 12 are available on [GitHub](https://github.com
 * [[Line drawing and anti-aliasing]]
 * [[3D shapes]]
 * [[Rendering a model]]
+* [[Animating using model bones]]
+* [[Using skinned models]]
 * [[Using advanced shaders]]
 * [[Multistream rendering and instancing]]
 * [[Writing custom shaders]]
