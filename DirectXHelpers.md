@@ -78,7 +78,7 @@ Note that ``d3dx12.h`` is not included in the Windows SDK, nor is it a part of t
 
 The latest version of ``d3dx12.h`` includes ``CD3DX12FeatureSupport``. See [this blog post](https://devblogs.microsoft.com/directx/introducing-a-new-api-for-checking-feature-support-in-direct3d-12/) for details.
 
-> If you define ``D3DX12_NO_CHECK_FEATURE_SUPPORT_CLASS`` before including ``d3dx12.h`` you prevent the definition of this class which require the use of Standard C++ Library.
+> If you define ``D3DX12_NO_CHECK_FEATURE_SUPPORT_CLASS`` before including ``d3dx12.h`` you prevent the definition of this class which require the use of Standard C++ Library. The functionality in this class assumes you have the DirectX Agility SDK headers, the Windows SDK for Windows 11, or are using the DirectX-Headers GitHub includes.
 
 # Resource barrier helpers
 
