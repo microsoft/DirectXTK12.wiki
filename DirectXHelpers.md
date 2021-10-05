@@ -53,7 +53,7 @@ The ``d3dx12.h`` header provides a number of helper classes intended to simplify
 * ``D3DX12SerializeVersionedRootSignature``
 * ``D3DX12ParsePipelineStream``
 
-Note that ``d3dx12.h`` is not included in the Windows SDK, nor is it a part of the *DirectX Tool Kit*. It is included in the DirectX project templates built into Visual Studio and in the [Direct3D Game VS Templates](https://github.com/walbourn/directx-vs-templates). You can find the latest version on [GitHub](https://github.com/Microsoft/DirectX-Graphics-Samples/tree/master/Libraries/D3DX12).
+Note that ``d3dx12.h`` is not included in the Windows SDK, nor is it a part of the *DirectX Tool Kit*. It is included in the DirectX project templates built into Visual Studio and in the [Direct3D Game VS Templates](https://github.com/walbourn/directx-vs-templates). You can find the latest version on [GitHub](https://github.com/microsoft/DirectX-Headers/blob/main/include/directx/d3dx12.h).
 
 > For Xbox One development ``d3dx12_x.h`` is included in the Xbox One XDK / Microsoft GDKX; for Xbox Series X|S development you use ``d3dx12_xs.h``.
 
@@ -73,6 +73,12 @@ Note that ``d3dx12.h`` is not included in the Windows SDK, nor is it a part of t
 * ``CD3DX12_NODE_MASK_SUBOBJECT``
 
 > If you define ``D3DX12_NO_STATE_OBJECT_HELPERS`` before including ``d3dx12.h`` you prevent the definition of these types which require the use of Standard C++ Library.
+
+# Checking Feature Support in Direct3D 12
+
+The latest version of ``d3dx12.h`` includes ``CD3DX12FeatureSupport``. See [this blog post](https://devblogs.microsoft.com/directx/introducing-a-new-api-for-checking-feature-support-in-direct3d-12/) for details.
+
+> If you define ``D3DX12_NO_CHECK_FEATURE_SUPPORT_CLASS`` before including ``d3dx12.h`` you prevent the definition of this class which require the use of Standard C++ Library.
 
 # Resource barrier helpers
 
