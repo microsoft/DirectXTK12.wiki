@@ -1,6 +1,7 @@
 # For Use
 * Universal Windows Platform apps
 * Windows desktop apps
+* Windows 11
 * Windows 10
 * Xbox One
 * Xbox Series X|S
