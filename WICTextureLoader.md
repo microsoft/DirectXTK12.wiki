@@ -89,7 +89,7 @@ HRESULT CreateWICTextureFromFileEx(
     ID3D12Resource** texture);
 ```
 
-The ``WIC_LOADER_FORCE_SRGB``, ``WIC_LOADER_SRGB_DEFAULT``, and ``WIC_LOADER_IGNORE_SRGB`` flags are detailed below under *sRGB*.
+The ``WIC_LOADER_FORCE_SRGB``, ``WIC_LOADER_IGNORE_SRGB``, and ``WIC_LOADER_SRGB_DEFAULT`` flags are detailed below under *sRGB*.
 
 The  ``WIC_LOADER_MIP_AUTOGEN`` is the same as the *generateMips* parameter for the non-Ex versions which creates space for the additional mipchains and then auto-generates them from the base image.
 
