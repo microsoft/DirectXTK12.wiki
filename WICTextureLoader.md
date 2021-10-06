@@ -66,7 +66,7 @@ HRESULT CreateWICTextureFromFile(
 ## CreateWICTextureFromMemoryEx, CreateWICTextureFromFileEx
 These versions provide explicit control over the created resource's flags (the standard version default to ``D3D12_RESOURCE_FLAG_NONE``).
 
-There is also a _loadFlags_ parameter. The flags are ``WIC_LOADER_DEFAULT``, ``WIC_LOADER_FORCE_SRGB``, ``WIC_LOADER_IGNORE_SRGB``, ``WIC_LOADER_MIP_AUTOGEN``, ``WIC_LOADER_MIP_RESERVE``, ``WIC_LOADER_FIT_POW2``, ``WIC_LOADER_MAKE_SQUARE``, and/or ``WIC_LOADER_FORCE_RGBA32``.
+There is also a _loadFlags_ parameter. The flags are ``WIC_LOADER_DEFAULT``, ``WIC_LOADER_FORCE_SRGB``, ``WIC_LOADER_IGNORE_SRGB``, ``WIC_LOADER_SRGB_DEFAULT``, ``WIC_LOADER_MIP_AUTOGEN``, ``WIC_LOADER_MIP_RESERVE``, ``WIC_LOADER_FIT_POW2``, ``WIC_LOADER_MAKE_SQUARE``, and/or ``WIC_LOADER_FORCE_RGBA32``.
 
 ```cpp
 HRESULT CreateWICTextureFromMemoryEx(
@@ -89,7 +89,7 @@ HRESULT CreateWICTextureFromFileEx(
     ID3D12Resource** texture);
 ```
 
-The ``WIC_LOADER_FORCE_SRGB`` and ``WIC_LOADER_IGNORE_SRGB`` flags are detailed below under *sRGB*.
+The ``WIC_LOADER_FORCE_SRGB``, ``WIC_LOADER_SRGB_DEFAULT``, and ``WIC_LOADER_IGNORE_SRGB`` flags are detailed below under *sRGB*.
 
 The  ``WIC_LOADER_MIP_AUTOGEN`` is the same as the *generateMips* parameter for the non-Ex versions which creates space for the additional mipchains and then auto-generates them from the base image.
 
@@ -223,6 +223,8 @@ DX::ThrowIfFailed(
 * Setting _loadFlags_ to ``WIC_LOADER_FORCE_SRGB`` will force conversion of the ``DXGI_FORMAT`` to one of ``DXGI_FORMAT_*_SRGB`` formats if it exist. This is useful for loading sRGB content for linearly-correct rendering that lacks the metadata tags to indicate sRGB colorspace. Note that no pixel data conversion takes place.
 
 * ``gAMA`` chunks in PNGs are ignored. If the ``sRGB`` chunk is found, it is assumed to be gamma 2.2.
+
+* By default, the lack of explicit 'sRGB' metadata implies the format is linear (i.e. not sRGB). Setting _loadFlags_ to ``WIC_LOADER_SRGB_DEFAULT`` will reverse this assumption.
 
 # Pixel format conversions
 WIC has built-in support for doing pixel format conversions.
