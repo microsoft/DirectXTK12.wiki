@@ -416,6 +416,8 @@ The various ``CreateFrom*`` methods have a defaulted parameter to provide additi
 
 * ``ModelLoader_IncludeBones``: Indicates that any frames (for SDKMESHes) or bones (for CMOs) should be loaded as **ModelBone** data. This includes *bones*, *boneMatrices*, and *invBindPoseMatrices*.
 
+* ``ModelLoader_DisableSkinning``: Normally the presence of bone indices in the model file indicate that skinning effects should be used. If this flag is set, non-skinning effects are always used. *Some legacy SDKMESH models contain more bone influences than ``IEffectSkinning::MaxBones`` (72) can support, and these models render incorrectly. The use of this flag can at least render those as rigid models correctly.*
+
 # Content Notes
 
 See [Geometry formats](https://github.com/Microsoft/DirectXMesh/wiki/Geometry-formats) for more information.
