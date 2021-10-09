@@ -96,6 +96,8 @@ modelEffects = model->CreateEffects(psd, psd,
     modelResources->Heap(), states->Heap());
 ```
 
+> Because of this multi-phase loading, the **LoadTextures** method will load _all_ texture files referenced in the material information of the model, even if they are not ultimately used by the effects you create. For example, if the model contains normal map textures, they are always listed in the model and therefore loaded at runtime even if you disable the use of normal map effect for the [[EffectFactory]] instance you are using.
+
 ## VBO effects
 Note that ``VBO`` files do not contain any material information, just a single index buffer and vertex buffer. Therefore, you cannot call ``CreateEffects`` on such models. Instead you create your own using the ``VertexPositionNormalTexture`` input layout (you cannot pass ``nullptr`` here):
 
