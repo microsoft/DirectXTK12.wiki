@@ -98,9 +98,9 @@ The ``EffectFlags::Texture``, ``EffectFlags::Lighting`` and ``EffectsFlags::PerP
 
 The ``EffectFlags::BiasedVertexNormals`` is supported by this effect. This flag should be used if the vertex data contains normals encoded as biased data such as ``DXGI_FORMAT_R10G10B10A2_UNORM``.
 
-This effect always performs texturing, so if 'untextured' diffuse rendering is desired you must provide a 1x1 texture with white (1,1,1,1).
+This effect always performs texturing, so if 'untextured' diffuse rendering is desired you must provide a [1x1 texture](https://github.com/Microsoft/DirectXTK/wiki/media/default.dds) with white (1,1,1,1).
 
-This effect always requires a normal texture, so if 'untextured, smooth' rendering is desired using this effect (i.e. when implementing instancing which is not supported by [[BasicEffect]]), you must provide a 1x1 normal texture with (0.5, 0.5, 1, 1).
+This effect always requires a normal texture, so if 'untextured, smooth' rendering is desired using this effect (i.e. when implementing instancing which is not supported by [[BasicEffect]]), you must provide a [1x1 normal texture](https://github.com/Microsoft/DirectXTK/wiki/media/smoothMap.dds) with (0.5, 0.5, 1, 1).
 
 <table border=0>
  <tr>
