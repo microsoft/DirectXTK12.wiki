@@ -4,12 +4,13 @@ This is a native Direct3D 12 implementation of the five built-in effects from XN
 * [[AlphaTestEffect]] supports per-pixel alpha testing
 * [[DualTextureEffect]] supports two layer multi-texturing (for light maps or detail textures)
 * [[EnvironmentMapEffect]] supports cubic environment mapping
-* [[SkinnedEffect]] supports skinned animation with up to 72 bones and 1, 2, or 4 bone influences per vertex.
+* [[SkinnedEffect]] supports skinned animation with up to 72 bones 4 bone influences per vertex.
 
 DirectX Tool Kit also includes the following built-in effects:
-* [[NormalMapEffect]] which extends ``BasicEffect`` to support normal maps and optional specular map.
-* [[PBREffect]] which implements a Disney-style (Roughness/Metalness workflow) Physically-Based Renderer effect using image-based lighting.
-* [[DebugEffect]] which implements debugging shaders such as visualization of normals, tangents, and bi-tangents as well as supporting hemispherical ambient lighting.
+* [[NormalMapEffect]] which extends ``BasicEffect`` to support normal maps and optional specular map and/or GPU instancing.
+* [[SkinnedNormalMapEffect|NormalMapEffect]] which extends ``SkinnedEffect`` to support normal maps and optional specular map.
+* [[PBREffect]] which implements a Disney-style (Roughness/Metalness workflow) Physically-Based Renderer effect using image-based lighting. This effect also supports GPU instancing.
+* [[DebugEffect]] which implements debugging shaders such as visualization of normals, tangents, and bi-tangents as well as supporting hemispherical ambient lighting. This effect also supports GPU instancing.
 
 > DirectX Tool Kit for DirectX 12 does not support the Visual Studio Shader Designer (DGSL) content pipeline (i.e. ``DGSLEffect``) that is supported by the DirectX 11 version.
 
@@ -124,7 +125,7 @@ The built-in effects support a number of different settings, some of which are o
 * [[IEffectMatrices]] is the interface for setting an effects' world, view, and projection matrices. All the built-in effects support this interface.
 * [[IEffectLights]] is the interface for controlling the effects' lighting computations and settings. This is supported by _BasicEffect_, _EnvironmentMapEffect_, and _SkinningEffect_ if ``EffectFlags::Lighting`` or ``EffectFlags::PerPixelLighting`` is provided at creation.
 * [[IEffectFog]] is the interface to control the effects' fog settings. This is supported by _BasicEffect_, _AlphaTestEffect_, _DualTextureEffect_, _EnvironmentMapEffect_, and _SkinnedEffect_ if ``EffectFlags::Fog`` is provided at creation.
-* [[IEffectSkinning]] is the interface to control skinned animation settings. This is supported by _SkinnedEffect_. This includes setting the bone transform matrices, and optimizing the number of bone influences per vertex to process (1, 2, or 4; defaults to 4).
+* [[IEffectSkinning]] is the interface to control skinned animation settings. This is supported by _SkinnedEffect_ and _SkinnedNormalMapEffect_. This includes setting the bone transform matrices, and optimizing the number of bone influences per vertex to process (1, 2, or 4; defaults to 4).
 
 # Coordinate systems
 
