@@ -16,6 +16,8 @@ DirectX Tool Kit also includes the following built-in effects:
 
 See also [[EffectFactory]], [[EffectTextureFactory]]
 
+![Effects Example](https://github.com/Microsoft/DirectXTK/wiki/images/EffectsExample.png)
+
 **Related tutorials:** [[Simple rendering]], [[3D shapes]], [[Rendering a model]], [[Using advanced shaders]], [[Multistream rendering and instancing]], [[Authoring an Effect]]
 
 # Header
