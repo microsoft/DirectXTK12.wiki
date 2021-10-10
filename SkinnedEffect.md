@@ -70,6 +70,6 @@ The effect always performs either vertex (``EffectFlags::Lighting``) or per-pixe
 
 The ``EffectFlags::BiasedVertexNormals`` is supported by this effect. This flag should be used if the vertex data contains normals encoded as biased data such as ``DXGI_FORMAT_R10G10B10A2_UNORM``.
 
-This effect always performs texturing, so if 'untextured' rendering is desired you must provide texture coordinates, and a 1x1 texture with white (1,1,1,1).
+This effect always performs texturing, so if 'untextured' rendering is desired you must provide texture coordinates, and a [1x1 texture](https://github.com/Microsoft/DirectXTK/wiki/media/default.dds) with white (1,1,1,1).
 
 Both ``EffectFlags::Lighting`` and ``EffectFlags::Texture`` are always enabled for this effect, so use or absence of these flags is ignored for this effect.
