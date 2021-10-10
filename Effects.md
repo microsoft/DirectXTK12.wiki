@@ -4,7 +4,7 @@ This is a native Direct3D 12 implementation of the five built-in effects from XN
 * [[AlphaTestEffect]] supports per-pixel alpha testing
 * [[DualTextureEffect]] supports two layer multi-texturing (for light maps or detail textures)
 * [[EnvironmentMapEffect]] supports cubic environment mapping, as well as spherical and parabolic environment mapping.
-* [[SkinnedEffect]] supports skinned animation with up to 72 bones 4 bone influences per vertex.
+* [[SkinnedEffect]] supports skinned animation with up to 72 bones with 4 bone influences per vertex.
 
 DirectX Tool Kit also includes the following built-in effects:
 * [[NormalMapEffect]] which extends ``BasicEffect`` to support normal maps and optional specular map and/or GPU instancing.
