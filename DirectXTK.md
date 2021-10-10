@@ -23,7 +23,7 @@ using namespace DirectX;
     * [[IEffectTextureFactory|EffectTextureFactory]], [[EffectTextureFactory]]
     * [[IEffect]], [[IEffectMatrices]], [[IEffectLights]], [[IEffectFog]], [[IEffectSkinning]]
     * [[AlphaTestEffect]], [[BasicEffect]], [[DualTextureEffect]], [[EnvironmentMapEffect]], [[SkinnedEffect]]
-    * [[NormalMapEffect]], [[PBREffect]], [[DebugEffect]]
+    * [[NormalMapEffect]], [[SkinnedNormalMapEffect|NormalMapEffect]], [[PBREffect]], [[DebugEffect]]
 * [GamePad*](https://github.com/Microsoft/DirectXTK/wiki/GamePad) - gamepad controller helper using XInput
 * [[GeometricPrimitive]] - draws basic shapes such as cubes and spheres
 * [[GraphicsMemory]] - helper for managing graphics memory allocation
