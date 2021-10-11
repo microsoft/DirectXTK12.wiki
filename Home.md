@@ -23,6 +23,8 @@ See [this post](https://walbourn.github.io/directx-tool-kit-for-audio/) and [thi
 
 [[Samples]]
 
+[[Game Gallery]]
+
 [[Resources]]
 
 [[Utilities]]
