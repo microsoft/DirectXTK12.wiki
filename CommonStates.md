@@ -72,10 +72,12 @@ For multipass rendering, you'd typically use ``Additive``.
 * static const D3D12_DEPTH_STENCIL_DESC **DepthNone**;
 * static const D3D12_DEPTH_STENCIL_DESC **DepthDefault**;
 * static const D3D12_DEPTH_STENCIL_DESC **DepthRead**;
+* static const D3D12_DEPTH_STENCIL_DESC **DepthReverseZ**;
+* static const D3D12_DEPTH_STENCIL_DESC **DepthReadReverseZ**;
 
 ## Typical usage
 
-For standard rendering with a z-buffer, you should use ``DepthDefault``.
+For standard rendering with a z-buffer, you should use ``DepthDefault``. If using a [reverse z-buffer](https://developer.nvidia.com/content/depth-precision-visualized), then you should use ``DepthReverseZ``.
 
 For drawing alpha blended objects (which is typically done after all opaque objects have been drawn), use ``DepthRead`` which will respect the existing z-buffer values, but will not update them with 'closer' pixels.
 
@@ -200,6 +202,15 @@ desc.DepthFunc = D3D12_COMPARISON_FUNC_LESS_EQUAL;
 CD3DX12_DEPTH_STENCIL_DESC desc(def);
 desc.DepthWriteMask = D3D12_DEPTH_WRITE_MASK_ZERO;
 desc.DepthFunc = D3D12_COMPARISON_FUNC_LESS_EQUAL;
+
+// DepthReverseZ
+CD3DX12_DEPTH_STENCIL_DESC desc(def);
+desc.DepthFunc = D3D12_COMPARISON_FUNC_GREATER_EQUAL;
+
+// DepthReadReverseZ
+CD3DX12_DEPTH_STENCIL_DESC desc(def);
+desc.DepthWriteMask = D3D12_DEPTH_WRITE_MASK_ZERO;
+desc.DepthFunc = D3D12_COMPARISON_FUNC_GREATER_EQUAL;
 ```
 
 ## Rasterizer states
