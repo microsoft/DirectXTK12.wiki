@@ -52,7 +52,7 @@ The _textureDescriptorOffset_ and _samplerDescriptorOffset_ values are used as b
 
 The standard factory will create instances of [[BasicEffect]].
 
-* If _info.enableSkinning_ is true, it returns [[SkinnedEffect]] instances.
+* If _info.enableSkinning_ is true, it returns a [[SkinnedEffect]] instance.
 * If _info.enableDualTexture_ is true, it returns a [[DualTextureEffect]] instance.
 * If _info.enableNormalMaps_ is true, then it returns a [[NormalMapEffect]] instance.
 * If _info.enableSkinning_ and _info.enableNormalMaps_ are true, it return a [[SkinnedNormalMapEffect|NormalMapEffect]] instance.
