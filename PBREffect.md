@@ -46,10 +46,9 @@ SkinnedPBREffect also supports [[IEffectSkinning]].
 Fog settings are not supported by these effects.
 
 # Input layout
-This effect requires ``SV_Position``, ``NORMAL``, and ``TEXCOORD0``.
+These effects require ``SV_Position``, ``NORMAL``, and ``TEXCOORD0``.
 
-
-If instancing is enabled (``EffectFlags::Instancing``), this effect also requires these vertex elements:
+If instancing is enabled (``EffectFlags::Instancing``), ``PBREffect`` also requires these vertex elements:
 
 ```
 "InstMatrix",  0, DXGI_FORMAT_R32G32B32A32_FLOAT
@@ -88,13 +87,13 @@ If skinning is used, the vertex layout requires ``BLENDINDICES`` and ``BLENDWEIG
 # Remarks
 If ``EffectFlags::Texture`` is not provided, then the effect uses the constant albedo, metallic, and roughness values. Note that use of velocity buffers require texture input.
 
-The ``EffectFlags::Lighting`` and ``EffectsFlags::PerPixelLighting`` are always enabled for this effect, so use or absence of these flag is ignored for this effect.
+The ``EffectFlags::Lighting`` and ``EffectsFlags::PerPixelLighting`` are always enabled for these effects, so use or absence of these flag is ignored.
 
-The ``EffectFlags::BiasedVertexNormals`` is supported by this effect. This flag should be used if the vertex data contains normals encoded as biased data such as ``DXGI_FORMAT_R10G10B10A2_UNORM``.
+The ``EffectFlags::BiasedVertexNormals`` is supported by these effects. This flag should be used if the vertex data contains normals encoded as biased data such as ``DXGI_FORMAT_R10G10B10A2_UNORM``.
 
-``EffectFlags::Fog`` and ``EffectFlags::VertexColor`` are not supported by this effect.
+``EffectFlags::Fog`` and ``EffectFlags::VertexColor`` are not supported by these effects.
 
-This effect does *not* support both ``EffectFlags::Instancing`` and ``EffectFlags::Velocity`` at the same time.
+``PBREffect`` does *not* support both ``EffectFlags::Instancing`` and ``EffectFlags::Velocity`` at the same time.  ``SkinnedPBREffect`` doesn't support either of these effect flags.
 
 <table border=0>
  <tr>
