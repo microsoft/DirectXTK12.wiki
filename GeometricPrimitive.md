@@ -240,6 +240,19 @@ EffectPipelineStateDescription psd(
     rtState);
 ```
 
+# Depth buffer
+
+The rendering setup assumes you are using a standard z-buffer. If have set up your pipeline for [reverse zbuffer](https://developer.nvidia.com/content/depth-precision-visualized) rendering, be sure to use the appropriate depth/stencil state:
+
+```cpp
+EffectPipelineStateDescription psd(
+    &GeometricPrimitive::VertexType::InputLayout,
+    CommonStates::Opaque,
+    CommonStates::DepthReverseZ,
+    CommonStates::CullCounterClockwise,
+    rtState);
+```
+
 # Inside vs. Outside
 These geometric primitives are intended for view from the 'outside' for efficient back-face culling. However, both spheres and boxes are commonly used to form 'skyboxes' for backgrounds. To support this, you set the _rhcoords_ parameter backwards for your view coordinates, and then set _invertn_ to true.
 
