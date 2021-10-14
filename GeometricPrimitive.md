@@ -253,6 +253,15 @@ EffectPipelineStateDescription psd(
     rtState);
 ```
 
+```cpp
+EffectPipelineStateDescription psd(
+    &GeometricPrimitive::VertexType::InputLayout,
+    CommonStates::AlphaBlend,
+    CommonStates::DepthReadReverseZ,
+    CommonStates::CullCounterClockwise,
+    rtState);
+```
+
 # Inside vs. Outside
 These geometric primitives are intended for view from the 'outside' for efficient back-face culling. However, both spheres and boxes are commonly used to form 'skyboxes' for backgrounds. To support this, you set the _rhcoords_ parameter backwards for your view coordinates, and then set _invertn_ to true.
 
