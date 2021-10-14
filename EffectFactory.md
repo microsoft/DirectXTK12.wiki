@@ -50,7 +50,14 @@ The _opaquePipelineState_ and _alphaPipelineState_ pipeline states are selected 
 
 The _textureDescriptorOffset_ and _samplerDescriptorOffset_ values are used as base values when computing the proper descriptor index from ``info.samplerIndex`` and ``info.samplerIndex2``.
 
-The standard factory will create instances of [[BasicEffect]]. If _info.enableSkinning_ is true, it returns [[SkinnedEffect]] or [[SkinnedNormalMapEffect|NormalMapEffect]] instances. If _info.enableDualTexture_ is true, it returns a [[DualTextureEffect]] instance. If _info.enableNormalMaps_ is true, then it returns a [[NormalMapEffect]] instance. They are kept in distinct 'sharing' lists since they have different input layout requirements.
+The standard factory will create instances of [[BasicEffect]].
+
+* If _info.enableSkinning_ is true, it returns [[SkinnedEffect]] instances.
+* If _info.enableDualTexture_ is true, it returns a [[DualTextureEffect]] instance.
+* If _info.enableNormalMaps_ is true, then it returns a [[NormalMapEffect]] instance.
+* If _info.enableSkinning_ and _info.enableNormalMaps_ are true, it return a [[SkinnedNormalMapEffect|NormalMapEffect]] instance.
+
+These are kept in distinct 'sharing' lists since they have different input layout requirements.
 
 > ``NormalMapEffect`` or ``SkinnedNormalMapEffect`` are only created if the material defines a normal map texture, _info.enableNormalMaps_ is set, and **EnableNormalMapEffect** is true (the default).
 
