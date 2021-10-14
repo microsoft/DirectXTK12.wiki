@@ -55,7 +55,7 @@ The standard factory will create instances of [[BasicEffect]]. If _info.enableSk
 > ``NormalMapEffect`` or ``SkinnedNormalMapEffect`` are only created if the material defines a normal map texture, _info.enableNormalMaps_ is set, and **EnableNormalMapEffect** is true (the default).
 
 ## Creating PBR Effects
-The **PBREffectFactory** will create instances of [[PBREffect]], and is intended for use with the ``.SDKMESH`` version 2 file variant which defines PBR materials.
+The **PBREffectFactory** will create instances of [[PBREffect]], and is intended for use with the ``.SDKMESH`` version 2 file variant which defines PBR materials. If _info.enableSkinning_ is true, it creates instances of [[SkinnedPBREffect|PBREffect]].
 
 The albedo (RGB) texture & alpha texture channel is provided in ``info.diffuseTextureIndex``, and the tangent-space normal map is provided in ``info.normalTextureIndex``.
 
