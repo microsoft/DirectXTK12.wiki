@@ -25,6 +25,8 @@
 
 [Test Suite](https://github.com/walbourn/directxtk12test/wiki)
 
+[Model Viewer](https://github.com/walbourn/directxtk12modelviewer)
+
 [Content Exporter](https://github.com/walbourn/contentexporter)
 
 [DxCapsViewer](https://github.com/microsoft/DxCapsViewer)
