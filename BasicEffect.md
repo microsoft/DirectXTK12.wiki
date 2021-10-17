@@ -2,9 +2,9 @@ This is a native Direct3D 12 implementation of the built-in BasicEffect from XNA
 
 See also [[Effects]]
 
-**Related tutorials:** [[Simple rendering]], [[Line drawing and anti-aliasing]], [[3D shapes]]
-
 ![BasicEffect image](https://github.com/Microsoft/DirectXTK/wiki/images/BasicEffect.png)
+
+**Related tutorials:** [[Simple rendering]], [[Line drawing and anti-aliasing]], [[3D shapes]]
 
 # Header
 ```cpp
