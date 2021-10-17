@@ -30,6 +30,11 @@ EffectPipelineStateDescription pd(
 effect = std::make_unique<NormalMapEffect>(device, EffectFlags::Specular, pd);
 ```
 
+```cpp
+std::unique_ptr<SkinnedNormalMapEffect> effect;
+effect = std::make_unique<SkinnedNormalMapEffect>(device, EffectFlags::Specular, pd);
+```
+
 In addition to the usual effect flags, this effect also supports ``EffectFlags::Specular``.
 
 For exception safety, it is recommended you make use of the C++ [RAII](http://en.wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
