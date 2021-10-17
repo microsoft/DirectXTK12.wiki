@@ -60,7 +60,7 @@ This code is designed to build with Visual Studio 2017 or later. It requires the
 ## HLSL shaders
 The required Direct3D shaders are built as headers in `Src\Shader\Compiled\*.inc` and included into the DirectXTK static library. They are automatically built by the Visual Studio project if they are not present, and cleared by a Clean. They can also be manually rebuilt using the ``CompileShaders.cmd`` script (i.e. `...\DirectXTK12\Src\Shaders`)
 
-> *DirectX Tool Kit for DX12* uses Shader Model 5.1 by default with the ``FXC`` compiler for the broadest possible hardware support. You can also configure it to use [[Shader Model 6]].
+> *DirectX Tool Kit for DX12* uses [[Shader Model 6]].
 
 # Adding to a VS solution
 ## Using project-to-project references
