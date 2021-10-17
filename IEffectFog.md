@@ -1,5 +1,7 @@
 This abstract interface controls distance fog settings. This interface is implemented by _BasicEffect_, _AlphaTestEffect_, _DualTextureEffect_, _EnvironmentMapEffect_, _NormalMapEffect_, and _SkinnedEffect_ if created with ``EffectFlags::Fog``.
 
+**Related tutorial:** [[Rendering a model]]
+
 # Obtaining the interface
 
 There are two methods used in DirectX Tool Kit. For simple cases, just maintain a reference directly to the desired effect class:
