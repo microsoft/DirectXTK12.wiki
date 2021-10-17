@@ -4,6 +4,11 @@ In this lesson we learn how to render models using skinned vertices for smooth a
 First create a new project using the instructions from the previous lessons: [[Using DeviceResources]] and
 [[Adding the DirectX Tool Kit]] which we will use for this lesson.
 
+# Background
+In the [[previous lesson|Animating using model bones]], we learned the use of [[ModelBone]] as general metadata and for doing rigid-body animation of meshes. The other common use for model bones as a 'skeleton' is to control vertices for [vertex skinning](https://en.wikipedia.org/wiki/Skeletal_animation) animation.
+
+Like *XNA Game Studio*, the *DirectX Tool Kit* does not provide a specific implementation of an animation control system. There are numerous approaches, and each have their own strengths and weaknesses. In this lesson, we'll cover the animation system in the Visual Studio Mesh Content Pipeline (``CMO``) and the legacy DirectX SDK sample animation system (``SDKMESH`` v1). Neither are ideal, but they do a good job of demonstrating the techniques and some trade-offs.
+
 # Loading a skinned model
 > **UNDER CONSTRUCTION**
 
