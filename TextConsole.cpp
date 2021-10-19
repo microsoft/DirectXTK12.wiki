@@ -12,8 +12,11 @@
 #include <cassert>
 #include <cstdarg>
 #include <cwchar>
+#include <utility>
 
 using Microsoft::WRL::ComPtr;
+
+#pragma warning(disable : 26451)
 
 using namespace DirectX;
 using namespace DX;
