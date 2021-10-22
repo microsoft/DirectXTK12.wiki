@@ -13,9 +13,9 @@ http://go.microsoft.com/fwlink/?LinkID=615561
 
 ![DirectX Logo](https://github.com/Microsoft/DirectXTK12/wiki/X_jpg.jpg)The **DirectX Tool Kit** (aka **DirectXTK12**) is a collection of helper classes for writing **DirectX 12** code in C++.
 
-See [this blog post](https://walbourn.github.io/directx-tool-kit-for-directx-12/) and [this update](https://walbourn.github.io/latest-news-on-directx-tool-kit/) for the *DirectX Tool Kit*.
+For an overview of the project, see these blog posts: [July 2016](https://walbourn.github.io/directx-tool-kit-for-directx-12/) and [September 2021](https://walbourn.github.io/latest-news-on-directx-tool-kit/).
 
-See [this post](https://walbourn.github.io/directx-tool-kit-for-audio/) and [this update](https://walbourn.github.io/directx-tool-kit-for-audio-updates-and-a-direct3d-9-footnote/) for *DirectX Tool Kit for Audio*.
+For an overview of *DirectX Tool Kit for Audio*, see these blog posts: [December 2013](https://walbourn.github.io/directx-tool-kit-for-audio/) and [May 2020](https://walbourn.github.io/directx-tool-kit-for-audio-updates-and-a-direct3d-9-footnote/).
 
 [[Getting Started]]
 
