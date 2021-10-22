@@ -20,6 +20,8 @@ meshconvert cup._obj -sdkmesh -nodds -y -flipu
 
 Then from the top menu in Visual Studio select **Project** / **Add Existing Item...**. Select [cup.sdkmesh](https://github.com/Microsoft/DirectXTK12/wiki/cup.sdkmesh) and click "OK".
 
+> If you are using a Universal Windows Platform app or Xbox project rather than a Windows desktop app, you need to manually edit the Visual Studio project properties on the ``cup.sdkmesh`` file and make sure "Content" is set to "Yes" so the data file will be included in your packaged build.
+
 ## Technical notes
 * The switch ``-sdkmesh`` selects the output type. The **meshconvert** command-line tool also supports ``-sdkmesh2``, ``-cmo``, and ``-vbo``. See [Geometry formats](https://directxmesh.codeplex.com/wikipage?title=Geometry%20formats) for more information.
 * The switch ``-nodds`` causes any texture file name references in the material information of the source file to stay in their original file format (such as ``.png`` or ``.jpg``). Otherwise, it assumes you will be converting all the needed texture files to a ``.dds`` instead.
