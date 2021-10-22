@@ -187,6 +187,10 @@ For "Windows 10" configurations of the AudioEngine class, you'll need to use ``x
 ### GamePad
 For "Windows 10" configurations of the GamePad class that use Windows.Gaming.Input, you need ``runtimeobject.lib`` for Win32 desktop apps. For UWP apps, this is already handled with the umbrella lib ``windowsapp.lib``.
 
+For the "Gaming.Desktop.x64" platform configuration in the Microsoft GDK, the GamePad class using XInput 1.4, you'll need xinput.lib.
+
+For "Gaming.Xbox.*.x64" platform configurations in the Microsoft GDKX, the GamePad class uses GameInput.
+
 # Content pipeline
 To use the Visual Studio graphics assets tools in the build system, be sure to [add them to your project](https://docs.microsoft.com/en-us/visualstudio/designers/using-3-d-assets-in-your-game-or-app).
 
