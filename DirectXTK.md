@@ -189,7 +189,7 @@ For "Windows 10" configurations of the GamePad class that use Windows.Gaming.Inp
 
 For the "Gaming.Desktop.x64" platform configuration in the Microsoft GDK, the GamePad class uses XInput 1.4 via ``xinput.lib``.
 
-For "Gaming.Xbox.*.x64" platform configurations in the Microsoft GDKX, the GamePad class uses GameInput.
+For "Gaming.Xbox.*.x64" platform configurations in the Microsoft GDKX, the GamePad class uses GameInput which in the ``xgameplatform.lib`` umbrella lib.
 
 # Content pipeline
 To use the Visual Studio graphics assets tools in the build system, be sure to [add them to your project](https://docs.microsoft.com/en-us/visualstudio/designers/using-3-d-assets-in-your-game-or-app).
