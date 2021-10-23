@@ -17,7 +17,7 @@ Start by saving [tank.sdkmesh](https://github.com/Microsoft/DirectXTK/wiki/media
 
 > If you are using a Universal Windows Platform app or Xbox project rather than a Windows desktop app, you need to manually edit the Visual Studio project properties on the ``tank.sdkmesh`` file and make sure "Content" is set to "Yes" so the data file will be included in your packaged build.
 
-In the **Game.h** file, add the following variables to the bottom of the Game class's private declarations:
+In the **Game.h** file, add the following variables to the bottom of the Game class's private declarations (right after where you added ``m_graphicsMemory`` as part of setup):
 
 ```cpp
 DirectX::SimpleMath::Matrix m_world;
@@ -79,7 +79,7 @@ m_proj = Matrix::CreatePerspectiveFieldOfView(XM_PI / 4.f,
     float(size.right) / float(size.bottom), 0.1f, 10000.f);
 ```
 
-In **Game.cpp**, add to the TODO of **OnDeviceLost**:
+In **Game.cpp**, add to the TODO of **OnDeviceLost** where you added ``m_graphicsMemory.reset()``:
 
 ```cpp
 m_states.reset();
