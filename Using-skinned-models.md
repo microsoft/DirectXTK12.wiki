@@ -347,3 +347,12 @@ for (size_t j = 0; j < nbones; ++j)
 * Vertex skinning is supported by [[SkinnedEffect]], [[SkinnedNormalMapEffect|NormalMapEffect]], and [[SkinnedPBREffect|PBREffect]] using the ``IEffectSkinning`` interface.
 
 **Next lesson:** [[Using advanced shaders]]
+
+# Credits
+
+The CMO animation was adopted from the [Visual Studio Starter Kit](https://devblogs.microsoft.com/cppblog/developing-an-app-with-the-visual-studio-3d-starter-kit-part-1-of-3/) code written by Roberto Sonnino.
+
+The SDKMESH animation was adopted from the [DXUT](https://github.com/microsoft/DXUT) code written by Shanon Drone.
+
+
+
