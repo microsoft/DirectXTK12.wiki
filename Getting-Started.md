@@ -114,7 +114,7 @@ The official samples for DirectX 12 are available on [GitHub](https://github.com
 * [[Physically-based rendering]]
 
 ## Input, Math, Audio
-For materials on using DirectX Tool Kit's Input, Math, and Audio support, see the DirectX Tool Kit for DirectX 11 [tutorials](https://github.com/Microsoft/DirectXTK/wiki/Getting-Started) as all those types and classes are identical.
+For materials on using DirectX Tool Kit's Input, Math, and Audio support, see the DirectX Tool Kit for DirectX 11 [tutorials](https://github.com/Microsoft/DirectXTK/wiki/Getting-Started#input) as all those types and classes are identical.
 
 # Resources
 
