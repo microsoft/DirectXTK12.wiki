@@ -35,7 +35,7 @@ DirectX 11 is supported on Windows  7, Windows 8.1, Windows 10, and Windows 11. 
 # DirectX 12
 DirectX 12 is an expert API for Windows 10 / Windows 11 which builds on knowing the ins & outs of DirectX 11. Both DirectX 11 and DirectX 12 provide access to the same graphics hardware features, but drive the hardware in different ways which can allow a well-optimized DirectX 12 engine to achieve much lower CPU overhead than in DirectX 11.
 
-> Note that advanced hardware features like Shader Model 6, DirectX Raytracing, Amplification & Mesh Shaders, and other "DirectX Ultimate" features do in fact require DirectX 12 as they are not exposed in DirectX 11. The statement above is still 100% true for the core graphics functionality used by *DirectX Tool Kit*.
+> Note that advanced hardware features like Shader Model 6, DirectX Raytracing, Amplification & Mesh Shaders, and other [DirectX Ultimate](https://devblogs.microsoft.com/directx/announcing-directx-12-ultimate/) features do in fact require DirectX 12 as they are not exposed in DirectX 11. The statement above is still 100% true for the core graphics functionality used by *DirectX Tool Kit*.
 
 # Support
 
