@@ -4,6 +4,8 @@ This is the _Getting Started_ tutorial for _DirectX Tool Kit_ which introduces t
 
 > That said, if you already know the DirectX 11 version of DirectX Tool Kit, you'll find the DirectX 12 version familiar and will have an easier time with the transition.
 
+> DirectX 12 is also required to take advantage of Shader Model 6, DirectX Raytracing, Amplification & Mesh Shaders, or other [DirectX 12 Ultimate](https://devblogs.microsoft.com/directx/announcing-directx-12-ultimate/) features.
+
 # Background
 This tutorial assumes the reader is familiar with the basics of C++ programming using Microsoft Visual C++, including writing code, building applications, and basic debugging. Coding conventions here will make use of C++11 language features such as ``nullptr``, ``auto``, ranged-based ``for`` loops, simple _lambdas_  (aka anonymous functions), the standard smart-pointer ``std::unique_ptr`` / ``std::make_unique<T>()``, and ``std::function<>``.There is also one class that requires basic use of ``std::future``. Familiarity with the Standard C++ Library ``std::wstring`` and the ``std::vector`` container are required as well.
 
