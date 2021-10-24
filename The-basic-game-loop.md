@@ -29,7 +29,7 @@ Our starting point is to use the **Direct3D12 Win32 Game** or the **Direct3D12 U
 ![Create New Project](https://github.com/Microsoft/DirectXTK12/wiki/images/CreateNewProject2019.png)
 
 ## Windows 10/11 SDK Selection
-Using DirectX 12 APIs requires the Windows SDK, so the project wizard will trigger this dialog to select the Windows SDK version to use.
+Using DirectX 12 APIs requires the Windows SDK, so the project wizard will trigger this dialog to select the Windows SDK version to use for UWP templates.
 
 ![Windows 10 SDK Selection](https://github.com/Microsoft/DirectXTK12/wiki/images/Windows10SDKSelect.png)
 
