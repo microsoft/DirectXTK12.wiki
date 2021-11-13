@@ -141,6 +141,8 @@ m_model->DrawSkinned(commandList, nbones, m_drawBones.get(),
 In **Game.cpp**, add to the TODO of **Update**:
 
 ```cpp
+m_animation.Update(elapsedTime);
+
 float time = float(timer.GetTotalSeconds());
 
 m_world = XMMatrixRotationY(time);
