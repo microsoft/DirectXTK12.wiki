@@ -387,7 +387,7 @@ for (auto& it : modelNormal)
 
 # More to explore
 
-* See the **SimplePBR12** sample for [UWP](https://github.com/microsoft/Xbox-ATG-Samples/tree/master/UWPSamples/Graphics/SimplePBR12_UWP) / [Xbox](https://github.com/microsoft/Xbox-ATG-Samples/tree/master/XDKSamples/Graphics/SimplePBR12_Xbox) for more details on the shader implementation used by the tool kit.
+* See the **SimplePBR12** sample for [UWP](https://github.com/microsoft/Xbox-ATG-Samples/tree/master/UWPSamples/Graphics/SimplePBR12_UWP) / [Xbox](https://github.com/microsoft/Xbox-ATG-Samples/tree/master/XDKSamples/Graphics/SimplePBR12_Xbox) / [Microsoft GDK](https://github.com/microsoft/Xbox-GDK-Samples/tree/main/Samples/Graphics/SimplePBR)for more details on the shader implementation used by the tool kit.
 
 * **PBREffect** supports [[GPU Instancing|Multistream rendering and instancing]].
 

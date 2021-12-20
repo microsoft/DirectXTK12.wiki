@@ -119,7 +119,7 @@ For materials on using DirectX Tool Kit's Input, Math, and Audio support, see th
 # Resources
 
 [Dual-use Coding Techniques for Games](https://aka.ms/Fo3su4)  
-[C++ Core Guidelines](https://github.com/isocpp/CppCoreGuidelines/blob/master/CppCoreGuidelines.md)
+[C++ Core Guidelines](https://github.com/isocpp/CppCoreGuidelines)
 
 # Further reading
 
