@@ -15,5 +15,6 @@ The DirectX 12 samples on [Xbox-GDK-Samples](https://github.com/microsoft/Xbox-G
 
 [DirectXTK Simple Sample](https://github.com/Microsoft/Xbox-ATG-Samples/tree/master/PCSamples/IntroGraphics/DirectXTKSimpleSamplePC12)
 
-# Xbox One
+# Xbox
+
 [DirectXTKSimpleSample12 for the Xbox One XDK](https://aka.ms/atgspldirectxtksimplesample12)

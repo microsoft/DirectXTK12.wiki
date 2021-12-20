@@ -374,7 +374,7 @@ See [this blog series](https://walbourn.github.io/care-and-feeding-of-modern-swa
 
 # More to explore
 
-* See the **SimpleMSAA12** [Win32](https://github.com/microsoft/Xbox-ATG-Samples/tree/master/PCSamples/IntroGraphics/SimpleMSAA_PC12) | [UWP](https://github.com/Microsoft/Xbox-ATG-Samples/tree/master/UWPSamples/IntroGraphics/SimpleMSAA_UWP12) sample.
+* See the **SimpleMSAA12** [Win32](https://github.com/microsoft/Xbox-ATG-Samples/tree/master/PCSamples/IntroGraphics/SimpleMSAA_PC12) | [UWP](https://github.com/Microsoft/Xbox-ATG-Samples/tree/master/UWPSamples/IntroGraphics/SimpleMSAA_UWP12) | [GDK](https://github.com/microsoft/Xbox-GDK-Samples/tree/main/Samples/IntroGraphics/SimpleMSAA) sample.
 
 * The [[MSAAHelper]] utility can be used to simplify the implementation of the MSAA rendering above.
 
