@@ -1,3 +1,6 @@
+|[[DirectXTK]]|[[Effects]]|
+|---|---|
+
 This abstract interface controls distance fog settings. This interface is implemented by _BasicEffect_, _AlphaTestEffect_, _DualTextureEffect_, _EnvironmentMapEffect_, _NormalMapEffect_, and _SkinnedEffect_ if created with ``EffectFlags::Fog``.
 
 **Related tutorial:** [[Rendering a model]]

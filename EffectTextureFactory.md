@@ -1,3 +1,6 @@
+|[[DirectXTK]]|[[Effects]]|
+|---|---|
+
 ﻿This is a helper object primarily used by the [[Model]] loader implementations to provide sharing of texture resources. This can be used standalone as well, and allows access to any existing textures definitions already loaded.
 
 It uses a simple case-sensitive string-based (wide-character) map for finding effect instances that have already been created by the factory, which avoid duplication of resources in complex models and scenes.

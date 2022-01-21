@@ -1,3 +1,6 @@
+|[[DirectXTK]]|[[Effects]]|
+|---|---|
+
 This is the abstract interface implemented by all effects in _DirectX Tool Kit_, and is typically used as the 'base' reference.
 
 # Drawing

@@ -1,3 +1,6 @@
+|[[DirectXTK]]|
+|---|
+
 Contains various C++ utilities that simplify Direct3D 12 programming.
 
 # Direct3D 12 "core" helpers

@@ -1,3 +1,6 @@
+|[[DirectXTK]]|
+|---|
+
 This class is used to manage video memory allocations for constants, dynamic vertex buffers, dynamic index buffers, uploading data to the GPU, etc.
 
 **Related tutorial:** [Adding the DirectX Tool Kit](https://github.com/microsoft/DirectXTK12/wiki/Adding-the-DirectX-Tool-Kit#graphics-memory)

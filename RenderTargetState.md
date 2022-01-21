@@ -1,3 +1,6 @@
+|[[DirectXTK]]|
+|---|
+
 When creating Pipeline State Objects (PSO), DirectX 12 requires knowing the render target format, the depth/stencil buffer format, number of render targets, etc. that will be used for rendering. This information is wrapped up by this helper structure which is used by [[Effects]] and [[SpriteBatch]].
 
 **Related tutorial:** [[Sprites and textures]], [[Simple rendering]]

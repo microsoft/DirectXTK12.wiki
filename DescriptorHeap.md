@@ -1,3 +1,6 @@
+|[[DirectXTK]]|
+|---|
+
 In order to render with resources like textures, DirectX 12 uses a descriptor to provide the meta-data required. This helper provides a simple manager for the GPU memory heap of resource descriptors.
 
 See also [[DescriptorPile]]

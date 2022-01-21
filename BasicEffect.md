@@ -1,3 +1,6 @@
+|[[DirectXTK]]|[[Effects]]|
+|---|---|
+
 This is a native Direct3D 12 implementation of the built-in BasicEffect from XNA Game Studio 4 (``Microsoft.Xna.Framework.Graphics.BasicEffect``) which supports texture mapping, vertex coloring, directional vertex lighting, directional per-pixel lighting, and fog.
 
 See also [[Effects]]
