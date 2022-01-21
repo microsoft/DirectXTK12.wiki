@@ -1,3 +1,6 @@
+|[[DirectXTK]]|
+|---|
+
 When you are rendering or running a compute shader, many threads of work are executed on the GPU which in most cases is massively parallel hardware. In order to ensure all pending work (like rendering to a texture) is completed before you use the results in another operation, you have two choices:
 
 1. You can insert a fence, submit the command-list, and wait for the GPU to stall

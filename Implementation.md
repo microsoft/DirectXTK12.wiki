@@ -1,3 +1,6 @@
+|[[DirectXTK]]|
+|---|
+
 Be sure to read the [Implementation](https://github.com/Microsoft/DirectXTK/wiki/Implementation) page for _DirectX Tool Kit for DirectX 11_ as those topics also apply to _DirectX Tool Kit for DirectX 12_:
 
 * Complier conformance
@@ -33,6 +36,8 @@ The ``EffectFlags`` are the exception. We use a namespace with ``constexpr uint3
 Direct3D 12 headers have adopted strongly typed enum bitmask flags. If you need a parameter such as ``D3D12_RESOURCE_FLAGS`` the proper type is ``D3D12_RESOURCE_FLAGS``.
 
 > Direct3D 11 headers do *not* make use of the strongly type enum bitmask flags. For this reason, if you need a parameter such as ``D3D11_BIND_FLAG`` the proper type is ``unsigned int``.
+
+See [this blog post](https://walbourn.github.io/modern-c++-bitmask-types/).
 
 # SAL annotation
 The _DirectX Toolkit_ library makes extensive use of SAL2 annotations (``_In_``, ``_Outptr_opt_``, etc.) which greatly improves the accuracy of the Visual C++ static code analysis (also known as PREFAST). The standard Windows headers ``#define`` them all to empty strings if not building with ``/analyze``, so they have no effect on code-generation.

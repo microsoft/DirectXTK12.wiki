@@ -1,3 +1,6 @@
+|[[DirectXTK]]|
+|---|
+
 DirectX 12 requires the application explicitly support multi-GPU scenarios through multiple devices.
 
 To support multi-GPUs, you need to create more than one Direct3D 12 device and create a [[GraphicsMemory]] instance for each one.

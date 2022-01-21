@@ -1,6 +1,9 @@
+|[[DirectXTK]]|
+|---|
+
 **As of the June 2021 release, *DirectX Tool Kit for DX12* defaults to using Shader Model 6 for VS 2019 projects. As of the October 2021 release, the VS 2017 projects use Shader Model 6. The [directx-vs-templates](https://github.com/walbourn/directx-vs-templates/releases) for DirectX 12 check for Shader Model 6 support as of May 2021.**
 
-Shader Model 6 is the latest HLSL compiler technology. It is required for DirectX Raytracing, DirectML, DirectX Mesh 
+Shader Model 6 is the latest HLSL compiler technology. It is required for DirectX Raytracing, DirectML, DirectX Mesh
  & Amplification Shaders, and a number of other DirectX 12 features. The DXIL compiler (``DXC`` ) generates Shader Model 6 programs, and the compiler is based on LLVM and is hosted on [GitHub](https://github.com/Microsoft/DirectXShaderCompiler).  A prebuilt version of ``DXC.EXE`` is provided in the Windows 10 SDK (17134 or later).
 
 > DirectX 11 does not support Shader Model 6 shaders.
@@ -71,7 +74,7 @@ If you wish to modify the Visual Studio ``vcxproj`` that invokes the shader buil
 <Target Name="ATGEnsureShaders" BeforeTargets="PrepareForBuild">
     <Exec Condition="!Exists('src/Shaders/Compiled/SpriteEffect_SpriteVertexShader.inc')"
           WorkingDirectory="$(ProjectDir)src/Shaders"
-          Command="CompileShaders dxil" 
+          Command="CompileShaders dxil"
           EnvironmentVariables="WindowsSdkVerBinPath=$(WDKBinRoot)" />
 </Target>
 ```

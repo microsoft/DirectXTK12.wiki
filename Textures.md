@@ -1,3 +1,6 @@
+|[[DirectXTK]]|
+|---|
+
 DirectX 12 textures are typically loaded into video memory which is not necessarily accessible to the CPU. For _DirectX Tool Kit for DirectX 12_, this is typically done by using the ``ID3D12Resource`` interface and the [[ResourceUploadBatch]] helper is used to transfer the texture data from the CPU to the GPU.
 
 # Creating textures
