@@ -83,7 +83,8 @@ m_resourceDescriptors.reset();
 
 Build and run the application which will still not be displaying anything but the cornflower blue window, but will have a font loaded.
 
-> _Troubleshooting:_ If you get a runtime exception, then you may have the ``myfile.spritefont`` in the wrong folder, have modified the "Working Directory" in the "Debugging" configuration settings, or otherwise changed the expected paths at runtime of the application. You should set a break-point on ``std::make_unique<SpriteFont>(...)`` and step into the code to find the exact problem.
+<details><summary><i>Click here for troubleshooting advice</i></summary>
+<p>If you get a runtime exception, then you may have the "myfile.spritefont" file in the wrong folder, have modified the "Working Directory" in the "Debugging" configuration settings, or otherwise changed the expected paths at runtime of the application. You should set a break-point on <code>std::make_unique&lt;SpriteFont&gt;(...)</code> and step into the code to find the exact problem.</p></details>
 
 # Drawing text using a font
 
