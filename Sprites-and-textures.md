@@ -1,3 +1,6 @@
+|[[Getting Started]]|
+|---|
+
 In this lesson, we will cover the basics of creating a texture from a bitmap file, and then rendering it using a 2D sprite with various drawing options.
 
 # Setup

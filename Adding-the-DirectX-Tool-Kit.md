@@ -1,3 +1,6 @@
+|[[Getting Started]]|
+|---|
+
 After creating a new project in [[Using DeviceResources]], the next step is to add the _DirectX Tool Kit_ to the project so we can make use of it in our code.
 
 # NuGet package manager

@@ -1,3 +1,6 @@
+|[[Getting Started]]|
+|---|
+
 In this lesson we learn how to use multistream rendering to implement GPU instancing.
 
 # Input assembler
