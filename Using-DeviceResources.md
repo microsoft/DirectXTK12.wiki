@@ -93,11 +93,13 @@ Press F5 to build and run the application It displays the following window:
 
 ![Running Project ](https://github.com/Microsoft/DirectXTK12/wiki/images/RunningProject.png)
 
-> _Troubleshooting:_ If the base template fails to start, there are a few possibilities. First, if your system
-> doesn't have any Direct3D 12 capable device of any feature level, it will fail. Second if it runs fine in _Release_
-> but fails in _Debug_, then you likely do not have the [Graphics Tools](https://devblogs.microsoft.com/cppblog/visual-studio-2015-and-graphics-tools-for-windows-10/) Windows feature enabled which is required for the Debug Device. Third, if it runs in _Debug_ but not in _Release_, then you probably don't have a Direct3D 12 capable hardware device and are only able to run the software WARP12 device--remember WARP12 is only supported on development systems.
+<details><summary><i>Click here for troubleshooting advice</i></summary>
+<p>If the base template fails to start, there are a few possibilities:
+<ul><li>First, if your system doesn't have any Direct3D 12 capable device of any feature level, it will fail.</li>
+<li>Second if it runs fine in <i>Release</i> but fails in <i>Debug</i>, then you likely do not have the <a href="https://devblogs.microsoft.com/cppblog/visual-studio-2015-and-graphics-tools-for-windows-10/">Graphics Tools</a> Windows feature enabled which is required for the Debug Device.</li>
+<li>Third, if it runs in <i>Debug</i> but not in <i>Release</i>, then you probably don't have a Direct3D 12 capable hardware device and are only able to run the software WARP12 device. Try updating your video drivers and checking the capabilities of your video card.</li></ul></p></details>
 
-> **ARM64**: With the ARM64 compiler installed targeting a Windows 10 on ARM64 device such as a *Microsoft Surface X*, you can build using the ARM64 platform for desktop as well.
+> **ARM64**: With the ARM64 compiler installed targeting a Windows on ARM64 device such as a *Microsoft Surface X*, you can build using the ARM64 platform for desktop as well.
 
 # Tour of the code
 
