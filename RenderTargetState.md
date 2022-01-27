@@ -26,7 +26,7 @@ RenderTargetState rtState(m_deviceResources->GetBackBufferFormat(),
 
 ## MSAA
 
-If you use an MSAA render target, be sure to set the matching sample count:
+If you use an multisample anti-aliasing render target, be sure to set the matching sample count:
 
 ```cpp
 RenderTargetState rtState(msaaBackbufferformat, msaaDepthBufferFormat);
