@@ -1,7 +1,7 @@
 |[[Getting Started]]|
 |---|
 
-After creating a new project in [[Using DeviceResources]], the next step is to add the _DirectX Tool Kit_ to the project so we can make use of it in our code.
+After creating a new project in [[Using DeviceResources]], the next step is to add the _DirectX Tool Kit_ library and headers to the project so we can make use of it in our code.
 
 # NuGet package manager
 The easiest way to achieve this is to use the [NuGet package manager](https://docs.microsoft.com/en-us/nuget/what-is-nuget) built into Visual Studio.
@@ -9,7 +9,7 @@ The easiest way to achieve this is to use the [NuGet package manager](https://do
 * From the drop-down menu, select **Project** / **Manage NuGet Packages...**
 * Select "Browse" on the top tab, and make sure the _Package source_ is set to "nuget.org"
 * In the text search field type "DirectXTK12" and hit enter to search for the packages
-* Select the package with the id **[directxtk12_desktop_2017](https://www.nuget.org/packages/directxtk12_desktop_2017/)** for Win32 or **[directxtk12_uwp](https://www.nuget.org/packages/directxtk12_uwp/)** for UWP
+* Select the package with the id **[directxtk12_desktop_2017](https://www.nuget.org/packages/directxtk12_desktop_2017/)** for Win32 or **[directxtk12_uwp](https://www.nuget.org/packages/directxtk12_uwp/)** for <abbr title="Universal Windows Platform">UWP</abbr>
 * Select "Install"
 * When finished, close the NuGet Manager
 
@@ -68,7 +68,20 @@ vcpkg install directxtk12:arm64-uwp
 
 Then add the required toolchain reference to ``vcpkg\scripts\buildsystems\vcpkg.cmake``:
 
+If using ``CMakeSettings.json``:
+
 ![Setting cmake toolchain](https://github.com/Microsoft/DirectXTK12/wiki/images/cmakevcpkg.png)
+
+If using ``CMakePresets.json``:
+
+```
+"cacheVariables": {
+  CMAKE_TOOLCHAIN_FILE": {
+    value": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
+    "type": "FILEPATH"
+  }
+},
+```
 
 If not using **vcpkg**, you have to provide a per-configuration path to the individual installed package in the ``directxtk12_DIR`` variable:
 
