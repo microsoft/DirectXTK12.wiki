@@ -1,4 +1,4 @@
-This provides a helper class for managing multisampling render target/depth-stencil buffers.
+This provides a helper class for managing <abbr title="Multisample Anti-aliasing">MSAA</abbr> render target/depth-stencil buffers.
 
 [MSAAHelper.h](https://github.com/Microsoft/DirectXTK12/wiki/MSAAHelper.h)
 
@@ -373,7 +373,7 @@ auto size = m_deviceResources->GetOutputSize();
 m_msaaHelper->SetWindow(size);
 ```
 
-Make sure to update your render target state when creating any PSO objects for rendering as MSAA:
+Make sure to update your render target state when creating any <abbr title="Pipeline State Objects">PSOs</abbr> for rendering as MSAA:
 
 ```cpp
 RenderTargetState rtState(m_deviceResources->GetBackBufferFormat(),
