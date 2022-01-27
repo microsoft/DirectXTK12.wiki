@@ -388,7 +388,7 @@ Build and run. The scene is unchanged, but we've loaded our new shaders.
 
 ## Technical note
 
-Our vertex shader does exactly what the standard **SpriteBatch** vertex shader does, and *in theory* you could just not set ``pd.customVertexShader``. It's, however, challenging to make sure your custom shader has the same Shader Model and root signature definition as the library. In fact, our "BloomCombine.hlsl" can't use the standard root signature because it has two textures. Therefore, we just use our own custom rootsig and vertex shader to match for all three of our PSOs.
+Our vertex shader does exactly what the standard **SpriteBatch** vertex shader does, and *in theory* you could just not set ``pd.customVertexShader``. It's, however, challenging to make sure your custom shader has the same Shader Model and root signature definition as the library. In fact, our "BloomCombine.hlsl" can't use the standard root signature because it has two textures. Therefore, we just use our own custom rootsig and vertex shader to match for all three of our <abbr title="Pipeline State Objects">PSOs</abbr>.
 
 Also, because we are customizing **SpriteBatch**, we must have ``t0`` in the first root signature parameter, and ``b0`` in the second. Otherwise the code in the library will mismatch with our custom root signature. This limitation doesn't apply when writing our own effects such as in our next lesson.
 
