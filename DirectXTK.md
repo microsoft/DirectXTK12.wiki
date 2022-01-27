@@ -17,7 +17,7 @@ using namespace DirectX;
 * [[DescriptorHeap]] - helper for managing DX12 descriptor heaps
     * [[DescriptorPile]]
 * [[DirectXHelpers]] - misc C++ helpers for D3D programming
-* [[EffectPipelineStateDescription]] - helper for creating PSOs
+* [[EffectPipelineStateDescription]] - helper for creating <abbr title="Pipeline State Objects">PSOs</abbr>
 * [[Effects]] - set of built-in shaders for common rendering tasks
     * [[IEffectFactory|EffectFactory]], [[EffectFactory]], [[PBREffectFactory|EffectFactory]]
     * [[IEffectTextureFactory|EffectTextureFactory]], [[EffectTextureFactory]]
