@@ -36,7 +36,7 @@ resourceDescriptors = std::make_unique<DescriptorHeap>(device,
     Descriptors::Count);
 ```
 
-Since this is the most common usage case (CBV/SRV/UAV heap with shader visibility), there's a simplified constructor version:
+Since this is the most common usage case (<abbr title="Constant Buffer View">CBV</abbr>/<abbr title="Shader Resource View">SRV</abbr>/<abbr title="Unordered Access View">UAV</abbr> heap with shader visibility), there's a simplified constructor version:
 
 ```cpp
 resourceDescriptors = std::make_unique<DescriptorHeap>(device, Descriptors::Count);
