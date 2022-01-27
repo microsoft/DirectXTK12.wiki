@@ -47,7 +47,7 @@ rtState.rtvFormats[2] = bufferFormatOfThirdRenderTarget;
 
 ## HDR
 
-When doing HDR rendering, you typically use one ``RenderTargetState`` for the HDR render target, and then another for the UI that is drawn after tone-mapping.
+When doing High Dynamic Range rendering, you typically use one ``RenderTargetState`` for the HDR render target, and then another for the UI that is drawn after tone-mapping.
 
 ```cpp
 RenderTargetState hdrState(m_hdrScene->GetFormat(), m_deviceResources->GetDepthBufferFormat());
