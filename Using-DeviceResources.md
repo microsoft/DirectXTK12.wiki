@@ -78,7 +78,7 @@ If you prefer to make use of Visual Studio's integrated [CMake](https://docs.mic
 The simplest way to use these is to clone *directx-vs-templates*, open up PowerShell, change to the ``directx-vs-templates/VSIX`` directory, and run the following script which will create a fresh instance of the template set up for CMake development:
 
 ```
-.\createcmake.ps1 ../d3d12game_win32_dr Direct3DGame $Env:USERPROFILE\source\Direct3D12GameDR
+.\createcmake.ps1 d3d12game_win32_dr Direct3DGame $Env:USERPROFILE\source\Direct3D12GameDR
 ```
 
 > If using the *Microsoft GDK* and wanting to make use of CMake, see the [**CMakeExample**](https://github.com/microsoft/Xbox-GDK-Samples/tree/main/Samples/Tools/CMakeExample) and [**CMakeGDKExample**](https://github.com/microsoft/Xbox-GDK-Samples/tree/main/Samples/Tools/CMakeGDKExample) samples.
