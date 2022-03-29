@@ -78,7 +78,7 @@ If you prefer to make use of Visual Studio's integrated [CMake](https://docs.mic
 The simplest way to use these is to clone *directx-vs-templates*, open up PowerShell, change to the ``directx-vs-templates/VSIX`` directory, and run the following script which will create a fresh instance of the template set up for CMake development:
 
 ```
-.\createcmake.ps1 d3d12game_win32_dr Direct3DGame $Env:USERPROFILE\source\Direct3D12GameDR
+.\createcmake.ps1 d3d12game_win32_dr Direct3DGameDR $Env:USERPROFILE\source
 ```
 
 > If using the *Microsoft GDK* and wanting to make use of CMake, see the [**CMakeExample**](https://github.com/microsoft/Xbox-GDK-Samples/tree/main/Samples/Tools/CMakeExample) and [**CMakeGDKExample**](https://github.com/microsoft/Xbox-GDK-Samples/tree/main/Samples/Tools/CMakeGDKExample) samples.
@@ -350,6 +350,30 @@ The DeviceResources implementation supports using ``DXGI_FORMAT_*_SRGB`` formats
 # Fullscreen
 
 The Win32 desktop and UWP templates implement [immersive fullscreen](https://walbourn.github.io/care-and-feeding-of-modern-swap-chains-3/). You can toggle this using the traditional hotkey <kbd>Alt</kbd>+<kbd>Enter</kbd>. If you want to default to full-screen at startup, see the ``TODO`` comments in ``Main.cpp``.
+
+# Message 'pump'
+
+For the Win32 desktop versions of the template, the ``Main.cpp`` source file contains the **WndProc** and the basic loop:
+
+```
+MSG msg = {};
+while (WM_QUIT != msg.message)
+{
+    if (PeekMessage(&msg, nullptr, 0, 0, PM_REMOVE))
+    {
+        TranslateMessage(&msg);
+        DispatchMessage(&msg);
+    }
+    else
+    {
+        g_game->Tick();
+    }
+}
+```
+
+This ensures that all pending Win32 messages are consumed before updating/rendering the next frame. This is critical for maintaining responsiveness.
+
+For UWP, the equivalent thing is done inside the ``ViewProvider`` **Run** method.
 
 **Next lesson**: [[Adding the DirectX Tool Kit]]
 
