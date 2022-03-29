@@ -92,7 +92,7 @@ In your application's solution, right-click on the Solution and use **Add \ Exis
  </tr>
 </table>
 
-> For VS 2019, use of the latest update is recommended.
+> For VS 2019, use of the 16.4 update or later is required.
 
 <table>
  <tr>
@@ -113,7 +113,7 @@ In your application's solution, right-click on the Solution and use **Add \ Exis
  </tr>
 </table>
 
-> For VS 2017, use of the [15.9 update](https://walbourn.github.io/vs-2017-15-9-update/) is recommended.
+> For VS 2017, use of the [15.9 update](https://walbourn.github.io/vs-2017-15-9-update/) is required.
 
 In your application's project, right-click on the **Project** and use "References...", then "Add New Reference...", and then check the DirectXTK12 project name and click OK.
 
@@ -183,7 +183,7 @@ If using *vcpkg C++ Package Manager*, then you add the ``CMAKE_TOOLCHAIN_FILE`` 
 
 ![vcpkg toolchain setting](https://github.com/Microsoft/DirectXTK12/wiki/images/cmakevcpkg.png)
 
-> There are also ``CMakePresets.json`` files available for the CMake projects on [directx-vs-templates](https://github.com/walbourn/directx-vs-templates) that use the ``VCPKG_ROOT`` environment variable to locate the VCPKG install directory.
+> There are also ``CMakePresets.json`` files available for the CMake projects on [directx-vs-templates](https://github.com/walbourn/directx-vs-templates) that use the ``VCPKG_ROOT`` environment variable to locate the VCPKG install directory. See the commented out code in ``CMakeLists.txt``, ``Game.cpp``, ``Game.h``, and ``pch.h`` as well.
 
 ## Dependencies
 
