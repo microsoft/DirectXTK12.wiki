@@ -66,12 +66,6 @@ vcpkg install directxtk12:x64-windows
 vcpkg install directxtk12:arm64-uwp
 ```
 
-Then add the required toolchain reference to ``vcpkg\scripts\buildsystems\vcpkg.cmake``:
-
-If using ``CMakeSettings.json``:
-
-![Setting cmake toolchain](https://github.com/Microsoft/DirectXTK12/wiki/images/cmakevcpkg.png)
-
 If using ``CMakePresets.json`` set the environment variable ``VCPKG_ROOT`` and add:
 
 ```
@@ -86,6 +80,8 @@ If using ``CMakePresets.json`` set the environment variable ``VCPKG_ROOT`` and a
 If not using **vcpkg**, you have to provide a per-configuration path to the individual installed package in the ``directxtk12_DIR`` variable:
 
 ![Setting cmake installed package path](https://github.com/Microsoft/DirectXTK12/wiki/images/cmakepkg.png)
+
+> The `CMakeList.txt` from *directx-vs-templates* for Win32 desktop and UWP C++/WinRT have commented out code to supporting VCPKG integration of *directxtk12*.
 
 # Adding the headers
 Now that we have the _DirectX Tool Kit_ usable in your project, the next step is to include the library headers into your project.
