@@ -113,6 +113,8 @@ The ``FXC.EXE`` compiler defaulted to putting the shader debug information insid
 
 VS 2017 supports setting Shader Model 6.0, 6.1, 6.2, or 6.3.  VS 2019 supports 6.0 - 6.4. They support Vertex Shader, Pixel Shader, Geometry Shader, Hull Shader, Domain Shader, and Compute Shader.
 
+VS 2019 (16.8) or later supports 6.5, Mesh Shader, and Amplification Shaders as long as you have the Windows SDK (20348) or later in the path for the updated DXC.EXE compiler. VS 2022 adds 6.6 if using the Windows SDK (22000) or later.
+
 If you need to build with a higher shader model or a shader type that is not supported by the property pages, the workaround is to (a) set the highest level supported (such as Shader Model 6.3 for a VS 2017 project):
 
 ![Shader Model 6.3 set in General property page](https://github.com/Microsoft/DirectXTK12/wiki/images/ShaderModel6_3.PNG)
