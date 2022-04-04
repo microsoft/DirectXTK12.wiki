@@ -16,6 +16,8 @@ MSAA textures are resolved before being written.
 #include <ScreenGrab.h>
 ```
 
+> You only need to directly include the ``<wincodec.h>`` header if you are providing an explicit *guidContainerFormat* or *targetFormat*. Note you should link with ``uuid.lib`` as well.
+
 # Initialization
 The library assumes that the client code will have already called ``CoInitialize``, ``CoInitializeEx``, or ``Windows::Foundation::Initialize`` as needed by the application before calling any [Windows Imaging Component](https://docs.microsoft.com/en-us/windows/desktop/wic/-wic-about-windows-imaging-codec) functionality.
 
@@ -147,8 +149,6 @@ The ``pSource`` resource must be put into the ``COPY_SOURCE`` state before calli
 This function is blocking as it waits for a fence for the copy to finish. Be sure that you've submitted the command list for drawing the render target to the same command-queue that you use for the screengrab.
 
 Does not support capture of planar formats such as video textures or depth/stencil formats.
-
-You only need to directly include the ``<wincodec.h>`` header if you are providing an explicit *guidContainerFormat* or *targetFormat*. Note you should link with ``uuid.lib`` as well.
 
 # Release Notes
 * JPEG-XR / HD Photo supports nearly all WIC pixel formats including floating-point for both encoding and decoding.
