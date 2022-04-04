@@ -148,8 +148,7 @@ This function is blocking as it waits for a fence for the copy to finish. Be sur
 
 Does not support capture of planar formats such as video textures or depth/stencil formats.
 
-
-You only need to directly include the ``#include <wincodec.h>`` header if you are providing an explicit *guidContainerFormat* or *targetFormat*. Note you should link with ``uuid.lib`` as well.
+You only need to directly include the ``<wincodec.h>`` header if you are providing an explicit *guidContainerFormat* or *targetFormat*. Note you should link with ``uuid.lib`` as well.
 
 # Release Notes
 * JPEG-XR / HD Photo supports nearly all WIC pixel formats including floating-point for both encoding and decoding.
