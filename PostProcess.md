@@ -139,8 +139,8 @@ commandList->OMSetRenderTargets(1, &blurRT1, FALSE, nullptr);
 auto vp = m_deviceResources->GetScreenViewport();
 
 SimpleMath::Viewport halfvp(vp);
-halfvp.height /= 2.;
-halfvp.width /= 2.;
+halfvp.height /= 2.f;
+halfvp.width /= 2.f;
 commandList->RSSetViewports(1, halfvp.Get12());
 
 ppBloomExtract->Process(commandList);
