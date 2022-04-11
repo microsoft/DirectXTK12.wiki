@@ -24,6 +24,8 @@ RenderTargetState rtState(m_deviceResources->GetBackBufferFormat(),
 postProcess = std::make_unique<BasicPostProcess>(device, rtState, BasicPostProcess::Sepia);
 ```
 
+**Process** relies on the correct render target already being set on the context, as well the correct viewport and scissor rects. The source texture(s) must also be in the `D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE` state.
+
 # Usage
 
 To make use of post-processing, you typically render the scene to a offscreen render texture.
