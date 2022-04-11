@@ -58,7 +58,9 @@ postProcess->SetSourceTexture(
     m_resourceDescriptors->GetGpuHandle(Descriptors::Background),
     m_texture.Get());
 
-// Set `RSSetViewports` to the rectangle you want to fill with the texture. If it is not the full render target, be sure to call `RSSetScissors` as well.
+// Set `RSSetViewports` to the rectangle you want to fill with the texture.
+
+// If the viewport is not the full render target, be sure to call `RSSetScissors` as well.
 
 postProcess->Process(commandList);
 ```
