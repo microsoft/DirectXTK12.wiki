@@ -134,6 +134,13 @@ ppBloomExtract->SetBloomExtractParameter(0.25f);
 auto blurRT1 = rtvDescriptors->GetCpuHandle(RTDescriptors::Blur1RT);
 commandList->OMSetRenderTargets(1, &blurRT1, FALSE, nullptr);
 
+auto vp = m_deviceResources->GetScreenViewport();
+
+SimpleMath::Viewport halfvp(vp);
+halfvp.height /= 2.;
+halfvp.width /= 2.;
+commandList->RSSetViewports(1, halfvp.Get12());
+
 ppBloomExtract->Process(commandList);
 
 {
@@ -189,6 +196,8 @@ ppBloomCombine->SetBloomCombineParameters(1.25f, 1.f, 1.f, 1.f);
 
 auto rtvDescriptor = deviceResources->GetRenderTargetView();
 commandList->OMSetRenderTargets(1, &rtvDescriptor, FALSE, nullptr);
+
+commandList->RSSetViewports(1, &vp);
 
 ppBloomCombine->Process(commandList);
 
