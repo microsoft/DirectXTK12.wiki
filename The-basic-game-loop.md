@@ -4,21 +4,11 @@
 The first lesson in the [[Getting Started]] guide is to create a basic game loop which creates a Direct3D device, swapchain, and update/render loop.
 
 # Setup
-Our starting point is to use the **Direct3D12 Win32 Game** or the **Direct3D12 <abbr title="Universal Windows Platform">UWP</abbr> Game** project template. Install the [VS 2017/2019/2022](https://github.com/walbourn/directx-vs-templates/raw/main/VSIX/Direct3DUWPGame.vsix) VSIX on your development system, and then start (or restart) Visual Studio.
+Our starting point is to use the **Direct3D12 Win32 Game** or the **Direct3D12 <abbr title="Universal Windows Platform">UWP</abbr> Game** project template. Install the [VS 2019/2022](https://github.com/walbourn/directx-vs-templates/raw/main/VSIX/Direct3DUWPGame.vsix) VSIX on your development system, and then start (or restart) Visual Studio.
 
 > For the *Microsoft GDK* on Xbox, the equivalent to these templates the is [**SimpleDeviceAndSwapChain**](https://github.com/microsoft/Xbox-GDK-Samples/tree/main/Samples/IntroGraphics/SimpleDeviceAndSwapChain) sample.
 
 # Creating a new project
-
-## Visual Studio 2017
-* From the drop-down menu, select **File** and then **New** -> **Project...**
-* Select "Visual C++" on the left-hand tree-view.
-* Select "Direct3D12 Win32 Game" or "Direct3D12 UWP Game" .
-* Fill in the "Name" and "Location" fields as desired.
-* Optional: Uncheck "Create directory for solution" to keep the directory structure as bit flatter.
-* Select "OK".
-
-![Create New Project](https://github.com/Microsoft/DirectXTK12/wiki/images/CreateNewProject.png)
 
 ## Visual Studio 2019 / 2022
 * From the drop-down menu, select **File** and then **New** -> **Project...** or on the startup dialog select **Create a new project**
