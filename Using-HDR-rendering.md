@@ -254,8 +254,8 @@ Build and run to see a slightly different handling.
 
 Next we'll add support for HDR10 wide color gamut rendering.
 
-> HDR10 display output requires a 4k UHD monitor connected with HDMI 2.0 to a PC running Windows 10 Creators Update. The code has to be built with the Windows 10 Creators Update SDK (15063) or later which itself requires VS 2017 or later.
->
+> HDR10 display output requires a 4k UHD monitor connected with HDMI 2.0 to a PC running Windows 10 Creators Update. The code has to be built with the Windows 10 Creators Update SDK (15063) or later.
+
 In the **Game.cpp** constructor, modify it as follows to use the ``c_EnableHDR`` option of [[DeviceResources]]:
 
 ```cpp
