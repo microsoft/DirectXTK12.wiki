@@ -55,7 +55,7 @@ using namespace DirectX;
 > Note that the tools are hosted on the original [DirectX Tool Kit](https://github.com/Microsoft/DirectXTK) site since they are unchanged for DirectX 12.
 
 # Building
-This code is designed to build with Visual Studio 2017 or later. It requires the Windows 10 SDK, and makes no use of the legacy DirectX SDK. The expectation is that you are building with ``_WIN32_WINNT`` set to ``0x0A00``. See [Using the Windows Headers](https://docs.microsoft.com/en-us/windows/desktop/WinProg/using-the-windows-headers)
+This code is designed to build with Visual Studio 2019 or later. It requires the Windows SDK (19041) or later. The expectation is that you are building with ``_WIN32_WINNT`` set to ``0x0A00``. See [Using the Windows Headers](https://docs.microsoft.com/en-us/windows/desktop/WinProg/using-the-windows-headers).
 
 ## HLSL shaders
 The required Direct3D shaders are built as headers in `Src\Shader\Compiled\*.inc` and included into the DirectXTK static library. They are automatically built by the Visual Studio project if they are not present, and cleared by a Clean. They can also be manually rebuilt using the ``CompileShaders.cmd`` script (i.e. `...\DirectXTK12\Src\Shaders`)
@@ -75,6 +75,10 @@ In your application's solution, right-click on the Solution and use **Add \ Exis
   <td>DirectXTK_Windows10_2022</td>
   <td>Universal Windows Platform (UWP) apps building with VS 2022 with the latest installed Windows 10 SDK.</td>
  </tr>
+ <tr>
+  <td>DirectXTK_GDK_2022</td>
+  <td>Windows 10 and Xbox games building with VS 2022 using the <a href="http://aka.ms/gamedevdocs">Microsoft GDK</a>.</td>
+ </tr>
 </table>
 
 <table>
@@ -92,24 +96,16 @@ In your application's solution, right-click on the Solution and use **Add \ Exis
  </tr>
 </table>
 
-> For VS 2019, use of the 16.4 update or later is required.
+> For VS 2019, use of the 16.7 update or later is required.
 
 <table>
  <tr>
-  <td>DirectXTK_Desktop_2017_Win10</td>
-  <td>Windows desktop applications for Windows 10 building with VS 2017 Community, Professional or higher with the Windows 10 SDK (19041).</td>
- </tr>
- <tr>
-  <td>DirectXTK_Windows10_2017</td>
-  <td>Universal Windows Platform (UWP) apps building with VS 2017 with the Windows 10 SDK (19041).</td>
- </tr>
- <tr>
-  <td>DirectXTK_GDK_2019</td>
-  <td>Windows 10 and Xbox games building with VS 2019 using the <a href="http://aka.ms/gamedevdocs">Microsoft GDK</a>.</td>
+  <td>DirectXTK_GDK_2017</td>
+  <td>Windows 10 and Xbox games building with VS 2017 using the <a href="http://aka.ms/gamedevdocs">Microsoft GDK</a>.</td>
  </tr>
  <tr>
   <td>DirectXTK_XboxOneXDK_2017</td>
-  <td>Xbox One games building with VS 2017 using the Xbox One XDK (<I>June 2017 QFE 4 or later recommended</I>).</td>
+  <td>Xbox One games building with VS 2017 using the Xbox One XDK (<I>April 2018 XDK or later</I>).</td>
  </tr>
 </table>
 
