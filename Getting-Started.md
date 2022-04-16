@@ -52,7 +52,7 @@ For more information on Windows 7 support, see [GitHub](https://microsoft.github
 # Software setup
 For learning purposes, these instructions are going to focus on the following setup:
 
-* Visual Studio 2017 ([15.9 update](https://walbourn.github.io/vs-2017-15-9-update/)) or Visual Studio 2019 Community, Professional, Premium, or Ultimate
+* Visual Studio 2019 or Visual Studio 2022 Community, Professional, Premium, or Ultimate
 * Windows 10 SDK ([19041](https://walbourn.github.io/windows-10-may-2020-update-sdk/) is the minimum supported version)
 * Windows 10 (May 2020 Update a.k.a. Version 2004 is recommended) or Windows 11
 
@@ -60,7 +60,7 @@ We will be using a Win32 desktop application project template, but all these tec
 
 > There is no need to install the legacy DirectX SDK to use _DirectX Tool Kit_. The DirectX SDK is [deprecated](https://docs.microsoft.com/en-us/windows/desktop/directx-sdk--august-2009-), and has no DirectX 12 material. Since the DirectX Tool Kit for DirectX 12 projects are built with ``_WIN32_WINNT`` set to ``0x0A00``, _DirectX Tool Kit for Audio_ will make use of XAudio 2.9 which is included with Windows 10 / Windows 11 and the Windows SDK. There is also no need to use the ``DXSDK_DIR`` environment variable. This was only used by the legacy DirectX SDK and by an early DirectX 12 SDK Beta. The DirectX 12 headers & libraries are part of the standard Windows SDK.
 
-## Visual Studio 2017 / 2019 / 2022
+## Visual Studio 2019 / 2022
 When using the [new lightweight installer](https://devblogs.microsoft.com/cppblog/the-lightweight-visual-studio-15-installer/) be sure to select the appropriate workloads. Here are the recommended options to select:
 
 * Workload: _Game development with C++_ or _Desktop development with C++_
