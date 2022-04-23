@@ -8,9 +8,9 @@ http://go.microsoft.com/fwlink/?LinkID=615561
 
 ![Azure DevOps VS 2019](https://img.shields.io/azure-devops/build/mscodehub/277d2b26-d083-4ea6-b14c-bc4331b6d93b/1145?label=BUILD%20%28VS%202019%29&style=for-the-badge)
 ![Azure DevOps VS 2022](https://img.shields.io/azure-devops/build/mscodehub/277d2b26-d083-4ea6-b14c-bc4331b6d93b/1849?label=BUILD%20%28VS%202022%29&style=for-the-badge)
-![Azure DevOps CMake](https://img.shields.io/azure-devops/build/mscodehub/277d2b26-d083-4ea6-b14c-bc4331b6d93b/1665?label=BUILD%20%28CMake%29&style=for-the-badge)
 ![Azure DevOps GDK](https://img.shields.io/azure-devops/build/mscodehub/277d2b26-d083-4ea6-b14c-bc4331b6d93b/1593?label=BUILD%20%28GDK%29&style=for-the-badge)
 
+![Azure DevOps CMake](https://img.shields.io/azure-devops/build/mscodehub/277d2b26-d083-4ea6-b14c-bc4331b6d93b/1665?label=BUILD%20%28CMake%29&style=for-the-badge)
 ![Azure DevOps test suite build](https://img.shields.io/azure-devops/build/mscodehub/277d2b26-d083-4ea6-b14c-bc4331b6d93b/1156?label=BUILD%20%28TEST%20SUITE%29&style=for-the-badge)
 
 ![DirectX Logo](https://github.com/Microsoft/DirectXTK12/wiki/X_jpg.jpg)The **DirectX Tool Kit** (aka **DirectXTK12**) is a collection of helper classes for writing **DirectX 12** code in C++.
