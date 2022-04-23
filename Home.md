@@ -6,7 +6,7 @@ http://go.microsoft.com/fwlink/?LinkID=615561
 
 ![GitHub last commit](https://img.shields.io/github/last-commit/Microsoft/DirectXTK12?style=for-the-badge) ![Lines of code](https://img.shields.io/tokei/lines/github/Microsoft/DirectXTK12?style=for-the-badge) ![Code size](https://img.shields.io/github/languages/code-size/Microsoft/DirectXTK12?style=for-the-badge)
 
-![Azure DevOps Win32](https://img.shields.io/azure-devops/build/mscodehub/277d2b26-d083-4ea6-b14c-bc4331b6d93b/1145?label=BUILD%20%28Win32%29&style=for-the-badge)
+![Azure DevOps VS 2019](https://img.shields.io/azure-devops/build/mscodehub/277d2b26-d083-4ea6-b14c-bc4331b6d93b/1145?label=BUILD%20%28VS%202019%29&style=for-the-badge)
 ![Azure DevOps VS 2022](https://img.shields.io/azure-devops/build/mscodehub/277d2b26-d083-4ea6-b14c-bc4331b6d93b/1849?label=BUILD%20%28VS%202022%29&style=for-the-badge)
 ![Azure DevOps CMake](https://img.shields.io/azure-devops/build/mscodehub/277d2b26-d083-4ea6-b14c-bc4331b6d93b/1665?label=BUILD%20%28CMake%29&style=for-the-badge)
 ![Azure DevOps GDK](https://img.shields.io/azure-devops/build/mscodehub/277d2b26-d083-4ea6-b14c-bc4331b6d93b/1593?label=BUILD%20%28GDK%29&style=for-the-badge)
