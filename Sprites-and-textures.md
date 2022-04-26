@@ -11,6 +11,10 @@ A [sprite](https://wikipedia.org/wiki/Sprite_(computer_graphics)) is a bitmap re
 
 * The *shader resource view descriptor* created in a *resource descriptor heap* which describes the properties of the texture resource.
 
+* A *sampler* which describes how the GPU should handle various aspects of reading the texture data for rendering (such as image filtering and/or tiling of the bitmap).
+
+> This can be a *static sampler* in the *root signature* or a *heap sampler* referenced in a *sampler descriptor heap*.
+
 * Additional Direct3D objects are also required for drawing (*vertex buffer*, *index buffer*, *pipeline state object*, and *root signature*), but in this tutorial these are handled by [[SpriteBatch]].
 
 * Some additional Direct3D objects are also required for uploading the texture data (upload heap *committed resource*, *fence*, *command allocator*, and *command list*) but in this tutorial these are handled by [[ResourceUploadBatch]].
