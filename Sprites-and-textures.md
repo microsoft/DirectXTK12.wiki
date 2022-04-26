@@ -19,7 +19,7 @@ A [sprite](https://wikipedia.org/wiki/Sprite_(computer_graphics)) is a bitmap re
 
 * Some additional Direct3D objects are also required for uploading the texture data (upload heap *committed resource*, *fence*, *command allocator*, and *command list*) but in this tutorial these are handled by [[ResourceUploadBatch]].
 
-* Finally, some 'in-flight' memory related to *constant buffer views* and *dynamic vertex buffers*, these are managed by [[GraphicsMemory]].
+* Finally, some 'in-flight' memory related to *constant buffer views* and *dynamic vertex buffers* are also required, and these are managed by [[GraphicsMemory]].
 
 # Setup
 First create a new project using the instructions from the previous lessons: [[Using DeviceResources]] and
