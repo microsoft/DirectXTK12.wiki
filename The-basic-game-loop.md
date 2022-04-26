@@ -3,6 +3,36 @@
 
 The first lesson in the [[Getting Started]] guide is to create a basic game loop which creates a Direct3D device, swapchain, and update/render loop.
 
+# Background
+
+The basic rendering setup for Direct3D 12 consists of the following interface objects:
+
+* The *Direct3D device* is the primary graphics COM interface for creating additional Direct3D resource objects. Each instance of the device is associated with a specific GPU, and in the case of these tutorials we always use the 'default' Direct3D device. This interface is "thread-safe", meaning you can use the same instance across multiple threads.
+
+* An explicit *DXGI factory* must always be used when creating the device.
+
+> In Direct3D 11, this was done implicitly so the use of this interface by the application was optional.
+
+* The *graphics command list* is the primary graphics COM interface for drawing. It's also used for mapping/un-mapping resources into a fixed memory location for CPU access such as loading graphics data. This interface is not "thread-safe" meaning you must ensure only a single thread uses it at a time.
+
+* The *command queue* interface is a First-In, First-Out (FIFO) queue of command-lists submitted to the GPU for processing. The command list interface simply records all calls to it. None of them are executed until the command list is "closed" and submitted to the command queue. 
+
+* A *fence* interface is needed so that the GPU can signal back to the application that it has completed processing a submitted command-list. This is used to signal a Win32 event to indicate a frame has completed rendering on the GPU, and the CPU is free to release or reuse the resources.
+
+* The *swap chain* is an interface object that manages 2 or more "back-buffers". These are render target resources where one of them is being displayed on the output monitor (which is referred to as the "front-buffer"), while the other is available for rendering the next frame for display. Each time ``Present`` is called, the buffers 'flip' (also known as "buffer rotation") so the next back-buffer is made the front-buffer by being displayed and the previous front-buffer is now available for reuse.
+
+* The *render target* is a graphics resource which is used to hold a screen's worth of drawn pixels.
+
+> In Direct3D 11, the swap chain "owned" the render target resources. In Direct3D 12, these are explicitly created and managed by the application.
+
+* The *depth buffer* is a graphics resource which contains a "z-buffer" used for Hidden Surface Removal (HSV). This is typically not used for 2D rendering but is essential for 3D rendering to ensure proper sorting of the drawn pixels. This resource can optionally have some space set aside for a *stencil buffer* which can be used for specialized rendering techniques such as generating shadows.
+
+* A *descriptor heap* containing the *render target view descriptor* which provides Direct3D the properties of the render target, i.e. the surface on which graphics output is written.
+
+* Another *descriptor heap* containing *depth/stencil view descriptor* which tells Direct3D the properties of the depth/stencil resource.
+
+* In Direct3D 12, the application must explicitly deal with [swap chain]() rotation by keeping submitted command-lists "alive" until they are fully consumed by the GPU. This requires maintaining three arrays, one for each back-buffer: an array of *command allocators*, an array of 'last submitted' fence values, and an array of *render target* resources.
+
 # Setup
 Our starting point is to use the **Direct3D12 Win32 Game** or the **Direct3D12 <abbr title="Universal Windows Platform">UWP</abbr> Game** project template. Install the [VS 2019/2022](https://github.com/walbourn/directx-vs-templates/raw/main/VSIX/Direct3DUWPGame.vsix) VSIX on your development system, and then start (or restart) Visual Studio.
 
