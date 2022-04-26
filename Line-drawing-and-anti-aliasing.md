@@ -125,7 +125,7 @@ m_world = Matrix::CreateRotationY(cosf(time));
 
 Build and run to see the grid spinning, and notice the slight shimmering of the lines--it will be more obvious if you maximize the window size.    
 
-There are two approaches to addressing this problem, known as [aliasing](https://en.wikipedia.org/wiki/Aliasing).
+There are two approaches to addressing this problem, known as [aliasing](https://wikipedia.org/wiki/Aliasing).
 
 ## Anti-aliased lines
 The first is to enable a special anti-aliasing mode specific to line drawing in Direct3D.
@@ -155,7 +155,7 @@ Build and run to see the shimmering of the lines lessen, although they will appe
 ![Screenshot of the AA grid](https://github.com/Microsoft/DirectXTK/wiki/images/screenshotGridAA.PNG)
 
 ## Multisampling
-A second more general solution is to use [Multisample anti-aliasing](https://en.wikipedia.org/wiki/Multisample_anti-aliasing) (MSAA) which uses more video memory and pixel-fill performance to achieve higher quality rendering results. In this case, we will make use of 4x MSAA where the render target and the depth buffer will be 4 times larger. MSAA can be used with all primitives, not just lines.
+A second more general solution is to use [Multisample anti-aliasing](https://wikipedia.org/wiki/Multisample_anti-aliasing) (MSAA) which uses more video memory and pixel-fill performance to achieve higher quality rendering results. In this case, we will make use of 4x MSAA where the render target and the depth buffer will be 4 times larger. MSAA can be used with all primitives, not just lines.
 
 In the **Game.h** file, add the following variables to the bottom of the Game class's private declarations:
 
@@ -388,6 +388,6 @@ See [this blog series](https://walbourn.github.io/care-and-feeding-of-modern-swa
 # Further reading
 
 DirectX Tool Kit docs [[CommonStates]], [[Effects]], [[EffectPipelineStateDescription]], [[PrimitiveBatch]], [[RenderTargetState]], [[VertexTypes]]  
-[FXAA](https://en.wikipedia.org/wiki/Fast_approximate_anti-aliasing)  
+[FXAA](https://wikipedia.org/wiki/Fast_approximate_anti-aliasing)  
 [SMAA](http://www.iryoku.com/smaa/)  
-[Spatial anti-alising](https://en.wikipedia.org/wiki/Spatial_anti-aliasing)
+[Spatial anti-alising](https://wikipedia.org/wiki/Spatial_anti-aliasing)

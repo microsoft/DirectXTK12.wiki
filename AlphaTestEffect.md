@@ -29,9 +29,9 @@ EffectPipelineStateDescription pd(
 effect = std::make_unique<AlphaTestEffect>(device, EffectFlags::None, pd);
 ```
 
-For exception safety, it is recommended you make use of the C++ [RAII](http://en.wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
+For exception safety, it is recommended you make use of the C++ [RAII](http://wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
 
-The constructor takes one additional optional parameter that controls the test function (see [D3D12_COMPARISON_FUNC](https://docs.microsoft.com/en-us/windows/desktop/api/d3d12/ne-d3d12-d3d12_comparison_func))
+The constructor takes one additional optional parameter that controls the test function (see [D3D12_COMPARISON_FUNC](https://docs.microsoft.com/windows/win32/api/d3d12/ne-d3d12-d3d12_comparison_func))
 
 ```cpp
 AlphaTestEffect(ID3D12Device* device, int effectFlags,
@@ -57,4 +57,4 @@ Does not support lighting (``EffectFlags::Lighting`` or ``EffectsFlags::PerPixel
 
 The ``EffectFlags::Texture`` flag is always enabled for this effect, so use or absence of this flag is ignored for this effect.
 
-This effect is primarily used to implement techniques that relied on legacy [Direct3D 9 alpha testing](https://docs.microsoft.com/en-us/windows/win32/direct3d9/alpha-testing-state) render state. This effect is independent of the depth/stencil tests set in ``D3D12_DEPTH_STENCIL_DESC.DepthFunc`` and ``StencilFunc``.
+This effect is primarily used to implement techniques that relied on legacy [Direct3D 9 alpha testing](https://docs.microsoft.com/windows/win32/direct3d9/alpha-testing-state) render state. This effect is independent of the depth/stencil tests set in ``D3D12_DEPTH_STENCIL_DESC.DepthFunc`` and ``StencilFunc``.

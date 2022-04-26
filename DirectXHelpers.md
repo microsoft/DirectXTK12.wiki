@@ -5,7 +5,7 @@ Contains various C++ utilities that simplify Direct3D 12 programming.
 
 # Direct3D 12 "core" helpers
 
-The ``d3dx12.h`` header provides a number of helper classes intended to simplify the usage of the API when working with C++. These are all in the global C++ namespace, and are documented on [Microsoft Docs](https://docs.microsoft.com/en-us/windows/desktop/direct3d12/helper-structures-and-functions-for-d3d12).
+The ``d3dx12.h`` header provides a number of helper classes intended to simplify the usage of the API when working with C++. These are all in the global C++ namespace, and are documented on [Microsoft Docs](https://docs.microsoft.com/windows/win32/direct3d12/helper-structures-and-functions-for-d3d12).
 
 * ``CD3DX12_RECT``
 * ``CD3DX12_VIEWPORT``

@@ -55,7 +55,7 @@ using namespace DirectX;
 > Note that the tools are hosted on the original [DirectX Tool Kit](https://github.com/Microsoft/DirectXTK) site since they are unchanged for DirectX 12.
 
 # Building
-This code is designed to build with Visual Studio 2019 or later. It requires the Windows SDK (19041) or later. The expectation is that you are building with ``_WIN32_WINNT`` set to ``0x0A00``. See [Using the Windows Headers](https://docs.microsoft.com/en-us/windows/desktop/WinProg/using-the-windows-headers).
+This code is designed to build with Visual Studio 2019 or later. It requires the Windows SDK (19041) or later. The expectation is that you are building with ``_WIN32_WINNT`` set to ``0x0A00``. See [Using the Windows Headers](https://docs.microsoft.com/windows/win32/winprog/using-the-windows-headers).
 
 ## HLSL shaders
 The required Direct3D shaders are built as headers in `Src\Shader\Compiled\*.inc` and included into the DirectXTK static library. They are automatically built by the Visual Studio project if they are not present, and cleared by a Clean. They can also be manually rebuilt using the ``CompileShaders.cmd`` script (i.e. `...\DirectXTK12\Src\Shaders`)
@@ -122,7 +122,7 @@ In your application's project settings, on the "C++ / General" page set Configur
 See also the [Visual C+ Team Blog](https://devblogs.microsoft.com/cppblog/flexible-project-to-project-references/)
 
 ## Using NuGet package manager
-Alternatively you can use[ NuGet](https://docs.microsoft.com/en-us/nuget/what-is-nuget) to install one of the DirectX Tool Kit packages. Use *Project / Manage NuGet Packages...* then select "Browse", make sure the _Package source_ is set to "nuget.org", and search for "DirectXTK12".
+Alternatively you can use[ NuGet](https://docs.microsoft.com/nuget/what-is-nuget) to install one of the DirectX Tool Kit packages. Use *Project / Manage NuGet Packages...* then select "Browse", make sure the _Package source_ is set to "nuget.org", and search for "DirectXTK12".
 
 <table>
  <tr>
@@ -201,17 +201,17 @@ For the "Gaming.Desktop.x64" platform configuration in the Microsoft GDK, the Ga
 For "Gaming.Xbox.*.x64" platform configurations in the Microsoft GDKX, the GamePad class uses GameInput which in the ``xgameplatform.lib`` umbrella lib.
 
 # Content pipeline
-To use the Visual Studio graphics assets tools in the build system, be sure to [add them to your project](https://docs.microsoft.com/en-us/visualstudio/designers/using-3-d-assets-in-your-game-or-app).
+To use the Visual Studio graphics assets tools in the build system, be sure to [add them to your project](https://docs.microsoft.com/visualstudio/designers/using-3-d-assets-in-your-game-or-app).
 
 **Note:** When adding ``.spritefont``, ``.sdkmesh``, or ``.xwb`` files to your Universal Windows Platform (UWP) app or Xbox One app project, you need to manually set the file properties to "Content: Yes" for all configurations to have these files included in your AppX package. ``.dds`` files, other image file formats, and ``.wav`` files are automatically detected as a media file and are included as content by default.
 
 # Error handling
 DirectXTK makes use of C++ exception handling which should be enabled by the application via the `/EHsc` compiler switch. In Visual Studio, this is set in the project settings under "C++ / Code Generation" with Enable C++ Exceptions set to "Yes (/EHsc)" for all configurations.
 
-* [C++ Exception Handling](https://docs.microsoft.com/en-us/cpp/cpp/cpp-exception-handling)
-* [How to: Break When an Exception is Thrown](https://docs.microsoft.com/en-us/visualstudio/debugger/managing-exceptions-with-the-debugger)
+* [C++ Exception Handling](https://docs.microsoft.com/cpp/cpp/cpp-exception-handling)
+* [How to: Break When an Exception is Thrown](https://docs.microsoft.com/visualstudio/debugger/managing-exceptions-with-the-debugger)
 * [Dual-use Coding Techniques for Games](https://aka.ms/Fo3su4)
-* [Resource Acquisition Is Initialization](http://en.wikipedia.org/wiki/Resource_Acquisition_Is_Initialization)
+* [Resource Acquisition Is Initialization](http://wikipedia.org/wiki/Resource_Acquisition_Is_Initialization)
 * [ThrowIfFailed](https://github.com/Microsoft/DirectXTK/wiki/ThrowIfFailed)
 
 # Smart-pointers and reference counting
@@ -221,13 +221,13 @@ DirectXTK encourages and makes use of a number of smart-pointers to simplify res
 * ``std::shared_ptr`` - A smart-pointer that tracks memory use with reference counting
 * ``Microsoft::WRL::ComPtr`` - A [COM smart-pointer](https://github.com/Microsoft/DirectXTK/wiki/ComPtr) for reference count management very similar to ATL's CComPtr
 
-* [Smart Pointers (Modern C++)](https://docs.microsoft.com/en-us/cpp/cpp/smart-pointers-modern-cpp)
-* [Managing the Lifetime of an Object](https://docs.microsoft.com/en-us/windows/desktop/LearnWin32/managing-the-lifetime-of-an-object)
-* [COM Coding Practices](https://docs.microsoft.com/en-us/windows/desktop/LearnWin32/com-coding-practices#smartptr)
-* [Reference Counting (Direct3D 10)](https://docs.microsoft.com/en-us/windows/desktop/direct3d10/d3d10-graphics-programming-guide-api-features-reference-counting)
+* [Smart Pointers (Modern C++)](https://docs.microsoft.com/cpp/cpp/smart-pointers-modern-cpp)
+* [Managing the Lifetime of an Object](https://docs.microsoft.com/windows/win32/learnwin32/managing-the-lifetime-of-an-object)
+* [COM Coding Practices](https://docs.microsoft.com/windows/win32/learnwin32/com-coding-practices#smartptr)
+* [Reference Counting (Direct3D 10)](https://docs.microsoft.com/windows/win32/direct3d10/d3d10-graphics-programming-guide-api-features-reference-counting)
 
 # Feature Level Notes
-The minimum [Direct3D Hardware Feature Level](https://aka.ms/Apsgrj) supported for DirectX 12 is Feature Level 11.0 (i.e. there are no WDDM 2.0 drivers planned to support DirectX 12 on 9.x or 10.x feature levels). The _DirectX Tool Kit for DirectX 12_ therefore assumes the hardware features and resource size limitations defined for [Direct3D Feature Level 11.0](https://docs.microsoft.com/en-us/windows/desktop/direct3d11/overviews-direct3d-11-devices-downlevel-intro)
+The minimum [Direct3D Hardware Feature Level](https://aka.ms/Apsgrj) supported for DirectX 12 is Feature Level 11.0 (i.e. there are no WDDM 2.0 drivers planned to support DirectX 12 on 9.x or 10.x feature levels). The _DirectX Tool Kit for DirectX 12_ therefore assumes the hardware features and resource size limitations defined for [Direct3D Feature Level 11.0](https://docs.microsoft.com/windows/win32/direct3d12/hardware-feature-levels)
 
 # Platform support
 _DirectX Tool Kit for DirectX 12_ requires Windows 10. If you want support for Windows 8.x or Windows 7, you should use [DirectX Tool Kit for DirectX 11](https://github.com/Microsoft/DirectXTK). You cannot use both versions of the DirectX Tool Kit in the same application EXE/DLL as many of the names conflict. You are expected to use one or the other.

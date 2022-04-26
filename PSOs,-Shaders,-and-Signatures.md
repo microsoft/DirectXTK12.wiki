@@ -48,7 +48,7 @@ Microsoft::WRL::ComPtr<ID3D12RootSignature> rootSig;
 }
 ```
 
-In addition to programmatically building root signatures, they can also be [declared in HLSL](https://docs.microsoft.com/en-us/windows/desktop/direct3d12/specifying-root-signatures-in-hlsl). The root signature above is described as:
+In addition to programmatically building root signatures, they can also be [declared in HLSL](https://docs.microsoft.com/windows/win32/direct3d12/specifying-root-signatures-in-hlsl). The root signature above is described as:
 
 ```cpp
 #define RootSig \
@@ -173,4 +173,4 @@ You also have dynamic control over the viewport setting via ``RSSetViewports`` b
 
 SimpleTriangle12 sample for [PC](https://aka.ms/atgsplsimpletrianglepc12), [UWP](https://aka.ms/atgsplsimpletriangleuwp12), [Microsoft GDK for Xbox](https://github.com/microsoft/Xbox-GDK-Samples/tree/main/Samples/IntroGraphics/SimpleTriangle), and [Xbox One XDK](https://aka.ms/atgsplsimpletriangle12)
 
-[Root Signatures](https://docs.microsoft.com/en-us/windows/desktop/direct3d12/specifying-root-signatures-in-hlsl)
+[Root Signatures](https://docs.microsoft.com/windows/win32/direct3d12/root-signatures)

@@ -144,6 +144,6 @@ Creation of resources is fully asynchronous, so you can create many PSOs at the 
 # Further reading
 [[PSOs, Shaders, and Signatures]]
 
-[Managing Graphics Pipeline State in Direct3D 12](https://docs.microsoft.com/en-us/windows/desktop/direct3d12/managing-graphics-pipeline-state-in-direct3d-12)
+[Managing Graphics Pipeline State in Direct3D 12](https://docs.microsoft.com/windows/win32/direct3d12/managing-graphics-pipeline-state-in-direct3d-12)
 
-[Root Signatures](https://docs.microsoft.com/en-us/windows/desktop/direct3d12/root-signatures)
+[Root Signatures](https://docs.microsoft.com/windows/win32/direct3d12/root-signatures)

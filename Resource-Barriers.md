@@ -134,7 +134,7 @@ The **Present** method will inject a resource barrier for the current back-buffe
 
 # Further reading
 
-[Using Resource Barriers to Synchronize Resource States in Direct3D 12](https://docs.microsoft.com/en-us/windows/win32/direct3d12/using-resource-barriers-to-synchronize-resource-states-in-direct3d-12)
+[Using Resource Barriers to Synchronize Resource States in Direct3D 12](https://docs.microsoft.com/windows/win32/direct3d12/using-resource-barriers-to-synchronize-resource-states-in-direct3d-12)
 
 [A Look Inside D3D12 Resource State Barriers](https://devblogs.microsoft.com/directx/a-look-inside-d3d12-resource-state-barriers/)
 

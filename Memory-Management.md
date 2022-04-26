@@ -27,4 +27,4 @@ Typically textures are created as ``ID3D12Resource`` interfaces as committed mem
 
 # Further reading
 
-[Memory Management in Direct3D 12](https://docs.microsoft.com/en-us/windows/desktop/direct3d12/memory-management)
+[Memory Management in Direct3D 12](https://docs.microsoft.com/windows/win32/direct3d12/memory-management)

@@ -106,7 +106,7 @@ For *Compute* command queues, only a subset of states are supported so the **Tra
 
 For *Copy* command queues, the only *after* states supported and not filtered out by the **Transition** method are ``D3D12_RESOURCE_STATE_COPY_DEST`` and ``D3D12_RESOURCE_STATE_COPY_SOURCE``. All others are ignored. This means that in most cases, resources are left in the ``D3D12_RESOURCE_STATE_COPY_DEST`` state.
 
-See [Microsoft Docs](https://docs.microsoft.com/en-us/windows/win32/direct3d12/executing-and-synchronizing-command-lists) for more details.
+See [Microsoft Docs](https://docs.microsoft.com/windows/win32/direct3d12/executing-and-synchronizing-command-lists) for more details.
 
 # Generating mipmaps
 
@@ -189,7 +189,7 @@ if (!upload.IsSupportedForGenerateMips(DXGI_FORMAT_B8G8R8A8_UNORM))
 }
 ```
 
-See [Microsoft Docs](https://docs.microsoft.com/en-us/windows/desktop/direct3d12/typed-unordered-access-view-loads) for more technical details of the limitations here.
+See [Microsoft Docs](https://docs.microsoft.com/windows/win32/direct3d12/typed-unordered-access-view-loads) for more technical details of the limitations here.
 
 > Note: High-quality mipmap generation is best done offline, stored in ``DDS`` files, and then loaded in full at a runtime using [[DDSTextureLoader]].
 
@@ -235,7 +235,7 @@ finish.wait();
 # Threading model
 Each ResourceUploadBatch instance only supports submitting content from one thread at a time, but you can simultaneously submit content on multiple threads if you create a separate ResourceUploadBatch instance and command queue for thread.
 
-[Work Submission in Direct3D 12](https://docs.microsoft.com/en-us/windows/desktop/direct3d12/command-queues-and-command-lists)
+[Work Submission in Direct3D 12](https://docs.microsoft.com/windows/win32/direct3d12/command-queues-and-command-lists)
 
 # Remarks
 Resource uploading is done for 'static' resources where the data is going to reside in GPU memory and be reused. For 'dynamic' data explicit _uploading_ is not needed as the memory is allocated by [[GraphicsMemory]], is both accessible to CPU and GPU, and will be released once the frame is completed.
@@ -246,4 +246,4 @@ Resource uploading is done for 'static' resources where the data is going to res
 
 [[Textures]]
 
-[Uploading Texture Data Through Buffers](https://docs.microsoft.com/en-us/windows/desktop/direct3d12/upload-and-readback-of-texture-data)
+[Uploading Texture Data Through Buffers](https://docs.microsoft.com/windows/win32/direct3d12/upload-and-readback-of-texture-data)

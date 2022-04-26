@@ -18,7 +18,7 @@ std::unique_ptr<GraphicsMemory> graphicsMemory;
 graphicsMemory = std::make_unique<GraphicsMemory>(device);
 ```
 
-For exception safety, it is recommended you make use of the C++ [RAII](http://en.wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr``.
+For exception safety, it is recommended you make use of the C++ [RAII](http://wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr``.
 
 # Present
 The graphics memory helper manages memory allocation for 'in-flight' data shared between the CPU and GPU. After each frame is rendered, the application needs to call ``Present`` and then **Commit** to let the manager know that a frame's worth of video memory has been sent to the GPU. This allows the manager to check to see if a previous frame's data is complete and can be released.
@@ -134,7 +134,7 @@ graphicsMemory->GarbageCollect();
 
 # Multi-GPU
 
-With DirectX 12, multi-GPU is implemented explicitly through multiple devices. See [Micrsoft Docs](https://docs.microsoft.com/en-us/windows/desktop/direct3d12/mulit-engine). DirectX Tool Kit supports creating one ``GraphicsMemory`` singleton per device for mGPU scenarios. Each instance hosts GPU-accessible memory on a specific device.
+With DirectX 12, multi-GPU is implemented explicitly through multiple devices. See [Micrsoft Docs](https://docs.microsoft.com/windows/win32/direct3d12/multi-engine). DirectX Tool Kit supports creating one ``GraphicsMemory`` singleton per device for mGPU scenarios. Each instance hosts GPU-accessible memory on a specific device.
 
 # Statistics
 Real-time data about the memory usage of this object is provided by ``GetStatistics``.
@@ -171,4 +171,4 @@ The **Allocate** method takes an _alignment_ optional parameter that defaults to
 # Further reading
 [[Memory Management]]
 
-[Memory Management in Direct3D 12](https://docs.microsoft.com/en-us/windows/desktop/direct3d12/memory-management)
+[Memory Management in Direct3D 12](https://docs.microsoft.com/windows/win32/direct3d12/memory-management)

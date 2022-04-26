@@ -162,7 +162,7 @@ If using a *Compute* or *Copy* command queue, the resource state will be left in
 
 Requests to generate mips are ignored if the upload batch is set to use a *Copy* command queue since that does not support the required compute shader functionality.
 
-To render all resources need to be in the proper state. With Windows PC, [common state promotion](https://docs.microsoft.com/en-us/windows/win32/direct3d12/using-resource-barriers-to-synchronize-resource-states-in-direct3d-12#common-state-promotion) will typically fix this up. For Xbox One where this feature is optional or for other usage scenarios, you need to insert resource barriers for transitioning the resource state.
+To render all resources need to be in the proper state. With Windows PC, [common state promotion](https://docs.microsoft.com/windows/win32/direct3d12/using-resource-barriers-to-synchronize-resource-states-in-direct3d-12#common-state-promotion) will typically fix this up. For Xbox One where this feature is optional or for other usage scenarios, you need to insert resource barriers for transitioning the resource state.
 
 ```cpp
 TransitionResource(commandList, tex.Get(),
@@ -332,19 +332,19 @@ auto desc = res->GetDesc();
 # DDS Files
 This function loads both traditional and FourCC "DX10" variant ``.DDS`` files.
 
-[DDS on MSDN](https://docs.microsoft.com/en-us/windows/desktop/direct3ddds/dx-graphics-dds)
+[DDS on Microsoft Docs](https://docs.microsoft.com/windows/win32/direct3ddds/dx-graphics-dds)
 
 # Threading model
 The ``Create`` functions require a [[ResourceUploadBatch]] so they only support submitting content from one thread at a time. You can load on multiple threads if you create a separate ResourceUploadBatch instance per command-list.
 
 The ``Load`` functions are fully asynchronous.
 
-[Work Submission in Direct3D 12](https://docs.microsoft.com/en-us/windows/desktop/direct3d12/command-queues-and-command-lists)
+[Work Submission in Direct3D 12](https://docs.microsoft.com/windows/win32/direct3d12/command-queues-and-command-lists)
 
 # Further Reading
 [[Textures]]
 
-[Uploading Texture Data Through Buffers](https://docs.microsoft.com/en-us/windows/desktop/direct3d12/upload-and-readback-of-texture-data)
+[Uploading Texture Data Through Buffers](https://docs.microsoft.com/windows/win32/direct3d12/upload-and-readback-of-texture-data)
 
 [The DDS File Format Lives](https://walbourn.github.io/the-dds-file-format-lives/)
 

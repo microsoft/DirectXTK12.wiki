@@ -32,7 +32,7 @@ auto uploadResourcesFinished = resourceUpload.End(m_deviceResources->GetCommandQ
 uploadResourcesFinished.wait();
 ```
 
-For exception safety, it is recommended you make use of the C++ [RAII](http://en.wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
+For exception safety, it is recommended you make use of the C++ [RAII](http://wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
 
 > Because of the way that DirectX 12 works, if you need a different combination of state you need to create a distinct instance of ``SpriteBatch``. Each ``SpriteBatch`` instance has one PSO.
 
@@ -264,7 +264,7 @@ spriteBatch->SetRotation( m_deviceResources->GetRotation() );
 # Threading model
 Creation is fully asynchronous, so you can instantiate multiple SpriteBatch instances at the same time on different threads. Each SpriteBatch instance only supports drawing from one thread at a time, but you can simultaneously submit sprites on multiple threads if you create a separate SpriteBatch instance per command-list.
 
-[Work Submission in Direct3D 12](https://docs.microsoft.com/en-us/windows/desktop/direct3d12/command-queues-and-command-lists)
+[Work Submission in Direct3D 12](https://docs.microsoft.com/windows/win32/direct3d12/command-queues-and-command-lists)
 
 # State management
 SpriteBatch set it's own root signature and Pipeline State Object (PSO).

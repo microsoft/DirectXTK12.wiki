@@ -3,7 +3,7 @@
 
 This is a native Direct3D 12 implementation of a bitmap font renderer, similar to the SpriteFont type from XNA Game Studio 4 (``Microsoft.Xna.Framework.Graphics.SpriteFont``), plus a command line tool ([MakeSpriteFont](https://github.com/Microsoft/DirectXTK/wiki/MakeSpriteFont)) for building fonts into bitmap format. It is less fully featured than Direct2D and DirectWrite, but may be useful for those who want something simpler and lighter weight.
 
-> UWP on Xbox One supports Direct2D/DirectWrite, but Xbox One XDK does not. See [Microsoft Docs](https://docs.microsoft.com/en-us/windows/desktop/direct3d12/direct3d-12-interop) for more information.
+> UWP on Xbox One supports Direct2D/DirectWrite, but Xbox One XDK does not. See [Microsoft Docs](https://docs.microsoft.com/windows/win32/direct3d12/direct3d-12-interop) for more information.
 
 **Related tutorial:** [[Drawing text]]
 
@@ -33,7 +33,7 @@ auto uploadResourcesFinished = resourceUpload.End(m_deviceResources->GetCommandQ
 uploadResourcesFinished.wait();
 ```
 
-For exception safety, it is recommended you make use of the C++ [RAII](http://en.wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
+For exception safety, it is recommended you make use of the C++ [RAII](http://wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
 
 > You create one ``SpriteFont`` instance per font style & point-size you want to use to render with. You can use the same ``SpriteBatch`` or use several ``SpriteBatch`` instances if desired.
 
@@ -126,7 +126,7 @@ The default character region for [MakeSpriteFont](https://github.com/Microsoft/D
 
 # Extended ASCII
 
-If you are wanting to render an [extended ASCII](http://ascii-table.com/ascii-extended-pc-list.php) string with SpriteFont, you need to capture the full set of characters which are not contiguous in Unicode (see [MakeSpriteFont](https://github.com/Microsoft/DirectXTK/wiki/MakeSpriteFont) for details). You then need to convert your 'extended ASCII' string to Unicode using [Code page 437](http://en.wikipedia.org/wiki/Code_page_437) before calling ``DrawString``.
+If you are wanting to render an [extended ASCII](http://ascii-table.com/ascii-extended-pc-list.php) string with SpriteFont, you need to capture the full set of characters which are not contiguous in Unicode (see [MakeSpriteFont](https://github.com/Microsoft/DirectXTK/wiki/MakeSpriteFont) for details). You then need to convert your 'extended ASCII' string to Unicode using [Code page 437](http://wikipedia.org/wiki/Code_page_437) before calling ``DrawString``.
 
 ```cpp
 char ascii[...];

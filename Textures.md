@@ -109,4 +109,4 @@ From there, the final step is to use the appropriate descriptor index for your r
 
 SimpleTexture12 sample for [PC](https://aka.ms/atgsplsimpletexturepc12), [UWP](https://aka.ms/atgsplsimpletextureuwp12), [Xbox One XDK](https://aka.ms/atgsplsimpletexture12)
 
-[Resource Binding](https://docs.microsoft.com/en-us/windows/desktop/direct3d12/resource-binding)
+[Resource Binding](https://docs.microsoft.com/windows/win32/direct3d12/resource-binding)

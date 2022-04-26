@@ -41,7 +41,7 @@ EnvironmentMapEffect(_In_ ID3D12Device* device, uint32_t effectFlags,
     Mapping mapping = Mapping_Cube);
 ```
 
-For exception safety, it is recommended you make use of the C++ [RAII](http://en.wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
+For exception safety, it is recommended you make use of the C++ [RAII](http://wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
 
 > Older versions of the library used ``, bool fresnelEnabled = true, bool specularEnabled = false);`` as the final parameters to the ctor instead of ``Mapping mapping = Mapping_Cube)``. These are replaced with ``EffectFlags`` now. To get the equivalent of the old ctor defaults, use ``EffectFlags::Fresnel``.
 
@@ -87,13 +87,13 @@ Both ``EffectFlags::Lighting`` and ``EffectFlags::Texture`` are always enabled f
 
 ![Cubic Environment Map](https://github.com/Microsoft/DirectXTK/wiki/images/cubicenvmap.png)
 
-See [Microsoft Docs](https://docs.microsoft.com/en-us/windows/win32/direct3d9/cubic-environment-mapping)
+See [Microsoft Docs](https://docs.microsoft.com/windows/win32/direct3d9/cubic-environment-mapping)
 
 ## Spherical Environment Map
 
 ![Sphere Environment Map](https://github.com/Microsoft/DirectXTK/wiki/images/sphereenvmap.png)
 
-See [Microsoft Docs](https://docs.microsoft.com/en-us/windows/win32/direct3d9/spherical-environment-mapping)
+See [Microsoft Docs](https://docs.microsoft.com/windows/win32/direct3d9/spherical-environment-mapping)
 
 # Further reading
 

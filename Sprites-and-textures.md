@@ -3,6 +3,10 @@
 
 In this lesson, we will cover the basics of creating a texture from a bitmap file, and then rendering it using a 2D sprite with various drawing options.
 
+# Setup
+First create a new project using the instructions from the previous lessons: [[Using DeviceResources]] and
+[[Adding the DirectX Tool Kit]] which we will use for this lesson.
+
 # Background
 
 A [sprite](https://wikipedia.org/wiki/Sprite_(computer_graphics)) is a bitmap rendered at some location on the screen. For Direct3D, this requires making use of:
@@ -20,10 +24,6 @@ A [sprite](https://wikipedia.org/wiki/Sprite_(computer_graphics)) is a bitmap re
 * Some additional Direct3D objects are also required for uploading the texture data (upload heap *committed resource*, *fence*, *command allocator*, and *command list*) but in this tutorial these are handled by [[ResourceUploadBatch]].
 
 * Finally, some 'in-flight' memory related to *constant buffer views* and *dynamic vertex buffers* are also required, and these are managed by [[GraphicsMemory]].
-
-# Setup
-First create a new project using the instructions from the previous lessons: [[Using DeviceResources]] and
-[[Adding the DirectX Tool Kit]] which we will use for this lesson.
 
 # Loading a texture
 Start by saving [cat.png](https://github.com/Microsoft/DirectXTK/wiki/images/cat.png) into your new project's directory, and then from the top menu select **Project** / **Add Existing Item...**. Select "cat.png" and click "OK".
@@ -78,7 +78,7 @@ Build and run the application which will still not be displaying anything but th
 
 ## Technical notes
 
-In DirectX 12 the application is responsible for managing video memory, including uploading resources from 'shared memory' to 'dedicated video memory'. The **ResourceUploadBatch** class is a helper for managing this process. When the **End** method is called, it creates a C++11 "future" which allows the upload process to happen potentially on another thread. You must **wait** on the C++11 future at the end of ``CreateDeviceDependentResources`` to ensure it completes the upload before continuing. For more, see [Wikipedia](https://en.wikipedia.org/wiki/Futures_and_promises) and [cppreference.com](https://en.cppreference.com/w/cpp/thread/future).
+In DirectX 12 the application is responsible for managing video memory, including uploading resources from 'shared memory' to 'dedicated video memory'. The **ResourceUploadBatch** class is a helper for managing this process. When the **End** method is called, it creates a C++11 "future" which allows the upload process to happen potentially on another thread. You must **wait** on the C++11 future at the end of ``CreateDeviceDependentResources`` to ensure it completes the upload before continuing. For more, see [Wikipedia](https://wikipedia.org/wiki/Futures_and_promises) and [cppreference.com](https://en.cppreference.com/w/cpp/thread/future).
 
 # Drawing a sprite
 
@@ -163,12 +163,12 @@ Build and run again, and you'll get a nice clean cat:
 
 Rather than use a ``PNG`` and the Windows Imaging Component (WIC) to load the texture, a more efficient thing for us to do is to make use of a ``DDS`` file instead. A ``DDS`` file is a container for all kinds of Direct3D resources including 1D and 2D textures, _cubemaps_, _volume maps_, arrays of 1D or 2D textures or cubemaps each optionally with _mipmaps_. It can contain a wide-array of pixel formats and hardware-supported 'block-compression' schemes to save on video memory usage at runtime.
 
-Visual Studio has a built-in system for converting images to DDS as part of the build process, which you can read about [here](https://docs.microsoft.com/en-us/visualstudio/designers/using-3-d-assets-in-your-game-or-app).
+Visual Studio has a built-in system for converting images to DDS as part of the build process, which you can read about [here](https://docs.microsoft.com/visualstudio/designers/using-3-d-assets-in-your-game-or-app).
 
 For this tutorial, we will instead make of use of the [DirectXTex](http://go.microsoft.com/fwlink/?LinkId=248926) **texconv** command-line tool.
 
 1. Download the [Texconv.exe](https://github.com/Microsoft/DirectXTex/releases/latest/download/texconv.exe) from the _DirectXTex_ site save the EXE into your project's folder.
-1. Open a [command-prompt](http://windows.microsoft.com/en-us/windows/command-prompt-faq) and then change to your project's folder.
+1. Open a Command Prompt and then change to your project's folder.
 
 Then run the following command-line:
 
@@ -487,7 +487,7 @@ If we were only drawing the background (i.e. a single 'sprite' that fills an ent
 
 * The *transformationMatrix* parameter to ``Begin`` lets you provide a custom transformation for the sprite renderering. This is combined with the viewport-based final view transform, but if you use ``SetRotation( DXGI_MODE_ROTATION_UNSPECIFIED )`` this will be disabled. The default value for this parameter is the _identity matrix_.
 
-* You can use [custom texture sampler states](https://github.com/Microsoft/DirectXTK12/wiki/SpriteBatch#texture-sampler) for special effects utilizing [texture addressing](https://docs.microsoft.com/en-us/windows/win32/api/d3d12/ne-d3d12-d3d12_texture_address_mode). You can also achieve a 'pixel art' look by using ``CommonStates::PointClamp``.
+* You can use [custom texture sampler states](https://github.com/Microsoft/DirectXTK12/wiki/SpriteBatch#texture-sampler) for special effects utilizing [texture addressing](https://docs.microsoft.com/windows/win32/api/d3d12/ne-d3d12-d3d12_texture_address_mode). You can also achieve a 'pixel art' look by using ``CommonStates::PointClamp``.
 
 * Since all DirectX 12 hardware is at least Hardware Feature Level 11.0, you can count on BC4, BC5, BC6, and BC7 compression format support, as well as texture and cubemap arrays, for your texture resources.
 

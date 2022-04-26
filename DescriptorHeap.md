@@ -68,7 +68,7 @@ There are two alternative ways to construct a DescriptorHeap. The first takes ow
 DescriptorHeap(ID3D12DescriptorHeap* pExistingHeap);
 ```
 
-The second takes a [D3D12_DESCRIPTOR_HEAP_DESC](https://docs.microsoft.com/en-us/windows/desktop/api/d3d12/ns-d3d12-d3d12_descriptor_heap_desc) description:
+The second takes a [D3D12_DESCRIPTOR_HEAP_DESC](https://docs.microsoft.com/windows/win32/api/d3d12/ns-d3d12-d3d12_descriptor_heap_desc) description:
 
 ```cpp
 DescriptorHeap(ID3D12Device* device, const D3D12_DESCRIPTOR_HEAP_DESC* pDesc);
@@ -198,5 +198,5 @@ Creation of resources is fully asynchronous, so you can create many heaps at the
 
 # Further reading
 
-[Resource Binding in Direct3D 12](https://docs.microsoft.com/en-us/windows/desktop/direct3d12/resource-binding)  
-[Descriptor Heaps](https://docs.microsoft.com/en-us/windows/desktop/direct3d12/descriptor-heaps)
+[Resource Binding in Direct3D 12](https://docs.microsoft.com/windows/win32/direct3d12/resource-binding)  
+[Descriptor Heaps](https://docs.microsoft.com/windows/win32/direct3d12/descriptor-heaps)

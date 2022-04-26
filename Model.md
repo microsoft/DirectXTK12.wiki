@@ -142,7 +142,7 @@ model->LoadStaticBuffers(device, resourceUpload, true);
 ## Resource states
 When using *Direct* command queues with the [[ResourceUploadBatch]], the static VB/IB resources are in the proper state for drawing after calling ``LoadStaticBuffers``.
 
-For *Copy* and *Compute* command queues, the static VB/IB resources will be left in other states supported by those command list types. To render they need to be in the proper state. With Windows PC, [common state promotion](https://docs.microsoft.com/en-us/windows/win32/direct3d12/using-resource-barriers-to-synchronize-resource-states-in-direct3d-12#common-state-promotion) will typically fix this up. For Xbox One where this feature is optional or for other usage scenarios, you need to insert resource barriers for transitioning the resource state of the static VB/IB resources after they have been uploaded.
+For *Copy* and *Compute* command queues, the static VB/IB resources will be left in other states supported by those command list types. To render they need to be in the proper state. With Windows PC, [common state promotion](https://docs.microsoft.com/windows/win32/direct3d12/using-resource-barriers-to-synchronize-resource-states-in-direct3d-12#common-state-promotion) will typically fix this up. For Xbox One where this feature is optional or for other usage scenarios, you need to insert resource barriers for transitioning the resource state of the static VB/IB resources after they have been uploaded.
 
 The **Transition** method on Model is designed to simplify batch inserting resource barriers for static VB/IB resources.
 
@@ -458,7 +458,7 @@ A ``.VBO`` file does not contain any material or attribute information.
 # Threading model
 The ModelMeshPart is tied to a device, but not a command-list. This means that Model creation/loading is ‘free threaded’. Drawing can be done on any command-list, but keep in mind command lists are not ‘free threaded’. See [[EffectTextureFactory]] for threading restrictions on texture upload.
 
-[Work Submission in Direct3D 12](https://docs.microsoft.com/en-us/windows/desktop/direct3d12/command-queues-and-command-lists)
+[Work Submission in Direct3D 12](https://docs.microsoft.com/windows/win32/direct3d12/command-queues-and-command-lists)
 
 # State management
 When ``Draw`` is called, it will set the states needed to render with the Model's effect. This includes the root signature, the Pipeline State Object (PSO), and Primitive Topology.
