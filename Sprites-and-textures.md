@@ -3,6 +3,18 @@
 
 In this lesson, we will cover the basics of creating a texture from a bitmap file, and then rendering it using a 2D sprite with various drawing options.
 
+# Background
+
+A [sprite](https://wikipedia.org/wiki/Sprite_(computer_graphics)) is a bitmap rendered at some location on the screen. For Direct3D, this requires making use of:
+
+* A *committed resource* which is the texture containing the bitmap image pixel data for rendering.
+
+* The *shader resource view descriptor* created in a *resource descriptor heap* which describes the properties of the texture resource.
+
+* Additional Direct3D objects are also required for drawing (*vertex buffer*, *index buffer*, *pipeline state object*, and *root signature*), but in this tutorial these are handled by [[SpriteBatch]].
+
+* Some additional Direct3D objects are also required for uploading the texture data (upload heap *committed resource*, *fence*, *command allocator*, and *command list*) but in this tutorial these are handled by [[ResourceUploadBatch]].
+
 # Setup
 First create a new project using the instructions from the previous lessons: [[Using DeviceResources]] and
 [[Adding the DirectX Tool Kit]] which we will use for this lesson.
