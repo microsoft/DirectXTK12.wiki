@@ -1,7 +1,7 @@
 |[[Getting Started]]|
 |---|
 
-The first lesson in the [[Getting Started]] guide is to create a basic game loop which creates a Direct3D device, swapchain, and update/render loop.
+The first lesson in the [[Getting Started]] guide is to create a basic game loop which creates a Direct3D device, swap chain, and update/render loop.
 
 # Background
 
@@ -29,9 +29,9 @@ The basic rendering setup for Direct3D 12 consists of the following interface ob
 
 * A *descriptor heap* containing the *render target view descriptor* which provides Direct3D the properties of the render target, i.e. the surface on which graphics output is written.
 
-* Another *descriptor heap* containing *depth/stencil view descriptor* which tells Direct3D the properties of the depth/stencil resource.
+* Another *descriptor heap* containing *depth/stencil view descriptor* tells Direct3D the properties of the depth/stencil resource.
 
-* In Direct3D 12, the application must explicitly deal with [swap chain]() rotation by keeping submitted command-lists "alive" until they are fully consumed by the GPU. This requires maintaining three arrays, one for each back-buffer: an array of *command allocators*, an array of 'last submitted' fence values, and an array of *render target* resources.
+* In Direct3D 12, the application must explicitly deal with [swap chain](https://docs.microsoft.com/windows/win32/direct3d12/swap-chains) rotation by keeping submitted command-lists "alive" until they are fully consumed by the GPU. This requires maintaining three arrays, one for each back-buffer: an array of *command allocators*, an array of 'last submitted' fence values, and an array of *render target* resources.
 
 # Setup
 Our starting point is to use the **Direct3D12 Win32 Game** or the **Direct3D12 <abbr title="Universal Windows Platform">UWP</abbr> Game** project template. Install the [VS 2019/2022](https://github.com/walbourn/directx-vs-templates/raw/main/VSIX/Direct3DUWPGame.vsix) VSIX on your development system, and then start (or restart) Visual Studio.
