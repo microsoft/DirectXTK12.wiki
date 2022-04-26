@@ -1,4 +1,4 @@
-``|[[Getting Started]]|
+|[[Getting Started]]|
 |---|
 
 The first lesson in the [[Getting Started]] guide is to create a basic game loop which creates a Direct3D device, swap chain, and update/render loop.
@@ -55,6 +55,8 @@ Our starting point is to use the **Direct3D12 Win32 Game** or the **Direct3D12 <
 Using DirectX 12 APIs requires the Windows SDK, so the project wizard will trigger this dialog to select the Windows SDK version to use for UWP templates.
 
 ![Windows SDK Selection](https://github.com/Microsoft/DirectXTK12/wiki/images/Windows10SDKSelect.png)
+
+For Win32 projects, the default is to use the latest installed Windows SDK.
 
 ## Newly Created Project
 The newly created project contains the following files:
