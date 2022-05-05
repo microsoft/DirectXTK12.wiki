@@ -52,7 +52,7 @@ add_subdirectory(${CMAKE_SOURCE_DIR}/DirectXTK12 ${CMAKE_BINARY_DIR}/bin/CMake/D
 target_link_libraries(${PROJECT_NAME} PRIVATE DirectXTK12)
 ```
 
-## VC++ Package Manager
+## vcpkg C++ Package Manager
 For a CMake project, the *DirectX Tool Kit* is available as a CMake package, which you reference from your ``CMakeLists.txt`` as:
 
 ```
