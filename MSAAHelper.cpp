@@ -24,6 +24,12 @@ using namespace DX;
 
 using Microsoft::WRL::ComPtr;
 
+#ifdef __MINGW32__
+#define DX_CONSTEXPR const
+#else
+#define DX_CONSTEXPR constexpr
+#endif
+
 MSAAHelper::MSAAHelper(DXGI_FORMAT backBufferFormat,
     DXGI_FORMAT depthBufferFormat,
     unsigned int sampleCount) noexcept(false) :
@@ -61,7 +67,7 @@ void MSAAHelper::SetDevice(_In_ ID3D12Device* device)
             throw std::exception();
         }
 
-        constexpr UINT required = D3D12_FORMAT_SUPPORT1_RENDER_TARGET
+        DX_CONSTEXPR UINT required = D3D12_FORMAT_SUPPORT1_RENDER_TARGET
             | D3D12_FORMAT_SUPPORT1_MULTISAMPLE_RESOLVE
             | D3D12_FORMAT_SUPPORT1_MULTISAMPLE_RENDERTARGET;
         if ((formatSupport.Support1 & required) != required)
@@ -82,7 +88,7 @@ void MSAAHelper::SetDevice(_In_ ID3D12Device* device)
             throw std::exception();
         }
 
-        constexpr UINT required = D3D12_FORMAT_SUPPORT1_DEPTH_STENCIL
+        DX_CONSTEXPR UINT required = D3D12_FORMAT_SUPPORT1_DEPTH_STENCIL
             | D3D12_FORMAT_SUPPORT1_MULTISAMPLE_RENDERTARGET;
         if ((formatSupport.Support1 & required) != required)
         {

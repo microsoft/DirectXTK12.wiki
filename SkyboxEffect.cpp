@@ -23,7 +23,7 @@ using namespace DX;
 
 namespace
 {
-    struct __declspec(align(16)) SkyboxEffectConstants
+    XM_ALIGNED_STRUCT(16) SkyboxEffectConstants
     {
         XMMATRIX worldViewProj;
     };

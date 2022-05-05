@@ -1,13 +1,12 @@
-﻿# DirectX Tool Kit for DirectX 12 Wiki Source Tester
-#
-# Copyright (c) Microsoft Corporation.
+﻿# Copyright (c) Microsoft Corporation.
 # Licensed under the MIT License.
-#
-# http://go.microsoft.com/fwlink/?LinkID=615561
 
-cmake_minimum_required (VERSION 3.11)
+cmake_minimum_required (VERSION 3.13)
 
-project (wikitest LANGUAGES CXX)
+project (wikitest
+  DESCRIPTION "DirectX Tool Kit for DirectX 12 Wiki Source Tester"
+  HOMEPAGE_URL "http://go.microsoft.com/fwlink/?LinkID=615561"
+  LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -16,6 +15,18 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin/CMake")
 set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin/CMake")
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin/CMake")
+
+if (DEFINED VCPKG_TARGET_ARCHITECTURE)
+    set(DIRECTX_ARCH ${VCPKG_TARGET_ARCHITECTURE})
+elseif(CMAKE_GENERATOR_PLATFORM MATCHES "^[Ww][Ii][Nn]32$")
+    set(DIRECTX_ARCH x86)
+elseif(CMAKE_GENERATOR_PLATFORM MATCHES "^[Xx]64$")
+    set(DIRECTX_ARCH x64)
+elseif(CMAKE_GENERATOR_PLATFORM MATCHES "^[Aa][Rr][Mm]$")
+    set(DIRECTX_ARCH arm)
+elseif(CMAKE_GENERATOR_PLATFORM MATCHES "^[Aa][Rr][Mm]64$")
+    set(DIRECTX_ARCH arm64)
+endif()
 
 if(MSVC)
     # Use max Warning Level 
@@ -32,15 +43,37 @@ add_executable(${PROJECT_NAME}
     ../TextConsole.cpp
     pch.h)
 
+set(BUILD_XAUDIO_WIN10 OFF CACHE BOOL "Build for XAudio 2.9" FORCE)
 add_subdirectory(${CMAKE_SOURCE_DIR}/../../../DirectXTK12 ${CMAKE_BINARY_DIR}/bin/CMake/DirectXTK)
-target_link_libraries(${PROJECT_NAME} DirectXTK12 d3d12.lib)
+target_link_libraries(${PROJECT_NAME} PRIVATE DirectXTK12 d3d12.lib dxguid.lib)
 
 target_include_directories(${PROJECT_NAME} PUBLIC ./ ../ ../../inc ../../src)
 
+if (MINGW OR VCPKG_TOOLCHAIN)
+    message("INFO: Using VCPKG for DirectX-Headers and DirectXMath.")
+    find_package(directx-headers CONFIG REQUIRED)
+    find_package(directxmath CONFIG REQUIRED)
+    target_link_libraries(${PROJECT_NAME} PRIVATE Microsoft::DirectX-Headers Microsoft::DirectXMath)
+    target_compile_definitions(${PROJECT_NAME} PRIVATE USING_DIRECTX_HEADERS)
+endif()
+
 if(MSVC)
-    if (${CMAKE_SIZEOF_VOID_P} EQUAL "4")
-        target_compile_options(${PROJECT_NAME} PRIVATE /arch:SSE2)
+    target_compile_options(${PROJECT_NAME} PRIVATE /fp:fast "$<$<NOT:$<CONFIG:DEBUG>>:/guard:cf>")
+    target_link_options(${PROJECT_NAME} PRIVATE /DYNAMICBASE /NXCOMPAT)
+
+    if((${CMAKE_SIZEOF_VOID_P} EQUAL 4) AND (NOT ${DIRECTX_ARCH} MATCHES "^arm"))
+        target_link_options(${PROJECT_NAME} PRIVATE /SAFESEH)
     endif()
+endif()
+
+if(NOT ${DIRECTX_ARCH} MATCHES "^arm")
+    if (${CMAKE_SIZEOF_VOID_P} EQUAL "4")
+        set(ARCH_SSE2 $<$<CXX_COMPILER_ID:MSVC>:/arch:SSE2> $<$<NOT:$<CXX_COMPILER_ID:MSVC>>:-msse2>)
+    else()
+        set(ARCH_SSE2 $<$<NOT:$<CXX_COMPILER_ID:MSVC>>:-msse2>)
+    endif()
+
+    target_compile_options(${PROJECT_NAME} PRIVATE ${ARCH_SSE2})
 endif()
 
 if ( CMAKE_CXX_COMPILER_ID MATCHES "Clang" )
@@ -48,10 +81,18 @@ if ( CMAKE_CXX_COMPILER_ID MATCHES "Clang" )
     target_compile_options(${PROJECT_NAME} PRIVATE ${WarningsEXE})
 endif()
 if ( CMAKE_CXX_COMPILER_ID MATCHES "MSVC" )
-    target_compile_options(${PROJECT_NAME} PRIVATE /permissive- /Zc:__cplusplus)
+    target_compile_options(${PROJECT_NAME} PRIVATE /sdl /permissive- /Zc:__cplusplus)
+
+    if (CMAKE_CXX_COMPILER_VERSION VERSION_GREATER_EQUAL 19.24)
+        target_compile_options(${PROJECT_NAME} PRIVATE /ZH:SHA_256)
+    endif()
 
     if (CMAKE_CXX_COMPILER_VERSION VERSION_GREATER_EQUAL 19.26)
         target_compile_options(${PROJECT_NAME} PRIVATE /Zc:preprocessor /wd5105)
+    endif()
+
+    if ((CMAKE_CXX_COMPILER_VERSION VERSION_GREATER_EQUAL 19.27) AND (NOT (${DIRECTX_ARCH} MATCHES "^arm")))
+        target_link_options(${PROJECT_NAME} PRIVATE /CETCOMPAT)
     endif()
 
     set(WarningsEXE "/wd4061" "/wd4355" "/wd4365" "/wd4514" "/wd4571" "/wd4625" "/wd4626" "/wd4668" "/wd4710" "/wd4820" "/wd5026" "/wd5027" "/wd5031" "/wd5032" "/wd5039" "/wd5045" "/wd5204")
