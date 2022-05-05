@@ -41,8 +41,18 @@ For more information see [[DirectXTK]] under _Adding to a VS solution_.
 
 > For Xbox One XDK and Microsoft GDK on Xbox apps, you have to use project-to-project references instead of NuGet to ensure the built library matches the XDK/GDK edition specific headers and shader generation.
 
-## CMake projects
+# CMake projects
 
+## Using directly as a sub-project
+
+For a CMake project, you can copy/clone the DirectXTK12 library into your CMake project repository, and add:
+
+```
+add_subdirectory(${CMAKE_SOURCE_DIR}/DirectXTK12 ${CMAKE_BINARY_DIR}/bin/CMake/DirectXTK12)
+target_link_libraries(${PROJECT_NAME} PRIVATE DirectXTK12)
+```
+
+## VC++ Package Manager
 For a CMake project, the *DirectX Tool Kit* is available as a CMake package, which you reference from your ``CMakeLists.txt`` as:
 
 ```
