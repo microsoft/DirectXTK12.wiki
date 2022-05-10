@@ -9,7 +9,7 @@ The easiest way to achieve this is to use the [NuGet package manager](https://do
 * From the drop-down menu, select **Project** / **Manage NuGet Packages...**
 * Select "Browse" on the top tab, and make sure the _Package source_ is set to "nuget.org"
 * In the text search field type "DirectXTK12" and hit enter to search for the packages
-* Select the package with the id **[directxtk12_desktop_2017](https://www.nuget.org/packages/directxtk12_desktop_2017/)** for Win32 or **[directxtk12_uwp](https://www.nuget.org/packages/directxtk12_uwp/)** for <abbr title="Universal Windows Platform">UWP</abbr>
+* Select the package with the id **[directxtk12_desktop_2019](https://www.nuget.org/packages/directxtk12_desktop_2019/)** for Win32 or **[directxtk12_uwp](https://www.nuget.org/packages/directxtk12_uwp/)** for <abbr title="Universal Windows Platform">UWP</abbr>
 * Select "Install"
 * When finished, close the NuGet Manager
 
@@ -17,14 +17,14 @@ The easiest way to achieve this is to use the [NuGet package manager](https://do
 
 You can check for updates to the NuGet package by selecting "Updates" in the top tab.
 
-> Both **directxtk12_desktop_2017** and **directxtk12_uwp** support VS 2019 and VS 2022 as well since they are all [binary compatible](https://docs.microsoft.com/cpp/porting/binary-compat-2015-2017).
+> Both **directxtk12_desktop_2019** and **directxtk12_uwp** support VS 2022 as well since they are all [binary compatible](https://docs.microsoft.com/cpp/porting/binary-compat-2015-2017).
 
 # Project-to-project references
 Another option rather than using NuGet is to use Visual Studio's [project-to-project references](https://devblogs.microsoft.com/cppblog/flexible-project-to-project-references/). This approach is a little more setup, but it does ensure that you are building the full DirectX Tool Kit library as part of your solution, and allows you to make changes directly to the tool kit if desired as well.
 
 * Extract the [release .zip file](https://github.com/Microsoft/DirectXTK12/releases) into a directory relative to the new project you created. For this tutorial, we will assume the ``DirectXTK12`` folder is in the same folder as your new project's Visual Studio Solution (``.sln``) file.
 * Right-click on your solution in the Solution Explorer, and select **Add** / **Existing Project...**
-* Browse into the "DirectXTK12" folder and select ``DirectXTK_Desktop_201x_Win10.vcxproj`` for Win32 -or- ``DirectXTK_Windows10_201x.vcxproj`` for UWP, click "Open"
+* Browse into the "DirectXTK12" folder and select ``DirectXTK_Desktop_20xx_Win10.vcxproj`` for Win32 -or- ``DirectXTK_Windows10_20xx.vcxproj`` for UWP, click "Open"
 * If Visual Studio presents a "Security Warning", select "OK". Optional: Uncheck "Ask me for every project in this solution" first.
 * Right-click on your project in the Solution Explorer, and select **Add** / **Reference...**
 * Check ``DirectXTK12`` and select "OK"

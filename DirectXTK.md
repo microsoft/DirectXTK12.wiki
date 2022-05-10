@@ -69,39 +69,39 @@ In your application's solution, right-click on the Solution and use **Add \ Exis
 <table>
  <tr>
   <td>DirectXTK_Desktop_2022_Win10</td>
-  <td>Windows desktop applications for Windows 10 building with VS 2022 Community, Professional or higher with the latest installed Windows 10 SDK.</td>
+  <td>Windows desktop applications for Windows 10/Windows 11 building with VS 2022 Community, Professional or higher with the latest installed Windows SDK.</td>
  </tr>
  <tr>
   <td>DirectXTK_Windows10_2022</td>
-  <td>Universal Windows Platform (UWP) apps building with VS 2022 with the latest installed Windows 10 SDK.</td>
+  <td>Universal Windows Platform (UWP) apps building with VS 2022 with the latest installed Windows SDK.</td>
  </tr>
  <tr>
   <td>DirectXTK_GDK_2022</td>
-  <td>Windows 10 and Xbox games building with VS 2022 using the <a href="http://aka.ms/gamedevdocs">Microsoft GDK</a>.</td>
+  <td>Windows 10, Windows 11, and Xbox games building with VS 2022 using the <a href="http://aka.ms/gamedevdocs">Microsoft GDK</a>.</td>
  </tr>
 </table>
 
 <table>
  <tr>
   <td>DirectXTK_Desktop_2019_Win10</td>
-  <td>Windows desktop applications for Windows 10 building with VS 2019 Community, Professional or higher with the latest installed Windows 10 SDK.</td>
+  <td>Windows desktop applications for Windows 10/Windows 11 building with VS 2019 Community, Professional or higher with the latest installed Windows SDK.</td>
  </tr>
  <tr>
   <td>DirectXTK_Windows10_2019</td>
-  <td>Universal Windows Platform (UWP) apps building with VS 2019 with the latest installed Windows 10 SDK.</td>
+  <td>Universal Windows Platform (UWP) apps building with VS 2019 with the latest installed Windows SDK.</td>
  </tr>
  <tr>
   <td>DirectXTK_GDK_2019</td>
-  <td>Windows 10 and Xbox games building with VS 2019 using the <a href="http://aka.ms/gamedevdocs">Microsoft GDK</a>.</td>
+  <td>Windows 10, Windows 11, and Xbox games building with VS 2019 using the <a href="http://aka.ms/gamedevdocs">Microsoft GDK</a>.</td>
  </tr>
 </table>
 
-> For VS 2019, use of the 16.7 update or later is required.
+> For VS 2019, use of the 16.9 update or later is required.
 
 <table>
  <tr>
   <td>DirectXTK_GDK_2017</td>
-  <td>Windows 10 and Xbox games building with VS 2017 using the <a href="http://aka.ms/gamedevdocs">Microsoft GDK</a>.</td>
+  <td>Windows 10, Windows 11, and Xbox games building with VS 2017 using the <a href="http://aka.ms/gamedevdocs">Microsoft GDK</a>.</td>
  </tr>
  <tr>
   <td>DirectXTK_XboxOneXDK_2017</td>
@@ -117,7 +117,7 @@ In your application's project settings, on the "C++ / General" page set Configur
 
 ![Settings dialog](https://github.com/Microsoft/DirectXTK12/wiki/images/settingsAID.PNG)
 
-> All DirectXTK12 projects are built to require Windows 10, so _DirectX Tool Kit for Audio_ is included which makes use of XAudio 2.9, built into the Windows 10 OS and Windows 10 SDK.
+> All DirectXTK12 projects are built to require Windows 10, so _DirectX Tool Kit for Audio_ is included which makes use of XAudio 2.9, built into Windows 10, Windows 11, and Windows SDK.
 
 See also the [Visual C+ Team Blog](https://devblogs.microsoft.com/cppblog/flexible-project-to-project-references/)
 
@@ -126,12 +126,12 @@ Alternatively you can use[ NuGet](https://docs.microsoft.com/nuget/what-is-nuget
 
 <table>
  <tr>
-  <td><a href="https://www.nuget.org/packages/directxtk12_desktop_2017/">directxtk12_desktop_2017</a></td>
-  <td>This NuGet is configured for Windows desktop C++ applications building for Windows 10 with VS 2017, VS2019, or VS 2022 Community/Professional or higher.</td>
+  <td><a href="https://www.nuget.org/packages/directxtk12_desktop_2019/">directxtk12_desktop_2019</a></td>
+  <td>This NuGet is configured for Windows desktop C++ applications building for Windows 10/Windows 11 with VS2019 or VS 2022 Community/Professional or higher.</td>
  </tr>
  <tr>
   <td><a href="https://www.nuget.org/packages/directxtk12_uwp/">directxtk12_uwp</a></td>
-  <td>This NuGet is configured for Universal Windows Platform apps for Windows 10 building with VS 2017, VS2019, or VS 2022 Community/Professional or higher.</td>
+  <td>This NuGet is configured for Universal Windows Platform apps for Windows 10/Windows 11 building with VS2019 or VS 2022 Community/Professional or higher.</td>
  </tr>
 </table>
 
@@ -140,6 +140,7 @@ You should use the NuGet interface to check for updates if you have an older ver
 ### Archived
 This package is no longer supported:
 
+* [Windows desktop app using VS 2017](https://www.nuget.org/packages/directxtk12_desktop_2017)
 * [Windows desktop app using VS 2015](https://www.nuget.org/packages/directxtk12_desktop_2015)
 
 ## Using the vcpkg C++ library manager

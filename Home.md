@@ -2,7 +2,7 @@ http://go.microsoft.com/fwlink/?LinkID=615561
 
 [![GitHub All Releases](https://img.shields.io/github/downloads/Microsoft/DirectXTK12/total?style=for-the-badge) ![GitHub Release Date](https://img.shields.io/github/release-date/Microsoft/DirectXTK12?style=for-the-badge)](https://github.com/microsoft/DirectXTK12/releases/latest)
 
-[![Nuget UWP](https://img.shields.io/nuget/dt/directxtk12_uwp?label=NuGet%20%28UWP%29&style=for-the-badge)](https://www.nuget.org/packages/directxtk12_uwp/) [![Nuget Win32](https://img.shields.io/nuget/dt/directxtk12_desktop_2017?label=NuGet%20%28Win32%29&style=for-the-badge)](https://www.nuget.org/packages/directxtk12_desktop_2017/)
+[![Nuget UWP](https://img.shields.io/nuget/dt/directxtk12_uwp?label=NuGet%20%28UWP%29&style=for-the-badge)](https://www.nuget.org/packages/directxtk12_uwp/) [![Nuget Win32](https://img.shields.io/nuget/dt/directxtk12_desktop_2019?label=NuGet%20%28Win32%29&style=for-the-badge)](https://www.nuget.org/packages/directxtk12_desktop_2019/) [![Nuget VS 2017](https://img.shields.io/nuget/dt/directxtk12_desktop_2017?label=NuGet%20%28VS%202017%29&style=for-the-badge)](https://www.nuget.org/packages/directxtk12_desktop_2017/)
 
 ![GitHub last commit](https://img.shields.io/github/last-commit/Microsoft/DirectXTK12?style=for-the-badge) ![Lines of code](https://img.shields.io/tokei/lines/github/Microsoft/DirectXTK12?style=for-the-badge) ![Code size](https://img.shields.io/github/languages/code-size/Microsoft/DirectXTK12?style=for-the-badge)
 
@@ -35,7 +35,7 @@ For an overview of *DirectX Tool Kit for Audio*, see these blog posts: [December
 [[Utilities]]
 
 # DirectX 11
-DirectX 11 is supported on Windows  7, Windows 8.1, Windows 10, and Windows 11. Use of DirectX 11 for beginners is highly recommended. A version of _DirectX Tool Kit for DirectX 11_ is available on [GitHub](https://github.com/Microsoft/DirectXTK). 
+DirectX 11 is supported on Windows 7, Windows 8.1, Windows 10, and Windows 11. Use of DirectX 11 for beginners is highly recommended. A version of _DirectX Tool Kit for DirectX 11_ is available on [GitHub](https://github.com/Microsoft/DirectXTK).
 
 # DirectX 12
 DirectX 12 is an expert API for Windows 10 / Windows 11 which builds on knowing the ins & outs of DirectX 11. Both DirectX 11 and DirectX 12 provide access to the same graphics hardware features, but drive the hardware in different ways which can allow a well-optimized DirectX 12 engine to achieve much lower CPU overhead than in DirectX 11.
