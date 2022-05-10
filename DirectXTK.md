@@ -26,7 +26,7 @@ using namespace DirectX;
     * [[NormalMapEffect]], [[SkinnedNormalMapEffect|NormalMapEffect]]
     * [[PBREffect]], [[SkinnedPBREffect|PBREffect]]
     * [[DebugEffect]]
-* [GamePad*](https://github.com/Microsoft/DirectXTK/wiki/GamePad) - gamepad controller helper using XInput
+* [GamePad*](https://github.com/Microsoft/DirectXTK/wiki/GamePad) - gamepad controller helper using XInput or Windows.Gaming.Input
 * [[GeometricPrimitive]] - draws basic shapes such as cubes and spheres
 * [[GraphicsMemory]] - helper for managing graphics memory allocation
 * [Keyboard*](https://github.com/Microsoft/DirectXTK/wiki/Keyboard) - keyboard state tracking helper
