@@ -42,6 +42,16 @@ DirectX 12 is an expert API for Windows 10 / Windows 11 which builds on knowing 
 
 > Note that advanced hardware features like Shader Model 6, DirectX Raytracing, Amplification & Mesh Shaders, and other [DirectX Ultimate](https://devblogs.microsoft.com/directx/announcing-directx-12-ultimate/) features do in fact require DirectX 12 as they are not exposed in DirectX 11. The statement above is still 100% true for the core graphics functionality used by *DirectX Tool Kit*.
 
+# NuGet
+
+DirectX Tool Kit is also available from the NuGet Gallery:
+- [Windows desktop app using VS 2019 or VS 2022](https://www.nuget.org/packages/directxtk12_desktop_2019)
+- [Universal Windows Platform apps using VS 2019 or VS 2022](https://www.nuget.org/packages/directxtk12_uwp)
+
+# vcpkg C++ Package Manager
+
+DirectX Tool Kit has a vcpkg installation [port](https://github.com/microsoft/vcpkg/tree/master/ports/directxtk12) as well.
+
 # Support
 
 For questions, consider using [Stack Overflow](https://stackoverflow.com/questions/tagged/directxtk) with the *directxtk* tag, or the [DirectX Discord Server](https://discord.gg/directx) in the *dx12-developers* channel.
