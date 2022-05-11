@@ -196,7 +196,7 @@ The _DirectX Tool Kit_ library assumes your binary is linking with the following
 For "Windows 10" configurations of the AudioEngine class, you'll need to use ``xaudio2.lib``.
 
 ### GamePad
-For "Windows 10" configurations of the GamePad class that use Windows.Gaming.Input, you need ``runtimeobject.lib`` for Win32 desktop apps. For UWP apps, this is already handled with the umbrella lib ``windowsapp.lib``.
+For "Windows 10" configurations of the GamePad class that use Windows.Gaming.Input, you need ``runtimeobject.lib`` for Win32 desktop apps. For UWP apps, this is already handled with the umbrella lib ``Windowsapp.lib``.
 
 For the "Gaming.Desktop.x64" platform configuration in the Microsoft GDK, the GamePad class uses XInput 1.4 via ``xinput.lib``.
 
