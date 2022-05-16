@@ -135,7 +135,9 @@ HRESULT LoadDDSTextureFromFileEx(
     bool* isCubeMap = nullptr);
 ```
 
-These functions create the texture resource and return the initialization data in ``ddsData`` which is pointed into by the vector of ``subresources``. They don't support mipmaps generation, but do support reserving space for mipmaps.
+These functions create the texture resource and return the initialization data in ``ddsData`` which is pointed into by the vector of ``subresources``. The ``ddsData`` object "owns" the memory, but the exact offsets into the image data for each miplevel/array items/volume slice are returned in ``subresources``.
+
+Note these functions don't support mipmaps generation, but do support reserving space for mipmaps.
 
 > The ``Create`` functions are not included in the stand-alone copy of DDSTextureLoader12 that is included with [DirectXTex](https://github.com/Microsoft/DirectXTex), only the ``Load`` functions.
 
