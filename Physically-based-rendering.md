@@ -114,6 +114,8 @@ RenderTargetState hdrState(m_hdrScene->GetFormat(),
         hdrState);
 
     m_effect = std::make_unique<PBREffect>(device, EffectFlags::None, pd);
+
+    m_effect->EnableDefaultLighting();
 }
 
 ResourceUploadBatch resourceUpload(device);
@@ -288,6 +290,8 @@ In **Game.cpp**, modify the effect creation in **CreateDeviceDependentResources*
 
     m_effect = std::make_unique<PBREffect>(device,
         EffectFlags::Texture | EffectFlags::Emissive, pd);
+
+    m_effect->EnableDefaultLighting();
 }
 ```
 
