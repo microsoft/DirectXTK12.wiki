@@ -51,7 +51,7 @@ HRESULT CreateDDSTextureFromFile(
 ## CreateDDSTextureFromMemoryEx, CreateDDSTextureFromFileEx
 These versions provide explicit control over the created resource's flags (the standard version default to ``D3D12_RESOURCE_FLAG_NONE``).
 
-There is also a _loadFlags_ parameter. The flags are ``DDS_LOADER_DEFAULT``, ``DDS_LOADER_FORCE_SRGB``, ``DDS_LOADER_MIP_AUTOGEN``, and ``DDS_LOADER_MIP_RESERVE``.
+There is also a _loadFlags_ parameter. The flags are ``DDS_LOADER_DEFAULT``, ``DDS_LOADER_FORCE_SRGB``, ``DDS_LOADER_IGNORE_SRGB``, ``DDS_LOADER_MIP_AUTOGEN``, and ``DDS_LOADER_MIP_RESERVE``.
 
 ```cpp
 HRESULT CreateDDSTextureFromMemoryEx(
@@ -78,7 +78,7 @@ HRESULT CreateDDSTextureFromFileEx(
     bool* isCubeMap = nullptr);
 ```
 
-The  ``DDS_LOADER_FORCE_SRGB`` flag provides an option for working around gamma issues with content that is in the sRGB or similar color space but is not encoded explicitly as an SRGB format. This will force return format be one of the of ``DXGI_FORMAT_*_SRGB`` formats if it exist. Note that no pixel data conversion takes place.
+The  ``DDS_LOADER_FORCE_SRGB`` flag provides an option for working around gamma issues with content that is in the sRGB or similar color space but is not encoded explicitly as an SRGB format. This will force return format be one of the of ``DXGI_FORMAT_*_SRGB`` formats if it exist. Note that no pixel data conversion takes place. The ``DDS_LOADER_IGNORE_SRGB`` flag does the opposite; it will force the return format to not have the ``_*_SRGB`` version.
 
 The  ``DDS_LOADER_MIP_AUTOGEN`` is the same as the *generateMipsIfMissing* parameter for the non-Ex versions which creates space for the additional mipchains and then auto-generates them from the base image.
 
