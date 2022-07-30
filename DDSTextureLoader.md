@@ -78,7 +78,7 @@ HRESULT CreateDDSTextureFromFileEx(
     bool* isCubeMap = nullptr);
 ```
 
-The  ``DDS_LOADER_FORCE_SRGB`` flag provides an option for working around gamma issues with content that is in the sRGB or similar color space but is not encoded explicitly as an SRGB format. This will force return format be one of the of ``DXGI_FORMAT_*_SRGB`` formats if it exist. Note that no pixel data conversion takes place. The ``DDS_LOADER_IGNORE_SRGB`` flag does the opposite; it will force the return format to not have the ``_*_SRGB`` version.
+The  ``DDS_LOADER_FORCE_SRGB`` flag provides an option for working around gamma issues with content that is in the sRGB or similar color space but is not encoded explicitly as an SRGB format. This will force the resource format be one of the of ``DXGI_FORMAT_*_SRGB`` formats if it exist. Note that no pixel data conversion takes place. The ``DDS_LOADER_IGNORE_SRGB`` flag does the opposite; it will force the resource format to not have the ``_*_SRGB`` version.
 
 The  ``DDS_LOADER_MIP_AUTOGEN`` is the same as the *generateMipsIfMissing* parameter for the non-Ex versions which creates space for the additional mipchains and then auto-generates them from the base image.
 
