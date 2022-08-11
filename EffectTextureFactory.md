@@ -12,6 +12,7 @@ It uses a simple case-sensitive string-based (wide-character) map for finding ef
 
 ```mermaid
 classDiagram
+direction LR
 class IEffectTextureFactory
 <<Interface>> IEffectTextureFactory
 class EffectTextureFactory
