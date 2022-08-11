@@ -23,6 +23,69 @@ See also [[EffectFactory]], [[EffectTextureFactory]]
 
 **Related tutorials:** [[Simple rendering]], [[3D shapes]], [[Rendering a model]], [[Using skinned models]], [[Using advanced shaders]], [[Multistream rendering and instancing]], [[Authoring an Effect]]
 
+```mermaid
+classDiagram
+class IEffect{
+    +Apply()
+}
+class BasicEffect{
+    +SetTexture
+    +EnableDefaultLighting()
+}
+IEffect <|-- BasicEffect
+class AlphaTestEffect{
+    +SetAlphaFunction
+    +SetReferenceAlpha
+    +SetTexture
+}
+IEffect <|-- AlphaTestEffect
+class DualTextureEffect{
+    +SetTexture
+    +SetTexture2
+}
+IEffect <|-- DualTextureEffect
+class EnvironmentMapEffect{
+    +SetTexture
+    +SetEnvironmentMap
+}
+IEffect <|-- EnvironmentMapEffect
+class SkinnedEffect{
+    +SetTexture
+    +SetBoneTransforms()
+}
+IEffect <|-- SkinnedEffect
+class DebugEffect{
+    +SetHemisphericalAmbientColor
+}
+IEffect <|-- DebugEffect
+```
+
+```mermaid
+classDiagram
+class IEffect
+class NormalMapEffect{
+    +SetTexture
+    +SetNormalTexture
+    +SetSpecularTexture
+}
+IEffect <|-- NormalMapEffect
+class SkinnedNormalMapEffect{
+    +SetBoneTransforms()
+}
+NormalMapEffect <|-- SkinnedNormalMapEffect
+class PBREffect{
+    +SetAlbedoTexture
+    +SetNormalTexture
+    +SetRMATexture
+    +SetEmissiveTexture
+}
+IEffect <|-- PBREffect
+class SkinnedPBREffect{
+    +SetBoneTransforms()
+}
+PBREffect <|-- SkinnedPBREffect
+```
+
 # Header
 ```cpp
 #include <Effects.h>
