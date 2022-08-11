@@ -26,6 +26,7 @@ See also [[EffectFactory]], [[EffectTextureFactory]]
 ```mermaid
 classDiagram
 class IEffect{
+    <<Interface>>
     +Apply()
 }
 class BasicEffect{
@@ -63,6 +64,7 @@ IEffect <|-- DebugEffect
 ```mermaid
 classDiagram
 class IEffect
+<<Interface>> IEffect
 class NormalMapEffect{
     +SetTexture
     +SetNormalTexture
