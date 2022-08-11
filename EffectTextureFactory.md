@@ -13,6 +13,7 @@ It uses a simple case-sensitive string-based (wide-character) map for finding ef
 ```mermaid
 classDiagram
 class IEffectTextureFactory
+<<Interface>> IEffectTextureFactory
 class EffectTextureFactory
 IEffectTextureFactory<|-- EffectTextureFactory
 ```
