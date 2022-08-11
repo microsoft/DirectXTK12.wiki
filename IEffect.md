@@ -3,6 +3,34 @@
 
 This is the abstract interface implemented by all effects in _DirectX Tool Kit_, and is typically used as the 'base' reference.
 
+```mermaid
+classDiagram
+class IEffect{
+    +Apply()
+    +GetVertexShaderBytecode()
+}
+class IEffectMatrices{
+    +SetWorld
+    +SetView
+    +SetProjection
+}
+class IEffectLights{
+    +EnableDefaultLighting()
+}
+class IEffectFog{
+    +SetFogEnabled
+    +SetFogColor
+}
+class IEffectSkinning{
+    +SetBoneTransforms
+    +ResetBoneTransforms
+}
+IEffect <|-- IEffectMatrices
+IEffect <|-- IEffectLights
+IEffect <|-- IEffectFog
+IEffect <|-- IEffectSkinning
+```
+
 # Drawing
 The **Apply** method is used to set the Pipeline State Object (PSO) and root signature for drawing with the effect. This includes updating and setting the required constants consumed by these shaders.
 
