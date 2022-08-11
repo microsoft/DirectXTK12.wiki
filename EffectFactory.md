@@ -10,6 +10,15 @@ It uses a simple case-sensitive string-based (wide-character) map for finding ef
 #include <Effects.h>
 ```
 
+```mermaid
+classDiagram
+class IEffectFactory
+class EffectFactory
+IEffectFactory <|-- EffectFactory
+class PBREffectFactory
+IEffectFactory <|-- PBREffectFactory
+```
+
 # Initialization
 The **EffectFactory**  and **PBREffectFactory** constructor requires a Direct3D 12 device, assuming you don't have any textures used in your effects.
 
