@@ -10,6 +10,13 @@ It uses a simple case-sensitive string-based (wide-character) map for finding ef
 #include <Effects.h>
 ```
 
+```mermaid
+classDiagram
+class IEffectTextureFactory
+class EffectTextureFactory
+IEffectTextureFactory<|-- EffectTextureFactory
+```
+
 # Initialization
 The **EffectTextureFactory** constructor requires a Direct3D 12 device, a [[ResourceUploadBatch]], and will create the required resource heap automatically.
 
