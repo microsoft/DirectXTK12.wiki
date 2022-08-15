@@ -11,11 +11,20 @@ See also [[Effects]]
 
 ```mermaid
 classDiagram
+class EffectFlags{
+    <<enumeration>>
+    Fog
+    Lighting
+    PerPixelLighting
+    Texture
+    VertexColor
+    BiasedVertexNormals 
+}
 class IEffect{
     <<Interface>>
     +Apply()
-    +GetVertexShaderBytecode()
 }
+EffectFlags .. IEffect
 class IEffectMatrices{
     <<Interface>>
     +SetWorld()
@@ -25,8 +34,6 @@ class IEffectMatrices{
 }
 class IEffectLights{
     <<Interface>>
-    +SetLightingEnabled()
-    +SetPerPixelLighting()
     +SetAmbientLightColor()
     +SetLightEnabled()
     +SetLightDirection()
@@ -36,7 +43,6 @@ class IEffectLights{
 }
 class IEffectFog{
     <<Interface>>
-    +SetFogEnabled()
     +SetFogStart()
     +SetFogEnd()
     +SetFogColor()
