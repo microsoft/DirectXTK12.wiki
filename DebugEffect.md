@@ -7,6 +7,42 @@ See also [[Effects]]
 
 **Related tutorials:** [[Using advanced shaders]], [[Multistream rendering and instancing]]
 
+```mermaid
+classDiagram
+class Mode{
+    <<enumeration>>
+    Mode_Default
+    Mode_Normals
+    Mode_Tangents
+    Mode_BiTangents
+}
+class EffectFlags{
+    <<enumeration>>
+    VertexColor
+    BiasedVertexNormals
+    Instancing
+}
+class IEffect{
+    <<Interface>>
+    +Apply()
+}
+class IEffectMatrices{
+    <<Interface>>
+    +SetWorld()
+    +SetView()
+    +SetProjection()
+    +SetMatrices()
+}
+class DebugEffect{
+    +SetHemisphericalAmbientColor()
+    +SetAlpha()
+}
+DebugEffect .. Mode
+DebugEffect .. EffectFlags
+DebugEffect --|> IEffect
+DebugEffect --|> IEffectMatrices
+```
+
 # Header
 ```cpp
 #include <Effects.h>
