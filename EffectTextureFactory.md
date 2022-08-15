@@ -13,10 +13,12 @@ It uses a simple case-sensitive string-based (wide-character) map for finding ef
 ```mermaid
 classDiagram
 direction LR
-class IEffectTextureFactory
-<<Interface>> IEffectTextureFactory
+class IEffectTextureFactory{
+   <<Interface>>
+   +CreateTexture()
+}
 class EffectTextureFactory
-IEffectTextureFactory<|-- EffectTextureFactory
+EffectTextureFactory --> IEffectTextureFactory
 ```
 
 # Initialization
