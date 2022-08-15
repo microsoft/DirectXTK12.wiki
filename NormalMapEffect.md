@@ -9,6 +9,69 @@ See also [[Effects]]
 
 **Related tutorials:** [[Using advanced shaders]], [[Multistream rendering and instancing]]
 
+```mermaid
+classDiagram
+class EffectFlags{
+    <<enumeration>>
+    Fog
+    VertexColor
+    BiasedVertexNormals 
+    Instancing
+    Specular
+}
+class IEffect{
+    <<Interface>>
+    +Apply()
+}
+class IEffectMatrices{
+    <<Interface>>
+    +SetWorld()
+    +SetView()
+    +SetProjection()
+    +SetMatrices()
+}
+class IEffectLights{
+    <<Interface>>
+    +SetAmbientLightColor()
+    +SetLightEnabled()
+    +SetLightDirection()
+    +SetLightDiffuseColor()
+    +SetLightSpecularColor()
+    +EnableDefaultLighting()
+}
+class IEffectFog{
+    <<Interface>>
+    +SetFogStart()
+    +SetFogEnd()
+    +SetFogColor()
+}
+class NormalMapEffect{
+    +SetDiffuseColor()
+    +SetEmissiveColor()
+    +SetSpecularColor()
+    +SetSpecularPower()
+    +DisableSpecular()
+    +SetAlpha()
+    +SetColorAndAlpha()
+    +SetTexture()
+    +SetNormalTexture()
+    +SetSpecularTexture()
+}
+NormalMapEffect .. EffectFlags
+NormalMapEffect--|> IEffect
+NormalMapEffect --|> IEffectMatrices
+NormalMapEffect --|> IEffectLights
+NormalMapEffect --|> IEffectFog
+class IEffectSkinning{
+    <<Interface>>
+    +SetBoneTransforms()
+    +ResetBoneTransforms()
+}
+class SkinnedNormalMapEffect
+NormalMapEffect <|-- SkinnedNormalMapEffect 
+SkinnedNormalMapEffect --|> IEffectSkinning
+```
+
 # Header
 ```cpp
 #include <Effects.h>
