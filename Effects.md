@@ -33,44 +33,33 @@ class BasicEffect{
     +SetTexture
     +EnableDefaultLighting()
 }
-IEffect <|-- BasicEffect
+BasicEffect --|> IEffect
 class AlphaTestEffect{
     +SetAlphaFunction
     +SetReferenceAlpha
     +SetTexture
 }
-IEffect <|-- AlphaTestEffect
+AlphaTestEffect --|> IEffect
 class DualTextureEffect{
     +SetTexture
     +SetTexture2
 }
-IEffect <|-- DualTextureEffect
+DualTextureEffect --|> IEffect
 class EnvironmentMapEffect{
     +SetTexture
     +SetEnvironmentMap
 }
-IEffect <|-- EnvironmentMapEffect
+EnvironmentMapEffect --|> IEffect
 class SkinnedEffect{
     +SetTexture
     +SetBoneTransforms()
 }
-IEffect <|-- SkinnedEffect
+SkinnedEffect --|> IEffect
 class DebugEffect{
     +SetHemisphericalAmbientColor
 }
 IEffect <|-- DebugEffect
-```
-
-```mermaid
-classDiagram
-class IEffect
-<<Interface>> IEffect
-class NormalMapEffect{
-    +SetTexture
-    +SetNormalTexture
-    +SetSpecularTexture
-}
-IEffect <|-- NormalMapEffect
+NormalMapEffect --|> IEffect
 class SkinnedNormalMapEffect{
     +SetBoneTransforms()
 }
