@@ -11,6 +11,61 @@ See also [[Effects]], [[PBREffectFactory|EffectFactory]]
 
 ![PBR effect](https://github.com/Microsoft/DirectXTK/wiki/images/pbreffect.png)
 
+```mermaid
+classDiagram
+class EffectFlags{
+    <<enumeration>>
+    Texture
+    BiasedVertexNormals
+    Instancing
+    Emissive
+    Velocity
+}
+class IEffect{
+    <<Interface>>
+    +Apply()
+}
+class IEffectMatrices{
+    <<Interface>>
+    +SetWorld()
+    +SetView()
+    +SetProjection()
+    +SetMatrices()
+}
+class IEffectLights{
+    <<Interface>>
+    +SetLightEnabled()
+    +SetLightDirection()
+    +SetLightDiffuseColor()
+    +EnableDefaultLighting()
+}
+class PBREffect{
+    +SetAlpha()
+    +SetConstantAlbedo()
+    +SetConstantMetallic()
+    +SetConstantRoughness()
+    +SetAlbedoTexture()
+    +SetNormalTexture()
+    +SetRMATexture()
+    +SetEmissiveTexture()
+    +SetSurfaceTextures()
+    +SetIBLTextures()
+    +SetRenderTargetSizeInPixels()
+}
+PBREffect .. EffectFlags
+PBREffect --|> IEffect
+PBREffect --|> IEffectMatrices
+PBREffect --|> IEffectLights
+class IEffectSkinning{
+    <<Interface>>
+    +SetBoneTransforms()
+    +ResetBoneTransforms()
+}
+class SkinnedPBREffect
+PBREffect <|-- SkinnedPBREffect
+SkinnedPBREffect --|> IEffectSkinning
+```
+
 # Header
 ```cpp
 #include <Effects.h>
