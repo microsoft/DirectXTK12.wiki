@@ -9,6 +9,57 @@ See also [[Effects]]
 
 **Related tutorials:** [[Simple rendering]], [[Line drawing and anti-aliasing]], [[3D shapes]]
 
+```mermaid
+classDiagram
+class IEffect{
+    <<Interface>>
+    +Apply()
+    +GetVertexShaderBytecode()
+}
+class IEffectMatrices{
+    <<Interface>>
+    +SetWorld()
+    +SetView()
+    +SetProjection()
+    +SetMatrices()
+}
+class IEffectLights{
+    <<Interface>>
+    +SetLightingEnabled()
+    +SetPerPixelLighting()
+    +SetAmbientLightColor()
+    +SetLightEnabled()
+    +SetLightDirection()
+    +SetLightDiffuseColor()
+    +SetLightSpecularColor()
+    +EnableDefaultLighting()
+}
+class IEffectFog{
+    <<Interface>>
+    +SetFogEnabled()
+    +SetFogStart()
+    +SetFogEnd()
+    +SetFogColor()
+}
+class BasicEffect{
+    +SetDiffuseColor()
+    +SetEmissiveColor()
+    +SetSpecularColor()
+    +SetSpecularPower()
+    +DisableSpecular()
+    +SetAlpha()
+    +SetColorAndAlpha()
+    +SetVertexColorEnabled()
+    +SetBiasedVertexNormals()
+    +SetTextureEnabled()
+    +SetTexture()
+}
+BasicEffect --|> IEffect
+BasicEffect --|> IEffectMatrices
+BasicEffect --|> IEffectLights
+BasicEffect --|> IEffectFog
+```
+
 # Header
 ```cpp
 #include <Effects.h>
