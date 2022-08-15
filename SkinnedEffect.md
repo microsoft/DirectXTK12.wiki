@@ -29,6 +29,7 @@ class IEffectMatrices{
 class IEffectLights{
     <<Interface>>
     +SetAmbientLightColor()
+    +SetLightEnabled()
     +SetLightDirection()
     +SetLightDiffuseColor()
     +SetLightSpecularColor()
