@@ -7,6 +7,67 @@ See also [[Effects]]
 
 ![Environment map](https://github.com/Microsoft/DirectXTK/wiki/images/EnvMapEffect.png)
 
+```mermaid
+classDiagram
+class EffectFlags{
+    <<enumeration>>
+    Fog
+    PerPixelLighting
+    BiasedVertexNormals 
+    Fresnel
+    Specular
+}
+class Mapping{
+    <<enumeration>>
+    Mapping_Cube
+    Mapping_Sphere
+    Mapping_DualParabola
+}
+class IEffect{
+    <<Interface>>
+    +Apply()
+}
+class IEffectMatrices{
+    <<Interface>>
+    +SetWorld()
+    +SetView()
+    +SetProjection()
+    +SetMatrices()
+}
+class IEffectLights{
+    <<Interface>>
+    +SetAmbientLightColor()
+    +SetLightEnabled()
+    +SetLightDirection()
+    +SetLightDiffuseColor()
+    +EnableDefaultLighting()
+}
+class IEffectFog{
+    <<Interface>>
+    +SetFogEnabled()
+    +SetFogStart()
+    +SetFogEnd()
+    +SetFogColor()
+}
+class EnvironmentMapEffect{
+    +SetDiffuseColor()
+    +SetEmissiveColor()
+    +SetAlpha()
+    +SetColorAndAlpha()
+    +SetTexture()
+    +SetEnvironmentMap()
+    +SetEnvironmentMapAmount()
+    +SetEnvironmentMapSpecular()
+    +SetFresnelFactor()
+}
+EnvironmentMapEffect .. EffectFlags
+EnvironmentMapEffect .. Mapping
+EnvironmentMapEffect --|> IEffect
+EnvironmentMapEffect --|> IEffectMatrices
+EnvironmentMapEffect --|> IEffectLights
+EnvironmentMapEffect --|> IEffectFog
+```
+
 # Header
 ```cpp
 #include <Effects.h>
