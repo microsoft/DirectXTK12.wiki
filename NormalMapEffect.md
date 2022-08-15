@@ -3,7 +3,7 @@
 
 **NormalMapEffect** effect extends [[BasicEffect]] to support normal-mapping and an optional specular map. It supports texture mapping, vertex coloring, directional per-pixel lighting, fog, and GPU instancing.
 
-**SkinnedNormalMapEffect** extends ``NormalMapEffect`` to support vertex skinning. The skinned effect does not support per-vertex colors or GPU instancing.
+**SkinnedNormalMapEffect** extends *NormalMapEffect* to support vertex skinning. The skinned effect does not support per-vertex colors or GPU instancing.
 
 See also [[Effects]]
 
@@ -168,6 +168,8 @@ This effect implements the classic diffuse [Lambertian](https://wikipedia.org/wi
 The ``EffectFlags::Texture``, ``EffectFlags::Lighting`` and ``EffectsFlags::PerPixelLighting`` are always enabled for this effect, so use or absence of these flag is ignored for this effect.
 
 The ``EffectFlags::BiasedVertexNormals`` is supported by this effect. This flag should be used if the vertex data contains normals encoded as biased data such as ``DXGI_FORMAT_R10G10B10A2_UNORM``.
+
+For *SkinnedNormalMapEffect*, use of ``EffectFlags::VertexColor`` and ``EffectFlags::Instancing`` will generate a C++ exception.
 
 This effect always performs texturing, so if 'untextured' diffuse rendering is desired you must provide a [1x1 texture](https://github.com/Microsoft/DirectXTK/wiki/media/default.dds) with white (1,1,1,1).
 
