@@ -24,7 +24,6 @@ class IEffect{
     <<Interface>>
     +Apply()
 }
-EffectFlags .. IEffect
 class IEffectMatrices{
     <<Interface>>
     +SetWorld()
@@ -60,6 +59,7 @@ class BasicEffect{
     +SetTextureEnabled()
     +SetTexture()
 }
+BasicEffect .. IEffect
 BasicEffect --|> IEffect
 BasicEffect --|> IEffectMatrices
 BasicEffect --|> IEffectLights
