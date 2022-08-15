@@ -54,8 +54,6 @@ class BasicEffect{
     +DisableSpecular()
     +SetAlpha()
     +SetColorAndAlpha()
-    +SetVertexColorEnabled()
-    +SetBiasedVertexNormals()
     +SetTextureEnabled()
     +SetTexture()
 }
