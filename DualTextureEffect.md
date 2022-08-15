@@ -7,6 +7,43 @@ See also [[Effects]]
 
 ![Dual texture map](https://github.com/Microsoft/DirectXTK/wiki/images/DualTextureEffect.png)
 
+```mermaid
+classDiagram
+class EffectFlags{
+    <<enumeration>>
+    Fog
+    VertexColor
+}
+class IEffect{
+    <<Interface>>
+    +Apply()
+}
+class IEffectMatrices{
+    <<Interface>>
+    +SetWorld()
+    +SetView()
+    +SetProjection()
+    +SetMatrices()
+}
+class IEffectFog{
+    <<Interface>>
+    +SetFogStart()
+    +SetFogEnd()
+    +SetFogColor()
+}
+class DualTextureEffect{
+    +SetDiffuseColor()
+    +SetAlpha()
+    +SetColorAndAlpha()
+    +SetTexture()
+    +SetTexture2()
+}
+DualTextureEffect .. EffectFlags
+DualTextureEffect --|> IEffect
+DualTextureEffect --|> IEffectMatrices
+DualTextureEffect --|> IEffectFog
+```
+
 # Header
 ```cpp
 #include <Effects.h>
