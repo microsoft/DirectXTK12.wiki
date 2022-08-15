@@ -6,29 +6,34 @@ This is the abstract interface implemented by all effects in _DirectX Tool Kit_,
 ```mermaid
 classDiagram
 class IEffect{
+    <<Interface>>
     +Apply()
     +GetVertexShaderBytecode()
 }
 class IEffectMatrices{
+    <<Interface>>
     +SetWorld
     +SetView
     +SetProjection
 }
 class IEffectLights{
+    <<Interface>>
     +EnableDefaultLighting()
 }
 class IEffectFog{
+    <<Interface>>
     +SetFogEnabled
     +SetFogColor
 }
 class IEffectSkinning{
+    <<Interface>>
     +SetBoneTransforms
     +ResetBoneTransforms
 }
-IEffect <|-- IEffectMatrices
-IEffect <|-- IEffectLights
-IEffect <|-- IEffectFog
-IEffect <|-- IEffectSkinning
+IEffect --> IEffectMatrices
+IEffect --> IEffectLights
+IEffect --> IEffectFog
+IEffect --> IEffectSkinning
 ```
 
 # Drawing
