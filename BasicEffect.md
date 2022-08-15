@@ -59,7 +59,7 @@ class BasicEffect{
     +SetTextureEnabled()
     +SetTexture()
 }
-BasicEffect .. IEffect
+BasicEffect .. EffectFlags
 BasicEffect --|> IEffect
 BasicEffect --|> IEffectMatrices
 BasicEffect --|> IEffectLights
