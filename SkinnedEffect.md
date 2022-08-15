@@ -5,7 +5,63 @@ This is a native Direct3D 12 implementation of the built-in SkinnedEffect from X
 
 See also [[Effects]]
 
-**Related tutorial:** [[Using skinned models]]
+Related tutorial:** [[Using skinned models]]
+
+```mermaid
+classDiagram
+class EffectFlags{
+    <<enumeration>>
+    Fog
+    PerPixelLighting
+    BiasedVertexNormals 
+}
+class IEffect{
+    <<Interface>>
+    +Apply()
+}
+class IEffectMatrices{
+    <<Interface>>
+    +SetWorld()
+    +SetView()
+    +SetProjection()
+    +SetMatrices()
+}
+class IEffectLights{
+    <<Interface>>
+    +SetAmbientLightColor()
+    +SetLightDirection()
+    +SetLightDiffuseColor()
+    +SetLightSpecularColor()
+    +EnableDefaultLighting()
+}
+class IEffectFog{
+    <<Interface>>
+    +SetFogStart()
+    +SetFogEnd()
+    +SetFogColor()
+}
+class IEffectSkinning{
+    <<Interface>>
+    +SetBoneTransforms()
+    +ResetBoneTransforms()
+}
+class SkinnedEffect{
+    +SetDiffuseColor()
+    +SetEmissiveColor()
+    +SetSpecularColor()
+    +SetSpecularPower()
+    +DisableSpecular()
+    +SetAlpha()
+    +SetColorAndAlpha()
+    +SetTexture()
+}
+SkinnedEffect .. EffectFlags
+SkinnedEffect --|> IEffect
+SkinnedEffect --|> IEffectMatrices
+SkinnedEffect --|> IEffectLights
+SkinnedEffect --|> IEffectFog
+SkinnedEffect --|> IEffectSkinning
+```
 
 # Header
 ```cpp
