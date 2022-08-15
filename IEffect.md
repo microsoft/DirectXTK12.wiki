@@ -8,32 +8,38 @@ classDiagram
 class IEffect{
     <<Interface>>
     +Apply()
-    +GetVertexShaderBytecode()
 }
 class IEffectMatrices{
     <<Interface>>
-    +SetWorld
-    +SetView
-    +SetProjection
+    +SetWorld()
+    +SetView()
+    +SetProjection()
+    +SetMatrices()
 }
 class IEffectLights{
     <<Interface>>
+    +SetAmbientLightColor()
+    +SetLightEnabled()
+    +SetLightDirection()
+    +SetLightDiffuseColor()
+    +SetLightSpecularColor()
     +EnableDefaultLighting()
 }
 class IEffectFog{
     <<Interface>>
-    +SetFogEnabled
-    +SetFogColor
+    +SetFogStart()
+    +SetFogEnd()
+    +SetFogColor()
 }
 class IEffectSkinning{
     <<Interface>>
-    +SetBoneTransforms
-    +ResetBoneTransforms
+    +SetBoneTransforms()
+    +ResetBoneTransforms()
 }
-IEffect --> IEffectMatrices
-IEffect --> IEffectLights
-IEffect --> IEffectFog
-IEffect --> IEffectSkinning
+IEffect .. IEffectMatrices
+IEffect .. IEffectLights
+IEffect .. IEffectFog
+IEffect .. IEffectSkinning
 ```
 
 # Drawing
