@@ -5,6 +5,43 @@ This is a native Direct3D 12 implementation of the built-in AlphaTestEffect from
 
 See also [[Effects]]
 
+```mermaid
+classDiagram
+class EffectFlags{
+    <<enumeration>>
+    Fog
+    VertexColor
+}
+class IEffect{
+    <<Interface>>
+    +Apply()
+}
+class IEffectMatrices{
+    <<Interface>>
+    +SetWorld()
+    +SetView()
+    +SetProjection()
+    +SetMatrices()
+}
+class IEffectFog{
+    <<Interface>>
+    +SetFogStart()
+    +SetFogEnd()
+    +SetFogColor()
+}
+class AlphaTestEffect{
+    +SetDiffuseColor()
+    +SetAlpha()
+    +SetColorAndAlpha()
+    +SetTexture()
+    +SetReferenceAlpha()
+}
+AlphaTestEffect .. EffectFlags
+AlphaTestEffect --|> IEffect
+AlphaTestEffect --|> IEffectMatrices
+AlphaTestEffect --|> IEffectFog
+```
+
 # Header
 ```cpp
 #include <Effects.h>
