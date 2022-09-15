@@ -369,6 +369,9 @@ DX::ThrowIfFailed(device->CreateCommittedResource(
 
 The DR VS template variants include the enhanced version of [ThrowIfFailed](https://github.com/Microsoft/DirectXTK/wiki/ThrowIfFailed).
 
+<details><summary><i>Click here for Xbox development note</i></summary>
+<p>Note that due to the use of the 'monolithic' DirectX 12.X Runtime, you will need to use <code>IID_GRAPHICS_PPV_ARGS</code> instead of <code>IID_PPV_ARGS</code> for Xbox One XDK / Microsoft GDKX development. See <a href="https://github.com/microsoft/DirectXTK12/wiki/DirectXHelpers#xbox-specific">DirectXHelpers</a>.</p></details>
+
 # Gamma
 
 The DeviceResources implementation supports using ``DXGI_FORMAT_*_SRGB`` formats for the backbuffer using the method compatible with modern swap effects. See [The Care and Feeding of Modern Swap Chains](https://walbourn.github.io/care-and-feeding-of-modern-swapchains/) for more details.

@@ -230,6 +230,9 @@ DX::ThrowIfFailed(
 D3D12_SHADER_BYTECODE vs = { vsBlob.data(), vsBlob.size() };
 ```
 
+<details><summary><i>Click here for Xbox development note</i></summary>
+<p>Note that due to the use of the 'monolithic' DirectX 12.X Runtime, you will need to use <code>IID_GRAPHICS_PPV_ARGS</code> instead of <code>IID_PPV_ARGS</code> for Xbox One XDK / Microsoft GDKX development. See <a href="https://github.com/microsoft/DirectXTK12/wiki/DirectXHelpers#xbox-specific">DirectXHelpers</a>.</p></details>
+
 # Adding camera settings
 
 While we've implemented the basic effect, we are missing a key bit of information. The *vertex shader* makes use of a constant buffer to provide the transformation matrix. While we could just add another effect-specific method to control this, we will instead add the standard [[IEffectMatrices]] interface to our skybox effect.

@@ -340,6 +340,9 @@ In **Game.cpp**, add to the TODO of **CreateDeviceDependentResources** after ``r
 }
 ```
 
+<p><details><summary><i>Click here for Xbox development note</i></summary>
+<p>Note that due to the use of the 'monolithic' DirectX 12.X Runtime, you will need to use <code>IID_GRAPHICS_PPV_ARGS</code> instead of <code>IID_PPV_ARGS</code> for Xbox One XDK / Microsoft GDKX development. See <a href="https://github.com/microsoft/DirectXTK12/wiki/DirectXHelpers#xbox-specific">DirectXHelpers</a>.</p></details></p>
+
 In **Game.cpp**, add to the TODO of **CreateWindowSizeDependentResources**:
 
 ```cpp
