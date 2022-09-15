@@ -155,7 +155,7 @@ void RenderTexture::SizeResources(size_t width, size_t height)
         m_device->CreateCommittedResource(&heapProperties, D3D12_HEAP_FLAG_ALLOW_ALL_BUFFERS_AND_TEXTURES,
             &desc,
             m_state, &clearValue,
-            IID_GRAPHICS_PPV_ARGS(m_resource.ReleaseAndGetAddressOf()))
+            IID_PPV_ARGS(m_resource.ReleaseAndGetAddressOf()))
     );
 
     // Create RTV.

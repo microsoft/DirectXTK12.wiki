@@ -152,7 +152,7 @@ void MSAAHelper::SetDevice(ID3D12Device* device)
     rtvDescriptorHeapDesc.Type = D3D12_DESCRIPTOR_HEAP_TYPE_RTV;
 
     ThrowIfFailed(device->CreateDescriptorHeap(&rtvDescriptorHeapDesc,
-        IID_GRAPHICS_PPV_ARGS(m_rtvDescriptorHeap.ReleaseAndGetAddressOf())));
+        IID_PPV_ARGS(m_rtvDescriptorHeap.ReleaseAndGetAddressOf())));
 
     if (m_depthBufferFormat != DXGI_FORMAT_UNKNOWN)
     {
@@ -161,7 +161,7 @@ void MSAAHelper::SetDevice(ID3D12Device* device)
         dsvDescriptorHeapDesc.Type = D3D12_DESCRIPTOR_HEAP_TYPE_DSV;
 
         ThrowIfFailed(device->CreateDescriptorHeap(&dsvDescriptorHeapDesc,
-            IID_GRAPHICS_PPV_ARGS(m_dsvDescriptorHeap.ReleaseAndGetAddressOf())));
+            IID_PPV_ARGS(m_dsvDescriptorHeap.ReleaseAndGetAddressOf())));
     }
 
     m_device = device;
@@ -208,7 +208,7 @@ void MSAAHelper::SizeResources(size_t width, size_t height)
         &msaaRTDesc,
         D3D12_RESOURCE_STATE_RESOLVE_SOURCE,
         &msaaOptimizedClearValue,
-        IID_GRAPHICS_PPV_ARGS(m_msaaRenderTarget.ReleaseAndGetAddressOf())
+        IID_PPV_ARGS(m_msaaRenderTarget.ReleaseAndGetAddressOf())
     ));
 
     D3D12_RENDER_TARGET_VIEW_DESC rtvDesc = {};
@@ -243,7 +243,7 @@ void MSAAHelper::SizeResources(size_t width, size_t height)
             &depthStencilDesc,
             D3D12_RESOURCE_STATE_DEPTH_WRITE,
             &depthOptimizedClearValue,
-            IID_GRAPHICS_PPV_ARGS(m_msaaDepthStencil.ReleaseAndGetAddressOf())
+            IID_PPV_ARGS(m_msaaDepthStencil.ReleaseAndGetAddressOf())
         ));
 
         D3D12_DEPTH_STENCIL_VIEW_DESC dsvDesc = {};

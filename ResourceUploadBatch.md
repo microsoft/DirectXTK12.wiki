@@ -62,7 +62,7 @@ DX::ThrowIfFailed(device->CreateCommittedResource(
     &desc,
     D3D12_RESOURCE_STATE_COPY_DEST,
     nullptr,
-    IID_GRAPHICS_PPV_ARGS(tex.ReleaseAndGetAddressOf())));
+    IID_PPV_ARGS(tex.ReleaseAndGetAddressOf())));
 
 D3D12_SUBRESOURCE_DATA initData = { mydata, c_texture_size * 2, 0 };
 upload.Upload(tex.Get(), 0, &initData, 1);
@@ -135,7 +135,7 @@ DX::ThrowIfFailed(device->CreateCommittedResource(
     &desc,
     D3D12_RESOURCE_STATE_COPY_DEST,
     nullptr,
-    IID_GRAPHICS_PPV_ARGS(tex.ReleaseAndGetAddressOf())));
+    IID_PPV_ARGS(tex.ReleaseAndGetAddressOf())));
 
 D3D12_SUBRESOURCE_DATA initData = { mydata, c_texture_size * 4, 0 };
 upload.Upload(tex.Get(), 0, &initData, 1);

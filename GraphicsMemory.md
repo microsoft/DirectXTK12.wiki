@@ -97,7 +97,7 @@ DX::ThrowIfFailed(device->CreateCommittedResource(
     &desc,
     D3D12_RESOURCE_STATE_COPY_DEST,
     nullptr,
-    IID_GRAPHICS_PPV_ARGS(staticVertexBuffer.GetAddressOf())
+    IID_PPV_ARGS(staticVertexBuffer.GetAddressOf())
     ));
 
 resourceUploadBatch.Upload(staticVertexBuffer.Get(), vertexBuffer);

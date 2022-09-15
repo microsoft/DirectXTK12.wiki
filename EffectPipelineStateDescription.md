@@ -80,7 +80,7 @@ psoDesc.pRootSignature = rootSignature;
 // psoDesc.HS = { ... };
 // psoDesc.GS = { ... };
 // psoDesc.StreamOutput = { ... };
-DX::ThrowIfFailed(device->CreateGraphicsPipelineState(&psoDesc, IID_GRAPHICS_PPV_ARGS(&pso));
+DX::ThrowIfFailed(device->CreateGraphicsPipelineState(&psoDesc, IID_PPV_ARGS(&pso));
 ```
 
 ## Compute shaders
@@ -90,7 +90,7 @@ For compute shaders, they don't use the data from ``EffectPipelineStateDescripti
 D3D12_COMPUTE_PIPELINE_STATE_DESC psoDesc = {};
 psoDesc.pRootSignature = rootSignature;
 psoDesc.CS = { ... };
-DX::ThrowIfFailed(device->CreateComputePipelineState(&psoDesc, IID_GRAPHICS_PPV_ARGS(&pso));
+DX::ThrowIfFailed(device->CreateComputePipelineState(&psoDesc, IID_PPV_ARGS(&pso));
 ```
 
 ## Mesh shaders

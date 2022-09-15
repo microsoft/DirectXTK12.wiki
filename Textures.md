@@ -27,7 +27,7 @@ DX::ThrowIfFailed(
         &txtDesc,
         D3D12_RESOURCE_STATE_COPY_DEST,
         nullptr,
-        IID_GRAPHICS_PPV_ARGS(texture.ReleaseAndGetAddressOf())));
+        IID_PPV_ARGS(texture.ReleaseAndGetAddressOf())));
 ```
 
 # Loading texture data
