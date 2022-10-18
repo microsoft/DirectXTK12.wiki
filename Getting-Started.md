@@ -52,7 +52,7 @@ For more information on Windows 7 support, see [GitHub](https://microsoft.github
 # Software setup
 For learning purposes, these instructions are going to focus on the following setup:
 
-* Visual Studio 2019 or Visual Studio 2022 Community, Professional, Premium, or Ultimate
+* Visual Studio 2019 (16.11) or Visual Studio 2022 Community, Professional, Premium, or Ultimate
 * Windows 10 SDK ([19041](https://walbourn.github.io/windows-10-may-2020-update-sdk/) is the minimum supported version)
 * Windows 10 (May 2020 Update a.k.a. Version 2004 is recommended) or Windows 11
 
