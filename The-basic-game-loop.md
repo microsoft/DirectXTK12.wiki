@@ -18,7 +18,9 @@ The basic rendering setup for Direct3D 12 consists of the following interface ob
 
 > In Direct3D 11, this was done implicitly so the use of this interface by the application was optional.
 
-* The *graphics command list* is the primary graphics COM interface for drawing. It's also used for mapping/un-mapping resources into a fixed memory location for CPU access such as loading graphics data. This interface is not "thread-safe" meaning you must ensure only a single thread uses it at a time.
+* The *graphics command list* is the primary graphics COM interface for drawing. It's also used for mapping/un-mapping resources into a fixed memory location for CPU access such as loading graphics data. This interface is not "thread-safe" meaning you must ensure only a single thread uses it at a time. Note the command list is associated with a *command allocators* which manages the command list memory allocations and lifetime.
+
+> It can be a DIRECT command list (equivalent to DirectX 11's immediate device context), a BUNDLE command list (similar to DirectX 11's deferred device context), a COMPUTE command list (which cannot do drawing commands; only dispatch and copy operations), or a COPY command list (which can only do copy operations).
 
 * The *command queue* interface is a First-In, First-Out (FIFO) queue of command-lists submitted to the GPU for processing. The command list interface simply records all calls to it. None of them are executed until the command list is "closed" and submitted to the command queue.
 
