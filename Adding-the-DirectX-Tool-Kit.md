@@ -52,7 +52,7 @@ add_subdirectory(${CMAKE_SOURCE_DIR}/DirectXTK12 ${CMAKE_BINARY_DIR}/bin/CMake/D
 target_link_libraries(${PROJECT_NAME} PRIVATE DirectXTK12)
 ```
 
-> If using MinGW/GNUC, you should make use of the vcpkg solution instead. MinGW does not provide a working version of DirectXMath or Direct3D 12 headers, and vcpkg will provide them via the **directxmath** and **directx-headers* ports. Alternatively, you can manually build/install instances directly from GitHub for [DirectXMath](https://github.com/microsoft/DirectXMath) and [DirectX-Headers](https://github.com/microsoft/DirectX-Headers).
+> If using MinGW/GNUC, you should make use of the vcpkg solution instead. MinGW does not provide a working version of DirectXMath or Direct3D 12 headers, and vcpkg will provide them via the **directxmath** and **directx-headers** ports. Alternatively, you can manually build/install instances directly from GitHub for [DirectXMath](https://github.com/microsoft/DirectXMath) and [DirectX-Headers](https://github.com/microsoft/DirectX-Headers).
 
 ## vcpkg C++ Package Manager
 For a CMake project, the *DirectX Tool Kit* is available as a CMake package, which you reference from your ``CMakeLists.txt`` as:
