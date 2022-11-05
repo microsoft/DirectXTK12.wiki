@@ -112,6 +112,8 @@ Because of the DirectX 12 Pipeline State Object (PSO) model, all effect options 
 
 * **EnableInstancing** is used to determine if ``EffectFlags::Instancing`` will be used for the effects that support it.
 
+* **EnableLighting8* is used to determine if ``EffectFlags::Lighting`` will be used for BasicEffect instances. This defaults to true.
+
 * **EnablePerPixelLighting** is used to determine if ``EffectFlags::PerPixelLighting`` will be used. This defaults to true.
 
 * **EnableNormalMapEffect** is used to determine if **NormalMapEffect** or **SkinnedNormalMapEffect** is used for models containing normal-map textures. This defaults to true. If set to false, it will use **BasicEffect** or **SkinnedEffect** instead for these materials.
