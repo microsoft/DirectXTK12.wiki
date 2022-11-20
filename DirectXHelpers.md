@@ -98,7 +98,7 @@ The ``DirectXHelpers.h`` header includes the following helpers in the **DirectX*
 
 For more information, see [[Resource Barriers]].
 
-# Misc helpers
+# View helpers
 
 * **CreateShaderResourceView**: Simplifies creating a texture heap descriptor from a resource. See [[DDSTextureLoader]] and [[WICTextureLoader]] for example usage. The main difference between this and providing a ``nullptr`` description is that this helper supports cubemaps.
 
@@ -109,6 +109,8 @@ For more information, see [[Resource Barriers]].
 * **CreateBufferUnorderedAccessView**: This version supports creating UAVs for buffer resources.
 
 * **CreateRenderTargetView**: Simplifies creating a RTV descriptor from a resource.
+
+# Misc helpers
 
 * **CreateRootSignature**: Combines the ``D3D12SerializeRootSignature`` and ``CreateRootSignature`` calls which are typically used together. See [[PSOs, Shaders, and Signatures]] for more information.
 
