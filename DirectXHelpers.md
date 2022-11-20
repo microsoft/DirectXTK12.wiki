@@ -86,7 +86,7 @@ Note that ``d3dx12.h`` is not included in the Windows SDK, nor is it a part of t
 
 The latest version of ``d3dx12.h`` includes ``CD3DX12FeatureSupport``. See [this blog post](https://devblogs.microsoft.com/directx/introducing-a-new-api-for-checking-feature-support-in-direct3d-12/) for details.
 
-> If you define ``D3DX12_NO_CHECK_FEATURE_SUPPORT_CLASS`` before including ``d3dx12.h`` you prevent the definition of this class which require the use of Standard C++ Library. The functionality in this class assumes you have the DirectX Agility SDK headers, the Windows SDK for Windows 11, or are using the DirectX-Headers GitHub includes.
+> If you define ``D3DX12_NO_CHECK_FEATURE_SUPPORT_CLASS`` before including ``d3dx12.h`` you prevent the definition of this class which require the use of Standard C++ Library.
 
 # Resource barrier helpers
 
@@ -101,6 +101,14 @@ For more information, see [[Resource Barriers]].
 # Misc helpers
 
 * **CreateShaderResourceView**: Simplifies creating a texture heap descriptor from a resource. See [[DDSTextureLoader]] and [[WICTextureLoader]] for example usage. The main difference between this and providing a ``nullptr`` description is that this helper supports cubemaps.
+
+* **CreateBufferShaderResourceView**: This version supports creating SRVs for buffer resources.
+
+* **CreateUnorderedAccessView**: Simplifies creating a UAV descriptor from a resource.
+
+* **CreateBufferUnorderedAccessView**: This version supports creating UAVs for buffer resources.
+
+* **CreateRenderTargetView**: Simplifies creating a RTV descriptor from a resource.
 
 * **CreateRootSignature**: Combines the ``D3D12SerializeRootSignature`` and ``CreateRootSignature`` calls which are typically used together. See [[PSOs, Shaders, and Signatures]] for more information.
 
