@@ -10,9 +10,9 @@ The ``d3dx12.h`` header provides a number of helper classes intended to simplify
 * ``CD3DX12_RECT``
 * ``CD3DX12_VIEWPORT``
 * ``CD3DX12_BOX``
-* ``CD3DX12_DEPTH_STENCIL_DESC`` / ``CD3DX12_DEPTH_STENCIL_DESC1``
+* ``CD3DX12_DEPTH_STENCIL_DESC`` / ``CD3DX12_DEPTH_STENCIL_DESC1`` / ``CD3DX12_DEPTH_STENCIL_DESC2``
 * ``CD3DX12_BLEND_DESC``
-* ``CD3DX12_RASTERIZER_DESC``
+* ``CD3DX12_RASTERIZER_DESC`` / ``CD3DX12_RASTERIZER_DESC1``
 * ``CD3DX12_RESOURCE_ALLOCATION_INFO``
 * ``CD3DX12_HEAP_PROPERTIES``
 * ``CD3DX12_HEAP_DESC``
@@ -43,7 +43,7 @@ The ``d3dx12.h`` header provides a number of helper classes intended to simplify
 * ``CD3DX12_VIEW_INSTANCING_DESC``
 * ``CD3DX12_RT_FORMAT_ARRAY``
 * ``CD3DX12_PIPELINE_STATE_STREAM_SUBOBJECT``
-* ``CD3DX12_PIPELINE_STATE_STREAM`` / ``CD3DX12_PIPELINE_STATE_STREAM1`` / ``CD3DX12_PIPELINE_STATE_STREAM2``
+* ``CD3DX12_PIPELINE_STATE_STREAM`` - ``CD3DX12_PIPELINE_STATE_STREAM4``
 * ``D3DX12_MESH_SHADER_PIPELINE_STATE_DESC``
 * ``D3D12CalcSubresource``
 * ``D3D12DecomposeSubresource``
@@ -55,6 +55,11 @@ The ``d3dx12.h`` header provides a number of helper classes intended to simplify
 * ``CommandListCast``
 * ``D3DX12SerializeVersionedRootSignature``
 * ``D3DX12ParsePipelineStream``
+* ``CD3DX12_BARRIER_SUBRESOURCE_RANGE``
+* ``CD3DX12_GLOBAL_BARRIER``
+* ``CD3DX12_BUFFER_BARRIER``
+* ``CD3DX12_TEXTURE_BARRIER``
+* ``CD3DX12_BARRIER_GROUP``
 
 Note that ``d3dx12.h`` is not included in the Windows SDK, nor is it a part of the *DirectX Tool Kit*. It is included in the DirectX project templates built into Visual Studio and in the [Direct3D Game VS Templates](https://github.com/walbourn/directx-vs-templates). You can find the latest version on [GitHub](https://github.com/microsoft/DirectX-Headers/blob/main/include/directx/d3dx12.h).
 
