@@ -10,9 +10,9 @@ The ``d3dx12.h`` header provides a number of helper classes intended to simplify
 * ``CD3DX12_RECT``
 * ``CD3DX12_VIEWPORT``
 * ``CD3DX12_BOX``
-* ``CD3DX12_DEPTH_STENCIL_DESC`` / ``CD3DX12_DEPTH_STENCIL_DESC1``
+* ``CD3DX12_DEPTH_STENCIL_DESC`` / ``CD3DX12_DEPTH_STENCIL_DESC1`` / ``CD3DX12_DEPTH_STENCIL_DESC2``
 * ``CD3DX12_BLEND_DESC``
-* ``CD3DX12_RASTERIZER_DESC``
+* ``CD3DX12_RASTERIZER_DESC`` / ``CD3DX12_RASTERIZER_DESC1``
 * ``CD3DX12_RESOURCE_ALLOCATION_INFO``
 * ``CD3DX12_HEAP_PROPERTIES``
 * ``CD3DX12_HEAP_DESC``
@@ -43,7 +43,7 @@ The ``d3dx12.h`` header provides a number of helper classes intended to simplify
 * ``CD3DX12_VIEW_INSTANCING_DESC``
 * ``CD3DX12_RT_FORMAT_ARRAY``
 * ``CD3DX12_PIPELINE_STATE_STREAM_SUBOBJECT``
-* ``CD3DX12_PIPELINE_STATE_STREAM`` / ``CD3DX12_PIPELINE_STATE_STREAM1`` / ``CD3DX12_PIPELINE_STATE_STREAM2``
+* ``CD3DX12_PIPELINE_STATE_STREAM`` - ``CD3DX12_PIPELINE_STATE_STREAM4``
 * ``D3DX12_MESH_SHADER_PIPELINE_STATE_DESC``
 * ``D3D12CalcSubresource``
 * ``D3D12DecomposeSubresource``
@@ -55,6 +55,11 @@ The ``d3dx12.h`` header provides a number of helper classes intended to simplify
 * ``CommandListCast``
 * ``D3DX12SerializeVersionedRootSignature``
 * ``D3DX12ParsePipelineStream``
+* ``CD3DX12_BARRIER_SUBRESOURCE_RANGE``
+* ``CD3DX12_GLOBAL_BARRIER``
+* ``CD3DX12_BUFFER_BARRIER``
+* ``CD3DX12_TEXTURE_BARRIER``
+* ``CD3DX12_BARRIER_GROUP``
 
 Note that ``d3dx12.h`` is not included in the Windows SDK, nor is it a part of the *DirectX Tool Kit*. It is included in the DirectX project templates built into Visual Studio and in the [Direct3D Game VS Templates](https://github.com/walbourn/directx-vs-templates). You can find the latest version on [GitHub](https://github.com/microsoft/DirectX-Headers/blob/main/include/directx/d3dx12.h).
 
@@ -81,7 +86,7 @@ Note that ``d3dx12.h`` is not included in the Windows SDK, nor is it a part of t
 
 The latest version of ``d3dx12.h`` includes ``CD3DX12FeatureSupport``. See [this blog post](https://devblogs.microsoft.com/directx/introducing-a-new-api-for-checking-feature-support-in-direct3d-12/) for details.
 
-> If you define ``D3DX12_NO_CHECK_FEATURE_SUPPORT_CLASS`` before including ``d3dx12.h`` you prevent the definition of this class which require the use of Standard C++ Library. The functionality in this class assumes you have the DirectX Agility SDK headers, the Windows SDK for Windows 11, or are using the DirectX-Headers GitHub includes.
+> If you define ``D3DX12_NO_CHECK_FEATURE_SUPPORT_CLASS`` before including ``d3dx12.h`` you prevent the definition of this class which require the use of Standard C++ Library.
 
 # Resource barrier helpers
 
@@ -93,9 +98,19 @@ The ``DirectXHelpers.h`` header includes the following helpers in the **DirectX*
 
 For more information, see [[Resource Barriers]].
 
-# Misc helpers
+# View helpers
 
 * **CreateShaderResourceView**: Simplifies creating a texture heap descriptor from a resource. See [[DDSTextureLoader]] and [[WICTextureLoader]] for example usage. The main difference between this and providing a ``nullptr`` description is that this helper supports cubemaps.
+
+* **CreateBufferShaderResourceView**: This version supports creating SRVs for buffer resources.
+
+* **CreateUnorderedAccessView**: Simplifies creating a UAV descriptor from a resource.
+
+* **CreateBufferUnorderedAccessView**: This version supports creating UAVs for buffer resources.
+
+* **CreateRenderTargetView**: Simplifies creating a RTV descriptor from a resource.
+
+# Misc helpers
 
 * **CreateRootSignature**: Combines the ``D3D12SerializeRootSignature`` and ``CreateRootSignature`` calls which are typically used together. See [[PSOs, Shaders, and Signatures]] for more information.
 
