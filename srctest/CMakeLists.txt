@@ -1,7 +1,7 @@
 ﻿# Copyright (c) Microsoft Corporation.
 # Licensed under the MIT License.
 
-cmake_minimum_required (VERSION 3.13)
+cmake_minimum_required (VERSION 3.20)
 
 project (wikitest
   DESCRIPTION "DirectX Tool Kit for DirectX 12 Wiki Source Tester"
@@ -28,13 +28,6 @@ elseif(CMAKE_GENERATOR_PLATFORM MATCHES "^[Aa][Rr][Mm]64$")
     set(DIRECTX_ARCH arm64)
 endif()
 
-if(MSVC)
-    # Use max Warning Level 
-    string(REPLACE "/W3 " "/Wall " CMAKE_CXX_FLAGS ${CMAKE_CXX_FLAGS})
-    string(REPLACE "/W3 " "/Wall " CMAKE_CXX_FLAGS_DEBUG ${CMAKE_CXX_FLAGS_DEBUG})
-    string(REPLACE "/W3 " "/Wall " CMAKE_CXX_FLAGS_RELEASE ${CMAKE_CXX_FLAGS_RELEASE})
-endif()
-
 add_executable(${PROJECT_NAME}
     wikitest.cpp
     ../MSAAHelper.cpp
@@ -58,7 +51,7 @@ if (MINGW OR VCPKG_TOOLCHAIN)
 endif()
 
 if(MSVC)
-    target_compile_options(${PROJECT_NAME} PRIVATE /fp:fast "$<$<NOT:$<CONFIG:DEBUG>>:/guard:cf>")
+    target_compile_options(${PROJECT_NAME} PRIVATE /Wall /GR- /fp:fast "$<$<NOT:$<CONFIG:DEBUG>>:/guard:cf>")
     target_link_options(${PROJECT_NAME} PRIVATE /DYNAMICBASE /NXCOMPAT)
 
     if((${CMAKE_SIZEOF_VOID_P} EQUAL 4) AND (NOT ${DIRECTX_ARCH} MATCHES "^arm"))
@@ -77,7 +70,7 @@ if(NOT ${DIRECTX_ARCH} MATCHES "^arm")
 endif()
 
 if ( CMAKE_CXX_COMPILER_ID MATCHES "Clang" )
-    set(WarningsEXE "-Wpedantic" "-Wextra" "-Wno-c++98-compat" "-Wno-c++98-compat-pedantic" "-Wno-float-equal" "-Wno-gnu-anonymous-struct" "-Wno-language-extension-token" "-Wno-missing-prototypes" "-Wno-missing-variable-declarations" "-Wno-nested-anon-types" "-Wno-reserved-id-macro" "-Wno-switch-enum" "-Wno-tautological-type-limit-compare")
+    set(WarningsEXE "-Wall" "-Wpedantic" "-Wextra" "-Wno-c++98-compat" "-Wno-c++98-compat-pedantic" "-Wno-float-equal" "-Wno-gnu-anonymous-struct" "-Wno-language-extension-token" "-Wno-missing-prototypes" "-Wno-missing-variable-declarations" "-Wno-nested-anon-types" "-Wno-reserved-id-macro" "-Wno-switch-enum" "-Wno-tautological-type-limit-compare")
     target_compile_options(${PROJECT_NAME} PRIVATE ${WarningsEXE})
 endif()
 if ( CMAKE_CXX_COMPILER_ID MATCHES "MSVC" )
@@ -95,7 +88,12 @@ if ( CMAKE_CXX_COMPILER_ID MATCHES "MSVC" )
         target_link_options(${PROJECT_NAME} PRIVATE /CETCOMPAT)
     endif()
 
-    set(WarningsEXE "/wd4061" "/wd4355" "/wd4365" "/wd4514" "/wd4571" "/wd4625" "/wd4626" "/wd4668" "/wd4710" "/wd4820" "/wd5026" "/wd5027" "/wd5031" "/wd5032" "/wd5039" "/wd5045" "/wd5204")
+    set(WarningsEXE "/wd4061" "/wd4355" "/wd4365" "/wd4514" "/wd4571" "/wd4625" "/wd4626" "/wd4668" "/wd4710" "/wd4820" "/wd5026" "/wd5027" "/wd5031" "/wd5032" "/wd5039" "/wd5045" "/wd5204" "/wd5220")
+
+    if (CMAKE_CXX_COMPILER_VERSION VERSION_GREATER_EQUAL 19.34)
+        list(APPEND WarningsEXE "/wd5262" "/wd5264")
+    endif()
+
     target_compile_options(${PROJECT_NAME} PRIVATE ${WarningsEXE})
 endif()
 
