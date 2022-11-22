@@ -676,6 +676,13 @@ foreach(FILE ${HLSL_SHADER_FILES})
 endforeach(FILE)
 
 add_dependencies(${PROJECT_NAME} shaders)
+
+add_custom_command(
+  TARGET ${PROJECT_NAME} POST_BUILD
+  COMMAND ${CMAKE_COMMAND} -E copy
+    ${CMAKE_BINARY_DIR}/*.cso
+    $<TARGET_FILE_DIR:${PROJECT_NAME}>
+    )
 ```
 
 ## Technical notes
