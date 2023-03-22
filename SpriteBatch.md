@@ -150,6 +150,21 @@ spriteBatch->End();
 
 The new sampler is retained for all future draws until another ``Begin`` is called to reassign it again.
 
+# Pixel centers
+In Direct3D 12, the 'pixel center' is at the '.5, .5' coordinate rather than Direct3D 9's integer coordinates being considered the pixel center. If doing 'nearest-point' filtering (such as ``CommonStates::PointClamp`` or ``CommonStates::PointWrap``), then the sampled pixel is going to be the one that touces the pixel center based on the sprite location. This means that the position has to move from, say, "1.5" to "1.6" to get the pixel sample to change.
+
+If you want to achieve something more like Direct3D 9's integer coordinates are pixel centers, then you should use DirectMath (or [SimpleMath](https://github.com/Microsoft/DirectXTK/wiki/SimpleMath)) to adjust your positions provided to SpriteBatch accordingly.
+
+```
+XMVECTOR pos = XMLoadFloat2(&m_position);
+
+static const XMVECTORF32 s_half = { { { 0.5f, 0.5f, 0.f, 0.f } } };
+
+pos = XMVectorAdd(XMVectorTruncate(pos), s_half);
+
+m_spriteBatch->( ..., pos, ...)
+```
+
 # Custom render states
 By default SpriteBatch uses premultiplied alpha blending, no depth buffer, counter clockwise culling, and linear filtering with clamp texture addressing. When creating the SpriteBatch, you can control the PSO settings via ``SpriteBatchPipelineStateDescription``
 
