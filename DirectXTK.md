@@ -98,19 +98,6 @@ In your application's solution, right-click on the Solution and use **Add \ Exis
 
 > For VS 2019, use of the [16.11](https://walbourn.github.io/vs-2019-update-11/) is required as all previous versions are no longer supported.
 
-<table>
- <tr>
-  <td>DirectXTK_GDK_2017</td>
-  <td>Windows 10, Windows 11, and Xbox games building with VS 2017 using the <a href="http://aka.ms/gamedevdocs">Microsoft GDK</a>.</td>
- </tr>
- <tr>
-  <td>DirectXTK_XboxOneXDK_2017</td>
-  <td>Xbox One games building with VS 2017 using the Xbox One XDK (<I>April 2018 XDK or later</I>).</td>
- </tr>
-</table>
-
-> For VS 2017, use of the [15.9 update](https://walbourn.github.io/vs-2017-15-9-update/) is required.
-
 In your application's project, right-click on the **Project** and use "References...", then "Add New Reference...", and then check the DirectXTK12 project name and click OK.
 
 In your application's project settings, on the "C++ / General" page set Configuration to "All Configurations", set Platform to "All Platforms", and then add the relative path to `DirectXTK12\inc;`--assuming you have the DirectXTK12 folder in the same directory as your ``sln`` file, it should be `$(SolutionDir)\DirectXTK12\inc;`--to the _Additional Include Directories_ properties. Click Apply.
@@ -165,6 +152,14 @@ vcpkg install directxtk12:x64-uwp
 > ``arm``, ``arm64``, ``x86``, ``x64``, ``windows``, ``windows-static``, ``windows-static-md``, and ``uwp`` triplets are supported.
 
 > Windows Subsystem for Linux (i.e. ``arm64-linux`` and ``x64-linux``) is not supported.
+
+The **vcpkg** port supports five optional features. The default is to build without *DirectX Tool Kit for Audio* support except UWP which always includes it.
+
+* ``tools``: Installs MakeSpriteFont and xwbtool command-line tools
+* ``spectre``: Builds the library with Spectre-mitigation enabled
+* ``xaudio2-8`` Use XAudio 2.8 for Windows 8.x or later support
+* ``xaudio2-9`` Use XAudio 2.9 for Windows 10/Windows 11
+* ``xaudio2redist`` Use the XAudio2Redist for Windows 7 SP1 or later support
 
 ## CMake
 
