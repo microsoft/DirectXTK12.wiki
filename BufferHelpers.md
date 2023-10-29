@@ -92,6 +92,35 @@ DX::ThrowIfFailed(
 
 See [[Model]] for creating vertex buffers/index buffers from disk files.
 
+# Creating upload resources
+
+For many common upload scenarios, the [[ResourceUploadBatch]] is a useful abstraction for managing an upload heap and resource copies. For direct creation of a resource in a upload heap, you can make use of **CreateUploadBuffer**.
+
+```cpp
+HRESULT CreateUploadBuffer(ID3D12Device* device,
+    const void* ptr,
+    size_t count,
+    size_t stride,
+    ID3D12Resource** pBuffer,
+    D3D12_RESOURCE_STATES initialState = D3D12_RESOURCE_STATE_GENERIC_READ,
+    D3D12_RESOURCE_FLAGS resFlags = D3D12_RESOURCE_FLAG_NONE);
+
+template<typename T>
+HRESULT CreateUploadBuffer(ID3D12Device* device,
+    T const* data,
+    size_t count,
+    ID3D12Resource** pBuffer,
+    D3D12_RESOURCE_STATES initialState = D3D12_RESOURCE_STATE_GENERIC_READ,
+    D3D12_RESOURCE_FLAGS resFlags = D3D12_RESOURCE_FLAG_NONE);
+
+template<typename T>
+HRESULT CreateUploadBuffer(ID3D12Device* device,
+    T const& data,
+    ID3D12Resource** pBuffer,
+    D3D12_RESOURCE_STATES initialState = D3D12_RESOURCE_STATE_GENERIC_READ,
+    D3D12_RESOURCE_FLAGS resFlags = D3D12_RESOURCE_FLAG_NONE);
+```
+
 # Creating textures
 
 The **CreateTextureFromMemory** helpers can be used to create Direct3D 1D, 2D, or 3D texture resources. For the 2D version, you can enable auto-generation of mipmaps.
@@ -153,3 +182,17 @@ CreateShaderResourceView(device, defaultTex.Get(), /*cpuDescriptor*/ );
 ```
 
 See [[DDSTextureLoader]] and [[WICTextureLoader]] for creating textures from disk files.
+
+# Creating unordered access views (UAV)
+
+When creating a texture or loading it from disk, you can specify the `D3D12_RESOURCE_FLAG_ALLOW_UNORDERED_ACCESS` resource flag to enable usage as a UAV. For creating an uninitialized UAV buffer resource, you can make use of **CreateUAVBuffer**.
+
+```cpp
+HRESULT CreateUAVBuffer(ID3D12Device* device,
+    uint64_t bufferSize,
+    ID3D12Resource** pBuffer,
+    D3D12_RESOURCE_STATES initialState = D3D12_RESOURCE_STATE_COMMON,
+    D3D12_RESOURCE_FLAGS additionalResFlags = D3D12_RESOURCE_FLAG_NONE);
+```
+
+
