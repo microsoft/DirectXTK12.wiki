@@ -192,9 +192,16 @@ void MSAAHelper::SizeResources(size_t width, size_t height)
     rtvDesc.Format = m_backBufferFormat;
     rtvDesc.ViewDimension = D3D12_RTV_DIMENSION_TEXTURE2DMS;
 
+#if defined(_MSC_VER) || !defined(_WIN32)
+    auto hCPU = m_rtvDescriptorHeap->GetCPUDescriptorHandleForHeapStart();
+#else
+    D3D12_CPU_DESCRIPTOR_HANDLE hCPU;
+    std::ignore = m_rtvDescriptorHeap->GetCPUDescriptorHandleForHeapStart(&hCPU);
+#endif
+
     m_device->CreateRenderTargetView(
         m_msaaRenderTarget.Get(), &rtvDesc,
-        m_rtvDescriptorHeap->GetCPUDescriptorHandleForHeapStart());
+        hCPU);
 
     if (m_depthBufferFormat != DXGI_FORMAT_UNKNOWN)
     {
@@ -227,9 +234,15 @@ void MSAAHelper::SizeResources(size_t width, size_t height)
         dsvDesc.Format = m_depthBufferFormat;
         dsvDesc.ViewDimension = D3D12_DSV_DIMENSION_TEXTURE2DMS;
 
+#if defined(_MSC_VER) || !defined(_WIN32)
+        hCPU = m_dsvDescriptorHeap->GetCPUDescriptorHandleForHeapStart();
+#else
+        std::ignore = m_dsvDescriptorHeap->GetCPUDescriptorHandleForHeapStart(&hCPU);
+#endif
+
         m_device->CreateDepthStencilView(
             m_msaaDepthStencil.Get(), &dsvDesc,
-            m_dsvDescriptorHeap->GetCPUDescriptorHandleForHeapStart());
+            hCPU);
     }
 
     m_width = width;

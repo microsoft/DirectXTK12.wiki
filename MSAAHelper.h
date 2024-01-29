@@ -13,6 +13,9 @@
 
 #include <wrl/client.h>
 
+#include <tuple>
+
+
 namespace DX
 {
     class MSAAHelper
@@ -48,11 +51,23 @@ namespace DX
 
         D3D12_CPU_DESCRIPTOR_HANDLE GetMSAARenderTargetView() const noexcept
         {
+#if defined(_MSC_VER) || !defined(_WIN32)
             return m_rtvDescriptorHeap->GetCPUDescriptorHandleForHeapStart();
+#else
+            D3D12_CPU_DESCRIPTOR_HANDLE hCPU;
+            std::ignore = m_rtvDescriptorHeap->GetCPUDescriptorHandleForHeapStart(&hCPU);
+            return hCPU;
+#endif
         }
         D3D12_CPU_DESCRIPTOR_HANDLE GetMSAADepthStencilView() const noexcept
         {
+#if defined(_MSC_VER) || !defined(_WIN32)
             return m_dsvDescriptorHeap->GetCPUDescriptorHandleForHeapStart();
+#else
+            D3D12_CPU_DESCRIPTOR_HANDLE hCPU;
+            std::ignore = m_dsvDescriptorHeap->GetCPUDescriptorHandleForHeapStart(&hCPU);
+            return hCPU;
+#endif
         }
 
         void SetClearColor(DirectX::FXMVECTOR color)
