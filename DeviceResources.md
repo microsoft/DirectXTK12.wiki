@@ -60,7 +60,7 @@ The DeviceResources constructor takes a number of defaulted parameters to contro
 
 If ``depthBufferFormat`` is set to ``DXGI_FORMAT_UNKNOWN``, then no depth/stencil buffer is created. This defaults to ``DXGI_FORMAT_D32_FORMAT``.
 
-The ``backBufferCount`` defaults to 2, but in some cases you may want to override it to use 3. Larger numbers would be quite unusual and are not recommended.
+The ``backBufferCount`` defaults to 2, but in some cases you may want to override it to use 3. Larger numbers would be quite unusual and are not recommended or supported by this implementation.
 
 The ``minFeatureLevel`` defaults to 11.0. This will work with all DirectX 12 capable hardware. You can specify a higher [hardware level](https://docs.microsoft.com/windows/win32/direct3d12/hardware-feature-levels) if you want to take a hard dependency on additional capabilities.
 
@@ -72,7 +72,7 @@ The ``flags`` parameter is covered below in *Device Options*.
 
 * **CreateWindowSizeDependentResources**: Creates the resources that depend on the windows size. This function can be called more than once.
 
-* **SetWindow**: Sets the native window handle and initial width/height.
+* **SetWindow**: Sets the native window handle and initial width/height. *Must be called before creating the windows dependent resources*.
 
 * **WindowSizeChanged**: Sets a new width/height for the window which calls ``CreateWindowSizeDependentResources`` again if the size is different.
 
@@ -82,7 +82,7 @@ The ``flags`` parameter is covered below in *Device Options*.
 
 * **Present**: Transitions the backbuffer to ``D3D12_RESOURCE_STATE_PRESENT``, Presents the current backbuffer, and swaps buffers. The ``beforeState`` defaults to ``D3D12_RESOURCE_STATE_RENDER_TARGET``. If you pass ``D3D12_RESOURCE_STATE_PRESENT``, then no transition barrier is inserted.
 
-* **WaitForGpu**: Suspends execution until the GPU reaches a fence to indicate it has processed the command-queue.
+* **WaitForGpu**: Suspends the CPU thread execution until the GPU reaches a fence to indicate it has processed the command-queue.
 
 > See [[Resource Barriers]] for more on the parameters for **Prepare** and **Present**.
 
@@ -130,7 +130,13 @@ The ``flags`` parameter is covered below in *Device Options*.
 
 * ``c_AllowTearing``: Enable [variable refresh rate](https://docs.microsoft.com/windows/win32/direct3ddxgi/variable-refresh-rate-displays) (a.k.a. NVIDIA’s G-SYNC, AMD’s FreeSync, and VESA DisplayPort Adaptive-Sync) if supported.
 * ``c_EnableHDR``: Enable [HDR10 output](https://docs.microsoft.com/windows/win32/direct3darticles/high-dynamic-range) if supported. See [below](https://github.com/Microsoft/DirectXTK/wiki/DeviceResources#wide-gamut-hdr-rendering).
-* ``c_Enable4K_UHD`` (Xbox One XDK / Microsoft GDKX only): Enable 4k swapchain if supported, otherwise use 1080p.
+* ``c_ReverseDepth``: Clear the depth-buffer to 1 instead of 0.
+
+## Xbox only
+* ``c_EnableQHD``: Enable 1440p swapchain if supported, otherwise use 1080p.
+* ``c_Enable4K_UHD``: Enable 4k swapchain if supported, otherwise use 1440p (if enabled) or 1080p.
+* ``c_GeometryShaders``, ``c_TessellationShaders``, ``c_AmplificationShaders``, ``c_EnableDXR``: Enables various Direct3D features or disables them if not requested to save memory.
+* ``c_ColorDcc``, ``c_DepthTcc``: Enables some Xbox-specific extension flags for the color/depth-buffer.
 
 # Threading model
 
@@ -167,7 +173,9 @@ This platform also uses an additional methods:
 ## Xbox
 The Xbox One XDK version of **DeviceResources** does not include the 'device lost' handling, and always uses a fixed back-buffer size. The DR version for Xbox One also uses ``DXGIX_SWAP_CHAIN_FLAG_QUANTIZATION_RGB_FULL`` rather than ``DXGIX_SWAP_CHAIN_MATCH_XBOX360_AND_PC``.
 
-The Microsoft GDKX version of **DeviceResources** is included in the standard project templates. As with the Xbox One XDK version, there's no 'device lost' handling required for Xbox.
+The Microsoft GDKX version of **DeviceResources** is included in the standard project templates. As with the Xbox One XDK version, there's no 'device lost' handling required for Xbox. The GDKX platform uses PresentX, so the method **WaitForOrigin** has to be called each frame loop typically just before processing input. **SetClearColor** is used to optimize the swapchain color buffer.
+
+The Xbox variant also has **Suspend** and **Resume** helper methods for proper GPU behavior under Process Lifetime Management (PLM).
 
 # Notes
 Since the ``DeviceResources`` class is now in it's own file and no longer directly impacts the readability of the rest of the template, it has a few enhancements compared to the handling in non-DR templates.
