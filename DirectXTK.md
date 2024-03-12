@@ -161,6 +161,18 @@ The **vcpkg** port supports five optional features. The default is to build with
 * ``xaudio2-9`` Use XAudio 2.9 for Windows 10/Windows 11
 * ``xaudio2redist`` Use the XAudio2Redist for Windows 7 SP1 or later support
 
+For Xbox Series X|S with the *Microsoft GDK with Xbox Extensions* installed:
+
+```
+./vcpkg install directxtk12:x64-xbox-scarlett
+```
+
+For Xbox One with the *Microsoft GDK with Xbox Extensions* installed:
+
+```
+./vcpkg install directxtk12:x64-xbox-xboxone
+```
+
 ## CMake
 
 You can reference the *DirectX Tool Kit* CMake package using:
