@@ -102,7 +102,6 @@ HRESULT CreateUploadBuffer(ID3D12Device* device,
     size_t count,
     size_t stride,
     ID3D12Resource** pBuffer,
-    D3D12_RESOURCE_STATES initialState = D3D12_RESOURCE_STATE_GENERIC_READ,
     D3D12_RESOURCE_FLAGS resFlags = D3D12_RESOURCE_FLAG_NONE);
 
 template<typename T>
@@ -110,16 +109,16 @@ HRESULT CreateUploadBuffer(ID3D12Device* device,
     T const* data,
     size_t count,
     ID3D12Resource** pBuffer,
-    D3D12_RESOURCE_STATES initialState = D3D12_RESOURCE_STATE_GENERIC_READ,
     D3D12_RESOURCE_FLAGS resFlags = D3D12_RESOURCE_FLAG_NONE);
 
 template<typename T>
 HRESULT CreateUploadBuffer(ID3D12Device* device,
     T const& data,
     ID3D12Resource** pBuffer,
-    D3D12_RESOURCE_STATES initialState = D3D12_RESOURCE_STATE_GENERIC_READ,
     D3D12_RESOURCE_FLAGS resFlags = D3D12_RESOURCE_FLAG_NONE);
 ```
+
+> There is no `initialState` parameter since the only valid state for upload buffers is `D3D12_RESOURCE_STATE_GENERIC_READ`
 
 # Creating textures
 
