@@ -1,5 +1,7 @@
 http://go.microsoft.com/fwlink/?LinkID=615561
 
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/8940/badge)](https://www.bestpractices.dev/projects/8940)
+
 [![GitHub All Releases](https://img.shields.io/github/downloads/Microsoft/DirectXTK12/total?style=for-the-badge) ![GitHub Release Date](https://img.shields.io/github/release-date/Microsoft/DirectXTK12?style=for-the-badge)](https://github.com/microsoft/DirectXTK12/releases/latest)
 
 [![Nuget UWP](https://img.shields.io/nuget/dt/directxtk12_uwp?label=NuGet%20%28UWP%29&style=for-the-badge)](https://www.nuget.org/packages/directxtk12_uwp/) [![Nuget Win32](https://img.shields.io/nuget/dt/directxtk12_desktop_2019?label=NuGet%20%28Win32%29&style=for-the-badge)](https://www.nuget.org/packages/directxtk12_desktop_2019/) [![Nuget VS 2017](https://img.shields.io/nuget/dt/directxtk12_desktop_2017?label=NuGet%20%28VS%202017%29&style=for-the-badge)](https://www.nuget.org/packages/directxtk12_desktop_2017/)
