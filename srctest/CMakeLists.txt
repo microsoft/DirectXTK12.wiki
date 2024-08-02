@@ -26,6 +26,8 @@ elseif(CMAKE_GENERATOR_PLATFORM MATCHES "^[Aa][Rr][Mm]$")
     set(DIRECTX_ARCH arm)
 elseif(CMAKE_GENERATOR_PLATFORM MATCHES "^[Aa][Rr][Mm]64$")
     set(DIRECTX_ARCH arm64)
+elseif(CMAKE_GENERATOR_PLATFORM MATCHES "^[Aa][Rr][Mm]64EC$")
+    set(DIRECTX_ARCH arm64ec)
 elseif(CMAKE_VS_PLATFORM_NAME_DEFAULT MATCHES "^[Ww][Ii][Nn]32$")
     set(DIRECTX_ARCH x86)
 elseif(CMAKE_VS_PLATFORM_NAME_DEFAULT MATCHES "^[Xx]64$")
@@ -34,6 +36,8 @@ elseif(CMAKE_VS_PLATFORM_NAME_DEFAULT MATCHES "^[Aa][Rr][Mm]$")
     set(DIRECTX_ARCH arm)
 elseif(CMAKE_VS_PLATFORM_NAME_DEFAULT MATCHES "^[Aa][Rr][Mm]64$")
     set(DIRECTX_ARCH arm64)
+elseif(CMAKE_VS_PLATFORM_NAME_DEFAULT MATCHES "^[Aa][Rr][Mm]64EC$")
+    set(DIRECTX_ARCH arm64ec)
 endif()
 
 add_executable(${PROJECT_NAME}
@@ -45,6 +49,7 @@ add_executable(${PROJECT_NAME}
     pch.h)
 
 set(BUILD_XAUDIO_WIN10 OFF CACHE BOOL "Build for XAudio 2.9" FORCE)
+set(BUILD_TESTING OFF)
 add_subdirectory(${CMAKE_SOURCE_DIR}/../../../DirectXTK12 ${CMAKE_BINARY_DIR}/bin/CMake/DirectXTK)
 target_link_libraries(${PROJECT_NAME} PRIVATE DirectXTK12 d3d12.lib dxguid.lib)
 
