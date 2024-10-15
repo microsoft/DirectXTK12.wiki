@@ -4,7 +4,12 @@
 * Windows 11
 * Windows 10
 * Xbox One
-* Xbox Series X|S
+* Xbox Series X\|S
+
+# Architecture
+* x86
+* x64
+* ARM64
 
 # For Development
 * Visual Studio 2022
