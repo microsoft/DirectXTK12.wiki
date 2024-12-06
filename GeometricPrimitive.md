@@ -12,7 +12,7 @@
 * Sphere (uv or geodesic)
 * Teapot (a.k.a. the [Utah teapot](https://wikipedia.org/wiki/Utah_teapot))
 * Tetrahedron (a.k.a. triangular pyramid)
-* Torus
+* Torus (a.k.a. a [doughnut](https://en.wikipedia.org/wiki/Torus))
 
 ![GeometricPrimitive Example](https://github.com/Microsoft/DirectXTK/wiki/images/GeometricPrimitiveExample.png)
 
