@@ -3,7 +3,7 @@
 
 ﻿This is a helper for drawing simple geometric shapes including texture coordinates and surface normals.
 
-* Box/Cube
+* Box/Cube (a.k.a. hexahedron)
 * Cone
 * Cylinder
 * Dodecahedron
