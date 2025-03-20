@@ -24,13 +24,24 @@ Loads a ``.DDS`` file assuming the image of the file is located in a memory buff
 HRESULT CreateDDSTextureFromMemory(
     ID3D12Device* device,
     ResourceUploadBatch& resourceUpload,
-    const uint8_t* ddsData,
-    size_t ddsDataSize,
+    const uint8_t* ddsData, size_t ddsDataSize,
     ID3D12Resource** texture,
     bool generateMipsIfMissing = false,
     size_t maxsize = 0,
-    DDS_ALPHA_MODE* alphaMode = nullptr,
-    bool* isCubeMap = nullptr);
+    DDS_ALPHA_MODE* alphaMode = nullptr, bool* isCubeMap = nullptr);
+```
+
+For C++17 or later:
+
+```cpp
+HRESULT CreateDDSTextureFromMemory(
+    ID3D12Device* device,
+    ResourceUploadBatch& resourceUpload,
+    const std::byte* ddsData, size_t ddsDataSize,
+    ID3D12Resource** texture,
+    bool generateMipsIfMissing = false,
+    size_t maxsize = 0,
+    DDS_ALPHA_MODE* alphaMode = nullptr, bool* isCubeMap = nullptr);
 ```
 
 ## CreateDDSTextureFromFile
@@ -44,8 +55,7 @@ HRESULT CreateDDSTextureFromFile(
     ID3D12Resource** texture,
     bool generateMipsIfMissing = false,
     size_t maxsize = 0,
-    DDS_ALPHA_MODE* alphaMode = nullptr,
-    bool* isCubeMap = nullptr);
+    DDS_ALPHA_MODE* alphaMode = nullptr, bool* isCubeMap = nullptr);
 ```
 
 ## CreateDDSTextureFromMemoryEx, CreateDDSTextureFromFileEx
@@ -57,25 +67,20 @@ There is also a _loadFlags_ parameter. The flags are ``DDS_LOADER_DEFAULT``, ``D
 HRESULT CreateDDSTextureFromMemoryEx(
     ID3D12Device* device,
     ResourceUploadBatch& resourceUpload,
-    const uint8_t* ddsData,
-    size_t ddsDataSize,
+    const uint8_t* ddsData, size_t ddsDataSize,
     size_t maxsize,
-    D3D12_RESOURCE_FLAGS resFlags,
-    DDS_LOADER_FLAGS loadFlags,
+    D3D12_RESOURCE_FLAGS resFlags, DDS_LOADER_FLAGS loadFlags,
     ID3D12Resource** texture,
-    DDS_ALPHA_MODE* alphaMode = nullptr,
-    bool* isCubeMap = nullptr);
+    DDS_ALPHA_MODE* alphaMode = nullptr, bool* isCubeMap = nullptr);
 
 HRESULT CreateDDSTextureFromFileEx(
     ID3D12Device* device,
     ResourceUploadBatch& resourceUpload,
     const wchar_t* szFileName,
     size_t maxsize,
-    D3D12_RESOURCE_FLAGS resFlags,
-    DDS_LOADER_FLAGS loadFlags,
+    D3D12_RESOURCE_FLAGS resFlags, DDS_LOADER_FLAGS loadFlags,
     ID3D12Resource** texture,
-    DDS_ALPHA_MODE* alphaMode = nullptr,
-    bool* isCubeMap = nullptr);
+    DDS_ALPHA_MODE* alphaMode = nullptr, bool* isCubeMap = nullptr);
 ```
 
 The  ``DDS_LOADER_FORCE_SRGB`` flag provides an option for working around gamma issues with content that is in the sRGB or similar color space but is not encoded explicitly as an SRGB format. This will force the resource format be one of the of ``DXGI_FORMAT_*_SRGB`` formats if it exist. Note that no pixel data conversion takes place. The ``DDS_LOADER_IGNORE_SRGB`` flag does the opposite; it will force the resource format to not have the ``_*_SRGB`` version.
@@ -85,6 +90,19 @@ The  ``DDS_LOADER_MIP_AUTOGEN`` is the same as the *generateMipsIfMissing* param
 The ``DDS_LOADER_MIP_RESERVE`` flag is used to create the extra mipchains but leave them uninitialized. This is useful if your application will do the auto-generation through it's own implementation.
 
 > The ``loadFlags`` parameter was previously ``bool forceSRGB`` and ``bool generateMipsIfMissing``.
+
+For C++17 or later:
+
+```cpp
+HRESULT CreateDDSTextureFromMemoryEx(
+    ID3D12Device* device,
+    ResourceUploadBatch& resourceUpload,
+    const std::byte* ddsData, size_t ddsDataSize,
+    size_t maxsize,
+    D3D12_RESOURCE_FLAGS resFlags, DDS_LOADER_FLAGS loadFlags,
+    ID3D12Resource** texture,
+    DDS_ALPHA_MODE* alphaMode = nullptr, bool* isCubeMap = nullptr)
+```
 
 # Non-upload versions
 The ``Create`` loaders rely on the [[ResourceUploadBatch]] class to manage the GPU upload. For applications where you want to handle the upload directly, you can make use of:
@@ -115,8 +133,7 @@ HRESULT LoadDDSTextureFromMemoryEx(
     const uint8_t* ddsData,
     size_t ddsDataSize,
     size_t maxsize,
-    D3D12_RESOURCE_FLAGS resFlags,
-    DDS_LOADER_FLAGS loadFlags,
+    D3D12_RESOURCE_FLAGS resFlags, DDS_LOADER_FLAGS loadFlags,
     ID3D12Resource** texture,
     std::vector<D3D12_SUBRESOURCE_DATA>& subresources,
     DDS_ALPHA_MODE* alphaMode = nullptr,
@@ -126,8 +143,7 @@ HRESULT LoadDDSTextureFromFileEx(
     ID3D12Device* d3dDevice,
     const wchar_t* szFileName,
     size_t maxsize,
-    D3D12_RESOURCE_FLAGS resFlags,
-    DDS_LOADER_FLAGS loadFlags,
+    D3D12_RESOURCE_FLAGS resFlags, DDS_LOADER_FLAGS loadFlags,
     ID3D12Resource** texture,
     std::unique_ptr<uint8_t[]>& ddsData,
     std::vector<D3D12_SUBRESOURCE_DATA>& subresources,
@@ -140,6 +156,27 @@ These functions create the texture resource and return the initialization data i
 Note these functions don't support mipmaps generation, but do support reserving space for mipmaps.
 
 > The ``Create`` functions are not included in the stand-alone copy of DDSTextureLoader12 that is included with [DirectXTex](https://github.com/Microsoft/DirectXTex), only the ``Load`` functions.
+
+For C++17 or later:
+
+```cpp
+HRESULT LoadDDSTextureFromMemory(
+    ID3D12Device* device,
+    const std::byte* ddsData, size_t ddsDataSize,
+    ID3D12Resource** texture,
+    std::vector<D3D12_SUBRESOURCE_DATA>& subresources,
+    size_t maxsize = 0,
+    DDS_ALPHA_MODE* alphaMode = nullptr, bool* isCubeMap = nullptr)
+
+HRESULT LoadDDSTextureFromMemoryEx(
+    ID3D12Device* device,
+    const std::byte* ddsData, size_t ddsDataSize,
+    size_t maxsize,
+    D3D12_RESOURCE_FLAGS resFlags, DDS_LOADER_FLAGS loadFlags,
+    ID3D12Resource** texture,
+    std::vector<D3D12_SUBRESOURCE_DATA>& subresources,
+    DDS_ALPHA_MODE* alphaMode = nullptr, bool* isCubeMap = nullptr);
+```
 
 # Parameters
 For cubemaps, this is indicated by the return value of _isCubeMap_ since there's no DirectX resource flag related to cubemaps vs. standard texture arrays in Direct3D 12.
@@ -324,12 +361,12 @@ DX::ThrowIfFailed(hr);
 auto desc = res->GetDesc();
 ```
 
-``desc.Dimension`` is ``D3D12_RESOURCE_DIMENSION_TEXTURE1D``, ``D3D12_RESOURCE_DIMENSION_TEXTURE2D``, or ``D3D12_RESOURCE_DIMENSION_TEXTURE3D``.  
-``desc.Width`` is the texture width in pixels (of the top most mip level)  
-``desc.Height`` is the texture height in pixels (of the top most mip level) for 2D and 3D textures  
-``desc.DepthOrArraySize`` is the number of textures in the array (or 1 if this not an array) for 1D and 2D textures. It is the texture depth (of the top most level) for 3D textures.  
-``desc.MipLevels`` is the number of mip levels (or 1 if there are no mips)  
-``desc.Format`` is the DXGI format of the texture resource
+* ``desc.Dimension`` is ``D3D12_RESOURCE_DIMENSION_TEXTURE1D``, ``D3D12_RESOURCE_DIMENSION_TEXTURE2D``, or ``D3D12_RESOURCE_DIMENSION_TEXTURE3D``.
+* ``desc.Width`` is the texture width in pixels (of the top most mip level)
+* ``desc.Height`` is the texture height in pixels (of the top most mip level) for 2D and 3D textures
+* ``desc.DepthOrArraySize`` is the number of textures in the array (or 1 if this not an array) for 1D and 2D textures. It is the texture depth (of the top most level) for 3D textures.
+* ``desc.MipLevels`` is the number of mip levels (or 1 if there are no mips)
+* ``desc.Format`` is the DXGI format of the texture resource
 
 # DDS Files
 This function loads both traditional and FourCC "DX10" variant ``.DDS`` files.
@@ -354,4 +391,4 @@ The ``Load`` functions are fully asynchronous.
 
 [Chapter 24. The Importance of Being Linear](https://developer.nvidia.com/gpugems/gpugems3/part-iv-image-effects/chapter-24-importance-being-linear), GPU Gems 3
 
-[Gamma-correct rendering](https://blog.molecular-matters.com/2011/11/21/gamma-correct-rendering/)   
+[Gamma-correct rendering](https://blog.molecular-matters.com/2011/11/21/gamma-correct-rendering/)

@@ -24,11 +24,9 @@ These are equivalent to the same functions in _DDSTextureLoader_.
 ```cpp
 HRESULT CreateDDSTextureFromMemory(
     ID3D12Device* d3dDevice,
-    const uint8_t* ddsData,
-    size_t ddsDataSize,
+    const uint8_t* ddsData, size_t ddsDataSize,
     ID3D12Resource** texture,
-    void** grfxMemory,
-    DDS_ALPHA_MODE* alphaMode = nullptr,
+    void** grfxMemory, DDS_ALPHA_MODE* alphaMode = nullptr,
     bool forceSRGB = false,
     bool* isCubeMap = nullptr);
 
@@ -36,13 +34,24 @@ HRESULT CreateDDSTextureFromFile(
     ID3D12Device* d3dDevice,
     const wchar_t* szFileName,
     ID3D12Resource** texture,
-    void** grfxMemory,
-    DDS_ALPHA_MODE* alphaMode = nullptr,
+    void** grfxMemory, DDS_ALPHA_MODE* alphaMode = nullptr,
     bool forceSRGB = false,
     bool* isCubeMap = nullptr);
 ```
 
 > There is no need to explictly 'upload' the texture data because the texture data is referenced 'in place' via the Unified Memory Architecture (UMA) of Xbox One.
+
+For C++17 or later:
+
+```cpp
+HRESULT CreateDDSTextureFromMemory(
+    ID3D12Device* device,
+    const std::byte* ddsData, size_t ddsDataSize,
+    ID3D12Resource** texture,
+    void** grfxMemory, DDS_ALPHA_MODE* alphaMode = nullptr,
+    bool forceSRGB = false,
+    bool* isCubeMap = nullptr);
+```
 
 # Parameters
 The _grfxMemory_ is returned as a pointer to the video memory which the caller is responsible for releasing with **FreeDDSTextureMemory**:

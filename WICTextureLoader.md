@@ -46,8 +46,19 @@ Loads a WIC-supported bitmap file from a memory buffer. It creates a Direct3D 12
 HRESULT CreateWICTextureFromMemory(
     ID3D12Device* d3dDevice,
     ResourceUploadBatch& resourceUpload,
-    const uint8_t* wicData,
-    size_t wicDataSize,
+    const uint8_t* wicData, size_t wicDataSize,
+    ID3D12Resource** texture,
+    bool generateMips = false,
+    size_t maxsize = 0);
+```
+
+For C++17 or later:
+
+```cpp
+HRESULT CreateWICTextureFromMemory(
+    ID3D12Device* device,
+    ResourceUploadBatch& resourceUpload,
+    const std::byte* wicData, size_t wicDataSize,
     ID3D12Resource** texture,
     bool generateMips = false,
     size_t maxsize = 0);
@@ -75,11 +86,9 @@ There is also a _loadFlags_ parameter. The flags are ``WIC_LOADER_DEFAULT``, ``W
 HRESULT CreateWICTextureFromMemoryEx(
     ID3D12Device* d3dDevice,
     ResourceUploadBatch& resourceUpload,
-    const uint8_t* wicData,
-    size_t wicDataSize,
+    const uint8_t* wicData, size_t wicDataSize,
     size_t maxsize,
-    D3D12_RESOURCE_FLAGS resFlags,
-    WIC_LOADER_FLAGS loadFlags,
+    D3D12_RESOURCE_FLAGS resFlags, WIC_LOADER_FLAGS loadFlags,
     ID3D12Resource** texture);
 
 HRESULT CreateWICTextureFromFileEx(
@@ -87,8 +96,7 @@ HRESULT CreateWICTextureFromFileEx(
     ResourceUploadBatch& resourceUpload,
     const wchar_t* szFileName,
     size_t maxsize,
-    D3D12_RESOURCE_FLAGS resFlags,
-    WIC_LOADER_FLAGS loadFlags,
+    D3D12_RESOURCE_FLAGS resFlags, WIC_LOADER_FLAGS loadFlags,
     ID3D12Resource** texture);
 ```
 
@@ -104,17 +112,75 @@ The ``WIC_LOADER_FORCE_RGBA32`` flag is explained under *Pixel format conversion
 
 > The ``loadFlags`` parameter was previously ``bool forceSRGB`` and ``bool generateMips``.
 
+For C++17 or later:
+
+```cpp
+HRESULT CreateWICTextureFromMemoryEx(
+    ID3D12Device* device,
+    ResourceUploadBatch& resourceUpload,
+    const std::byte* wicData, size_t wicDataSize,
+    size_t maxsize,
+    D3D12_RESOURCE_FLAGS resFlags, WIC_LOADER_FLAGS loadFlags,
+    ID3D12Resource** texture);
+```
+
 # Non-upload versions
 The ``Create`` functions rely on the [[ResourceUploadBatch]] class to manage the GPU upload. For applications where you want to handle the upload directly, you can make use of:
 
-* *LoadWICTextureFromMemory*
-* *LoadWICTextureFromFile*
-* *LoadWICTextureFromMemoryEx*
-* *LoadWICTextureFromFileEx*
+```cpp
+HRESULT LoadWICTextureFromMemory(
+    ID3D12Device* device,
+    const uint8_t* wicData, size_t wicDataSize,
+    ID3D12Resource** texture,
+    std::unique_ptr<uint8_t[]>& decodedData, D3D12_SUBRESOURCE_DATA& subresource,
+    size_t maxsize = 0);
+
+HRESULT LoadWICTextureFromFile(
+    ID3D12Device* device,
+    const wchar_t* szFileName,
+    ID3D12Resource** texture,
+    std::unique_ptr<uint8_t[]>& decodedData, D3D12_SUBRESOURCE_DATA& subresource,
+    size_t maxsize = 0);
+
+HRESULT LoadWICTextureFromMemoryEx(
+    ID3D12Device* device,
+    const uint8_t* wicData, size_t wicDataSize,
+    size_t maxsize,
+    D3D12_RESOURCE_FLAGS resFlags, WIC_LOADER_FLAGS loadFlags,
+    ID3D12Resource** texture,
+    std::unique_ptr<uint8_t[]>& decodedData, D3D12_SUBRESOURCE_DATA& subresource);
+
+HRESULT LoadWICTextureFromFileEx(
+    ID3D12Device* device,
+    const wchar_t* szFileName,
+    size_t maxsize,
+    D3D12_RESOURCE_FLAGS resFlags, WIC_LOADER_FLAGS loadFlags,
+    ID3D12Resource** texture,
+    std::unique_ptr<uint8_t[]>& decodedData, D3D12_SUBRESOURCE_DATA& subresource);
+```
 
 These functions create the texture resource and return the initialization data in ``decodedData`` which is pointed into by ``subresource``. They don't support mipmaps generation, but do support reserving space for mipmaps.
 
 > The ``Create`` functions are not included in the stand-alone copy of WICTextureLoader12 that is included with [DirectXTex](https://github.com/Microsoft/DirectXTex), only the ``Load`` functions.
+
+For C++17 or later:
+
+```cpp
+HRESULT LoadWICTextureFromMemory(
+    ID3D12Device* device,
+    const std::byte* wicData, size_t wicDataSize,
+    ID3D12Resource** texture,
+    std::unique_ptr<uint8_t[]>& decodedData, D3D12_SUBRESOURCE_DATA& subresource,
+    size_t maxsize = 0);
+
+HRESULT LoadWICTextureFromMemoryEx(
+    ID3D12Device* device,
+    std::byte* wicData, size_t wicDataSize,
+    size_t maxsize,
+    D3D12_RESOURCE_FLAGS resFlags, WIC_LOADER_FLAGS loadFlags,
+    ID3D12Resource** texture,
+    std::unique_ptr<uint8_t[]>& decodedData, D3D12_SUBRESOURCE_DATA& subresource);
+```
 
 # Parameters
 To automatically generate mipmaps, set the _generateMips_ parameter to true or set _loadFlags_ to ``WIC_LOADER_MIP_AUTOGEN``. Note that automatic mipmap generation for Direct3D 12 is not supported by the runtime or driver, and is implemented in [[ResourceUploadBatch]].
@@ -273,11 +339,11 @@ DX::ThrowIfFailed(hr);
 auto desc = res->GetDesc();
 ```
 
-``desc.Width`` is the texture width in pixels (of the top most mip level)  
-``desc.Height`` is the texture height in pixels (of the top most mip level)  
-``desc.MipLevels`` is the number of mip levels (or 1 if there are no mips)  
-``desc.DepthOrArraySize`` is the number of textures in the array (or 1 if this not an array)  
-``desc.Format`` is the DXGI format of the texture resource
+* ``desc.Width`` is the texture width in pixels (of the top most mip level)
+* ``desc.Height`` is the texture height in pixels (of the top most mip level)
+* ``desc.MipLevels`` is the number of mip levels (or 1 if there are no mips)
+* ``desc.DepthOrArraySize`` is the number of textures in the array (or 1 if this not an array)
+* ``desc.Format`` is the DXGI format of the texture resource
 
 # Further reading
 [[Textures]]
@@ -288,4 +354,4 @@ auto desc = res->GetDesc();
 
 [Chapter 24. The Importance of Being Linear](https://developer.nvidia.com/gpugems/gpugems3/part-iv-image-effects/chapter-24-importance-being-linear), GPU Gems 3
 
-[Gamma-correct rendering](https://blog.molecular-matters.com/2011/11/21/gamma-correct-rendering/)   
+[Gamma-correct rendering](https://blog.molecular-matters.com/2011/11/21/gamma-correct-rendering/)
