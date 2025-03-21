@@ -393,10 +393,10 @@ Build and run, and you'll see the 2D triangle drawn with dynamic lighting effect
 ![Screenshot of lit triangle](https://github.com/Microsoft/DirectXTK/wiki/images/screenshotTriangleLit.PNG)
 
 ## Technical notes
-* The tangent-space normal map used here was generated from a [height map](https://github.com/Microsoft/DirectXTK/wiki/media/rocks_NM_height.dds) using [texconv](https://github.com/microsoft/DirectXTex/wiki/Texconv)'s ``-nmap`` feature.
+* The tangent-space normal map used here was generated from a [height map](https://github.com/Microsoft/DirectXTK/wiki/media/rocks_NM_height.dds) using [texconv](https://github.com/microsoft/DirectXTex/wiki/Texconv)'s ``--normal-map`` feature.
 
 ```
-texconv rocks_NM_height.dds -nmap l -nmapamp 4
+texconv rocks_NM_height.dds --normal-map l --normal-map-amplitude 4
 ```
 
 > In versions of the toolkit before August 2020, the creation of the normal map effect would be: ``m_effect = std::make_unique<NormalMapEffect>(device, EffectFlags::None, pd, false);`` The ``false`` on the ``NormalMapEffect`` constructor is because we are not providing a specular map texture. With newer versions of the tool kit, use of a specular map is instead opt-in via the ``EffectFlags::Specular``.

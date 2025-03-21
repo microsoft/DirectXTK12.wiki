@@ -173,7 +173,7 @@ For this tutorial, we will instead make of use of the [DirectXTex](http://go.mic
 Then run the following command-line:
 
 ```
-texconv cat.png -pmalpha -m 1 -f BC3_UNORM
+texconv cat.png --premultiplied-alpha -m 1 -f BC3_UNORM
 ```
 
 Then from the top menu in Visual Studio select **Project** / **Add Existing Item...**. Select [cat.dds](https://github.com/Microsoft/DirectXTK/wiki/media/cat.dds) and click "OK".
@@ -186,7 +186,7 @@ DX::ThrowIfFailed(
         m_texture.ReleaseAndGetAddressOf()));
 ```
 
-Note that since we used the option ``-pmalpha``, we should also make sure we change back using premultipled alpha because our "cat.dds" has premultiplied alpha in it.
+Note that since we used the option ``--premultiplied-alpha``, we should also make sure we change back using premultipled alpha because our "cat.dds" has premultiplied alpha in it.
 
 In **Game.cpp**, modify ``SpriteBatchPipelineStateDescription`` in **CreateDeviceDependentResources**:
 
@@ -200,9 +200,9 @@ Build and run we are rendering our 'clean' cat with premultiplied alpha:
 
 ## Technical notes
 
-* The switch ``-pmalpha`` causes the **texconv** command-line tool to convert the image to premultiplied alpha before saving the ``.dds`` file. This assumes the source image is in straight-alpha.
+* The switch ``--premultiplied-alpha`` causes the **texconv** command-line tool to convert the image to premultiplied alpha before saving the ``.dds`` file. This assumes the source image is in straight-alpha.
 * The switch ``-m 1`` disables the generation of _mipmaps_ for the image. By default, the tool generates a full set of mipmaps when converting to a ``.dds``, but since our source image is not a power of two in width & height, it also generates a warning message about use with feature level 9.x devices. For standard sprites, we typically do not make use of _mipmaps_. For DirectX 12, you can also use ``-fl 11.0`` to remove the warning.
-* The switch ``-f BC3_UNORM`` selects the ``DXGI_FORMAT_BC3_UNORM`` format for the resulting ``.dds`` file. In combination with the ``-pmalpha`` switch, this results in the "DXT4" [block-compression format](https://walbourn.github.io/direct3d-11-textures-and-block-compression/) being used.
+* The switch ``-f BC3_UNORM`` selects the ``DXGI_FORMAT_BC3_UNORM`` format for the resulting ``.dds`` file. In combination with the ``--premultiplied-alpha`` switch, this results in the "DXT4" [block-compression format](https://walbourn.github.io/direct3d-11-textures-and-block-compression/) being used.
 
 # Rotating a sprite
 
