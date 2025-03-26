@@ -7,7 +7,7 @@ This loader does not support array textures, 1D textures, 3D volume textures, cu
 
 [[DDSTextureLoader]] is recommended for fully "precooked" textures for maximum performance and image quality, but this loader can be useful for creating simple 2D texture from standard image files at runtime.
 
-> On  Windows 10, you can load simple 2D textures in BC1, BC2, or BC3 pixel format ``DDS`` files using WIC as there is a basic DDS built-in codec present. All other pixel formats and resource types will fail, and you'll get ``WINCODEC_ERR_COMPONENTNOTFOUND`` on older versions of Windows trying to use WICTextureLoader to load ``DDS`` files. Use [[DDSTextureLoader]] instead.
+> On Windows 10 and Windows 11, you can load simple 2D textures in BC1, BC2, or BC3 pixel format ``DDS`` files using WIC as there is a basic DDS built-in codec present. All other pixel formats and resource types will fail, and you'll get ``WINCODEC_ERR_COMPONENTNOTFOUND`` on older versions of Windows trying to use WICTextureLoader to load ``DDS`` files. Use [[DDSTextureLoader]] instead.
 
 > A standalone version is included in [DirectXTex](https://github.com/microsoft/DirectXTex/tree/main/WICTextureLoader) for Direct3D 9, Direct3D 11, and Direct3D 12. Be sure to add both the ``h`` and ``cpp`` file to your project.
 
@@ -312,7 +312,7 @@ If the format is unsupported for auto-gen mipmaps by the device or if a copy com
 WICTextureLoader cannot load ``.TGA``/``.HDR`` files unless the system has a 3rd party WIC codec installed. You must use the [DirectXTex library](http://go.microsoft.com/fwlink/?LinkId=248926) for ``TGA``/``HDR`` file format support without relying on an add-on WIC codec.
 
 # WIC2
-Since WIC2 is available on Windows 10, it is always used by DirectX Tool Kit for DirectX 12.
+Since WIC2 is available on Windows 10 and Windows 11, it is always used by DirectX Tool Kit for DirectX 12.
 
 See [Windows Imaging Component and Windows 8](https://walbourn.github.io/windows-imaging-component-and-windows-8/)
 
