@@ -39,7 +39,7 @@ For an overview of *DirectX Tool Kit for Audio*, see these blog posts: [December
 [[Utilities]]
 
 # DirectX 11
-DirectX 11 is supported on Windows 7, Windows 8.1, Windows 10, and Windows 11. Use of DirectX 11 for beginners is highly recommended. A version of _DirectX Tool Kit for DirectX 11_ is available on [GitHub](https://github.com/Microsoft/DirectXTK).
+DirectX 11 is supported on Windows 8.1, Windows 10, and Windows 11. Use of DirectX 11 for beginners is highly recommended. A version of _DirectX Tool Kit for DirectX 11_ is available on [GitHub](https://github.com/Microsoft/DirectXTK).
 
 # DirectX 12
 DirectX 12 is an expert API for Windows 10 / Windows 11 which builds on knowing the ins & outs of DirectX 11. Both DirectX 11 and DirectX 12 provide access to the same graphics hardware features, but drive the hardware in different ways which can allow a well-optimized DirectX 12 engine to achieve much lower CPU overhead than in DirectX 11.
