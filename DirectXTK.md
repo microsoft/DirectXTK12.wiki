@@ -87,10 +87,6 @@ In your application's solution, right-click on the Solution and use **Add \ Exis
   <td>Windows desktop applications for Windows 10/Windows 11 building with VS 2019 Community, Professional or higher with the latest installed Windows SDK.</td>
  </tr>
  <tr>
-  <td>DirectXTK_Windows10_2019</td>
-  <td>Universal Windows Platform (UWP) apps building with VS 2019 with the latest installed Windows SDK.</td>
- </tr>
- <tr>
   <td>DirectXTK_GDK_2019</td>
   <td>Windows 10, Windows 11, and Xbox games building with VS 2019 using the <a href="http://aka.ms/gamedevdocs">Microsoft GDK</a>.</td>
  </tr>
@@ -122,7 +118,7 @@ Alternatively you can use[ NuGet](https://docs.microsoft.com/nuget/what-is-nuget
  </tr>
  <tr>
   <td><a href="https://www.nuget.org/packages/directxtk12_uwp/">directxtk12_uwp</a></td>
-  <td>This NuGet is configured for Universal Windows Platform apps for Windows 10/Windows 11 building with VS2019 or VS 2022 Community/Professional or higher.</td>
+  <td>This NuGet is configured for Universal Windows Platform apps for Windows 10/Windows 11 building with VS 2022 Community/Professional or higher.</td>
  </tr>
 </table>
 
