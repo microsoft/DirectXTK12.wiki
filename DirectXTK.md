@@ -114,11 +114,11 @@ Alternatively you can use[ NuGet](https://docs.microsoft.com/nuget/what-is-nuget
  </tr>
  <tr>
   <td><a href="https://www.nuget.org/packages/directxtk12_desktop_win10/">directxtk12_desktop_win10</a></td>
-  <td>This NuGet is configured for Windows desktop C++ applications building for Windows 10/Windows 11 with VS 2022 Community/Professional or higher.</td>
+  <td>This NuGet is configured for Windows desktop C++ applications building for Windows 10/Windows 11 with VS 2022 Community/Professional or higher. *This packages includes ARM64 binaries.*</td>
  </tr>
  <tr>
   <td><a href="https://www.nuget.org/packages/directxtk12_uwp/">directxtk12_uwp</a></td>
-  <td>This NuGet is configured for Universal Windows Platform apps for Windows 10/Windows 11 building with VS 2022 Community/Professional or higher.</td>
+  <td>This NuGet is configured for Universal Windows Platform apps for Windows 10/Windows 11 building with VS 2022 Community/Professional or higher. *This packages includes ARM64 binaries.*</td>
  </tr>
 </table>
 
