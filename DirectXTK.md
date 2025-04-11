@@ -149,17 +149,24 @@ For the Universal Windows Platform (UWP) versions, use:
 vcpkg install directxtk12:x64-uwp
 ```
 
-> ``arm``, ``arm64``, ``x86``, ``x64``, ``windows``, ``windows-static``, ``windows-static-md``, and ``uwp`` triplets are supported.
+> ``arm``, ``arm64``, ``arm64ec``, ``x86``, ``x64``, ``windows``, ``windows-static``, ``windows-static-md``, and ``uwp`` triplets are supported.
 
 > Windows Subsystem for Linux (i.e. ``arm64-linux`` and ``x64-linux``) is not supported.
 
-The **vcpkg** port supports five optional features. The default is to build without *DirectX Tool Kit for Audio* support except UWP which always includes it.
+The **vcpkg** port supports five optional features. The default is to build with *DirectX Tool Kit for Audio* support.
 
 * ``tools``: Installs MakeSpriteFont and xwbtool command-line tools
 * ``spectre``: Builds the library with Spectre-mitigation enabled
-* ``xaudio2-8`` Use XAudio 2.8 for Windows 8.x or later support
 * ``xaudio2-9`` Use XAudio 2.9 for Windows 10/Windows 11
 * ``xaudio2redist`` Use the XAudio2Redist for Windows 8.1 or later support
+
+For XAudio2Redist rather than the default *xaudio2-9*, use:
+
+```
+vcpkg install directxtk12[core,xaudio2redist]:x64-windows
+```
+
+
 
 For Xbox Series X|S with the *Microsoft GDK with Xbox Extensions* installed:
 
