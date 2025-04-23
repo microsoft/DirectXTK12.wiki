@@ -26,6 +26,8 @@ For an overview of the project, see these blog posts: [July 2016](https://walbou
 
 For an overview of *DirectX Tool Kit for Audio*, see these blog posts: [December 2013](https://walbourn.github.io/directx-tool-kit-for-audio/) and [May 2020](https://walbourn.github.io/directx-tool-kit-for-audio-updates-and-a-direct3d-9-footnote/).
 
+For some recent changes to this project, see [this blog post](https://walbourn.github.io/github-project-updates-2025/).
+
 [[Getting Started]]
 
 [[DirectXTK]] library
