@@ -321,7 +321,7 @@ In **Game.cpp**, add to the TODO of **CreateDeviceDependentResources** after ``r
 
     DX::ThrowIfFailed(
         device->CreateRootSignature(0, vsBlob.data(), vsBlob.size(),
-            IID_PPV_ARGS(m_rootSig.ReleaseAndGetAddressOf())));        
+            IID_PPV_ARGS(m_rootSig.ReleaseAndGetAddressOf())));
 
     pd.customRootSignature = m_rootSig.Get();
     pd.customVertexShader = { vsBlob.data(), vsBlob.size() };
@@ -655,8 +655,6 @@ For this tutorial, we make use of the built-in Visual Studio HLSL build rules wh
 
 ```
 # Build HLSL shaders
-add_custom_target(shaders)
-
 set(HLSL_SHADER_FILES BloomCombine.hlsl BloomExtract.hlsl GaussianBlur.hlsl)
 
 set_source_files_properties(${HLSL_SHADER_FILES} PROPERTIES ShaderType "ps")
@@ -668,15 +666,12 @@ foreach(FILE ${HLSL_SHADER_FILES})
   get_filename_component(FILE_WE ${FILE} NAME_WE)
   list(APPEND CSO_SHADER_FILES ${CMAKE_BINARY_DIR}/${FILE_WE}.cso)
   get_source_file_property(shadertype ${FILE} ShaderType)
-  add_custom_command(TARGET shaders
+  add_custom_command(TARGET ${PROJECT_NAME} PRE_LINK
                      COMMAND dxc.exe /nologo /Emain /T${shadertype}_6_0 $<IF:$<CONFIG:DEBUG>,/Od,/O3> /Zi /Fo ${CMAKE_BINARY_DIR}/${FILE_WE}.cso /Fd ${CMAKE_BINARY_DIR}/${FILE_WE}.pdb ${FILE}
-                     MAIN_DEPENDENCY ${FILE}
                      COMMENT "HLSL ${FILE}"
                      WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
                      VERBATIM)
 endforeach(FILE)
-
-add_dependencies(${PROJECT_NAME} shaders)
 
 add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
                   COMMAND ${CMAKE_COMMAND} -E copy ${CSO_SHADER_FILES} $<TARGET_FILE_DIR:${PROJECT_NAME}>
