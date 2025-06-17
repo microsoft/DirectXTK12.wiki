@@ -133,6 +133,10 @@ This package is no longer supported:
 ## Using the vcpkg C++ library manager
 The _DirectX Tool Kit_ is also available through the [vcpkg](https://github.com/microsoft/vcpkg) C++ Library Manager.
 
+Using 'manifest-mode' is the recommended way to integrate VCPKG into your project. See [d3d12game_vcpkg](https://github.com/walbourn/directx-vs-templates/tree/main/d3d12game_vcpkg) for an example.
+
+For 'system-wide' access, use:
+
 ```
 vcpkg install directxtk12
 ```
@@ -195,7 +199,9 @@ If using *vcpkg C++ Package Manager*, then you add the ``CMAKE_TOOLCHAIN_FILE`` 
 
 ![vcpkg toolchain setting](https://github.com/Microsoft/DirectXTK12/wiki/images/cmakevcpkg.png)
 
-> There are also ``CMakePresets.json`` files available for the CMake projects on [directx-vs-templates](https://github.com/walbourn/directx-vs-templates) that use the ``VCPKG_ROOT`` environment variable to locate the VCPKG install directory. See the commented out code in ``CMakeLists.txt``, ``Game.cpp``, ``Game.h``, and ``pch.h`` as well.
+With Visual Studio 2022 Update 6 or later, VCPKG is available via **Microsoft.VisualStudio.Component.Vcpkg**. Use of 'manifest-mode' is recommended. See [d3d12game_vcpkg](https://github.com/walbourn/directx-vs-templates/tree/main/d3d12game_vcpkg) for an example.
+
+> There are ``CMakePresets.json`` files available for the CMake projects on [directx-vs-templates](https://github.com/walbourn/directx-vs-templates) that use the ``VCPKG_ROOT`` environment variable to locate the VCPKG install directory. See the commented out code in ``CMakeLists.txt``, ``Game.cpp``, ``Game.h``, and ``pch.h`` as well.
 
 ## Dependencies
 
@@ -213,7 +219,7 @@ For "Windows 10" configurations of the AudioEngine class, you'll need to use ``x
 ### GamePad
 For "Windows 10" configurations of the GamePad class that use Windows.Gaming.Input, you need ``runtimeobject.lib`` for Win32 desktop apps. For UWP apps, this is already handled with the umbrella lib ``Windowsapp.lib``.
 
-For the "Gaming.Desktop.x64" platform configuration in the Microsoft GDK, the GamePad class uses XInput 1.4 via ``xinput.lib``.
+For the "Gaming.Desktop.x64" platform configuration in the Microsoft GDK, the GamePad class uses GameInput 'v0' and links to ``gameinput.lib``.
 
 For "Gaming.Xbox.*.x64" platform configurations in the Microsoft GDKX, the GamePad class uses GameInput which in the ``xgameplatform.lib`` umbrella lib.
 
