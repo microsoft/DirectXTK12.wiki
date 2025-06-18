@@ -20,7 +20,7 @@ You can check for updates to the NuGet package by selecting "Updates" in the top
 > **directxtk12_desktop_2019** supports both VS 2019 and VS 2022 as well since they are [binary compatible](https://docs.microsoft.com/cpp/porting/binary-compat-2015-2017). For **directxtk12_desktop_win10** or **directxtk12_uwp**, use Visual Studio 2022.
 
 # vc Package Manager (VCPKG)
-VCPKG supports both MSBuild and CMake integration. For an example of MSBuild integration using 'manifest mode', see [d3d12game_vcpkg](https://github.com/walbourn/directx-vs-templates/tree/main/d3d12game_vcpkg).
+VCPKG supports both MSBuild and CMake integration. VCPKG is included in [Visual Studio 2022](https://devblogs.microsoft.com/cppblog/vcpkg-is-now-included-with-visual-studio/) Update 6 or later. For an example of MSBuild integration using 'manifest mode', see [d3d12game_vcpkg](https://github.com/walbourn/directx-vs-templates/tree/main/d3d12game_vcpkg).
 
 Edit the `vcpkg.json` file to have an entry for the *directxtk12* port:
 
