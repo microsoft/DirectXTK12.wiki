@@ -9,7 +9,7 @@ The easiest way to achieve this is to use the [NuGet package manager](https://do
 * From the drop-down menu, select **Project** / **Manage NuGet Packages...**
 * Select "Browse" on the top tab, and make sure the _Package source_ is set to "nuget.org"
 * In the text search field type "DirectXTK12" and hit enter to search for the packages
-* Select the package with the id **[directxtk12_desktop_2019](https://www.nuget.org/packages/directxtk12_desktop_2019/)** for Win32 or **[directxtk12_uwp](https://www.nuget.org/packages/directxtk12_uwp/)** for <abbr title="Universal Windows Platform">UWP</abbr>
+* Select the package with the id **[directxtk12_desktop_2019](https://www.nuget.org/packages/directxtk12_desktop_2019/)** for VS 2019, **[directxtk12_desktop_win10](https://www.nuget.org/packages/directxtk12_desktop_win10/)** for VS 2022, or **[directxtk12_uwp](https://www.nuget.org/packages/directxtk12_uwp/)** for <abbr title="Universal Windows Platform">UWP</abbr>
 * Select "Install"
 * When finished, close the NuGet Manager
 
@@ -17,10 +17,33 @@ The easiest way to achieve this is to use the [NuGet package manager](https://do
 
 You can check for updates to the NuGet package by selecting "Updates" in the top tab.
 
-> Both **directxtk12_desktop_2019** and **directxtk12_uwp** support VS 2022 as well since they are all [binary compatible](https://docs.microsoft.com/cpp/porting/binary-compat-2015-2017).
+> **directxtk12_desktop_2019** supports both VS 2019 and VS 2022 as well since they are [binary compatible](https://docs.microsoft.com/cpp/porting/binary-compat-2015-2017). For **directxtk12_desktop_win10** or **directxtk12_uwp**, use Visual Studio 2022.
+
+# vc Package Manager (VCPKG)
+VCPKG supports both MSBuild and CMake integration. For an example of MSBuild integration using 'manifest mode', see [d3d12game_vcpkg](https://github.com/walbourn/directx-vs-templates/tree/main/d3d12game_vcpkg).
+
+Edit the `vcpkg.json` file to have an entry for the *directxtk12* port:
+
+```
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/vcpkg-tool/main/docs/vcpkg.schema.json",
+  "dependencies": [
+    {
+      "name": "directx-dxc",
+      "host": true
+    },
+    "directx-dxc",
+    "directx-headers",
+    "directx12-agility",
+    "directxmath",
+    "directxtk12",
+    "winpixevent"
+  ]
+}
+```
 
 # Project-to-project references
-Another option rather than using NuGet is to use Visual Studio's [project-to-project references](https://devblogs.microsoft.com/cppblog/flexible-project-to-project-references/). This approach is a little more setup, but it does ensure that you are building the full DirectX Tool Kit library as part of your solution, and allows you to make changes directly to the tool kit if desired as well.
+Another option rather is to use Visual Studio's [project-to-project references](https://devblogs.microsoft.com/cppblog/flexible-project-to-project-references/). This approach is a little more setup, but it does ensure that you are building the full DirectX Tool Kit library as part of your solution, and allows you to make changes directly to the tool kit if desired as well.
 
 * Extract the [release .zip file](https://github.com/Microsoft/DirectXTK12/releases) into a directory relative to the new project you created. For this tutorial, we will assume the ``DirectXTK12`` folder is in the same folder as your new project's Visual Studio Solution (``.sln``) file.
 * Right-click on your solution in the Solution Explorer, and select **Add** / **Existing Project...**
@@ -39,7 +62,7 @@ Another option rather than using NuGet is to use Visual Studio's [project-to-pro
 
 For more information see [[DirectXTK]] under _Adding to a VS solution_.
 
-> For Xbox One XDK and Microsoft GDK on Xbox apps, you have to use project-to-project references instead of NuGet to ensure the built library matches the XDK/GDK edition specific headers and shader generation.
+> For Xbox One XDK and Microsoft GDK on Xbox apps, you cannot use NuGet as the built library must match the XDK/GDK edition specific headers and shader generation. For *Microsoft GDK for Xbox*, VCPKG and the *directxtk12* port supports [xbox community triplets](https://walbourn.github.io/vcpkg-now-supports-targeting-xbox/).
 
 # CMake projects
 
@@ -136,6 +159,34 @@ General advice for C++ projects is that you should only add the headers you actu
 ```
 
 > This does not include the _DirectX Tool Kit for Audio_ header ``Audio.h`` which is covered by another [tutorial](https://github.com/Microsoft/DirectXTK/wiki/Adding-the-DirectX-Tool-Kit-for-Audio).
+
+If using VCPKG, you should prefix all the header names with `directxtk12`:
+
+```cpp
+#include <directxtk12/BufferHelpers.h>
+#include <directxtk12/CommonStates.h>
+#include <directxtk12/DDSTextureLoader.h>
+#include <directxtk12/DescriptorHeap.h>
+#include <directxtk12/DirectXHelpers.h>
+#include <directxtk12/EffectPipelineStateDescription.h>
+#include <directxtk12/Effects.h>
+#include <directxtk12/GamePad.h>
+#include <directxtk12/GeometricPrimitive.h>
+#include <directxtk12/GraphicsMemory.h>
+#include <directxtk12/Keyboard.h>
+#include <directxtk12/Model.h>
+#include <directxtk12/Mouse.h>
+#include <directxtk12/PostProcess.h>
+#include <directxtk12/PrimitiveBatch.h>
+#include <directxtk12/RenderTargetState.h>
+#include <directxtk12/ResourceUploadBatch.h>
+#include <directxtk12/ScreenGrab.h>
+#include <directxtk12/SimpleMath.h>
+#include <directxtk12/SpriteBatch.h>
+#include <directxtk12/SpriteFont.h>
+#include <directxtk12/VertexTypes.h>
+#include <directxtk12/WICTextureLoader.h>
+```
 
 Next, adding a C++ namespace using statement to your **Game.cpp** file will make it a bit easier to use the SimpleMath types:
 
