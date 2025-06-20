@@ -239,7 +239,7 @@ void Game::Update(DX::StepTimer const& timer)
 }
 ```
 
-> ``PIXBeginEvent`` and ``PIXEndEvent`` provide annotations for the Visual Studio Graphics Diagnostics tool (aka VSPIX). To use the [latest PIX](https://devblogs.microsoft.com/pix/download/) for Windows, modify the ``pch.h`` to include ``pix3.h`` instead of ``pix.h`` which requires adding a [NuGet](https://www.nuget.org/packages/WinPixEventRuntime) to your project.
+> ``PIXBeginEvent`` and ``PIXEndEvent`` provide annotations for the Visual Studio Graphics Diagnostics tool (aka VSPIX). To use the [latest PIX](https://devblogs.microsoft.com/pix/download/) for Windows, modify the ``pch.h`` to include ``pix3.h`` instead of ``pix.h`` which requires adding a [NuGet](https://www.nuget.org/packages/WinPixEventRuntime) or VCPKG [winpixevent](https://github.com/microsoft/vcpkg/tree/master/ports/winpixevent) to your project.
 
 ## Render
 The **Render** function which should render a single 'frame' of the scene, which starts with a ``DeviceResources::Prepare`` and ``Clear`` of the render target, and setting the rendering viewport & scissors. It ends with a call to ``DeviceResources::Present`` to show the rendered frame.
