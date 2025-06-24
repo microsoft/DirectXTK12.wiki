@@ -459,7 +459,7 @@ The GeometricPrimitive class allocates a vertex buffer and an index buffer using
 ```cpp
 std::unique_ptr<GeometricPrimitive> shape0, shape1;
 shape0 = GeometricPrimitive::CreateTeapot(1, 8, true, device1);
-shape1 = GeometricPrimitive::CreateTeapot(1, 8, true, device1);
+shape1 = GeometricPrimitive::CreateTeapot(1, 8, true, device2);
 ```
 
 # Remark
