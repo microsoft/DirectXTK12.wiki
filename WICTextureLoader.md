@@ -202,6 +202,14 @@ TransitionResource(commandList, tex.Get(),
     D3D12_RESOURCE_STATE_COPY_DEST, D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE);
 ```
 
+# Returns
+
+These functions will succeed with an `S_OK` or will return a HRESULT error code (``E_INVALIDARG``, ``E_OUTOFMEMORY``, ``E_FAIL``, ``E_UNEXPECTED``, ``HRESULT_FROM_WIN32(ERROR_NOT_SUPPORTED)``, ``HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW)``, Direct3D error code, or an error code from *Windows Imaging Component*).
+
+# Exceptions
+
+These functions are marked `noexcept`, and do not throw C++ exceptions.
+
 # Examples
 This loads a bitmap, and [[ResourceUploadBatch]] performs the upload as well as generates mipmaps using a compute shader--non-DDS file formats do not include mipmap chains.
 

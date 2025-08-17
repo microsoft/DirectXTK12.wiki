@@ -86,6 +86,14 @@ This function can only write images using the subset of ``DXGI_FORMAT`` values t
 |DXGI_FORMAT_B8G8R8A8_UNORM<br/>DXGI_FORMAT_B8G8R8A8_UNORM_SRGB|GUID_WICPixelFormat32bppBGRA|
 |DXGI_FORMAT_B8G8R8X8_UNORM<br/>DXGI_FORMAT_B8G8R8X8_UNORM_SRGB|GUID_WICPixelFormat32bppBGR|
 
+# Returns
+
+These functions will succeed with an `S_OK` or will return a HRESULT error code (``E_INVALIDARG``, ``E_OUTOFMEMORY``, ``E_FAIL``, ``E_POINTER``, ``E_UNEXPECTED``, ``HRESULT_FROM_WIN32(ERROR_NOT_SUPPORTED)``, ``HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW)``, a Direc3D error code, an error code from *Windows Imaging Component*, or in some cases an ``HRESULT_FROM_WIN32`` result from a Win32 function failure).
+
+# Exceptions
+
+These functions are marked `noexcept`, and do not throw C++ exceptions.
+
 # Examples
 
 This example saves a DDS screenshot and a JPEG screenshot given a swapchain backbuffer.

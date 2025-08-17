@@ -208,6 +208,14 @@ TransitionResource(commandList, tex.Get(),
     D3D12_RESOURCE_STATE_COPY_DEST, D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE);
 ```
 
+# Returns
+
+These functions will succeed with an `S_OK` or will return a HRESULT error code (``E_INVALIDARG``, ``E_OUTOFMEMORY``, ``E_FAIL``, ``E_POINTER``, ``E_UNEXPECTED``, ``HRESULT_FROM_WIN32(ERROR_INVALID_DATA)``, ``HRESULT_FROM_WIN32(ERROR_NOT_SUPPORTED)``, ``HRESULT_FROM_WIN32(ERROR_HANDLE_EOF)``, ``HRESULT_FROM_WIN32(ERROR_ARITHMETIC_OVERFLOW)``, Direct3D error code, or in some cases an ``HRESULT_FROM_WIN32`` result from a Win32 function failure).
+
+# Exceptions
+
+These functions are marked `noexcept`, and do not throw C++ exceptions.
+
 # Example
 
 This loads a texture, and [[ResourceUploadBatch]] performs the upload.
