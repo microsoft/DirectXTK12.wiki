@@ -3,6 +3,8 @@
 
 This is a native Direct3D 12 implementation of the SpriteBatch helper from XNA Game Studio 4 (``Microsoft.Xna.Framework.Graphics.SpriteBatch``), providing the same functionality and API.
 
+![Sprite Batch Example](https://github.com/Microsoft/DirectXTK12/wiki/images/SpriteBatchExample.png)
+
 **Related tutorial:** [[Sprites and textures]], [[Writing custom shaders]]
 
 ```cpp
