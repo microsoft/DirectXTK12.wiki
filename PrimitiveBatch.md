@@ -13,12 +13,20 @@ PrimitiveBatch is responsible for setting the vertex buffer, index buffer, and p
 
 **Related tutorial:** [[Simple rendering]]
 
+```cpp
+template<typename TVertex>
+class DirectX::PrimitiveBatch<T> :
+    public Private::PrimitiveBatchBase
+```
+
 # Header
 ```cpp
 #include <PrimitiveBatch.h>
 ```
 
-# Initialization
+# Usage
+
+## Initialization
 
 Initialize a PrimitiveBatch for drawing ``VertexPositionColor`` data
 
@@ -37,7 +45,7 @@ PrimitiveBatch<T>(  ID3D12Device* device,
     size_t maxVertices = DefaultBatchSize)
 ```
 
-# Pipeline State Object (PSO)
+## Pipeline State Object (PSO)
 
 Setting up a suitable [[BasicEffect]] for the given input layout:
 
@@ -63,7 +71,7 @@ lineEffect->SetProjection(XMMatrixOrthographicOffCenterRH(0,
     screenWidth, screenHeight, 0, 0, 1));
 ```
 
-# Drawing
+## Drawing
 
 ```cpp
 lineEffect->Apply(commandList);
@@ -145,6 +153,10 @@ Until ``End`` is called on PrimitiveBatch, the various ``Draw`` statements are l
 # Applications
 
 Primitive batch is best used for dynamic submission, which is commonly needed for things like drawing debug shapes. See [DebugDraw](https://github.com/Microsoft/DirectXTK/wiki/DebugDraw).
+
+# Exceptions
+
+Error reporting using standard C++ exceptions ``std::exception``, ``std::invalid_argument``, ``std::logic_error``, ``std::out_of_range``, or ``std::bad_alloc``.
 
 # Threading model
 Each PrimitiveBatch instance only supports drawing from one thread at a time, but you can simultaneously submit primitives on multiple threads if you create a separate PrimitiveBatch instance per command-list.

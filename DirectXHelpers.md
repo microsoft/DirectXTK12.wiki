@@ -181,3 +181,10 @@ DX::ThrowIfFailed(
 
 > Note that ``IID_PPV_ARGS`` is still used on Xbox for COM APIs like the Windows Imaging Component (WIC).
 
+# Exceptions
+
+``CreateShaderResourceView``, ``CreateUnorderedAccessView``, ``CreateRenderTargetView``, ``CreateBufferShaderResourceView``, and ``CreateBufferUnorderedAccessView`` can throw ``std::invalid_argument`` or ``std::runtime_error``.
+
+``CreateRootSignature``, ``GetTextureSize``, ``SetDebugObjectName``, ``TransitionResource``, ``IsPowerOf2``, ``AlignDown``, and ``AlignUp`` are marked `noexcept`, and do not throw C++ exceptions. The same is true of the methods of ``ScopedPixEvent`` and ``ScopedBarrier``.
+
+> The majority of functions in ``d3dx12.h`` are marked `noexcept`, and do not throw C++ exceptions. Only the ``D3D12_PROPERTY_LAYOUT_FORMAT_TABLE`` methods can throw ``std::invalid_argument``.

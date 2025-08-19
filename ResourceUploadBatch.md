@@ -5,6 +5,10 @@ This provides a helper for uploading resources such as textures to GPU memory. T
 
 **Related tutorial:** [[Sprites and textures]]
 
+```cpp
+class DirectX::ResourceUploadBatch
+```
+
 # Header
 ```cpp
 #include "ResourceUploadBatch.h"
@@ -231,6 +235,12 @@ auto finish = upload.End(commandQueue);
 // Wait for the upload thread to terminate
 finish.wait();
 ```
+
+# Exceptions
+
+Error reporting uses C++ exceptions ``std::exception``, ``std::invalid_argument``, ``std::logic_error``, ``std::runtime_error``, ``std::system_error``, or ``std::bad_alloc``.
+
+``IsSupportedForGenerateMips`` is marked `noexcept`, and does not throw C++ exceptions.
 
 # Threading model
 Each ResourceUploadBatch instance only supports submitting content from one thread at a time, but you can simultaneously submit content on multiple threads if you create a separate ResourceUploadBatch instance and command queue for thread.

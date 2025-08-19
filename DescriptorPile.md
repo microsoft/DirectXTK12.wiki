@@ -3,6 +3,10 @@
 
 The [[DescriptorHeap]] manages heaps of metadata descriptors, but is generally used with static indices (typically in the form of an enumeration). This is useful for many scenarios, but is difficult to use when descriptors usage is data-driven (such as when loading models). To help with this, the DescriptorPile class extends the basic ``DescriptorHeap`` with dynamic index allocation.
 
+```cpp
+class DirectX::DescriptorPile : public DirectX::DescriptorHeap
+```
+
 # Header
 ```cpp
 #include "DescriptorHeap.h"
@@ -96,3 +100,7 @@ ship->LoadTextures(*modelResources, txtOffset);
 // Create effects instances for second model (use the same offset as above).
 shipFX = car->CreateEffects(*fxFactory, pdOpaque, pdAlpha, txtOffset);
 ```
+
+# Exceptions
+
+Error reporting uses standard C++ exceptions ``std::exception``, ``std::invalid_argument``, ``std::runtime_error``, or ``std::bad_alloc``.

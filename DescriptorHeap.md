@@ -7,6 +7,10 @@ See also [[DescriptorPile]]
 
 **Related tutorial:** [[Sprites and textures]]
 
+```cpp
+class DirectX::DescriptorHeap
+```
+
 # Header
 ```cpp
 #include "DescriptorHeap.h"
@@ -192,6 +196,16 @@ In addition to the methods above, a descriptor heap has the following properties
 * **Type**: Returns the heap type.
 * **Increment**: Returns the increment needed for computing handles.
 * **Heap**: Returns a pointer to the underlying DirectX 12 heap object.
+
+# Statics
+
+The helper method `DefaultDesc` returns a default `D3D12_DESCRIPTOR_HEAP_DESC` based on the heap type.
+
+# Exceptions
+
+Error reporting uses standard C++ exceptions ``std::exception``, ``std::invalid_argument``,  or ``std::bad_alloc``.
+
+``GetFirstGpuHandle``, ``GetFirstCpuHandle``. ``Count``, ``Flags``, ``Type``, ``Increment``, ``Heap``, and ``DefaultDesc`` are marked `noexcept`, and do not throw C++ exceptions.
 
 # Threading model
 Creation of resources is fully asynchronous, so you can create many heaps at the same time.

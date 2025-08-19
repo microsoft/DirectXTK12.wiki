@@ -5,12 +5,18 @@ CommonStates is a class which defines the most common combinations of Direct3D r
 
 **Related tutorials:** [[Sprites and textures]]
 
+```cpp
+class DirectX::CommonStates
+```
+
 # Header
 ```cpp
 #include <CommonStates.h>
 ```
 
-# Initialization
+# Usage
+
+## Initialization
 
 The CommonStates constructor requires a Direct3D 12 device.
 
@@ -23,7 +29,7 @@ For exception safety, it is recommended you make use of the C++ [RAII](http://wi
 
 > Many methods of this class are static. You do not need to create an instance of ``CommonStates`` to use them.
 
-# Usage
+## Static states and samplers
 
 The static methods provide a ``D3D12_*_DESC`` structure which can be used to create a Pipeline State Object (PSO):
 
@@ -53,6 +59,37 @@ EffectPipelineStateDescription pd(
     CommonStates::CullNone,
     rtState);
 ```
+
+## Heap samplers
+
+This class also provides heap-based descriptors for use with [[Effects]] and to override the default [[SpriteBatch]] static sampler.
+
+* D3D12_GPU_DESCRIPTOR_HANDLE **PointWrap**() const;
+* D3D12_GPU_DESCRIPTOR_HANDLE **PointClamp**() const;
+* D3D12_GPU_DESCRIPTOR_HANDLE **LinearWrap**() const;
+* D3D12_GPU_DESCRIPTOR_HANDLE **LinearClamp**() const;
+* D3D12_GPU_DESCRIPTOR_HANDLE **AnisotropicWrap**() const;
+* D3D12_GPU_DESCRIPTOR_HANDLE **AnisotropicClamp**() const;
+
+To use these you must provide the CommonStates **Heap** to the command-list. Usage for the built-in shaders is typically in conjunction with a [[DescriptorHeap]] of texture descriptors as follows:
+
+```cpp
+ID3D12DescriptorHeap* heaps[] = { resourceDescriptors->Heap(), states->Heap() };
+commandList->SetDescriptorHeaps(static_cast<UINT>(std::size(heaps)), heaps);
+```
+
+You can also refer to these heap sampler descriptors by index using ``SamplerIndex``
+
+* ``PointWrap``
+* ``PointClamp``
+* ``LinearWrap``
+* ``LinearClamp``
+* ``AnisotropicWrap``
+* ``AnisotropicClamp``
+
+> Because ``SamplerIndex`` is strongly-named enum to avoid conflicts with the method names, to use it as an integer requires an explicit cast: ``static_cast<int>( SamplerIndex::AnisotropicWrap )``
+
+> To provide flexibility, setting the proper descriptor heaps to render with via ``SetDescriptorHeaps`` is left to the caller. You can create as many heaps as you wish in your application, but remember that you can have only a single texture descriptor heap and a single sampler descriptor heap active at a given time.
 
 # Blending State
 
@@ -118,36 +155,9 @@ The static sampler used by [[SpriteBatch]] if you don't provide an explicit samp
 
 ``StaticAnisotropicWrap`` is the default static sampler in DirectX 12.
 
-# Sampler descriptor
+# Exceptions
 
-This class also provides heap-based descriptors for use with [[Effects]] and to override the default [[SpriteBatch]] static sampler.
-
-* D3D12_GPU_DESCRIPTOR_HANDLE **PointWrap**() const;
-* D3D12_GPU_DESCRIPTOR_HANDLE **PointClamp**() const;
-* D3D12_GPU_DESCRIPTOR_HANDLE **LinearWrap**() const;
-* D3D12_GPU_DESCRIPTOR_HANDLE **LinearClamp**() const;
-* D3D12_GPU_DESCRIPTOR_HANDLE **AnisotropicWrap**() const;
-* D3D12_GPU_DESCRIPTOR_HANDLE **AnisotropicClamp**() const;
-
-To use these you must provide the CommonStates **Heap** to the command-list. Usage for the built-in shaders is typically in conjunction with a [[DescriptorHeap]] of texture descriptors as follows:
-
-```cpp
-ID3D12DescriptorHeap* heaps[] = { resourceDescriptors->Heap(), states->Heap() };
-commandList->SetDescriptorHeaps(static_cast<UINT>(std::size(heaps)), heaps);
-```
-
-You can also refer to these heap sampler descriptors by index using ``SamplerIndex``
-
-* ``PointWrap``
-* ``PointClamp``
-* ``LinearWrap``
-* ``LinearClamp``
-* ``AnisotropicWrap``
-* ``AnisotropicClamp``
-
-> Because ``SamplerIndex`` is strongly-named enum to avoid conflicts with the method names, to use it as an integer requires an explicit cast: ``static_cast<int>( SamplerIndex::AnisotropicWrap )``
-
-> To provide flexibility, setting the proper descriptor heaps to render with via ``SetDescriptorHeaps`` is left to the caller. You can create as many heaps as you wish in your application, but remember that you can have only a single texture descriptor heap and a single sampler descriptor heap active at a given time.
+Error reporting uses the standard C++ exception ``std::exception``, ``std::invalid_argument``, or ``std::bad_alloc``.
 
 # Remarks
 

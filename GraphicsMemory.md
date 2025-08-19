@@ -5,12 +5,18 @@ This class is used to manage video memory allocations for constants, dynamic ver
 
 **Related tutorial:** [Adding the DirectX Tool Kit](https://github.com/microsoft/DirectXTK12/wiki/Adding-the-DirectX-Tool-Kit#graphics-memory)
 
+```cpp
+class DirectX::GraphicsMemory
+```
+
 # Header
 ```cpp
 #include <GraphicsMemory.h>
 ```
 
-# Initialization
+# Usage
+
+## Initialization
 The graphics memory helper is a singleton. It needs explicit initialization because it requires the device.
 
 ```cpp
@@ -20,7 +26,7 @@ graphicsMemory = std::make_unique<GraphicsMemory>(device);
 
 For exception safety, it is recommended you make use of the C++ [RAII](http://wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr``.
 
-# Present
+## Present
 The graphics memory helper manages memory allocation for 'in-flight' data shared between the CPU and GPU. After each frame is rendered, the application needs to call ``Present`` and then **Commit** to let the manager know that a frame's worth of video memory has been sent to the GPU. This allows the manager to check to see if a previous frame's data is complete and can be released.
 
 ```cpp
@@ -29,12 +35,12 @@ swapChain->Present(...);
 graphicsMemory->Commit(m_deviceResources->GetCommandQueue());
 ```
 
-# Usage
+## Allocation
 ``GraphicsMemory`` used by the other components in the library, but it can be used directly for allocating video memory via **Allocate** and **AllocateConstant**.
 
 The ``GraphicsResource`` class is a smart-pointer with ``std::unique_ptr`` semantics that manages the GPU address, CPU address, and fencing for a particular memory allocation. The ``SharedGraphicsResource`` class is a similar smart-pointer with ``std::shared_ptr`` semantics that's typically used for shared 'static' vertex buffers / index buffers.
 
-## Constant Buffer
+### Constant Buffer
 Here is an example of using ``GraphicsMemory`` to allocate and render with a constant buffer. Here we use a template version of ``AllocateConstant`` that takes a structure of data to use for the size and source data to copy into the newly allocated graphics memory.
 
 ```cpp
@@ -58,7 +64,7 @@ commandList->SetComputeRootConstantBufferView(ROOT_SIGNATURE_CB_INDEX, myCB.GpuA
 
 > Note that for constant buffers in particular, you generally allocate one buffer per frame since they change and you need to maintain several in flight depending on the number of render targets in your swap chain. GraphicsMemory uses reference-counting and GPU fences to track the lifetime of these buffers to clean them up once all uses have completed.
 
-## Vertex/Index Buffers
+### Vertex/Index Buffers
 You can use GraphicsMemory to allocate VB/IB for direct rendering, but the memory is in an 'upload' heap so you'll get comparable performance to DirectX 11's ``USAGE_DYNAMIC``.
 
 ```cpp
@@ -154,6 +160,10 @@ swprintf_s(buff, L"GraphicsMemory: committed %zu KB, total %zu KB (%zu pages)\n"
 ```
 
 The 'peak' values are updated each time you call ``GetStatistics`` so you want to call this once per frame, typically after the ``Commit`` call as part of your presentation loop, if you want accurate statistics. You can clear the peak values using ``ResetStatistics``.
+
+# Exceptions
+
+Error reporting with standard C++ exceptions ``std::invalid_argument``, ``std::logic_error``, or ``std::bad_alloc``.
 
 # Threading model
 

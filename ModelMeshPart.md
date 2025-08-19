@@ -5,6 +5,10 @@ This class is part of the [[Model]] hierarchy. The purpose of this class is to b
 
 > Note that ModelMesh uses a collection of ``std::unique_ptr`` instances to ModelMeshPart since submeshes are not typically shared between mesh instances. Submeshes can easily share Direct3D 12 resources (index buffers and vertex buffers).
 
+```cpp
+class DirectX::ModelMeshPart
+```
+
 # Header
 ```cpp
 #include <Model.h>
@@ -112,3 +116,7 @@ For the July 2018 release, ``ModelMeshPart`` was updated. Existing code needs to
 * Instead of using ``vertexBuffer.Size()``, use the ``vertexBufferSize`` value for rendering. Custom Model loaders should be sure to set ``vertexBufferSize``.
 
 * Custom Model loaders should continue to populate ``indexBuffer`` and ``vertexBuffer``, but custom rendering should handle optimized meshes by checking first for ``staticIndexBuffer`` and ``staticVertexBuffer`` being non-null--typically caused by calling ``LoadStaticBuffers`` to optimize the models VBs/IBs.
+
+# Exceptions
+
+The `Draw` method can throw ``std::runtime_error``.

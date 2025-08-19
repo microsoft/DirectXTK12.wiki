@@ -37,7 +37,13 @@ HRESULT CreateStaticBuffer(ID3D12Device* device,
     D3D12_RESOURCE_FLAGS resFlags = D3D12_RESOURCE_FLAG_NONE);
 ```
 
+## Parameters
+
 These all make use of the [[ResourceUploadBatch]] to handle the transfer of the data to video memory via an upload heap.
+
+The *afterState* indicates the state the resource should be transitioned to after data is uploaded.
+
+The *resFlags* provides [D3D12_RESOURCE_FLAGS](https://learn.microsoft.com/windows/win32/api/d3d12/ne-d3d12-d3d12_resource_flags).
 
 ## Examples
 
@@ -118,6 +124,10 @@ HRESULT CreateUploadBuffer(ID3D12Device* device,
     D3D12_RESOURCE_FLAGS resFlags = D3D12_RESOURCE_FLAG_NONE);
 ```
 
+## Parameters
+
+The *resFlags* provides [D3D12_RESOURCE_FLAGS](https://learn.microsoft.com/windows/win32/api/d3d12/ne-d3d12-d3d12_resource_flags).
+
 > There is no `initialState` parameter since the only valid state for upload buffers is `D3D12_RESOURCE_STATE_GENERIC_READ`
 
 # Creating textures
@@ -153,6 +163,14 @@ HRESULT CreateTextureFromMemory(ID3D12Device* device,
     D3D12_RESOURCE_STATES afterState = D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE,
     D3D12_RESOURCE_FLAGS resFlags = D3D12_RESOURCE_FLAG_NONE);
 ```
+
+## Parameters
+
+These all make use of the [[ResourceUploadBatch]] to handle the transfer of the *initData* to video memory via an upload heap.
+
+The *afterState* indicates the state the resource should be transitioned to after data is uploaded.
+
+The *resFlags* provides [D3D12_RESOURCE_FLAGS](https://learn.microsoft.com/windows/win32/api/d3d12/ne-d3d12-d3d12_resource_flags).
 
 ## Examples
 
@@ -194,4 +212,16 @@ HRESULT CreateUAVBuffer(ID3D12Device* device,
     D3D12_RESOURCE_FLAGS additionalResFlags = D3D12_RESOURCE_FLAG_NONE);
 ```
 
+## Parameters
 
+The *initialState* indicates the state the resource should be created using.
+
+The *additionalResFlags* provides any additional [D3D12_RESOURCE_FLAGS](https://learn.microsoft.com/windows/win32/api/d3d12/ne-d3d12-d3d12_resource_flags) as ``D3D12_RESOURCE_FLAG_ALLOW_UNORDERED_ACCESS`` is always set.
+
+# Returns
+
+The functions that return `HRESULT` report success or failure (``E_INVALIDARG``, ``HRESULT_FROM_WIN32(ERROR_NOT_SUPPORTED)``, or an error code from Direct3D).
+
+# Exceptions
+
+All functions in this header are marked `noexcept`, and do not throw C++ exceptions.

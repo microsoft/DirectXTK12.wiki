@@ -7,6 +7,10 @@ The use of ModelBone is optional. Therefore the ``Model::bones`` array can be em
 
 **Related tutorials:** [[Animating using model bones]], [[Using skinned models]]
 
+```cpp
+class DirectX::ModelBone
+```
+
 # Header
 ```cpp
 #include <Model.h>
@@ -64,6 +68,10 @@ The following Model methods exist to support working with ModelBone transformati
 * **CopyBoneTransformsFrom**: This copies data from the transformation array provided into the *boneMatrices* array in the Model.
 
 * **CopyBoneTransformsTo**: This copies data out of the *boneMatrices* array in the Model into the transformation array provided.
+
+# Exceptions
+
+The `MakeArray` method can throw ``std::bad_alloc``.
 
 # Remarks
 

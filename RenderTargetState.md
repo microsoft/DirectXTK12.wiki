@@ -5,12 +5,18 @@ When creating Pipeline State Objects (PSO), DirectX 12 requires knowing the rend
 
 **Related tutorial:** [[Sprites and textures]], [[Simple rendering]]
 
+```cpp
+class DirectX::RenderTargetState
+```
+
 # Header
 ```cpp
 #include "RenderTargetState.h"
 ```
 
-# Initialization
+# Usage
+
+## Initialization
 Typically used during resource creation, with a simple initialization case such as the following (assuming your render target's format is ``DXGI_FORMAT_B8G8R8A8_UNORM`` and the depth/stencil buffer is ``DXGI_FORMAT_D32_FLOAT``):
 
 ```cpp
@@ -58,3 +64,25 @@ RenderTargetState rtState(m_deviceResources->GetBackBufferFormat(), DXGI_FORMAT_
 
 // Use rtState for UI-related objects (SpriteBatch, ToneMapPostProcess, etc.)
 ```
+
+## SwapChain
+
+There are ctors that take ``DXGI_SWAP_CHAIN_DESC`` or ``DXGI_SWAP_CHAIN_DESC1`` for the render target format and MSAA sample settings.
+
+# Fields
+
+* **sampleMask** is the sample mask for the render target. See [D3D12_GRAPHICS_PIPELINE_STATE_DESC.SampleMask](https://learn.microsoft.com/windows/win32/api/d3d12/ns-d3d12-d3d12_graphics_pipeline_state_desc). It defaults to having all bits set.
+
+* **numRenderTargets** is the number of simultaneous render targets.
+
+* **rtvFormats** is an array of render target formats.
+
+* **dsvFormat** is the depth/stencil format or `DXGI_FORMAT_UNKNOWN`.
+
+* **sampleDesc** is the MSAA sample description for the render target.
+
+* **nodeMask** is the node mask for the render target for [[Multi-GPU]] usage. See [D3D12_GRAPHICS_PIPELINE_STATE_DESC.NodeMask](https://learn.microsoft.com/windows/win32/api/d3d12/ns-d3d12-d3d12_graphics_pipeline_state_desc). It defaults to 0.
+
+# Exceptions
+
+This class does not throw C++ exceptions, and is marked `noexcept`.

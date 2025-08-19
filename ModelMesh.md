@@ -5,6 +5,10 @@ This class is part of the [[Model]] hierarchy. The primary purpose of this class
 
 Note that Model uses a collection of ``std::shared_ptr`` instances to ModelMesh since meshes can be shared by multiple instances of Model.
 
+```cpp
+class DirectX::ModelMesh
+```
+
 # Header
 ```cpp
 #include <Model.h>
@@ -70,3 +74,7 @@ A ModelMesh also includes bounding information for culling & collision detection
 The choice of frame-of-reference for these bounding volumes is up to the Model loader, but is typically in 'local' coordinates.
 
 If the Model contains [[ModelBone]] data, then each ModelMesh can have a ``boneIndex`` value used for rigid-body mesh animation (otherwise the value is ``ModelBone::c_Invalid``). For SDKMESH or other bone-influenced mapped skeletons, the *boneInfluences* array indicates how to map the local bone list for skinning animation to the parent Model's bone array. Otherwise if *boneInfluences* is empty, direct-mapped skinned animation is assumed.
+
+# Exceptions
+
+Error reporting using standard C++ exceptions ``std::exception``, ``std::invalid_argument``, ``std::runtime_error``, or ``std::bad_alloc``.

@@ -5,12 +5,18 @@ This is a native Direct3D 12 implementation of the SpriteBatch helper from XNA G
 
 **Related tutorial:** [[Sprites and textures]], [[Writing custom shaders]]
 
+```cpp
+class DirectX::SpriteBatch
+```
+
 # Header
 ```cpp
 #include <SpriteBatch.h>
 ```
 
-# Initialization
+# Usage
+
+## Initialization
 To create the Pipeline State Object (PSO) used internally, the SpriteBatch class needs a state description provided in ``SpriteBatchPipelineStateDescription``. The class also requires a [[ResourceUploadBatch]] to handle uploading static resources.
 
 ```cpp
@@ -36,7 +42,7 @@ For exception safety, it is recommended you make use of the C++ [RAII](http://wi
 
 > Because of the way that DirectX 12 works, if you need a different combination of state you need to create a distinct instance of ``SpriteBatch``. Each ``SpriteBatch`` instance has one PSO.
 
-# Drawing
+## Drawing
 
 The viewport needs to be set explicitly with **SetViewport** before drawing:
 
@@ -275,6 +281,10 @@ When using the [directx-vs-templates](https://github.com/walbourn/directx-vs-tem
 ```cpp
 spriteBatch->SetRotation( m_deviceResources->GetRotation() );
 ```
+
+# Exceptions
+
+Error reporting using standard C++ exceptions ``std::exception``, ``std::invalid_argument``, ``std::runtime_error``, ``std::logic_error``, or ``std::bad_alloc``.
 
 # Threading model
 Creation is fully asynchronous, so you can instantiate multiple SpriteBatch instances at the same time on different threads. Each SpriteBatch instance only supports drawing from one thread at a time, but you can simultaneously submit sprites on multiple threads if you create a separate SpriteBatch instance per command-list.

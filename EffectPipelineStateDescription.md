@@ -5,12 +5,18 @@ When creating Pipeline State Objects (PSO), DirectX 12 requires the input layout
 
 **Related tutorial:** [[Simple rendering]], [[3D shapes]]
 
+```cpp
+struct DirectX::EffectPipelineStateDescription
+```
+
 # Header
 ```cpp
 #include "EffectPipelineStateDescription.h"
 ```
 
-# Initialization
+# Usage
+
+## Initialization
 
 Typically used during resource creation such as the following, typically used with values from [[CommonStates]]:
 
@@ -26,7 +32,7 @@ EffectPipelineStateDescription pd(
     rtState);
 ```
 
-# Usage
+## Constructor
 
 The full parameter list is as follows:
 
@@ -45,7 +51,7 @@ EffectPipelineStateDescription(
 
 You can set _inputLayout_ to nullptr when the input layout comes from another source (see [[EffectFactory]] and [[Model]]) or if there's no vertex buffer being bound for rendering.
 
-# Creating Pipeline State Objects
+## Creating Pipeline State Objects
 
 While generally used by [[Effects]] internally, you can use this public method to create your own PSO based on the state description:
 
@@ -65,6 +71,20 @@ pd.CreatePipelineState(
     pixelShader,
     &pso);
 ```
+
+# Fields
+
+* **inputLayout** is a pointer to an input layout, and can be `nullptr`. See [D3D12_INPUT_LAYOUT_DESC](https://learn.microsoft.com/windows/win32/api/d3d12/ns-d3d12-d3d12_input_layout_desc).
+
+* **depthStencilDesc** is the depth/stencil state description, see [D3D12_DEPTH_STENCIL_DESC](https://learn.microsoft.com/windows/win32/api/d3d12/ns-d3d12-d3d12_depth_stencil_desc).
+
+* **rasterizerDesc** is the raster state description, see [D3D12_RASTERIZER_DESC](https://learn.microsoft.com/windows/win32/api/d3d12/ns-d3d12-d3d12_rasterizer_desc).
+
+* **renderTargetState** is the render target state, see [[RenderTargetState]].
+
+* **primitiveTopology** is the primitive topology, which defaults to ``D3D12_PRIMITIVE_TOPOLOGY_TYPE_TRIANGLE``. See [D3D12_PRIMITIVE_TOPOLOGY_TYPE](https://learn.microsoft.com/windows/win32/api/d3d12/ne-d3d12-d3d12_primitive_topology_type).
+
+* **stripCutValue** is the 'strip-cut' value, which defaults to ``D3D12_INDEX_BUFFER_STRIP_CUT_VALUE_DISABLED``. See [D3D12_INDEX_BUFFER_STRIP_CUT_VALUE](https://learn.microsoft.com/windows/win32/api/d3d12/ne-d3d12-d3d12_index_buffer_strip_cut_value).
 
 ## Advanced shaders
 The helper method only supports providing the Vertex Shader and Pixel Shader stages as these are the most common ones used by the tool kit. If you need to use other stages like the Geometry Shader, Hull Shader, etc. then use can use ``ID3D12Device::CreateGraphicsPipelineState`` directly and the ``GetDesc`` method to get the basic parameters from the class.
@@ -125,7 +145,6 @@ streamDesc.pPipelineStateSubobjectStream = &meshDesc;
 DX::ThrowIfFailed(device->CreatePipelineState(&streamDesc, IID_PPV_ARGS(&pso)));
 ```
 
-
 # Hash Function
 
 Since the pipeline state description is a large structure, the [[EffectFactory]] relies on a hashing function to see if two descriptions are the same.
@@ -137,6 +156,12 @@ uint32_t hash = pd.ComputeHash();
 > This hash is a simple CRC32, and is not cryptographically secure.
 
 *Note that the hash currently ignores the input layout.*
+
+# Exceptions
+
+``CreatePipelineState`` can throw ``std::invalid_argument`` or ``std::runtime_error``.
+
+``ComputeHash`` and ``GetDesc`` are marked `noexcept`, and do not throw C++ exceptions.
 
 # Threading model
 Creation of resources is fully asynchronous, so you can create many PSOs at the same time.

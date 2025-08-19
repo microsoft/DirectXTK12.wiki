@@ -50,12 +50,18 @@ Model --o ModelMesh : meshes
 ModelMesh --o ModelMeshPart : meshParts
 ```
 
+```cpp
+class DirectX::Model
+```
+
 # Header
 ```cpp
 #include <Model.h>
 ```
 
-# Initialization
+# Usage
+
+## Initialization
 
 Model instances can be loaded from either ``.SDKMESH`` or  ``.VBO`` files, or from custom file formats. The loaded Model instance includes all the rendering geometry, materials information, and texture filenames.
 
@@ -71,17 +77,7 @@ The ``.VBO`` file format is a very simple geometry format containing a index buf
 auto ship = Model::CreateFromVBO( device, L"ship.vbo" );
 ```
 
-# Type aliases
-
-* **Model::EffectCollection** is an alias for ``std::vector<std::shared_ptr<IEffect>>``.
-
-* **Model::ModelMaterialInfo** is an alias for ``IEffectFactory::EffectInfo``.
-
-* **Model::ModelMaterialInfoCollection** is an alias for ``std::vector<ModelMaterialInfo>``.
-
-* **Model::TextureCollection** is an alias for ``std::vector<std::wstring>``.
-
-# Materials
+## Materials
 
 In order to draw a loaded model, you must provide the effects and textures required to render. First, loading textures described in the model requires the use of [[ResourceUploadBatch]] and makes use of either a default or explicit [[EffectTextureFactory]]:
 
@@ -138,7 +134,7 @@ modelEffects = model->CreateEffects(psd, psd,
 
 > Because of this multi-phase loading, the **LoadTextures** method will load _all_ texture files referenced in the material information of the model, even if they are not ultimately used by the effects you create. For example, if the model contains normal map textures, they are always listed in the model and therefore loaded at runtime even if you disable the use of normal map effect for the [[EffectFactory]] instance you are using.
 
-## VBO effects
+### VBO effects
 Note that ``VBO`` files do not contain any material information, just a single index buffer and vertex buffer. Therefore, you cannot call ``CreateEffects`` on such models. Instead you create your own using the ``VertexPositionNormalTexture`` input layout (you cannot pass ``nullptr`` here):
 
 ```cpp
@@ -153,7 +149,7 @@ shipEffect = std::make_unique<BasicEffect>(device, EffectFlags::Lighting, pd);
 shipEffect->EnableDefaultLighting();
 ```
 
-# Vertex and index buffers
+## Vertex and index buffers
 
 Model loaders place the vertex and index buffer data needed to render into an upload heap managed by [[GraphicsMemory]] which can be used to render directly. This is equivalent to having the VBs/IBs in ``D3D11_USAGE_DYNAMIC`` memory. For better rendering performance, you can also use this upload heap memory to initialize VB/IB resources that are equivalent to ``D3D11_USAGE_DEFAULT`` memory using [[ResourceUploadBatch]] via the **LoadStaticBuffers** method:
 
@@ -199,7 +195,7 @@ model->Transition(commandList,
     D3D12_RESOURCE_STATE_COPY_DEST, D3D12_RESOURCE_STATE_INDEX_BUFFER);
 ```
 
-# Simple drawing
+## Simple drawing
 The **Model::Draw** functions provides a high-level, easy to use method for drawing models.
 
 ```cpp
@@ -213,7 +209,7 @@ model->Draw(commandList, modelEffects.cbegin());
 
 > To provide flexibility, setting the proper descriptor heaps to render with via ``SetDescriptorHeaps`` is left to the caller. You can create as many heaps as you wish in your application, but remember that you can have only a single texture descriptor heap and a single sampler descriptor heap active at a given time.
 
-## VBO drawing
+### VBO drawing
 To draw a VBO where you are required to create your own effect (see above), you can pass a pointer to the single effect to draw:
 
 ```cpp
@@ -221,7 +217,7 @@ shipEffect->SetMatrices(world, view, projection);
 ship->Draw(commandList, shipEffect.get());
 ```
 
-# Rigid-body animation
+## Rigid-body animation
 There is an overload of **Draw** which takes an array of transformation matrices. The *boneIndex* in each ModelMesh is used to index into this array to combine with the _world_ matrix for positioning. This is typically used for rigid-body animation using [[ModelBone]] data.
 
 ```cpp
@@ -270,7 +266,7 @@ Model::UpdateEffectMatrices(tankEffects, world, view, projection);
 tank->Draw(commandList, nbones, bones.get(), world, tankEffects.cbegin());
 ```
 
-# Skinned animation drawing
+## Skinned animation drawing
 The **DrawSkinned** method is used to draw with skinned effects--i.e. with effects that support the [[IEffectSkinning]] interface. This is typically used for skinned animation using [[ModelBone]] data.
 
 ```cpp
@@ -327,6 +323,16 @@ for(const auto& mit : models)
 ```
 
 For more details see [[ModelMesh]].
+
+# Type aliases
+
+* **Model::EffectCollection** is an alias for ``std::vector<std::shared_ptr<IEffect>>``.
+
+* **Model::ModelMaterialInfo** is an alias for ``IEffectFactory::EffectInfo``.
+
+* **Model::ModelMaterialInfoCollection** is an alias for ``std::vector<ModelMaterialInfo>``.
+
+* **Model::TextureCollection** is an alias for ``std::vector<std::wstring>``.
 
 # Effects control
 
@@ -493,6 +499,12 @@ The ``.SDKMESH`` [Samples Content Exporter](https://aka.ms/dxsdkcontentexporter)
 A ``.VBO`` file does not contain any material or attribute information.
 
 > ``CMO``, ``SDKMESH``, and ``VBO`` are 'uncompressed' formats meaning that all the vertex buffer and index buffer data is the same size on disk as it is in memory. For simple applications, samples, and demos this is perfectly acceptable. For very large models, however, the disk-space usage becomes a concern. For more, see [[Compressing assets]].
+
+# Exceptions
+
+Error reporting using standard C++ exceptions ``std::exception``, ``std::invalid_argument``, ``std::runtime_error``, or ``std::bad_alloc``.
+
+The mesh file loaders can also throw ``std::overflow_error`` or ``std::system_error``.
 
 # Threading model
 The ModelMeshPart is tied to a device, but not a command-list. This means that Model creation/loading is ‘free threaded’. Drawing can be done on any command-list, but keep in mind command lists are not ‘free threaded’. See [[EffectTextureFactory]] for threading restrictions on texture upload.

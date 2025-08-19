@@ -5,14 +5,22 @@ This is a native Direct3D 12 implementation of a bitmap font renderer, similar t
 
 > UWP on Xbox One supports Direct2D/DirectWrite, but Xbox One XDK does not. See [Microsoft Docs](https://docs.microsoft.com/windows/win32/direct3d12/direct3d-12-interop) for more information.
 
+![Sprite Font Example](https://github.com/Microsoft/DirectXTK12/wiki/images/SpriteFontExample.png)
+
 **Related tutorial:** [[Drawing text]]
+
+```cpp
+class DirectX::SpriteFont
+```
 
 # Header
 ```cpp
 #include <SpriteFont.h>
 ```
 
-# Initialization
+# Usage
+
+## Initialization
 
 The SpriteFont class requires a [[SpriteBatch]] instance, a ``.spritefont`` bitmap file, a [[ResourceUploadBatch]], and descriptor handles typically obtained from [[DescriptorHeap]].
 
@@ -37,7 +45,7 @@ For exception safety, it is recommended you make use of the C++ [RAII](http://wi
 
 > You create one ``SpriteFont`` instance per font style & point-size you want to use to render with. You can use the same ``SpriteBatch`` or use several ``SpriteBatch`` instances if desired.
 
-# Simple drawing
+## Simple drawing
 The viewport needs to be set explicitly before drawing:
 
 ```cpp
@@ -82,7 +90,7 @@ In addition to ``DrawString`` with various overloads, SpriteFont includes the fo
 
 For example, ``XMVECTOR result = spriteFont->MeasureString( L"Measure" );`` would be the pixel width in ``XMVectorGetX(result)`` and the pixel height in ``XMVectorGetY(result)``:
 
-![MeasureString](https://github.com/Microsoft/DirectXTK/wiki/images/MeasureString.png)
+![MeasureString](https://github.com/Microsoft/DirectXTK12/wiki/images/MeasureString.png)
 
 > The string size is computed from the origin to the rightmost pixel rendered by any character glyph. This has the effect of ignoring 'trailing spaces'.
 
@@ -90,7 +98,7 @@ For example, ``XMVECTOR result = spriteFont->MeasureString( L"Measure" );`` woul
 
 For example, ``RECT result = spriteFont->MeasureDrawBounds( L"Measure", XMFLOAT2(0.f, 0.f) );`` would return a pixel rectangle as follows:
 
-![MeasureDrawBounds](https://github.com/Microsoft/DirectXTK/wiki/images/MeasureDrawBounds.PNG)
+![MeasureDrawBounds](https://github.com/Microsoft/DirectXTK12/wiki/images/MeasureDrawBounds.PNG)
 
 * **ContainsCharacter** tests to see if a given character is defined in the font
 
@@ -160,6 +168,12 @@ For example, here is a C++ Unicode string with the full extended ASCII IBM PC ch
 For code for rendering text in a classic-style scrolling console, see [[TextConsole]].
 
 Code for rendering text mixed with the Xbox controller button spritefont, see [[ControllerFont]].
+
+# Exceptions
+
+Error reporting using standard C++ exceptions ``std::exception``, ``std::invalid_argument``, ``std::runtime_error``, ``std::system_error``, ``std::overflow_error``, or ``std::bad_alloc``.
+
+``GetLineSpacing``, ``GetDefaultCharacter``, ``GetSpriteSheet``, and ``GetSpriteSheetSize`` are marked `noexcept`, and do not throw C++ exceptions.
 
 # Threading model
 

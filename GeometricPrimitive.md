@@ -18,6 +18,10 @@
 
 **Related tutorial:** [[3D shapes]]
 
+```cpp
+class DirectX::GeometricPrimitive
+```
+
 # Header
 ```cpp
 #include <GeometricPrimitive.h>
@@ -442,6 +446,10 @@ commandList->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 
 commandList->DrawIndexedInstanced(indexCount, 1, 0, 0, 0);
 ```
+
+# Exceptions
+
+Create methods can throw ``std::exception``, ``std::invalid_argument``, ``std::out_of_range``, or ``std::bad_alloc``.
 
 # Threading model
 The GeometricPrimitive is tied to a device, but not a command-list. This means that creation/loading is ‘free threaded’. Drawing can be done on any command-list, but keep in mind command-lists are not ‘free threaded’.
