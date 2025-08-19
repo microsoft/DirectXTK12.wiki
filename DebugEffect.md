@@ -43,6 +43,12 @@ DebugEffect --|> IEffect
 DebugEffect --|> IEffectMatrices
 ```
 
+```cpp
+class DirectX::DebugEffect :
+    public DirectX::IEffect,
+    public DirectX::IEffectMatrices
+```
+
 # Header
 ```cpp
 #include <Effects.h>
@@ -105,6 +111,12 @@ If instancing is enabled (``EffectFlags::Instancing``), this effect also require
 "InstMatrix",  1, DXGI_FORMAT_R32G32B32A32_FLOAT
 "InstMatrix",  2, DXGI_FORMAT_R32G32B32A32_FLOAT
 ```
+
+# Exceptions
+
+The ctor can throw ``std::bad_alloc`` or ``std::invalid_argument``.
+
+The other property methods of this implementation do not throw C++ exceptions.
 
 # Properties
 

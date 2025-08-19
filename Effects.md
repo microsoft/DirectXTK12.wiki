@@ -83,7 +83,9 @@ PBREffect <|-- SkinnedPBREffect
 #include <Effects.h>
 ```
 
-# Initialization
+# Usage
+
+## Initialization
 The built-in effect constructors require a Direct3D 12 device, optional effect flags, and [[state description|EffectPipelineStateDescription]]:
 
 ```cpp
@@ -106,25 +108,6 @@ effect = std::make_unique<BasicEffect>(device,
 
 For exception safety, it is recommended you make use of the C++ [RAII](http://wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
 
-## Flags
-Effects flags supported for built-in shaders:
-
-* ``EffectFlags::None``
-* ``EffectFlags::Fog``: Enables fogging.
-* ``EffectFlags::Lighting``: Enables lighting which requires a vertex normal in the input layout.
-* ``EffectFlags::PerPixelLighting``: Enables per-pixel lighting which requires a vertex normal in the input layout.
-* ``EffectFlags::VertexColor``: Enables use of a per-vertex color which requires a vertex color in the input layout.
-* ``EffectFlags::Texture``: Enables use of texturing which requires texture coordinates in the input layout.
-* ``EffectFlags::BiasedVertexNormals``: Enables support for compressed vertex normals which require ``*2 - 1`` biasing at runtime.
-
-These are also special-use effect flags used by some of the built-in shaders:
-
-* ``EffectFlags::Instancing``: Enable optional GPU instancing feature (See [[NormalMapEffect]], [[PBREffect]], and [[DebugEffect]])
-* ``EffectFlags::Specular``: Enable optional specular/specularMap feature (see [[EnvironmentMapEffect]] and [[NormalMapEffect]])
-* ``EffectFlags::Emissive``: Enable optional emissive/emissiveMap feature (see [[PBREffect]])
-* ``EffectFlags::Fresnel``: Enable optional Fresnel feature (see [[EnvironmentMapEffect]])
-* ``EffectFlags::Velocity``: Enable optional velocity feature (see [[PBREffect]])
-
 ## Textures and samplers
 
 When you set a texture for an effect, you provide a texture descriptor and a sampler descriptor. Typically you make use of a [[DescriptorHeap]] for the texture descriptors and [[CommonStates]] for the sampler descriptors.
@@ -135,7 +118,7 @@ effect->SetTexture(resourceDescriptors->GetGpuHandle(Descriptors::MyTexture),
     states->AnisotropicWrap());
 ```
 
-# Set effect parameters
+## Set effect parameters
 
 ```cpp
 effect->SetWorld(world);
@@ -156,7 +139,7 @@ The built-in effects default to a standard lighting and color set
 
 The **EnableDefaultLighting** method sets up a standard three light setup (key, fill, and back) with some ambient light and some soft specular highlights.
 
-# Draw using the effect
+## Draw using the effect
 
 ```cpp
 ID3D12DescriptorHeap* heaps[] = { resourceDescriptors->Heap(), states->Heap() };
@@ -176,6 +159,29 @@ commandList->DrawIndexedInstanced(...);
 > Effects ``Apply`` method typically calls ``SetGraphicsRootSignature``, ``SetGraphicsRootDescriptorTable``, ``SetGraphicsRootConstantBufferView``, and ``SetPipelineState``.
 
 > To provide flexibility, setting the proper descriptor heaps to render with via ``SetDescriptorHeaps`` is left to the caller. You can create as many heaps as you wish in your application, but remember that you can have only a single texture descriptor heap and a single sampler descriptor heap active at a given time.
+
+# Flags
+Effects flags supported for built-in shaders:
+
+|Flags|Description
+|---|---|
+|``EffectFlags::None``|No special effects enabled.|
+|``EffectFlags::Fog``|Enables fogging.|
+|``EffectFlags::Lighting``|Enables lighting which requires a vertex normal in the input layout.|
+|``EffectFlags::PerPixelLighting``|Enables per-pixel lighting which requires a vertex normal in the input layout.|
+|``EffectFlags::VertexColor``|Enables use of a per-vertex color which requires a vertex color in the input layout.|
+|``EffectFlags::Texture``|Enables use of texturing which requires texture coordinates in the input layout.|
+|``EffectFlags::BiasedVertexNormals``|Enables support for compressed vertex normals which require ``*2 - 1`` biasing at runtime.|
+
+These are also special-use effect flags used by some of the built-in shaders:
+
+|Flags|Description
+|---|---|
+|``EffectFlags::Instancing``|Enable optional GPU instancing feature (See [[NormalMapEffect]], [[PBREffect]], and [[DebugEffect]])|
+|``EffectFlags::Specular``|Enable optional specular/specularMap feature (see [[EnvironmentMapEffect]] and [[NormalMapEffect]])|
+|``EffectFlags::Emissive``|Enable optional emissive/emissiveMap feature (see [[PBREffect]])|
+|``EffectFlags::Fresnel``|Enable optional Fresnel feature (see [[EnvironmentMapEffect]])|
+|``EffectFlags::Velocity``|Enable optional velocity feature (see [[PBREffect]])|
 
 # Interfaces
 
@@ -211,6 +217,12 @@ static const D3D12_INPUT_ELEMENT_DESC s_InputElements[] =
 
 # Remarks
 Because DirectX 12 Pipeline State Objects (PSOs) are immutable, all options must be provided to the effect constructor. Any change to state, input layout, or combination of options that would result in different shader being used requires creating a new effect instance.
+
+# Exceptions
+
+Error reporting uses the standard C++ exceptions ``std::exception``, ``std::invalid_argument``, ``std::runtime_error``, ``std::logic_error``, or ``std::bad_alloc``.
+
+> Effect implementations may throw additional exceptions defined in ``<stdexcept>`` or ``<system_error>``.
 
 # Threading model
 Creation is fully asynchronous, so you can instantiate multiple effect instances at the same time on different threads. Each instance only supports drawing from one thread at a time, but you can simultaneously draw on multiple threads if you create a separate effect instance per command list.

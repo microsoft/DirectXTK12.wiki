@@ -64,6 +64,14 @@ BasicEffect --|> IEffectLights
 BasicEffect --|> IEffectFog
 ```
 
+```cpp
+class DirectX::BasicEffect :
+    public DirectX::IEffect,
+    public DirectX::IEffectMatrices,
+    public DirectX::IEffectLights,
+    public DirectX::IEffectFog
+```
+
 # Header
 ```cpp
 #include <Effects.h>
@@ -116,6 +124,16 @@ This effect requires ``SV_Position``, ``NORMAL`` if lighting is enabled (``Effec
 * **SetTexture**: Associates a texture and sampler descriptor with the effect. Must have used ``EffectFlags::Texture`` to enable texturing. Can optionally include an alpha channel as well.
 
 > Remember the caller is responsible for setting the correct texture descriptor heap and sampler descriptor heap at render time when the effect is applied via ``SetDescriptorHeaps``. See [[Effects]] for more information.
+
+# Exceptions
+
+The ctor can throw ``std::invalid_argument`` or ``std::bad_alloc``.
+
+``Apply`` can throw ``std::runtime_error`` for if there's no texture or sampler set and texturing is enabled.
+
+The methods ``SetLightEnabled``, ``SetLightDirection``, ``SetLightDiffuseColor``, and ``SetLightSpecularColor`` can throw ``std::invalid_argument``.
+
+The other property methods of this implementation do not throw C++ exceptions.
 
 # Example
 Here is an example of creating and using a basic effect instance:

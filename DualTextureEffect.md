@@ -44,6 +44,13 @@ DualTextureEffect --|> IEffectMatrices
 DualTextureEffect --|> IEffectFog
 ```
 
+```cpp
+class DirectX::DualTextureEffect :
+    public DirectX::IEffect,
+    public DirectX::IEffectMatrices,
+    public DirectX::IEffectFog
+```
+
 # Header
 ```cpp
 #include <Effects.h>
@@ -88,6 +95,14 @@ This effect requires ``SV_Position``, ``TEXCOORD0``, and  ``TEXCOORD1``. It requ
 * **SetTexture**: Associates a texture and sampler descriptor with the effect for the 'base' texture. Can optionally include an alpha channel as well.
 
 * **SetTexture2**: Associates a texture and sampler descriptor with the effect for the 'second' texture.
+
+# Exceptions
+
+The ctor can throw ``std::bad_alloc`` or ``std::invalid_argument``.
+
+``Apply`` can throw ``std::runtime_error`` for if there's no texture or sampler set.
+
+The property methods of this implementation do not throw C++ exceptions.
 
 # Remarks
 Does not support lighting (``EffectFlags::Lighting`` or ``EffectsFlags::PerPixelLighting``) as it is assumed to be 'baked' into one of the two textures. The ``EffectFlags::BiasedVertexNormals`` flag is ignored by this effect.

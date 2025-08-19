@@ -1,7 +1,7 @@
 |[[DirectXTK]]|[[Effects]]|
 |---|---|
 
-﻿This is a helper object primarily used by the [[Model]] loader implementations to provide sharing of material [[Effects]]. This can be used standalone as well, and allows access to any existing ‘materials’ definitions already created.
+This is a helper object primarily used by the [[Model]] loader implementations to provide sharing of material [[Effects]]. This can be used standalone as well, and allows access to any existing 'materials' definitions already created.
 
 It uses a simple case-sensitive string-based (wide-character) map for finding effect instances that have already been created by the factory, which avoid duplication of resources in complex models and scenes.
 
@@ -22,7 +22,45 @@ class PBREffectFactory
 PBREffectFactory --> IEffectFactory
 ```
 
-# Initialization
+```cpp
+class DirectX::IEffectFactory
+```
+
+```cpp
+struct IEffectFactory::EffectInfo
+{
+    const wchar_t*      name;
+    bool                perVertexColor;
+    bool                enableSkinning;
+    bool                enableDualTexture;
+    bool                enableNormalMaps;
+    bool                biasedVertexNormals;
+    float               specularPower;
+    float               alpha;
+    XMFLOAT3            ambientColor;
+    XMFLOAT3            diffuseColor;
+    XMFLOAT3            specularColor;
+    XMFLOAT3            emissiveColor;
+    const wchar_t*      diffuseTexture;
+    const wchar_t*      specularTexture;
+    const wchar_t*      normalTexture;
+    const wchar_t*      emissiveTexture;
+
+    EffectInfo();
+}
+```
+
+```cpp
+class DirectX::EffectFactory : public DirectX::IEffectFactory
+```
+
+```cpp
+class DirectX::PBREffectFactory : public DirectX::IEffectFactory
+```
+
+# Usage
+
+## Initialization
 The **EffectFactory**  and **PBREffectFactory** constructor requires a Direct3D 12 device, assuming you don't have any textures used in your effects.
 
 ```cpp
@@ -48,7 +86,7 @@ fxFactory = std::make_unique<EffectFactory>( device,
 
 For exception safety, it is recommended you make use of the C++ [RAII](http://wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
 
-# Creating effects
+## Creating effects
 Fill out the ``EffectInfo`` structure, then call **CreateEffect** to obtain an [[Effects]] instance. If the _info.name_ string is provided then any already created effect from the factory that has the same name will be returned as a shared instance rather than a new instance created. If there is a name match, then all the other parameters in the ``EffectInfo`` are ignored.  Otherwise a new effect is created from the provided ``EffectInfo`` parameters.
 
 ```cpp
@@ -119,6 +157,28 @@ Because of the DirectX 12 Pipeline State Object (PSO) model, all effect options 
 * **EnableNormalMapEffect** is used to determine if **NormalMapEffect** or **SkinnedNormalMapEffect** is used for models containing normal-map textures. This defaults to true. If set to false, it will use **BasicEffect** or **SkinnedEffect** instead for these materials.
 
 * **EnableFogging** is used to determine if ``EffectFlags::Fog`` will be used. This defaults to false.
+
+# Implementing the interface
+
+This method must be defined by classes that implement this interface:
+
+```cpp
+std::shared_ptr<IEffect> __cdecl CreateEffect(
+    const EffectInfo& info,
+    const EffectPipelineStateDescription& opaquePipelineState,
+    const EffectPipelineStateDescription& alphaPipelineState,
+    const D3D12_INPUT_LAYOUT_DESC& inputLayout,
+    int textureDescriptorOffset = 0,
+    int samplerDescriptorOffset = 0) override;
+```
+
+> The interface supports move semantics, but not copy semantics.
+
+# Exceptions
+
+Error reporting uses standard C++ exceptions ``std::invalid_argument``, ``std::runtime_error``, ``std::system_error``, and ``std::bad_alloc``.
+
+Most accessor methods are marked `noexcept`, and do not throw C++ exceptions.
 
 # Threading model
 Creation of resources is fully asynchronous, so you can create many effects at the same time.

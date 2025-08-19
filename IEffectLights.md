@@ -5,7 +5,13 @@ This abstract interface controls directional lighting. Settings for this interfa
 
 Effects that implement this interface require ``NORMAL`` semantic data in the vertex input layout.
 
-# Obtaining the interface
+```cpp
+class DirectX::IEffectLights
+```
+
+# Usage
+
+## Obtaining the interface
 There are two methods used in _DirectX Tool Kit_. For simple cases, just maintain a reference directly to the desired effect class:
 
 ```cpp
@@ -36,7 +42,7 @@ if ( ilights )
 }
 ```
 
-# Controlling lights
+## Controlling lights
 The ``IEffectLights`` interface supports 1, 2, or 3 directional lights (_MaxDirectionalLights_ is 3) with an ambient light setting. The lights support both diffuse and specular color, and some effects support per-pixel lighting (enabled by creating with ``EffectFlags::PerPixelLighting``).
 
 The direction vector for the light is assumed to be normalized, and is pointing towards the objects it lights.
@@ -59,11 +65,36 @@ Supports up to 3 directional lights with vertex or per-pixel lighting, optionall
 ## EnvironmentMapEffect
 This effect always implements vertex or per-pixel lighting with no specular highlights and 3 directional lights, so the **SetLightSpecularColor** method is not supported for this effect.
 
-## NormalMapEffect
+## NormalMapEffect, SkinnedNormalMapEffect
 This effect always implements per-pixel lighting.
 
-## PBREffect
+## PBREffect, SkinnedPBREffect
 This effect always implements per-pixel lighting, and implements up to three directional lights combined with Imaged-Based Lighting (IBL). The **SetAmbientLightColor** and **SetLightSpecularColor** methods are not supported for this effect.
 
 ## SkinnedEffect
 This shader always implements lighting with 3 directional lights.
+
+# Implementing the interface
+
+These methods must be defined by classes that implement this interface:
+
+```cpp
+void XM_CALLCONV SetAmbientLightColor(FXMVECTOR value) override;
+
+void __cdecl SetLightEnabled(int whichLight, bool value) override;
+void XM_CALLCONV SetLightDirection(int whichLight, FXMVECTOR value) override;
+void XM_CALLCONV SetLightDiffuseColor(int whichLight, FXMVECTOR value) override;
+void XM_CALLCONV SetLightSpecularColor(int whichLight, FXMVECTOR value) override;
+
+void __cdecl EnableDefaultLighting() override;
+```
+
+The constant `MaxDirectionalLights` is defined as 3.
+
+> The interface supports move semantics, but not copy semantics.
+
+# Exceptions
+
+The methods ``SetLightEnabled``, ``SetLightDirection``, ``SetLightDiffuseColor``, and ``SetLightSpecularColor`` for built-in effects can throw ``std::invalid_argument``.
+
+The other methods implemented by the built-in effects do not throw C++ exceptions.

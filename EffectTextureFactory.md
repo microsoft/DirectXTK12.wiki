@@ -1,14 +1,9 @@
 |[[DirectXTK]]|[[Effects]]|
 |---|---|
 
-﻿This is a helper object primarily used by the [[Model]] loader implementations to provide sharing of texture resources. This can be used standalone as well, and allows access to any existing textures definitions already loaded.
+This is a helper object primarily used by the [[Model]] loader implementations to provide sharing of texture resources. This can be used standalone as well, and allows access to any existing textures definitions already loaded.
 
 It uses a simple case-sensitive string-based (wide-character) map for finding effect instances that have already been created by the factory, which avoid duplication of resources in complex models and scenes.
-
-# Header
-```cpp
-#include <Effects.h>
-```
 
 ```mermaid
 classDiagram
@@ -21,7 +16,22 @@ class EffectTextureFactory
 EffectTextureFactory --> IEffectTextureFactory
 ```
 
-# Initialization
+```cpp
+class DirectX::IEffectTextureFactory
+```
+
+```cpp
+class EffectTextureFactory : public IEffectTextureFactory
+```
+
+# Header
+```cpp
+#include <Effects.h>
+```
+
+# Usage
+
+## Initialization
 The **EffectTextureFactory** constructor requires a Direct3D 12 device, a [[ResourceUploadBatch]], and will create the required resource heap automatically.
 
 ```cpp
@@ -59,14 +69,14 @@ modelResources = std::make_unique<EffectFactory>( device,
 
 For exception safety, it is recommended you make use of the C++ [RAII](http://wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
 
-# Creating textures
+## Creating textures
 Textures are usually created through the ``LoadTextures`` method of [[Model]], but the factory can also be used directly.
 
 ```cpp
 modelResources->CreateTexture( L"mytexture.dds", Descriptors::MyTexture );
 ```
 
-# Drawing
+## Rendering
 
 When drawing with texture resources, if you used the first constructor that create it's own heap, you must set it:
 
@@ -130,6 +140,23 @@ ComPtr<ID3D12Resource> res;
 bool isCubeMap;
 modelResources->GetResource(slot, res.GetAddressOf(), &isCubeMap);
 ```
+
+# Implementing the interface
+
+This method must be defined by classes that implement this interface:
+
+```cpp
+size_t __cdecl CreateTexture(_In_z_ const wchar_t* name,
+    int descriptorIndex) override;
+```
+
+> The interface supports move semantics, but not copy semantics.
+
+# Exceptions
+
+Error reporting uses standard C++ exceptions ``std::invalid_argument``, ``std::runtime_error``, and ``std::bad_alloc``.
+
+Most properties methods are marked `noexcept`, and do not throw C++ exceptions.
 
 # Threading model
 Each EffectTextureFactory requires a [[ResourceUploadBatch]] so it only supports submitting content from one thread at a time. You can load on multiple threads if you create a separate EffectTextureFactory instance per command-list.

@@ -42,6 +42,13 @@ AlphaTestEffect --|> IEffectMatrices
 AlphaTestEffect --|> IEffectFog
 ```
 
+```cpp
+class DirectX::AlphaTestEffect :
+    public DirectX::IEffect,
+    public DirectX::IEffectMatrices,
+    public DirectX::IEffectFog
+```
+
 # Header
 ```cpp
 #include <Effects.h>
@@ -68,13 +75,24 @@ effect = std::make_unique<AlphaTestEffect>(device, EffectFlags::None, pd);
 
 For exception safety, it is recommended you make use of the C++ [RAII](http://wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
 
-The constructor takes one additional optional parameter that controls the test function (see [D3D12_COMPARISON_FUNC](https://docs.microsoft.com/windows/win32/api/d3d12/ne-d3d12-d3d12_comparison_func))
-
 ```cpp
 AlphaTestEffect(ID3D12Device* device, int effectFlags,
     const EffectPipelineStateDescription& pipelineDescription,
     D3D12_COMPARISON_FUNC alphaFunction = D3D12_COMPARISON_FUNC_GREATER);
 ```
+
+The constructor takes one additional optional parameter that controls the test function:
+
+|[D3D12_COMPARISON_FUNC](https://docs.microsoft.com/windows/win32/api/d3d12/ne-d3d12-d3d12_comparison_func)|
+|---|
+|D3D12_COMPARISON_FUNC_LESS|
+|D3D12_COMPARISON_FUNC_LESS_EQUAL|
+|D3D12_COMPARISON_FUNC_GREATER_EQUAL|
+|D3D12_COMPARISON_FUNC_GREATER|
+|D3D12_COMPARISON_FUNC_EQUAL|
+|D3D12_COMPARISON_FUNC_NOT_EQUAL|
+|D3D12_COMPARISON_FUNC_NEVER|
+|D3D12_COMPARISON_FUNC_ALWAYS|
 
 # Interfaces
 
@@ -88,6 +106,14 @@ This effect requires ``SV_Position`` and ``TEXCOORD0``. It requires ``COLOR`` if
 * **SetTexture**: Associates a texture and sampler descriptor with the effect.
 
 * **SetReferenceAlpha**: Sets the alpha reference value for the test.
+
+# Exceptions
+
+The ctor can throw ``std::invalid_argument`` or ``std::bad_alloc``.
+
+``Apply`` can throw ``std::runtime_error`` for invalid *alphaFunction* modes or if there's no texture or sampler set.
+
+The property methods of this implementation do not throw C++ exceptions.
 
 # Remarks
 Does not support lighting (``EffectFlags::Lighting`` or ``EffectsFlags::PerPixelLighting``). The ``EffectFlags::BiasedVertexNormals`` flag is ignored by this effect.

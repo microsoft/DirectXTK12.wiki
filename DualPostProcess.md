@@ -3,6 +3,10 @@
 
 Performs basic post-processing with a built-in set of shaders which operate using two input textures.
 
+```cpp
+class DirectX::DualPostProcess : public DirectX::IPostProcess
+```
+
 # Header
 ```cpp
 #include "PostProcess.h"
@@ -58,3 +62,7 @@ ppMerge->SetSourceTexture2(m_resourceDescriptors->GetGpuHandle(Descriptors::Text
 ppMerge->SetMergeParameters(t, 1.f - t);
 ppMerge->Process(commandList);
 ```
+
+# Exceptions
+
+Error reporting uses the standard C++ exceptions ``std::exception``, ``std::invalid_argument``, ``std::runtime_error``, or ``std::bad_alloc``.

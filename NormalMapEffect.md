@@ -72,6 +72,20 @@ NormalMapEffect <|-- SkinnedNormalMapEffect
 SkinnedNormalMapEffect --|> IEffectSkinning
 ```
 
+```cpp
+class DirectX::NormalMapEffect :
+    public DirectX::IEffect,
+    public DirectX::IEffectMatrices,
+    public DirectX::IEffectLights,
+    public DirectX::IEffectFog
+```
+
+```cpp
+class DirectX::SkinnedNormalMapEffect :
+    public DirectX::NormalMapEffect,
+    public DirectX::IEffectSkinning
+```
+
 # Header
 ```cpp
 #include <Effects.h>
@@ -147,6 +161,16 @@ If skinning is used, the vertex layout requires ``BLENDINDICES`` and ``BLENDWEIG
 * **SetNormalTexture**: Associates a normal map texture for the effect. Uses the same sampler as **SetTexture**.
 
 * **SetSpecularTexture**: Associates a specular texture with the effect. Uses the same sampler as **SetTexture**. Requires ``EffectFlags::Specular`` be set in the constructor, otherwise it is ignored.
+
+# Exceptions
+
+The ctor can throw ``std::bad_alloc`` or ``std::invalid_argument``.
+
+``Apply`` can throw ``std::runtime_error`` for if there's no texture or sampler set.
+
+The methods ``SetLightEnabled``, ``SetLightDirection``, ``SetLightDiffuseColor``, ``SetLightSpecularColor``, and ``SetBoneTransforms`` can throw ``std::invalid_argument``.
+
+The other property methods of this implementation do not throw C++ exceptions.
 
 # Normal maps
 The normal-mapping textures used by this effect are tangent-space normal maps as opposed to object-space normal maps.

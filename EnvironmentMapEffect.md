@@ -68,6 +68,14 @@ EnvironmentMapEffect --|> IEffectLights
 EnvironmentMapEffect --|> IEffectFog
 ```
 
+```cpp
+class DirectX::EnvironmentMapEffect :
+    public DirectX::IEffect,
+    public DirectX::IEffectMatrices,
+    public DirectX::IEffectLights,
+    public DirectX::IEffectFog
+```
+
 # Header
 ```cpp
 #include <Effects.h>
@@ -132,6 +140,16 @@ This effect requires ``SV_Position``, ``NORMAL`` and ``TEXCOORD``.
 * **SetEnvironmentMapSpecular**: Sets the specular color for the environment map if the instance was created with ``EffectFlags::Specular``. Defaults to black (0,0,0).
 
 * **SetFresnelFactor**: Sets the Frensel factor for the environment map if the instance was created with ``EffectFlags::Fresnel``. Defaults to 1.
+
+# Exceptions
+
+The ctor can throw ``std::bad_alloc`` or ``std::invalid_argument``.
+
+``Apply`` can throw ``std::runtime_error`` for if there's no texture or sampler set.
+
+The methods ``SetLightEnabled``, ``SetLightDirection``, ``SetLightDiffuseColor``, ``SetLightSpecularColor``, and ``SetMode`` can throw ``std::invalid_argument``.
+
+The other property methods of this implementation do not throw C++ exceptions.
 
 # Remarks
 EnvironmentMapEffect computes all specular effects using the environment map and specular factor, and always performs vertex (``EffectFlags::Lighting``) or per-pixel lighting (``EffectFlags::PerPixelLighting``).

@@ -5,7 +5,13 @@ This abstract interface controls distance fog settings. This interface is implem
 
 **Related tutorial:** [[Rendering a model]]
 
-# Obtaining the interface
+```cpp
+class DirectX::IEffectFog
+```
+
+# Usage
+
+## Obtaining the interface
 
 There are two methods used in DirectX Tool Kit. For simple cases, just maintain a reference directly to the desired effect class:
 
@@ -35,10 +41,26 @@ if ( ifog )
 }
 ```
 
-# Fog
+# Coordinate systems
 The fog effects work for both right-handed and left-handed coordinate systems, but the distance settings should be negated for left-handed coordinates.
 
 # Built-in Effect Notes
 
-## BasicEffect, AlphaTestEffect, DualTextureEffect, EnvironmentMapEffect, NormalMapEffect, SkinnedEffect
-These implement a simple linear fog which is inexpensive on all feature levels.
+## BasicEffect, AlphaTestEffect, DualTextureEffect, EnvironmentMapEffect, NormalMapEffect, SkinnedEffect, SkinnedNormalMapEffect
+These implement a simple linear fog.
+
+# Implementing the interface
+
+These methods must be defined by classes that implement this interface:
+
+```cpp
+void __cdecl SetFogStart(float value) override;
+void __cdecl SetFogEnd(float value) override;
+void XM_CALLCONV SetFogColor(FXMVECTOR value) override;
+```
+
+> The interface supports move semantics, but not copy semantics.
+
+# Exceptions
+
+The methods implemented by the built-in effects do not throw C++ exceptions.

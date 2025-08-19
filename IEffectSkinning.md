@@ -7,7 +7,13 @@ Effects that implement this interface typically require ``BLENDINDICES`` and ``B
 
 **Related tutorial:** [[Using skinned models]]
 
-# Obtaining the interface
+```cpp
+class DirectX::IEffectSkinning
+```
+
+# Usage
+
+## Obtaining the interface
 There are two methods used in _DirectX Tool Kit_. For simple cases, just maintain a reference directly to the desired effect class:
 
 ```cpp
@@ -32,7 +38,7 @@ if ( iskin )
 }
 ```
 
-# Skinning
+## Skinning
 The skinning interface is primarily used to set the per-bone transformation matrices for rendering. This is accomplished through the **SetBoneTransforms** method.  Because the method takes a pointer to ``XMMATRIX``, the memory buffer must be 16-byte aligned. While this is the default of ``new`` and ``malloc`` on 64-bit platforms, this is not true by default for 32-bit platforms. Use of ``_aligned_malloc`` is recommended.
 
 ```cpp
@@ -67,6 +73,25 @@ See [Built-in effects, permutations, and performance](http://www.shawnhargreaves
 
 ## SkinnedNormalMapEffect, SkinnedPBREffect
 These built-in effects also support skinning.
+
+# Implementing the interface
+
+These methods must be defined by classes that implement this interface:
+
+```cpp
+void __cdecl SetBoneTransforms(_In_reads_(count) XMMATRIX const* value,
+    size_t count) override;
+
+void __cdecl ResetBoneTransforms() override;
+
+static constexpr int MaxBones = 72;
+```
+
+> The interface supports move semantics, but not copy semantics.
+
+# Exceptions
+
+The built-in implementations of ``SetBoneTransforms`` can throw ``std::invalid_argument`` if *count* is larger than ``MaxBones``.
 
 # Remark
 As an optimization, the skinning effects assume that all the matrices are affine transformations, and that the final column is (0 0 0 1). This means that the value of the last column is effectively ignored when set into the constant buffer containing the bone transformations (i.e. the shaders use ``float4x3``)

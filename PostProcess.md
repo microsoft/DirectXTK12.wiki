@@ -31,12 +31,18 @@ class ToneMapPostProcess{
 IPostProcess <|-- ToneMapPostProcess
 ```
 
+```cpp
+class DirectX::IPostProcess
+```
+
 # Header
 ```cpp
 #include "PostProcess.h"
 ```
 
-# Initialization
+# Usage
+
+## Initialization
 Construction requires a Direct3D 12 device, a effect selection, and [[state description|EffectPipelineStateDescription]]:
 
 ```cpp
@@ -48,7 +54,7 @@ postProcess = std::make_unique<BasicPostProcess>(device, rtState, BasicPostProce
 
 **Process** relies on the correct render target already being set on the context, as well the correct viewport and scissor rects. The source texture(s) must also be in the `D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE` state.
 
-# Usage
+## Setup
 
 To make use of post-processing, you typically render the scene to a offscreen render texture.
 
@@ -72,6 +78,8 @@ device->CreateRenderTargetView(sceneTex.Get(), nullptr,
 device->CreateShaderResourceView(sceneTex.Get(), nullptr,
     resourceDescriptors->GetCpuHandle(Descriptors::SceneTex));
 ```
+
+## Rendering
 
 Instead of rendering to the usual render target that is created as part of the DXGI swap chain, you set the offscreen texture as your scene render target:
 
@@ -112,14 +120,6 @@ postProcess->Process(commandList);
 In some cases, you will perform several post-processing passes between various off-screen render targets before applying the final pass to the swapchain render target for presentation.
 
 > You can make use of the [[RenderTexture]] helper to manage the offscreen render target.
-
-# Interface
-
-The post-processing system provides a ``IPostProcess`` interface to simplify use. The only method in this interface is ``Process`` which is expected to execute the post-processing pass with the result placed in the currently bound render target.
-
-```cpp
-void Process(ID3D12GraphicsCommandList* commandList);
-```
 
 # Example
 
@@ -239,14 +239,30 @@ ppBloomCombine->Process(commandList);
 }
 ```
 
-# Remarks
-Because DirectX 12 Pipeline State Objects (PSOs) are immutable, all options must be provided to the constructor.
+# Implementing the interface
+
+This method must be defined by classes that implement this interface:
+
+```cpp
+void __cdecl Process(_In_ ID3D12GraphicsCommandList* commandList) override;
+```
+
+> The interface supports move semantics, but not copy semantics.
+
+# Exceptions
+
+Error reporting uses the standard C++ exceptions ``std::exception``, ``std::invalid_argument``, ``std::runtime_error``, ``std::logic_error``, or ``std::bad_alloc``.
+
+> PostProcess implementations may throw additional exceptions defined in ``<stdexcept>`` or ``<system_error>``.
 
 # Threading model
 Creation is fully asynchronous, so you can instantiate multiple effect instances at the same time on different threads. Each instance only supports drawing from one thread at a time, but you can simultaneously post-process on multiple threads if you create a separate effect instance per command list.
 
 # State management
 When ``Process`` is called for post-processing  it will set the states needed to render including the root signature and the Pipeline State Object (PSO).
+
+# Remarks
+Because DirectX 12 Pipeline State Objects (PSOs) are immutable, all options must be provided to the constructor.
 
 # Further reading
 

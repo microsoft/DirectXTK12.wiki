@@ -3,6 +3,10 @@
 
 Performs basic post-processing with a built-in set of shaders which operate using one input texture.
 
+```cpp
+class DirectX::BasicPostProcess : public DirectX::IPostProcess
+```
+
 # Header
 ```cpp
 #include "PostProcess.h"
@@ -64,6 +68,10 @@ postProcess->SetSourceTexture(
 
 postProcess->Process(commandList);
 ```
+
+# Exceptions
+
+Error reporting uses the standard C++ exceptions ``std::exception``, ``std::invalid_argument``, ``std::runtime_error``, ``std::logic_error``, or ``std::bad_alloc``.
 
 # Remarks
 

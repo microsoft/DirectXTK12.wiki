@@ -64,6 +64,15 @@ SkinnedEffect --|> IEffectFog
 SkinnedEffect --|> IEffectSkinning
 ```
 
+```cpp
+class DirectX::SkinnedEffect :
+    public DirectX::IEffect,
+    public DirectX::IEffectMatrices,
+    public DirectX::IEffectLights,
+    public DirectX::IEffectFog,
+    public DirectX::IEffectSkinning
+```
+
 # Header
 ```cpp
 #include <Effects.h>
@@ -121,6 +130,16 @@ This effect requires ``NORMAL``, ``TEXCOORD0``, ``BLENDINDICES`` and ``BLENDWEIG
 * **SetColorAndAlpha**: Sets the diffuse color of the effect and the alpha (transparency).
 
 * **SetTexture**: Associates a texture and sampler descriptor with the effect. Can optionally include an alpha channel as well.
+
+# Exceptions
+
+The ctor can throw ``std::bad_alloc`` or ``std::invalid_argument``.
+
+``Apply`` can throw ``std::runtime_error`` for if there's no texture or sampler set.
+
+The methods ``SetLightEnabled``, ``SetLightDirection``, ``SetLightDiffuseColor``, ``SetLightSpecularColor``, and ``SetBoneTransforms`` can throw ``std::invalid_argument``.
+
+The other property methods of this implementation do not throw C++ exceptions.
 
 # Bone weights
 The ``BLENDINDICES`` and ``BLENDWEIGHT`` elements can hold up to 4 individual bone influences per vertex. Since each influence adds more computation to the shader, you can optimize this effect by setting the supported number of influences to 1, 2, or 4 in the constructor and any additional influences will be ignored. This value defaults to 4.

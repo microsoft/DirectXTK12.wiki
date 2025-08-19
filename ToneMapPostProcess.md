@@ -5,6 +5,10 @@ These built-in post-processing shaders are designed to perform tone-mapping of H
 
 **Related tutorial:** [[Using HDR rendering]]
 
+```cpp
+class DirectX::ToneMapPostProcess : public DirectX::IPostProcess
+```
+
 # Header
 ```cpp
 #include "PostProcess.h"
@@ -61,6 +65,10 @@ enum|Notes
 ``HDTV_to_UHDTV``|Rec.709 to Rec.2020
 ``DCI_P3_D65_to_UHDTV``|DCI-P3-D65 (a.k.a Display P3 or P3D65) to Rec.2020
 ``HDTV_to_DCI_P3_D65``|Rec.709 to DCI-P3-D65 (a.k.a Display P3 or P3D65)
+
+# Exceptions
+
+Error reporting uses the standard C++ exceptions ``std::exception``, ``std::invalid_argument``, ``std::runtime_error``, or ``std::bad_alloc``.
 
 # Further reading
 Reinhard et al., "Photographic tone reproduction for digital images", *ACM Transactions on Graphics*, Volume 21, Issue 3 (July 2002). [ACM DL](https://dl.acm.org/doi/10.1145/566654.566575)   
