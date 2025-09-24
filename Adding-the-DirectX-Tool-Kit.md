@@ -188,6 +188,8 @@ If using VCPKG, you should prefix all the header names with `directxtk12`:
 #include <directxtk12/WICTextureLoader.h>
 ```
 
+> If using the DLL version of *DirectX Tool Kit*, you may need to add before the include statements ``#define DIRECTX_TOOLKIT_IMPORT`` to resolve link errors. This is normally only needed with MSBuild+VCPKG integration as CMake targets automatically add this define if needed.
+
 Next, adding a C++ namespace using statement to your **Game.cpp** file will make it a bit easier to use the SimpleMath types:
 
 ```cpp
