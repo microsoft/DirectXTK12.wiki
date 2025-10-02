@@ -392,7 +392,7 @@ m_resourceDescriptors = std::make_unique<DescriptorPile>(device,
     Descriptors::Reserve);
 ```
 
-And be sure to use this heap for your `modelResources`.
+And be sure to use this heap for your `modelResources` and allocate SRV slots for model textures.
 
 ```cpp
 m_modelResources = std::make_unique<EffectTextureFactory>(device, resourceUpload, m_resourceDescriptors->Heap());
