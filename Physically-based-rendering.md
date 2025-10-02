@@ -373,6 +373,41 @@ The use of the emissive texture is optional and controlled by the ``EffectFlags:
 
 * Make use of **PBREffectFactory** instead of ``EffectFactory`` which will create ``PBREffect`` or ``SkinnedPBREffect`` instances.
 
+* Be sure to combine the heaps for the HDR texture, the lighting image textures, and your model textures which is best done with [[DescriptorPile]].
+
+```cpp
+enum Descriptors
+{
+    SceneTex,
+    RadianceIBL,
+    IrradianceIBL,
+    Reserve,
+    Count = 128,
+};
+```
+
+```cpp
+m_resourceDescriptors = std::make_unique<DescriptorPile>(device,
+    Descriptors::Count,
+    Descriptors::Reserve);
+```
+
+And be sure to use this heap for your `modelResources`.
+
+```cpp
+m_modelResources = std::make_unique<EffectTextureFactory>(device, resourceUpload, m_resourceDescriptors->Heap());
+```
+
+```cpp
+int txtOffset = 0;
+{
+    size_t start, end;
+    m_resourceDescriptors->AllocateRange(m_model->textureNames.size(), start, end);
+    txtOffset = static_cast<int>(start);
+}
+m_model->LoadTextures(*m_modelResources, txtOffset);
+```
+
 * Be sure to set the IBL textures before rendering:
 
 ```cpp
