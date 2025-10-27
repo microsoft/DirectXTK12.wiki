@@ -138,6 +138,10 @@ elseif(CMAKE_CXX_COMPILER_ID MATCHES "MSVC")
         list(APPEND WarningsEXE "/wd5262" "/wd5264")
     endif()
 
+    if(CMAKE_CXX_COMPILER_VERSION VERSION_GREATER_EQUAL 19.50)
+      list(APPEND WarningsEXE /wd4865)
+    endif()
+
     target_compile_options(${PROJECT_NAME} PRIVATE ${WarningsEXE})
 endif()
 
