@@ -28,9 +28,9 @@ For exception safety, it is recommended you make use of the C++ [RAII](http://wi
 
 ## Methods
 
-* **Allocate**: Allocate Direct3D memory
-* **AllocateConstant**: Helper template that calls ``Allocate``
-* **Commit**: Mark end of render frame
+* **Allocate**: Allocate Direct3D memory.
+* **AllocateConstant**: Helper template that calls ``Allocate``.
+* **Commit**: Mark end of render frame.
 * **GarbageCollect**: Optional forced garbage collection, mostly useful for level transitions.
 * **GetStatistics**, **ResetStatistics**: Methods for obtaining and resetting memory tracking stats.
 * **GetDevice**: Returns original Direct3D device used to create instance.
