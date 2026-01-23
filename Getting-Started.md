@@ -15,7 +15,7 @@ This tutorial assumes the reader is familiar with the basics of C++ programming 
 * [Smart Pointers](https://docs.microsoft.com/cpp/cpp/smart-pointers-modern-cpp)
 * [ComPtr](https://github.com/Microsoft/DirectXTK/wiki/ComPtr)
 
-> If you are more comfortable with C#, then you should consider [SharpDX](http://sharpdx.org/) and [read this blog post](https://devblogs.microsoft.com/dotnet/choose-a-net-game-engine/).
+> If you are more comfortable with C#, then you should consider [SharpDX](https://github.com/sharpdx/SharpDX/) and [read this blog post](https://devblogs.microsoft.com/dotnet/choose-a-net-game-engine/).
 
 The tutorial assumes the reader is already familiar with the DirectX 12 API, and is an expert in graphics programming. If you are already an expert in Direct3D 11 but are new to the DirectX 12 API, then you should start by reviewing the _Direct3D 12 Programming Guide_ on [Microsoft Docs](https://docs.microsoft.com/windows/win32/direct3d12/directx-12-programming-guide).
 
@@ -122,7 +122,8 @@ For materials on using DirectX Tool Kit's Input, Math, and Audio support, see th
 
 # Resources
 
-[Dual-use Coding Techniques for Games](https://aka.ms/Fo3su4)  
+[Dual-use Coding Techniques for Games](https://aka.ms/Fo3su4)
+
 [C++ Core Guidelines](https://github.com/isocpp/CppCoreGuidelines)
 
 # Further reading
