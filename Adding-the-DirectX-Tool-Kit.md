@@ -9,7 +9,7 @@ The easiest way to achieve this is to use the [NuGet package manager](https://do
 * From the drop-down menu, select **Project** / **Manage NuGet Packages...**
 * Select "Browse" on the top tab, and make sure the _Package source_ is set to "nuget.org"
 * In the text search field type "DirectXTK12" and hit enter to search for the packages
-* Select the package with the id **[directxtk12_desktop_2019](https://www.nuget.org/packages/directxtk12_desktop_2019/)** for VS 2019, **[directxtk12_desktop_win10](https://www.nuget.org/packages/directxtk12_desktop_win10/)** for VS 2022, or **[directxtk12_uwp](https://www.nuget.org/packages/directxtk12_uwp/)** for <abbr title="Universal Windows Platform">UWP</abbr>
+* Select the package with the id **[directxtk12_desktop_win10](https://www.nuget.org/packages/directxtk12_desktop_win10/)** or **[directxtk12_uwp](https://www.nuget.org/packages/directxtk12_uwp/)** for <abbr title="Universal Windows Platform">UWP</abbr>
 * Select "Install"
 * When finished, close the NuGet Manager
 
@@ -17,7 +17,7 @@ The easiest way to achieve this is to use the [NuGet package manager](https://do
 
 You can check for updates to the NuGet package by selecting "Updates" in the top tab.
 
-> **directxtk12_desktop_2019** supports both VS 2019 and VS 2022 as well since they are [binary compatible](https://docs.microsoft.com/cpp/porting/binary-compat-2015-2017). For **directxtk12_desktop_win10** or **directxtk12_uwp**, use Visual Studio 2022.
+> **directxtk12_desktop_win10** supports both VS 2022 and VS 2026 since they are [binary compatible](https://learn.microsoft.com/en-us/cpp/porting/binary-compat-2015-2017?view=msvc-170).
 
 # vc Package Manager (VCPKG)
 VCPKG supports both MSBuild and CMake integration. VCPKG is included in [Visual Studio 2022](https://devblogs.microsoft.com/cppblog/vcpkg-is-now-included-with-visual-studio/) v17.6 or later. For an example of MSBuild integration using 'manifest mode', see [d3d12game_vcpkg](https://github.com/walbourn/directx-vs-templates/tree/main/d3d12game_vcpkg).
@@ -60,7 +60,7 @@ Another option rather is to use Visual Studio's [project-to-project references](
 
 ![Additional Includes](https://github.com/Microsoft/DirectXTK12/wiki/images/AdditionalIncludes.png)
 
-For more information see [[DirectXTK]] under _Adding to a VS solution_.
+For more information see [[Integration]] under _Adding to a VS solution_.
 
 > For Xbox One XDK and Microsoft GDK on Xbox apps, you cannot use NuGet as the built library must match the XDK/GDK edition specific headers and shader generation. For *Microsoft GDK for Xbox*, VCPKG and the *directxtk12* port supports [xbox community triplets](https://walbourn.github.io/vcpkg-now-supports-targeting-xbox/).
 
