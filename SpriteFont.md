@@ -122,6 +122,10 @@ SpriteFont will respect new line characters (``\n`` - ASCII character 10), and i
 
 There is no special handling for the bell character (``\a`` - ASCII character 7), backspace (``\b`` - ASCII character 8), horizontal tab (``\t`` - ASCII character 9), vertical tab (ASCII character 11), form feed (``\f`` - ASCII character 12), or escape (ASCII character 27). These are all treated as standard characters and if it is missing from the ``.spritefont``, they will all render as the default character or generate an exception if there is no default character defined.
 
+# Pixel alignment
+
+By default fonts can be drawn at sub-pixel locations which is needed for generalized rotation and placement. In some cases, this can result in a font being somewhat blurry even when rendered at a starting location with pixel alignment. The method **SetPixelAlignment** can be used to force all sprite font drawing to be aligned to a pixel boundary.
+
 # Localization
 
 This implementation supports sparse fonts, so if you are localizing into languages such as Chinese, Japanese, or Korean, you can build a ``.spritefont`` including only the specific characters needed by your program. This is usually a good idea for CJK languages, as a complete CJK character set is too large to fit in a Direct3D texture! If you need full CJK support, DrectWrite would be a better choice if available on your target platform. SpriteFont does not support combining characters or right-to-left (RTL) layout, so it will not work for languages with complex layout requirements such as Arabic or Thai.
