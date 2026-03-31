@@ -27,6 +27,8 @@ For some recent changes to this project, see [this blog post](https://walbourn.g
 
 [[Getting Started]]
 
+[[Integration]]
+
 [[DirectXTK]] library
 
 [[Samples]]
