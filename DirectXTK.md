@@ -55,7 +55,7 @@ using namespace DirectX;
 > Note that the tools are hosted on the original [DirectX Tool Kit](https://github.com/Microsoft/DirectXTK) site since they are unchanged for DirectX 12.
 
 # Building
-This code is designed to build with Visual Studio 2019 or later. It requires the Windows SDK (19041) or later. The expectation is that you are building with ``_WIN32_WINNT`` set to ``0x0A00``. See [Using the Windows Headers](https://docs.microsoft.com/windows/win32/winprog/using-the-windows-headers).
+This code is designed to build with Visual Studio 2022 or later. It requires the Windows SDK (19041) or later. The expectation is that you are building with ``_WIN32_WINNT`` set to ``0x0A00``. See [Using the Windows Headers](https://docs.microsoft.com/windows/win32/winprog/using-the-windows-headers).
 
 ## HLSL shaders
 The required Direct3D shaders are built as headers in `Src\Shader\Compiled\*.inc` and included into the DirectXTK static library. They are automatically built by the Visual Studio project if they are not present, and cleared by a Clean. They can also be manually rebuilt using the ``CompileShaders.cmd`` script (i.e. `...\DirectXTK12\Src\Shaders`)
@@ -65,6 +65,13 @@ The required Direct3D shaders are built as headers in `Src\Shader\Compiled\*.inc
 # Adding to a VS solution
 ## Using project-to-project references
 In your application's solution, right-click on the Solution and use **Add \ Existing Project...** to add the appropriate ``.vcxproj`` file to your solution.
+
+<table>
+ <tr>
+  <td>DirectXTK_Desktop_2026</td>
+  <td>Windows desktop applications for Windows 10/Windows 11 building with VS 2026 Community, Professional or higher with the latest installed Windows SDK.</td>
+ </tr>
+</table>
 
 <table>
  <tr>
@@ -79,20 +86,13 @@ In your application's solution, right-click on the Solution and use **Add \ Exis
   <td>DirectXTK_GDK_2022</td>
   <td>Windows 10, Windows 11, and Xbox games building with VS 2022 using the <a href="http://aka.ms/gamedevdocs">Microsoft GDK</a>.</td>
  </tr>
-</table>
-
-<table>
  <tr>
-  <td>DirectXTK_Desktop_2019_Win10</td>
-  <td>Windows desktop applications for Windows 10/Windows 11 building with VS 2019 Community, Professional or higher with the latest installed Windows SDK.</td>
- </tr>
- <tr>
-  <td>DirectXTK_GDK_2019</td>
-  <td>Windows 10, Windows 11, and Xbox games building with VS 2019 using the <a href="http://aka.ms/gamedevdocs">Microsoft GDK</a>.</td>
+  <td>DirectXTK_GDKW_2022</td>
+  <td>Windows 10, Windows 11 building with VS 2022 using the <a href="http://aka.ms/gamedevdocs">Microsoft GDK</a> for x64 and ARM64.</td>
  </tr>
 </table>
 
-> For VS 2019, use of the [16.11](https://walbourn.github.io/vs-2019-update-11/) is required as all previous versions are no longer supported.
+> For VS 2022, use of the [17.12](https://walbourn.github.io/vs-2022-update-12/) is required as all previous versions are no longer supported.
 
 In your application's project, right-click on the **Project** and use "References...", then "Add New Reference...", and then check the DirectXTK12 project name and click OK.
 
@@ -109,10 +109,6 @@ Alternatively you can use[ NuGet](https://docs.microsoft.com/nuget/what-is-nuget
 
 <table>
  <tr>
-  <td><a href="https://www.nuget.org/packages/directxtk12_desktop_2019/">directxtk12_desktop_2019</a></td>
-  <td>This NuGet is configured for Windows desktop C++ applications building for Windows 10/Windows 11 with VS2019 or VS 2022 Community/Professional or higher.</td>
- </tr>
- <tr>
   <td><a href="https://www.nuget.org/packages/directxtk12_desktop_win10/">directxtk12_desktop_win10</a></td>
   <td>This NuGet is configured for Windows desktop C++ applications building for Windows 10/Windows 11 with VS 2022 Community/Professional or higher. <i>This packages includes ARM64 binaries.</i></td>
  </tr>
@@ -127,6 +123,7 @@ You should use the NuGet interface to check for updates if you have an older ver
 ### Archived
 This package is no longer supported:
 
+* [Windows desktop app using VS 2019](https://www.nuget.org/packages/directxtk12_desktop_2019)
 * [Windows desktop app using VS 2017](https://www.nuget.org/packages/directxtk12_desktop_2017)
 * [Windows desktop app using VS 2015](https://www.nuget.org/packages/directxtk12_desktop_2015)
 
