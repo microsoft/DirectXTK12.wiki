@@ -20,15 +20,15 @@ In your application's solution, right-click on the Solution and use **Add \ Exis
  </tr>
  <tr>
   <td>DirectXTK_GDK_2022</td>
-  <td>Windows 10, Windows 11, and Xbox games building with VS 2022 using the <a href="http://aka.ms/gamedevdocs">Microsoft GDK</a>.</td>
+  <td>Windows 10, Windows 11, and Xbox games building with VS 2022 using the <a href="https://aka.ms/gamedevdocs">Microsoft GDK</a>.</td>
  </tr>
  <tr>
   <td>DirectXTK_GDKX_2022</td>
-  <td>Xbox games building with VS 2022 using the <a href="http://aka.ms/gamedevdocs">Microsoft GDK</a>.</td>
+  <td>Xbox games building with VS 2022 using the <a href="https://aka.ms/gamedevdocs">Microsoft GDK</a>.</td>
  </tr>
  <tr>
   <td>DirectXTK_GDKW_2022</td>
-  <td>Windows 10, Windows 11 building with VS 2022 using the <a href="http://aka.ms/gamedevdocs">Microsoft GDK</a> for x64 and ARM64.</td>
+  <td>Windows 10, Windows 11 building with VS 2022 using the <a href="https://aka.ms/gamedevdocs">Microsoft GDK</a> for x64 and ARM64.</td>
  </tr>
 </table>
 

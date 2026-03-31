@@ -110,7 +110,7 @@ EnvironmentMapEffect(_In_ ID3D12Device* device, uint32_t effectFlags,
     Mapping mapping = Mapping_Cube);
 ```
 
-For exception safety, it is recommended you make use of the C++ [RAII](http://wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
+For exception safety, it is recommended you make use of the C++ [RAII](https://wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
 
 > Older versions of the library used ``, bool fresnelEnabled = true, bool specularEnabled = false);`` as the final parameters to the ctor instead of ``Mapping mapping = Mapping_Cube)``. These are replaced with ``EffectFlags`` now. To get the equivalent of the old ctor defaults, use ``EffectFlags::Fresnel``.
 
@@ -176,7 +176,7 @@ See [Microsoft Docs](https://docs.microsoft.com/windows/win32/direct3d9/spherica
 
 # Further reading
 
-[EnvironmentMapEffect]( http://www.shawnhargreaves.com/blog/environmentmapeffect.html)  
+[EnvironmentMapEffect]( https://www.shawnhargreaves.com/blog/environmentmapeffect.html)  
 
 Blinn & Newell, "Texture and Reflection in Computer Generated Images", _Communications of the ACM_. 1976.
 [link](https://www.microsoft.com/en-us/research/wp-content/uploads/1976/10/p542-blinn.pdf)

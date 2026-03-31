@@ -1,4 +1,4 @@
-This is a C++ implementation of a helper that will composite Xbox controller artwork into a string inspired by [this XNA tutorial](http://mort8088.com/2011/03/11/xna-4-0-tutorial-4-spritebatch-extended/).
+This is a C++ implementation of a helper that will composite Xbox controller artwork into a string inspired by [this XNA tutorial](https://mort8088.com/2011/03/11/xna-4-0-tutorial-4-spritebatch-extended/).
 
 ![Controller font test](https://github.com/Microsoft/DirectXTK/wiki/images/ControllerFontExample.PNG)
 

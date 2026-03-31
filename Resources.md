@@ -39,4 +39,4 @@
 
 [DX12 Do's And Don'ts](https://developer.nvidia.com/dx12-dos-and-donts)
 
-> Note, you should also see [this blog post](http://www.yosoygames.com.ar/wp/2015/09/dx12-dos-and-donts-a-couple-remarks/)
+> Note, you should also see [this blog post](https://www.yosoygames.com.ar/wp/2015/09/dx12-dos-and-donts-a-couple-remarks/)

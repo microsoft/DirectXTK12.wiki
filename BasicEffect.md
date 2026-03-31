@@ -96,7 +96,7 @@ EffectPipelineStateDescription pd(
 effect = std::make_unique<BasicEffect>(device, EffectFlags::Lighting, pd);
 ```
 
-For exception safety, it is recommended you make use of the C++ [RAII](http://wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
+For exception safety, it is recommended you make use of the C++ [RAII](https://wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
 
 # Interfaces
 
@@ -209,6 +209,6 @@ See [Microsoft Docs](https://docs.microsoft.com/windows/win32/direct3d9/lights-a
 
 # Further reading
 
-[BasicEffect optimizations in XNA Game Studio 4.0](http://www.shawnhargreaves.com/blog/basiceffect-optimizations-in-xna-game-studio-4-0.html)  
-[SpriteBatch and BasicEffect for C++ Direct3D 11](http://www.shawnhargreaves.com/blog/spritebatch-and-basiceffect-for-c-direct3d-11.html)  
-[BasicEffect: a misnomer?]( http://www.shawnhargreaves.com/blog/basiceffect-a-misnomer.html)  
+[BasicEffect optimizations in XNA Game Studio 4.0](https://www.shawnhargreaves.com/blog/basiceffect-optimizations-in-xna-game-studio-4-0.html)  
+[SpriteBatch and BasicEffect for C++ Direct3D 11](https://www.shawnhargreaves.com/blog/spritebatch-and-basiceffect-for-c-direct3d-11.html)  
+[BasicEffect: a misnomer?]( https://www.shawnhargreaves.com/blog/basiceffect-a-misnomer.html)  

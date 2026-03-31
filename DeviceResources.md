@@ -211,6 +211,6 @@ See the tutorial [[Using HDR rendering]] for example usage.
 
 [Direct3D Win32 Game Visual Studio template (Redux)](https://walbourn.github.io/direct3d-game-visual-studio-templates-redux/)  
 
-[Linear-Space Lighting (i.e. Gamma)](http://filmicworlds.com/blog/linear-space-lighting-i-e-gamma/)   
+[Linear-Space Lighting (i.e. Gamma)](https://filmicworlds.com/blog/linear-space-lighting-i-e-gamma/)   
 [Chapter 24. The Importance of Being Linear](https://developer.nvidia.com/gpugems/gpugems3/part-iv-image-effects/chapter-24-importance-being-linear), GPU Gems 3   
 [Gamma-correct rendering](https://blog.molecular-matters.com/2011/11/21/gamma-correct-rendering/)   

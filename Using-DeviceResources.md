@@ -5,7 +5,7 @@ In [[the basic game loop]] lesson, we made use of the **Direct3D12 Game** Visual
 
 There is therefore a "DR" variant of each of the Direct3D Game VS templates in the [VS 2019/2022](https://github.com/walbourn/directx-vs-templates/raw/main/VSIX/Direct3DUWPGame.vsix) VSIX package which adds [[DeviceResources]].
 
-> If using the [Microsoft GDK](http://aka.ms/gamedevdocs), then you can use the **Direct3D 12 Desktop Game** or **Direct3D 12 Xbox Game** template for any of the remaining tutorial lessons.
+> If using the [Microsoft GDK](https://aka.ms/gamedevdocs), then you can use the **Direct3D 12 Desktop Game** or **Direct3D 12 Xbox Game** template for any of the remaining tutorial lessons.
 
 > The standard Universal Windows Platform app ``DirectX12App`` VS templates make use of a similar ``DeviceResources`` abstraction.
 

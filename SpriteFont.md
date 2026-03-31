@@ -41,7 +41,7 @@ auto uploadResourcesFinished = resourceUpload.End(m_deviceResources->GetCommandQ
 uploadResourcesFinished.wait();
 ```
 
-For exception safety, it is recommended you make use of the C++ [RAII](http://wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
+For exception safety, it is recommended you make use of the C++ [RAII](https://wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
 
 > You create one ``SpriteFont`` instance per font style & point-size you want to use to render with. You can use the same ``SpriteBatch`` or use several ``SpriteBatch`` instances if desired.
 
@@ -108,7 +108,7 @@ For example, ``RECT result = spriteFont->MeasureDrawBounds( L"Measure", XMFLOAT2
 
 # Wide-character vs. UTF-8
 
-SpriteFont works internally with UTF-16LE which is the Visual C++ implementation for wide characters  (i.e. ``wchar_t``). In order to support use of [UTF-8](http://utf8everywhere.org/), there are overloads for **DrawString**, **MeasureString**, and **MeasureDrawBounds** which take a narrow-string ``char`` which must be UTF-8. UTF-8 by design matches ASCII for the lower 7-bits, but is not the same as Extended ASCII / ANSI / Code page 437.
+SpriteFont works internally with UTF-16LE which is the Visual C++ implementation for wide characters  (i.e. ``wchar_t``). In order to support use of [UTF-8](https://utf8everywhere.org/), there are overloads for **DrawString**, **MeasureString**, and **MeasureDrawBounds** which take a narrow-string ``char`` which must be UTF-8. UTF-8 by design matches ASCII for the lower 7-bits, but is not the same as Extended ASCII / ANSI / Code page 437.
 
 > Visual Studio 2015 or later supports the ``u8`` character literal for UTF-8 strings.
 
@@ -131,14 +131,14 @@ By default fonts can be drawn at sub-pixel locations which is needed for general
 This implementation supports sparse fonts, so if you are localizing into languages such as Chinese, Japanese, or Korean, you can build a ``.spritefont`` including only the specific characters needed by your program. This is usually a good idea for CJK languages, as a complete CJK character set is too large to fit in a Direct3D texture! If you need full CJK support, DrectWrite would be a better choice if available on your target platform. SpriteFont does not support combining characters or right-to-left (RTL) layout, so it will not work for languages with complex layout requirements such as Arabic or Thai.
 
 # ASCII
-The default character region for [MakeSpriteFont](https://github.com/Microsoft/DirectXTK/wiki/MakeSpriteFont) from 32 to 127 covers the standard 7-bit [ASCII](http://ascii-table.com/ascii.php) range. For example, here is a C++ Unicode string for the printable characters (this would be an ASCII string if you remove the L prefix).
+The default character region for [MakeSpriteFont](https://github.com/Microsoft/DirectXTK/wiki/MakeSpriteFont) from 32 to 127 covers the standard 7-bit [ASCII](https://ascii-table.com/ascii.php) range. For example, here is a C++ Unicode string for the printable characters (this would be an ASCII string if you remove the L prefix).
 
     L" !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`"
     L"abcdefghijklmnopqrstuvwxyz{|}~"
 
 # Extended ASCII
 
-If you are wanting to render an [extended ASCII](http://ascii-table.com/ascii-extended-pc-list.php) string with SpriteFont, you need to capture the full set of characters which are not contiguous in Unicode (see [MakeSpriteFont](https://github.com/Microsoft/DirectXTK/wiki/MakeSpriteFont) for details). You then need to convert your 'extended ASCII' string to Unicode using [Code page 437](http://wikipedia.org/wiki/Code_page_437) before calling ``DrawString``.
+If you are wanting to render an [extended ASCII](https://ascii-table.com/ascii-extended-pc-list.php) string with SpriteFont, you need to capture the full set of characters which are not contiguous in Unicode (see [MakeSpriteFont](https://github.com/Microsoft/DirectXTK/wiki/MakeSpriteFont) for details). You then need to convert your 'extended ASCII' string to Unicode using [Code page 437](https://wikipedia.org/wiki/Code_page_437) before calling ``DrawString``.
 
 ```cpp
 char ascii[...];
@@ -185,6 +185,6 @@ Creation is fully asynchronous, so you can instantiate multiple SpriteFont insta
 
 # Further reading
 
-[Bitmap fonts in XNA](http://www.shawnhargreaves.com/blog/bitmap-fonts-in-xna.html)  
-[SpriteBatch billboards in a 3D world](http://www.shawnhargreaves.com/blog/spritebatch-billboards-in-a-3d-world.html)  
+[Bitmap fonts in XNA](https://www.shawnhargreaves.com/blog/bitmap-fonts-in-xna.html)  
+[SpriteBatch billboards in a 3D world](https://www.shawnhargreaves.com/blog/spritebatch-billboards-in-a-3d-world.html)  
 [Redistributable Font Pack](https://github.com/SimonDarksideJ/XNAGameStudio/wiki/Redistributable-Font-Pack)

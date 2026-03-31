@@ -35,7 +35,7 @@ std::unique_ptr<PrimitiveBatch<VertexPositionColor>> primitiveBatch;
 primitiveBatch = std::make_unique<PrimitiveBatch<VertexPositionColor>>(device);
 ```
 
-For exception safety, it is recommended you make use of the C++ [RAII](http://wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
+For exception safety, it is recommended you make use of the C++ [RAII](https://wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
 
 The default values assume that your maximum batch size is 4096 vertices arranged in triangles. If you want to use larger batches, you need to provide the additional constructor parameter.
 
@@ -168,5 +168,5 @@ The PrimitiveBatch class assumes you've already set the Render Target view, Dept
 
 # Further reading
 
-[DirectXTK PrimitiveBatch helper makes it easy to draw user primitives with D3D11]( http://www.shawnhargreaves.com/blog/directxtk-primitivebatch-helper-makes-it-easy-to-draw-user-primitives-with-d3d11.html)  
+[DirectXTK PrimitiveBatch helper makes it easy to draw user primitives with D3D11]( https://www.shawnhargreaves.com/blog/directxtk-primitivebatch-helper-makes-it-easy-to-draw-user-primitives-with-d3d11.html)  
 [Work Submission in Direct3D 12](https://docs.microsoft.com/windows/win32/direct3d12/command-queues-and-command-lists)

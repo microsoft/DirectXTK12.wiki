@@ -87,4 +87,4 @@ All methods are marked `noexcept`, and do not throw C++ exceptions.
 
 * *DirectX Tool Kit* built-in [[Effects]] that require a tangent-space compute the tangent/bi-tangent in the shader from the normal and texture coordinates to simplify usage.
 
-Christian Schüler, "Normal Mapping without Precomputed Tangents", *ShaderX 5*, Chapter 2.6, pp. 131 – 140 and [this blog post](http://www.thetenthplanet.de/archives/1180)
+Christian Schüler, "Normal Mapping without Precomputed Tangents", *ShaderX 5*, Chapter 2.6, pp. 131 – 140 and [this blog post](https://www.thetenthplanet.de/archives/1180)

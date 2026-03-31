@@ -165,7 +165,7 @@ Rather than use a ``PNG`` and the Windows Imaging Component (WIC) to load the te
 
 Visual Studio has a built-in system for converting images to DDS as part of the build process, which you can read about [here](https://docs.microsoft.com/visualstudio/designers/using-3-d-assets-in-your-game-or-app).
 
-For this tutorial, we will instead make of use of the [DirectXTex](http://go.microsoft.com/fwlink/?LinkId=248926) **texconv** command-line tool.
+For this tutorial, we will instead make of use of the [DirectXTex](https://go.microsoft.com/fwlink/?LinkId=248926) **texconv** command-line tool.
 
 1. Download the [Texconv.exe](https://github.com/Microsoft/DirectXTex/releases/latest/download/texconv.exe) from the _DirectXTex_ site save the EXE into your project's folder.
 1. Open a Command Prompt and then change to your project's folder.
@@ -499,6 +499,6 @@ DirectX Tool Kit docs [[CommonStates]], [[DescriptorHeap]], [[DDSTextureLoader]]
 
 [Direc3D 11 Textures and Block Compression](https://walbourn.github.io/direct3d-11-textures-and-block-compression/)  
 
-[Premultiplied alpha](http://www.shawnhargreaves.com/blog/premultiplied-alpha.html)  
-[Premultiplied alpha and image composition](http://www.shawnhargreaves.com/blog/premultiplied-alpha-and-image-composition.html)  
-[Premultiplied alpha in XNA Game Studio 4.0](http://www.shawnhargreaves.com/blog/premultiplied-alpha-in-xna-game-studio-4-0.html)
+[Premultiplied alpha](https://www.shawnhargreaves.com/blog/premultiplied-alpha.html)  
+[Premultiplied alpha and image composition](https://www.shawnhargreaves.com/blog/premultiplied-alpha-and-image-composition.html)  
+[Premultiplied alpha in XNA Game Studio 4.0](https://www.shawnhargreaves.com/blog/premultiplied-alpha-in-xna-game-studio-4-0.html)

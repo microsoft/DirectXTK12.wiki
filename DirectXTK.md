@@ -93,7 +93,7 @@ DirectXTK makes use of C++ exception handling which should be enabled by the app
 * [C++ Exception Handling](https://docs.microsoft.com/cpp/cpp/cpp-exception-handling)
 * [How to: Break When an Exception is Thrown](https://docs.microsoft.com/visualstudio/debugger/managing-exceptions-with-the-debugger)
 * [Dual-use Coding Techniques for Games](https://aka.ms/Fo3su4)
-* [Resource Acquisition Is Initialization](http://wikipedia.org/wiki/Resource_Acquisition_Is_Initialization)
+* [Resource Acquisition Is Initialization](https://wikipedia.org/wiki/Resource_Acquisition_Is_Initialization)
 * [ThrowIfFailed](https://github.com/Microsoft/DirectXTK/wiki/ThrowIfFailed)
 
 # Smart-pointers and reference counting

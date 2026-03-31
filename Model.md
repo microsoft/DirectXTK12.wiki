@@ -523,4 +523,4 @@ The DirectX 12 version of Model explicit separates the creation of the geometry 
 
 # Further reading
 
-[Models, meshes, parts, and bones]( http://www.shawnhargreaves.com/blog/models-meshes-parts-and-bones.html)  
+[Models, meshes, parts, and bones]( https://www.shawnhargreaves.com/blog/models-meshes-parts-and-bones.html)  

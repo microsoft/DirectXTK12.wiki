@@ -286,7 +286,7 @@ void SkyboxEffect::SetMatrices(FXMMATRIX /*world*/, CXMMATRIX view, CXMMATRIX pr
 }
 ```
 
-> It should be noted that we are very careful in the use of C++ multiple-inheritance only for interfaces. See [C++ Core Guidelines](http://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#c135-use-multiple-inheritance-to-represent-multiple-distinct-interfaces).
+> It should be noted that we are very careful in the use of C++ multiple-inheritance only for interfaces. See [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#c135-use-multiple-inheritance-to-represent-multiple-distinct-interfaces).
 
 # Managing the constant buffer
 

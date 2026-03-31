@@ -10,7 +10,7 @@ First create a new project using the instructions from the earlier lessons: [[Us
 # Creating a model
 Source assets for models are often stored in Autodesk FBX, Wavefront OBJ, or similar formats. A build process is used to convert them to a more run-time friendly format that is easier to load and render.
 
-For this tutorial, we will make of use of the [DirectXMesh](http://go.microsoft.com/fwlink/?LinkID=324981) **meshconvert** command-line tool.  Start by saving [cup._obj](https://github.com/Microsoft/DirectXTK/wiki/media/cup._obj), [cup.mtl](https://github.com/Microsoft/DirectXTK/wiki/media/cup.mtl), and [cup.jpg](https://github.com/Microsoft/DirectXTK/wiki/images/cup.jpg) into your new project's directory, and then from the top menu select **Project** / **Add Existing Item...**. Select "cup.jpg" and click "OK".
+For this tutorial, we will make of use of the [DirectXMesh](https://go.microsoft.com/fwlink/?LinkID=324981) **meshconvert** command-line tool.  Start by saving [cup._obj](https://github.com/Microsoft/DirectXTK/wiki/media/cup._obj), [cup.mtl](https://github.com/Microsoft/DirectXTK/wiki/media/cup.mtl), and [cup.jpg](https://github.com/Microsoft/DirectXTK/wiki/images/cup.jpg) into your new project's directory, and then from the top menu select **Project** / **Add Existing Item...**. Select "cup.jpg" and click "OK".
 
 1. Download the [Meshconvert.exe](https://github.com/microsoft/DirectXMesh/releases/latest/download/meshconvert.exe) from the _DirectXMesh_ site save the EXE into your project's folder.
 1. Open a Command Prompt and then change to your project's folder.
@@ -282,7 +282,7 @@ Build and run to get our cup with a colored light, per-pixel rather than vertex 
 ## Technical notes
 Here we've made use to two C++ concepts:
 * The ``dynamic_cast`` operator allows us to safely determine if an effect in the model supports [[lighting|IEffectLights]] and/or [[fog|IEffectFog]] using the C++ run-time type checking. If the [[IEffect]] instance does not support the desired interface, the cast returns a nullptr and our code will skip those settings.
-* We used a [ranged-based for loop](http://en.cppreference.com/w/cpp/language/range-for) to run through the fog effects array.
+* We used a [ranged-based for loop](https://en.cppreference.com/w/cpp/language/range-for) to run through the fog effects array.
 
 In _DirectX Tool Kit for DirectX 11_ the effect would select the proper shaders to use when you called ``Apply``. With the Direct3D 12 _Pipeline State Object_, the shader configuration must be chosen when the effect is created. Therefore, we used ``EnableFogging`` and ``EnablePerPixelLighting`` on the effect factory to ensure the effects for ``m_modelFog`` were created with ``EffectFlags::PerPixelLighting |  EffectFlags::Fog``.
 

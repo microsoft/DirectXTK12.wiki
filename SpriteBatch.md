@@ -40,7 +40,7 @@ auto uploadResourcesFinished = resourceUpload.End(m_deviceResources->GetCommandQ
 uploadResourcesFinished.wait();
 ```
 
-For exception safety, it is recommended you make use of the C++ [RAII](http://wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
+For exception safety, it is recommended you make use of the C++ [RAII](https://wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
 
 > Because of the way that DirectX 12 works, if you need a different combination of state you need to create a distinct instance of ``SpriteBatch``. Each ``SpriteBatch`` instance has one PSO.
 
@@ -95,10 +95,10 @@ When drawing scenes with multiple depth layers, ``SpriteSortMode_BackToFront`` o
 
 Multiple SpriteBatch instances are lightweight. It is reasonable to  create several, Begin them at the same time with different sort modes, submit sprites to different batches in arbitrary orders as you traverse a scene, then End the batches in whatever order you want these groups of sprites to be drawn.
 
-[SpriteBatch and SpriteSortMode](http://www.shawnhargreaves.com/blog/spritebatch-and-spritesortmode.html)  
-[SpriteBatch sorting part 2](http://www.shawnhargreaves.com/blog/spritebatch-sorting-part-2.html)  
-[Return of the SpriteBatch: sorting part 3](http://www.shawnhargreaves.com/blog/return-of-the-spritebatch-sorting-part-3.html)  
-[SpriteSortMode.Immediate in XNA Game Studio 4.0](http://www.shawnhargreaves.com/blog/spritesortmode-immediate-in-xna-game-studio-4-0.html)
+[SpriteBatch and SpriteSortMode](https://www.shawnhargreaves.com/blog/spritebatch-and-spritesortmode.html)  
+[SpriteBatch sorting part 2](https://www.shawnhargreaves.com/blog/spritebatch-sorting-part-2.html)  
+[Return of the SpriteBatch: sorting part 3](https://www.shawnhargreaves.com/blog/return-of-the-spritebatch-sorting-part-3.html)  
+[SpriteSortMode.Immediate in XNA Game Studio 4.0](https://www.shawnhargreaves.com/blog/spritesortmode-immediate-in-xna-game-studio-4-0.html)
 
 # Alpha blending
 Alpha blending defaults to using premultiplied alpha. To make use of 'straight' alpha textures, provide a blend state when creating the SpriteBatch:
@@ -301,12 +301,12 @@ The SpriteBatch class assumes you've already set the Render Target view, Depth S
 It is critical that you explicitly call ``SetViewport`` to provide the viewport as it cannot be 'read' from the Direct3D 12 command list.
 
 # Further reading
-[SpriteBatch and BasicEffect for C++ Direct3D 11](http://www.shawnhargreaves.com/blog/spritebatch-and-basiceffect-for-c-direct3d-11.html)
+[SpriteBatch and BasicEffect for C++ Direct3D 11](https://www.shawnhargreaves.com/blog/spritebatch-and-basiceffect-for-c-direct3d-11.html)
 
-[Premultiplied alpha](http://www.shawnhargreaves.com/blog/premultiplied-alpha.html)  
-[Premultiplied alpha and image composition](http://www.shawnhargreaves.com/blog/premultiplied-alpha-and-image-composition.html)  
-[Premultiplied alpha in XNA Game Studio 4.0](http://www.shawnhargreaves.com/blog/premultiplied-alpha-in-xna-game-studio-4-0.html)
+[Premultiplied alpha](https://www.shawnhargreaves.com/blog/premultiplied-alpha.html)  
+[Premultiplied alpha and image composition](https://www.shawnhargreaves.com/blog/premultiplied-alpha-and-image-composition.html)  
+[Premultiplied alpha in XNA Game Studio 4.0](https://www.shawnhargreaves.com/blog/premultiplied-alpha-in-xna-game-studio-4-0.html)
 
-[SpriteBatch and custom blend modes](http://www.shawnhargreaves.com/blog/spritebatch-and-custom-blend-modes.html)
+[SpriteBatch and custom blend modes](https://www.shawnhargreaves.com/blog/spritebatch-and-custom-blend-modes.html)
 
-[Is SpriteBatch Turing complete?](http://www.shawnhargreaves.com/blog/is-spritebatch-turing-complete.html)
+[Is SpriteBatch Turing complete?](https://www.shawnhargreaves.com/blog/is-spritebatch-turing-complete.html)

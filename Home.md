@@ -1,4 +1,4 @@
-http://go.microsoft.com/fwlink/?LinkID=615561
+https://go.microsoft.com/fwlink/?LinkID=615561
 
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/8940/badge)](https://www.bestpractices.dev/projects/8940)
 

@@ -39,27 +39,27 @@ For exception safety, the factory functions return a ``std::unique_ptr``.
 
 * **CreateBox**( const XMFLOAT3& size): Creates a box with a non-uniform size.
 
-* **CreateCone**( float diameter = 1, float height = 1, size_t tessellation = 32): Creates a [cone](http://wikipedia.org/wiki/Cone) of a given height, diameter, and tessellation factor.
+* **CreateCone**( float diameter = 1, float height = 1, size_t tessellation = 32): Creates a [cone](https://wikipedia.org/wiki/Cone) of a given height, diameter, and tessellation factor.
 
-* **CreateCube**( float size = 1): Creates a [cube](http://wikipedia.org/wiki/Cube) (also known as a [hexahedron](http://wikipedia.org/wiki/Hexahedron)) of the given size.
+* **CreateCube**( float size = 1): Creates a [cube](https://wikipedia.org/wiki/Cube) (also known as a [hexahedron](https://wikipedia.org/wiki/Hexahedron)) of the given size.
 
-* **CreateCylinder**( float height = 1, float diameter = 1, size_t tessellation = 32): Creates a [cylinder](http://wikipedia.org/wiki/Cylinder_(geometry)) of given height, diameter, tessellation factor.
+* **CreateCylinder**( float height = 1, float diameter = 1, size_t tessellation = 32): Creates a [cylinder](https://wikipedia.org/wiki/Cylinder_(geometry)) of given height, diameter, tessellation factor.
 
-* **CreateDodecahedron**( float size = 1): Creates a [dodecahedron](http://wikipedia.org/wiki/Dodecahedron) of a given size.
+* **CreateDodecahedron**( float size = 1): Creates a [dodecahedron](https://wikipedia.org/wiki/Dodecahedron) of a given size.
 
-* **CreateGeoSphere**( float diameter = 1, size_t tessellation = 3): Creates a geodesic [sphere](http://wikipedia.org/wiki/Sphere) with the given diameter and tessellation factor.
+* **CreateGeoSphere**( float diameter = 1, size_t tessellation = 3): Creates a geodesic [sphere](https://wikipedia.org/wiki/Sphere) with the given diameter and tessellation factor.
 
-* **CreateIcosahedron**( float size = 1): Creates a [icosahedron](http://wikipedia.org/wiki/Icosahedron) of a given size.
+* **CreateIcosahedron**( float size = 1): Creates a [icosahedron](https://wikipedia.org/wiki/Icosahedron) of a given size.
 
-* **CreateOctahedron**( float size = 1): Creates a [octahedron](http://wikipedia.org/wiki/Octahedron) of a given size.
+* **CreateOctahedron**( float size = 1): Creates a [octahedron](https://wikipedia.org/wiki/Octahedron) of a given size.
 
-* **CreateSphere**( float diameter = 1, size_t tessellation = 16): Creates a uv-[sphere](http://wikipedia.org/wiki/Sphere) of given diameter with the given tessellation factor.
+* **CreateSphere**( float diameter = 1, size_t tessellation = 16): Creates a uv-[sphere](https://wikipedia.org/wiki/Sphere) of given diameter with the given tessellation factor.
 
-* **CreateTeapot**( float size = 1, size_t tessellation = 8): Creates the [Utah Teapot](http://wikipedia.org/wiki/Utah_teapot) of a given size and tessellation factor.
+* **CreateTeapot**( float size = 1, size_t tessellation = 8): Creates the [Utah Teapot](https://wikipedia.org/wiki/Utah_teapot) of a given size and tessellation factor.
 
-* **CreateTetrahedron**( float size = 1): Creates a [tetrahedron](http://wikipedia.org/wiki/Tetrahedron) of given size.
+* **CreateTetrahedron**( float size = 1): Creates a [tetrahedron](https://wikipedia.org/wiki/Tetrahedron) of given size.
 
-* **CreateTorus**( float diameter = 1, float thickness = 0.333f, size_t tessellation = 32): Creates a [torus](http://wikipedia.org/wiki/Torus) of given diameter, thickness, and tessellation factor.
+* **CreateTorus**( float diameter = 1, float thickness = 0.333f, size_t tessellation = 32): Creates a [torus](https://wikipedia.org/wiki/Torus) of given diameter, thickness, and tessellation factor.
 
 # Type aliases
 

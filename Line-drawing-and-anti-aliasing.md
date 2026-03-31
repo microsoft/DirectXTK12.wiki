@@ -396,5 +396,5 @@ See [this blog series](https://walbourn.github.io/care-and-feeding-of-modern-swa
 
 DirectX Tool Kit docs [[CommonStates]], [[Effects]], [[EffectPipelineStateDescription]], [[PrimitiveBatch]], [[RenderTargetState]], [[VertexTypes]]  
 [FXAA](https://wikipedia.org/wiki/Fast_approximate_anti-aliasing)  
-[SMAA](http://www.iryoku.com/smaa/)  
+[SMAA](https://www.iryoku.com/smaa/)  
 [Spatial anti-alising](https://wikipedia.org/wiki/Spatial_anti-aliasing)
