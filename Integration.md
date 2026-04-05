@@ -50,7 +50,7 @@ Alternatively you can use[ NuGet](https://docs.microsoft.com/nuget/what-is-nuget
 <table>
  <tr>
   <td><a href="https://www.nuget.org/packages/directxtk12_desktop_win10/">directxtk12_desktop_win10</a></td>
-  <td>This NuGet is configured for Windows desktop C++ applications building for Windows 10/Windows 11 with VS 2022 Community/Professional or higher. <i>This packages includes ARM64 binaries.</i></td>
+  <td>This NuGet is configured for Windows desktop C++ applications building for Windows 10/Windows 11 with VS 2022 or VS 2026 Community/Professional or higher. <i>This packages includes ARM64 binaries.</i></td>
  </tr>
  <tr>
   <td><a href="https://www.nuget.org/packages/directxtk12_uwp/">directxtk12_uwp</a></td>
