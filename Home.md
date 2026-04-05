@@ -50,7 +50,6 @@ DirectX 12 is an expert API for Windows 10 / Windows 11 which builds on knowing 
 # NuGet
 
 DirectX Tool Kit is also available from the NuGet Gallery:
-- [Windows desktop app using VS 2019 or VS 2022](https://www.nuget.org/packages/directxtk12_desktop_2019)
 - [Windows desktop app using VS 2022](https://www.nuget.org/packages/directxtk12_desktop_win10) *includes ARM64*
 - [Universal Windows Platform apps using VS 2022](https://www.nuget.org/packages/directxtk12_uwp)
 
