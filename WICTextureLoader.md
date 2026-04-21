@@ -175,7 +175,7 @@ HRESULT LoadWICTextureFromMemory(
 
 HRESULT LoadWICTextureFromMemoryEx(
     ID3D12Device* device,
-    std::byte* wicData, size_t wicDataSize,
+    const std::byte* wicData, size_t wicDataSize,
     size_t maxsize,
     D3D12_RESOURCE_FLAGS resFlags, WIC_LOADER_FLAGS loadFlags,
     ID3D12Resource** texture,
