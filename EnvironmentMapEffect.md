@@ -147,7 +147,7 @@ The ctor can throw ``std::bad_alloc`` or ``std::invalid_argument``.
 
 ``Apply`` can throw ``std::runtime_error`` for if there's no texture or sampler set.
 
-The methods ``SetLightEnabled``, ``SetLightDirection``, ``SetLightDiffuseColor``, ``SetLightSpecularColor``, and ``SetMode`` can throw ``std::invalid_argument``.
+The methods ``SetLightEnabled``, ``SetLightDirection``, ``SetLightDiffuseColor``, and ``SetMode`` can throw ``std::invalid_argument``.
 
 The other property methods of this implementation do not throw C++ exceptions.
 
@@ -161,6 +161,8 @@ The ``EffectFlags::BiasedVertexNormals`` is supported by this effect. This flag 
 This effect always performs texturing, so if 'untextured' rendering is desired you must provide texture coordinates, and a [1x1 texture](https://github.com/Microsoft/DirectXTK/wiki/media/default.dds) with white (1,1,1,1).
 
 Both ``EffectFlags::Lighting`` and ``EffectFlags::Texture`` are always enabled for this effect, so use or absence of these flags are ignored for this effect.
+
+The ``SetLightSpecularColor`` method is ignored.
 
 ## Cubic Environment Map
 
