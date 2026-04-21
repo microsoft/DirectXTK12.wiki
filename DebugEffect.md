@@ -58,7 +58,7 @@ class DirectX::DebugEffect :
 Construction requires a Direct3D 12 device, optional effect flags, and [[state description|EffectPipelineStateDescription]]:
 
 ```cpp
-std::unique_ptr<Debugffect> effect;
+std::unique_ptr<DebugEffect> effect;
 
 RenderTargetState rtState(m_deviceResources->GetBackBufferFormat(),
     m_deviceResources->GetDepthBufferFormat());
