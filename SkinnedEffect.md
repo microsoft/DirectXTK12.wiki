@@ -97,8 +97,6 @@ EffectPipelineStateDescription pd(
 effect = std::make_unique<SkinnedEffect>(device, Effects::None, pd);
 ```
 
-The constructor takes one additional optional parameter to optimize the shader (see below):
-
 ```cpp
 SkinnedEffect(ID3D12Device* device, int effectFlags,
     const EffectPipelineStateDescription& pipelineDescription);
