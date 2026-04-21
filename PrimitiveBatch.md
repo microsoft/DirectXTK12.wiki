@@ -83,7 +83,7 @@ primitiveBatch->End();
 
 PrimitiveBatch provides five drawing methods:
 
-* **DrawLine**(v1, 2): Draws a single-pixel line between two vertices
+* **DrawLine**(v1, v2): Draws a single-pixel line between two vertices
 * **DrawTriangle**(v1, v2, v3): Draws a triangle between three vertices
 * **DrawQuad**(v1, v2, v3, v4): draws a quad from four corner vertices (_submitted as two triangles_)
 * **Draw**(topology, vertices, vertexCount): Draws an array of vertices with the given topology
