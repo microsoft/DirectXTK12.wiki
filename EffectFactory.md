@@ -29,22 +29,24 @@ class DirectX::IEffectFactory
 ```cpp
 struct IEffectFactory::EffectInfo
 {
-    const wchar_t*      name;
+    std::wstring        name;
     bool                perVertexColor;
     bool                enableSkinning;
     bool                enableDualTexture;
     bool                enableNormalMaps;
     bool                biasedVertexNormals;
     float               specularPower;
-    float               alpha;
+    float               alphaValue;
     XMFLOAT3            ambientColor;
     XMFLOAT3            diffuseColor;
     XMFLOAT3            specularColor;
     XMFLOAT3            emissiveColor;
-    const wchar_t*      diffuseTexture;
-    const wchar_t*      specularTexture;
-    const wchar_t*      normalTexture;
-    const wchar_t*      emissiveTexture;
+    int                 diffuseTextureIndex;
+    int                 specularTextureIndex;
+    int                 normalTextureIndex;
+    int                 emissiveTextureIndex;
+    int                 samplerIndex;
+    int                 samplerIndex2;
 
     EffectInfo();
 }
