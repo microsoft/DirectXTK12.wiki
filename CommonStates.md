@@ -140,14 +140,14 @@ For "double-sided" geometry, use ``CullNone``. Keep in mind this is a potentiall
 
 # Static Sampler State
 
-Each of these takes a ``shaderRegister``, a ``shaderVisibility `` which defaults to ``D3D12_SHADER_VISIBILITY_ALL``, and ``registerSpace`` which defaults to 0.
+Each of these takes a ``shaderRegister``, a ``shaderVisibility`` which defaults to ``D3D12_SHADER_VISIBILITY_ALL``, and ``registerSpace`` which defaults to 0.
 
-* static const D3D12_STATIC_SAMPLER_DESC **StaticPointWrap**(shaderRegister, shaderVisibility , registerSpace);
-* static const D3D12_STATIC_SAMPLER_DESC **StaticPointClamp**(shaderRegister, shaderVisibility , registerSpace);
-* static const D3D12_STATIC_SAMPLER_DESC **StaticLinearWrap**(shaderRegister, shaderVisibility , registerSpace);
-* static const D3D12_STATIC_SAMPLER_DESC **StaticLinearClamp**(shaderRegister, shaderVisibility , registerSpace);
-* static const D3D12_STATIC_SAMPLER_DESC **StaticAnisotropicWrap**(shaderRegister, shaderVisibility , registerSpace);
-* static const D3D12_STATIC_SAMPLER_DESC **StaticAnisotropicClamp**(shaderRegister, shaderVisibility , registerSpace);
+* static const D3D12_STATIC_SAMPLER_DESC **StaticPointWrap**(shaderRegister, shaderVisibility, registerSpace);
+* static const D3D12_STATIC_SAMPLER_DESC **StaticPointClamp**(shaderRegister, shaderVisibility, registerSpace);
+* static const D3D12_STATIC_SAMPLER_DESC **StaticLinearWrap**(shaderRegister, shaderVisibility, registerSpace);
+* static const D3D12_STATIC_SAMPLER_DESC **StaticLinearClamp**(shaderRegister, shaderVisibility, registerSpace);
+* static const D3D12_STATIC_SAMPLER_DESC **StaticAnisotropicWrap**(shaderRegister, shaderVisibility, registerSpace);
+* static const D3D12_STATIC_SAMPLER_DESC **StaticAnisotropicClamp**(shaderRegister, shaderVisibility, registerSpace);
 
 ## Typical usage
 
