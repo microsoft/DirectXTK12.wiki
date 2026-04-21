@@ -63,7 +63,13 @@ class DirectX::Model
 
 ## Initialization
 
-Model instances can be loaded from either ``.SDKMESH`` or  ``.VBO`` files, or from custom file formats. The loaded Model instance includes all the rendering geometry, materials information, and texture filenames.
+Model instances can be loaded from either ``.CMO``, ``.SDKMESH``, or ``.VBO`` files, or from custom file formats. The loaded Model instance includes all the rendering geometry, materials information, and texture filenames.
+
+Visual Studio 2012 - Visual Studio 2022 (17.9.2) include a built-in content pipeline that can generate ``.CMO`` files from an Autodesk ``.FBX``, as well as ``.DDS`` texture files from various bitmap image formats, as part of the build process. See the Visual Studio 3D Starter Kit for details ([Windows 8.1](https://aka.ms/vs3dkitwin), [Windows 8.0](https://aka.ms/vs3dkitwin80)).
+
+```cpp
+auto tiny = Model::CreateFromCMO( device, L"teapot.cmo" );
+```
 
 The [Samples Content Exporter](https://aka.ms/dxsdkcontentexporter) will generate ``.SDKMESH`` files from an Autodesk ``.FBX``.
 
