@@ -61,7 +61,7 @@ HRESULT CreateDDSTextureFromFile(
 ## CreateDDSTextureFromMemoryEx, CreateDDSTextureFromFileEx
 These versions provide explicit control over the created resource's flags (the standard version default to ``D3D12_RESOURCE_FLAG_NONE``).
 
-There is also a _loadFlags_ parameter. The flags are ``DDS_LOADER_DEFAULT``, ``DDS_LOADER_FORCE_SRGB``, ``DDS_LOADER_IGNORE_SRGB``, ``DDS_LOADER_MIP_AUTOGEN``, and ``DDS_LOADER_MIP_RESERVE``.
+There is also a _loadFlags_ parameter. The flags are ``DDS_LOADER_DEFAULT``, ``DDS_LOADER_FORCE_SRGB``, ``DDS_LOADER_IGNORE_SRGB``, ``DDS_LOADER_MIP_AUTOGEN``, ``DDS_LOADER_MIP_RESERVE``, and ``DDS_LOADER_IGNORE_MIPS``. 
 
 ```cpp
 HRESULT CreateDDSTextureFromMemoryEx(
