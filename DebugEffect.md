@@ -99,7 +99,7 @@ DebugEffect(ID3D12Device* device, int effectFlags,
 ```
 
 # Interfaces
-PBREffect supports [[IEffect]] and [[IEffectMatrices]].
+DebugEffect supports [[IEffect]] and [[IEffectMatrices]].
 
 # Input layout
 This effect requires ``SV_Position``, ``NORMAL``, and ``TEXCOORD0``. If per-vertex colors are enabled (``EffectFlags::VertexColor``), it also requires ``COLOR``.
