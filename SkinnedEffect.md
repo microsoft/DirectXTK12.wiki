@@ -101,7 +101,7 @@ The constructor takes one additional optional parameter to optimize the shader (
 
 ```cpp
 SkinnedEffect(ID3D12Device* device, int effectFlags,
-    const EffectPipelineStateDescription& pipelineDescription, int weightsPerVertex = 4);
+    const EffectPipelineStateDescription& pipelineDescription);
 ```
 
 For exception safety, it is recommended you make use of the C++ [RAII](https://wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
