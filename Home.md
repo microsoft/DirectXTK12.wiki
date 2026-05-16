@@ -19,8 +19,10 @@ https://go.microsoft.com/fwlink/?LinkID=615561
 ![Azure DevOps MinGW](https://img.shields.io/azure-devops/build/mscodehub/277d2b26-d083-4ea6-b14c-bc4331b6d93b/2161?label=BUILD%20%28MinGW%29&style=for-the-badge)
 
 ![Azure DevOps test suite build VS 2022](https://img.shields.io/azure-devops/build/mscodehub/277d2b26-d083-4ea6-b14c-bc4331b6d93b/2163?label=BUILD%20%28TEST%20SUITE%20VS%202022%29&style=for-the-badge)
+
 ![GitHub Actions Workflow Build Verification Test x64](https://img.shields.io/github/actions/workflow/status/Microsoft/DirectXTK12/bvt.yml?style=for-the-badge&label=BVT%20(x64))
 ![GitHub Actions Workflow Build Verification Test arm64](https://img.shields.io/github/actions/workflow/status/Microsoft/DirectXTK12/arm64bvt.yml?style=for-the-badge&label=BVT%20(ARM64))
+![GitHub Actions Workflow using VCPKG](https://img.shields.io/github/actions/workflow/status/Microsoft/DirectXTK12/vcpkg.yml?style=for-the-badge&label=VCPKG)
 ![GitHub Actions Workflow Super-Linter](https://img.shields.io/github/actions/workflow/status/Microsoft/DirectXTK12/lint.yml?style=for-the-badge&label=LINT)
 
 ![DirectX Logo](https://github.com/Microsoft/DirectXTK12/wiki/X_jpg.jpg)The **DirectX Tool Kit** (aka **DirectXTK12**) is a collection of helper classes for writing **DirectX 12** code in C++.
