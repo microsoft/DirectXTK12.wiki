@@ -6,7 +6,8 @@ https://go.microsoft.com/fwlink/?LinkID=615561
 
 [![Nuget UWP](https://img.shields.io/nuget/dt/directxtk12_uwp?label=NuGet%20%28UWP%29&style=for-the-badge)](https://www.nuget.org/packages/directxtk12_uwp/) [![Nuget Win10](https://img.shields.io/nuget/dt/directxtk12_desktop_win10?label=NuGet%20%28Win10%29&style=for-the-badge)](https://www.nuget.org/packages/directxtk12_desktop_win10/)
 
-![GitHub last commit](https://img.shields.io/github/last-commit/Microsoft/DirectXTK12?style=for-the-badge)![Code size](https://img.shields.io/github/languages/code-size/Microsoft/DirectXTK12?style=for-the-badge)
+![GitHub last commit](https://img.shields.io/github/last-commit/Microsoft/DirectXTK12?style=for-the-badge)
+![Code size](https://img.shields.io/github/languages/code-size/Microsoft/DirectXTK12?style=for-the-badge)
 ![Vcpkg Version](https://img.shields.io/vcpkg/v/directxtk12?style=for-the-badge)
 ![WinGet Package Version](https://img.shields.io/winget/v/Microsoft.DirectX.ToolKit.MakeSpriteFont?style=for-the-badge&label=winget)
 
