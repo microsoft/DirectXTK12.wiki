@@ -12,13 +12,15 @@ https://go.microsoft.com/fwlink/?LinkID=615561
 ![GitHub Actions test suite VS 2022/VS2026](https://img.shields.io/github/actions/workflow/status/Microsoft/DirectXTK12/test.yml?style=for-the-badge&label=BUILD%20(VS%202026))
 ![GitHub Actions native arm64 build](https://img.shields.io/github/actions/workflow/status/Microsoft/DirectXTK12/arm64.yml?style=for-the-badge&label=BUILD%20(ARM64))
 
-![Azure DevOps GDK](https://img.shields.io/azure-devops/build/mscodehub/277d2b26-d083-4ea6-b14c-bc4331b6d93b/2158?label=BUILD%20%28GDK%20VS%202022%29&style=for-the-badge)
+![Azure DevOps GDK](https://img.shields.io/azure-devops/build/mscodehub/277d2b26-d083-4ea6-b14c-bc4331b6d93b/2158?label=BUILD%20%28GDK%20VS%202022%29&style=for-the-badge) 
 
 ![Azure DevOps CMake](https://img.shields.io/azure-devops/build/mscodehub/277d2b26-d083-4ea6-b14c-bc4331b6d93b/2159?label=BUILD%20%28CMake%29&style=for-the-badge)
 ![Azure DevOps CMake Latest](https://img.shields.io/azure-devops/build/mscodehub/277d2b26-d083-4ea6-b14c-bc4331b6d93b/2160?label=BUILD%20%28CMake%20VS%202022%29&style=for-the-badge)
 ![Azure DevOps MinGW](https://img.shields.io/azure-devops/build/mscodehub/277d2b26-d083-4ea6-b14c-bc4331b6d93b/2161?label=BUILD%20%28MinGW%29&style=for-the-badge)
 
 ![Azure DevOps test suite build VS 2022](https://img.shields.io/azure-devops/build/mscodehub/277d2b26-d083-4ea6-b14c-bc4331b6d93b/2163?label=BUILD%20%28TEST%20SUITE%20VS%202022%29&style=for-the-badge)
+![GitHub Actions Workflow Build Verification Test x64](https://img.shields.io/github/actions/workflow/status/Microsoft/DirectXTK12/bvt.yml?style=for-the-badge&label=BVT%20(x64))
+![GitHub Actions Workflow Build Verification Test arm64](https://img.shields.io/github/actions/workflow/status/Microsoft/DirectXTK12/arm64bvt.yml?style=for-the-badge&label=BVT%20(ARM64))
 
 ![DirectX Logo](https://github.com/Microsoft/DirectXTK12/wiki/X_jpg.jpg)The **DirectX Tool Kit** (aka **DirectXTK12**) is a collection of helper classes for writing **DirectX 12** code in C++.
 
