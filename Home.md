@@ -11,13 +11,8 @@ https://go.microsoft.com/fwlink/?LinkID=615561
 ![Vcpkg Version](https://img.shields.io/vcpkg/v/directxtk12?style=for-the-badge)
 ![WinGet Package Version](https://img.shields.io/winget/v/Microsoft.DirectX.ToolKit.MakeSpriteFont?style=for-the-badge&label=winget)
 
-![Azure DevOps VS 2022](https://img.shields.io/azure-devops/build/mscodehub/277d2b26-d083-4ea6-b14c-bc4331b6d93b/2156?label=BUILD%20%28VS%202022%29&style=for-the-badge)
-![GitHub Actions test suite VS 2022/VS2026](https://img.shields.io/github/actions/workflow/status/Microsoft/DirectXTK12/test.yml?style=for-the-badge&label=BUILD%20(VS%202026))
+![GitHub Actions test suite VS 2022/VS2026](https://img.shields.io/github/actions/workflow/status/Microsoft/DirectXTK12/test.yml?style=for-the-badge&label=BUILD%20(VS%202022/2026))
 ![GitHub Actions native arm64 build](https://img.shields.io/github/actions/workflow/status/Microsoft/DirectXTK12/arm64.yml?style=for-the-badge&label=BUILD%20(ARM64))
-
-![Azure DevOps GDK](https://img.shields.io/azure-devops/build/mscodehub/277d2b26-d083-4ea6-b14c-bc4331b6d93b/2158?label=BUILD%20%28GDK%20VS%202022%29&style=for-the-badge) 
-
-![Azure DevOps test suite build VS 2022](https://img.shields.io/azure-devops/build/mscodehub/277d2b26-d083-4ea6-b14c-bc4331b6d93b/2163?label=BUILD%20%28TEST%20SUITE%20VS%202022%29&style=for-the-badge)
 
 ![GitHub Actions Workflow Build Verification Test x64](https://img.shields.io/github/actions/workflow/status/Microsoft/DirectXTK12/bvt.yml?style=for-the-badge&label=BVT%20(x64))
 ![GitHub Actions Workflow Build Verification Test arm64](https://img.shields.io/github/actions/workflow/status/Microsoft/DirectXTK12/arm64bvt.yml?style=for-the-badge&label=BVT%20(ARM64))
