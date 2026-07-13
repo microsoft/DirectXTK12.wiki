@@ -48,12 +48,6 @@ using namespace DirectX;
 
 > &ast; = Audio, GamePad, Keyboard, Mouse, and SimpleMath are identical to the original [DirectX Tool Kit](https://github.com/Microsoft/DirectXTK) implementation.
 
-# Tools
-* [MakeSpriteFont](https://github.com/Microsoft/DirectXTK/wiki/MakeSpriteFont) - builds ``.spritefont`` data files for use with SpriteFont class
-* [XWBTool](https://github.com/Microsoft/DirectXTK/wiki/XWBTool) - builds ``.xwb`` XACT-style wave banks for use with WaveBank class
-
-> Note that the tools are hosted on the original [DirectX Tool Kit](https://github.com/Microsoft/DirectXTK) site since they are unchanged for DirectX 12.
-
 # Building
 This code is designed to build with Visual Studio 2022 or later. It requires the Windows SDK (19041) or later. The expectation is that you are building with ``_WIN32_WINNT`` set to ``0x0A00``. See [Using the Windows Headers](https://docs.microsoft.com/windows/win32/winprog/using-the-windows-headers).
 
