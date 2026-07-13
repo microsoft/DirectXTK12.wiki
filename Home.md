@@ -5,11 +5,11 @@ https://go.microsoft.com/fwlink/?LinkID=615561
 [![GitHub All Releases](https://img.shields.io/github/downloads/Microsoft/DirectXTK12/total?style=for-the-badge) ![GitHub Release Date](https://img.shields.io/github/release-date/Microsoft/DirectXTK12?style=for-the-badge)](https://github.com/microsoft/DirectXTK12/releases/latest)
 
 [![Nuget UWP](https://img.shields.io/nuget/dt/directxtk12_uwp?label=NuGet%20%28UWP%29&style=for-the-badge)](https://www.nuget.org/packages/directxtk12_uwp/) [![Nuget Win10](https://img.shields.io/nuget/dt/directxtk12_desktop_win10?label=NuGet%20%28Win10%29&style=for-the-badge)](https://www.nuget.org/packages/directxtk12_desktop_win10/)
+![Vcpkg Version](https://img.shields.io/vcpkg/v/directxtk12?style=for-the-badge)
+![WinGet Package Version](https://img.shields.io/winget/v/Microsoft.DirectX.ToolKit.MakeSpriteFont?style=for-the-badge&label=winget)
 
 ![GitHub last commit](https://img.shields.io/github/last-commit/Microsoft/DirectXTK12?style=for-the-badge)
 ![Code size](https://img.shields.io/github/languages/code-size/Microsoft/DirectXTK12?style=for-the-badge)
-![Vcpkg Version](https://img.shields.io/vcpkg/v/directxtk12?style=for-the-badge)
-![WinGet Package Version](https://img.shields.io/winget/v/Microsoft.DirectX.ToolKit.MakeSpriteFont?style=for-the-badge&label=winget)
 
 ![GitHub Actions test suite VS 2022/VS2026](https://img.shields.io/github/actions/workflow/status/Microsoft/DirectXTK12/test.yml?style=for-the-badge&label=BUILD%20(VS%202022/2026))
 ![GitHub Actions native arm64 build](https://img.shields.io/github/actions/workflow/status/Microsoft/DirectXTK12/arm64.yml?style=for-the-badge&label=BUILD%20(ARM64))
