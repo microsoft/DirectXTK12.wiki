@@ -36,7 +36,11 @@ For some recent changes to this project, see [this blog post](https://walbourn.g
 
 [[Integration]]
 
-[[DirectXTK]] library
+[[DirectXTK]] for DirectX 12 library
+
+[MakeSpriteFont](https://github.com/Microsoft/DirectXTK/wiki/MakeSpriteFont) utility
+
+[XWBTool](https://github.com/Microsoft/DirectXTK/wiki/XWBTool) utility
 
 [[Samples]]
 
