@@ -128,4 +128,6 @@ Thanks to Roberto Sonnino for his help with the CMO format and the VS Starter Ki
 
 Thanks to Richie Meyer for their contribution of Xbox PIX custom memory and type allocation tracking events support.
 
-Thanks to Andrew Farrier and Scott Matloff for their on-going help with code reviews.
+Thanks to Andrew Farrier, Jon Martin, and Scott Matloff for their help with code reviews.
+
+Thanks to Shawn Hargreaves and Nada Ouf for their continued support for this library.
