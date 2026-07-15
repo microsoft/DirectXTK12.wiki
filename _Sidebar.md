@@ -15,7 +15,7 @@
 * Visual Studio 2026
 * Visual Studio 2022 (17.12 or later)
 * clang/LLVM v12 - v21
-* MinGW 14.2, 16.1
+* MinGW 14.2, 15.2, 16.1
 * CMake 3.21
 
 # Related Projects
