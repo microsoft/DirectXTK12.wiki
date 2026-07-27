@@ -82,13 +82,13 @@ The constructor takes an additional defaulted parameter which controls the speci
 
 <table>
  <tr>
- <td>Mode_Cel</td><td>Cel/toon shading.</td>
+ <td>Mode_Cel</td><td>Cel shading (a.k.a. toon shading)</td>
  </tr>
  <tr>
- <td>Mode_Gooch</td><td>Gooch shading</td>
+ <td>Mode_Gooch</td><td>Gooch shading (warm/cool technical illustration)</td>
  </tr>
  <tr>
- <td>Mode_MatCap</td><td>Material capture (MatCap) rendering</td>
+ <td>Mode_MatCap</td><td>Material capture (MatCap) rendering (lit-sphere texture)</td>
  </tr>
 </table>
 
