@@ -88,7 +88,7 @@ The constructor takes an additional defaulted parameter which controls the speci
  <td>Mode_Gooch</td><td>Gooch shading (warm/cool technical illustration)</td>
  </tr>
  <tr>
- <td>Mode_MatCap</td><td>Material capture (MatCap) rendering (lit-sphere texture)</td>
+ <td>Mode_MatCap</td><td>Material capture rendering (lit-sphere texture)</td>
  </tr>
 </table>
 
