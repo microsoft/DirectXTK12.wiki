@@ -54,7 +54,6 @@ class BasicEffect{
     +DisableSpecular()
     +SetAlpha()
     +SetColorAndAlpha()
-    +SetTextureEnabled()
     +SetTexture()
 }
 BasicEffect .. EffectFlags
