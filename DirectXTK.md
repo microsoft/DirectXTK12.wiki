@@ -25,6 +25,7 @@ using namespace DirectX;
     * [[AlphaTestEffect]], [[BasicEffect]], [[DualTextureEffect]], [[EnvironmentMapEffect]], [[SkinnedEffect]]
     * [[NormalMapEffect]], [[SkinnedNormalMapEffect|NormalMapEffect]]
     * [[PBREffect]], [[SkinnedPBREffect|PBREffect]]
+    * [[NPREffect]], [[SkinnedNPREffect|NPREffect]]
     * [[DebugEffect]]
 * [GamePad*](https://github.com/Microsoft/DirectXTK/wiki/GamePad) - gamepad controller helper using XInput or Windows.Gaming.Input
 * [[GeometricPrimitive]] - draws basic shapes such as cubes and spheres
