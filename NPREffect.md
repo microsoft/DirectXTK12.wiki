@@ -3,6 +3,8 @@
 
 **NPREffect** implements *non-photorealistic rendering* techniques such as [cel shading](https://en.wikipedia.org/wiki/Cel_shading), [Gooch shading](https://en.wikipedia.org/wiki/Gooch_shading), and MatCap (material capture) rendering. It provides an optional rim-lighting Fresnel effect for cel and Gooch shading modes.
 
+![NPR effect](https://github.com/Microsoft/DirectXTK12/wiki/images/npreffect.png)
+
 ```mermaid
 classDiagram
 class EffectFlags{
