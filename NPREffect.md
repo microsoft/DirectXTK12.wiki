@@ -101,8 +101,6 @@ NPREffect supports [[IEffect]], [[IEffectMatrices]], and [[IEffectLights]].
 
 Lighting is always enabled and `MaxDirectionalLights` is 1.
 
-Fog settings are not supported.
-
 # Input layout
 This effect requires ``SV_Position``, ``NORMAL``, ``COLOR`` if per-vertex colors are enabled (``EffectFlags::VertexColor``), and  ``TEXCOORD0`` if texturing is enabled (``EffectFlags::Texture``) or the mode is set to `Mode_MatCap`.
 
@@ -169,6 +167,12 @@ The methods `SetSpecularThreshold`, `SetCelShaderBands`, `SetRimLightingIntensit
 The other property methods of this implementation do not throw C++ exceptions.
 
 # Remarks
+
+The ``EffectFlags::Lighting`` and ``EffectsFlags::PerPixelLighting`` are always enabled for these effects, so use or absence of these flags is ignored.
+
+The ``EffectFlags::BiasedVertexNormals`` is supported by this effect. This flag should be used if the vertex data contains normals encoded as biased data such as ``DXGI_FORMAT_R10G10B10A2_UNORM``.
+
+``EffectFlags::Fog`` is not supported by this effect.
 
 The cel and Gooch shading always uses 1 directional light, and material capture lighting all comes from the matcap texture.
 
