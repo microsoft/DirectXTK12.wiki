@@ -81,6 +81,7 @@ All built-in effects require the ``SV_Position`` semantic.
 |EnvironmentMapEffect|This effect requires ``NORMAL`` and ``TEXCOORD0``.|
 |NormalMapEffect|This effect requires ``NORMAL`` , ``TEXCOORD0``, and ``TANGENT``. If per-vertex colors are enabled, it also requires ``COLOR``.|
 |PBREffect|This effect requires ``NORMAL`` and ``TEXCOORD0``.|
+|NPREffect|This effect requires ``NORMAL``, ``COLOR`` if per-vertex colors are enabled, and ``TEXCOORD0`` if texturing or matcap are enabled.|
 |SkinnedEffect|This effect requires ``NORMAL``, ``TEXCOORD0``, ``BLENDINDICES``, and ``BLENDWEIGHT``.|
 |SkinnedNormalMapEffect|This effect requires ``NORMAL`` , ``TEXCOORD0``, ``TANGENT``, ``BLENDINDICES``, and ``BLENDWEIGHT``. If per-vertex colors are enabled, it also requires ``COLOR``.|
 |SkinnedPBREffect|This effect requires ``NORMAL``, ``TEXCOORD0``, ``BLENDINDICES``, and ``BLENDWEIGHT``.|
