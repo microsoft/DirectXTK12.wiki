@@ -3,6 +3,8 @@
 
 **NPREffect** implements *non-photorealistic rendering* techniques such as [cel shading](https://en.wikipedia.org/wiki/Cel_shading), [Gooch shading](https://en.wikipedia.org/wiki/Gooch_shading), and MatCap (material capture) rendering. It provides an optional rim-lighting Fresnel effect for cel and Gooch shading modes.
 
+**SkinnedNPREffect** extends *NPREffect* to support vertex skinning. The skinned effect does not support per-vertex colors or GPU instancing. Texturing is always enabled for the skinned effect as well.
+
 ![NPR effect](https://github.com/Microsoft/DirectXTK12/wiki/images/npreffect.png)
 
 ```mermaid
@@ -43,6 +45,14 @@ class NPREffect{
 NPREffect--|> IEffect
 NPREffect--|> IEffectMatrices
 NPREffect--|> IEffectLights
+class IEffectSkinning{
+    <<Interface>>
+    +SetBoneTransforms()
+    +ResetBoneTransforms()
+}
+class SkinnedNPREffect
+NPREffect <|-- SkinnedNPREffect
+SkinnedNPREffect --|> IEffectSkinning
 ```
 
 ```cpp
@@ -50,6 +60,12 @@ class DirectX::NPREffect :
     public DirectX::IEffect,
     public DirectX::IEffectMatrices,
     public DirectX::IEffectLights
+```
+
+```cpp
+class DirectX::SkinnedNPREffect :
+    public DirectX::NPREffect,
+    public DirectX::IEffectSkinning
 ```
 
 # Header
@@ -76,6 +92,11 @@ EffectPipelineStateDescription pd(
 effect = std::make_unique<NPREffect>(device, EffectFlags::None, pd);
 ```
 
+```cpp
+std::unique_ptr<SkinnedNPREffect> effect;
+effect = std::make_unique<SkinnedNPREffect>(device, EffectFlags::None, pd);
+```
+
 For exception safety, it is recommended you make use of the C++ [RAII](https://wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
 
 The constructor takes an additional defaulted parameter which controls the specific shader to use:
@@ -98,10 +119,18 @@ NPREffect(ID3D12Device* device, uint32_t effectFlags,
     Mode nprMode = Mode_Cel);
 ```
 
+```cpp
+SkinnedNPREffect(ID3D12Device* device, uint32_t effectFlags,
+    const EffectPipelineStateDescription& pipelineDescription,
+    Mode nprMode = Mode_Cel);
+```
+
 # Interfaces
 NPREffect supports [[IEffect]], [[IEffectMatrices]], and [[IEffectLights]].
 
 Lighting is always enabled and `MaxDirectionalLights` is 1.
+
+SkinnedNPREffect also supports [[IEffectSkinning]]
 
 # Input layout
 This effect requires ``SV_Position``, ``NORMAL``, ``COLOR`` if per-vertex colors are enabled (``EffectFlags::VertexColor``), and  ``TEXCOORD0`` if texturing is enabled (``EffectFlags::Texture``) or the mode is set to `Mode_MatCap`.
@@ -113,6 +142,8 @@ If instancing is enabled (``EffectFlags::Instancing``), this effect also require
 "InstMatrix", 1, DXGI_FORMAT_R32G32B32A32_FLOAT
 "InstMatrix", 2, DXGI_FORMAT_R32G32B32A32_FLOAT
 ```
+
+If skinning is used, the vertex layout requires ``BLENDINDICES`` and ``BLENDWEIGHT``.
 
 # Properties
 
@@ -172,6 +203,8 @@ The other property methods of this implementation do not throw C++ exceptions.
 
 The ``EffectFlags::Lighting`` and ``EffectsFlags::PerPixelLighting`` are always enabled for these effects, so use or absence of these flags is ignored.
 
+For *SkinnedNPREffect* ``EffectFlags::Texture`` is always enabled as well.
+
 The ``EffectFlags::BiasedVertexNormals`` is supported by this effect. This flag should be used if the vertex data contains normals encoded as biased data such as ``DXGI_FORMAT_R10G10B10A2_UNORM``.
 
 ``EffectFlags::Fog`` is not supported by this effect.
@@ -179,6 +212,10 @@ The ``EffectFlags::BiasedVertexNormals`` is supported by this effect. This flag 
 The cel and Gooch shading always uses 1 directional light, and material capture lighting all comes from the matcap texture.
 
 `SetAmbientLightColor`, `SetLightEnabled`, `SetLightDiffuseColor`, and `SetLightSpecularColor` are not implemented by this effect.
+
+For *SkinnedNPREffect*, use of ``EffectFlags::VertexColor`` and ``EffectFlags::Instancing`` will generate a C++ exception.
+
+This skinned effect always performs texturing, so if 'untextured' diffuse rendering is desired you must provide a [1x1 texture](https://github.com/Microsoft/DirectXTK/wiki/media/default.dds) with white (1,1,1,1).
 
 # Further reading
 
