@@ -19,7 +19,7 @@ using namespace DirectX;
 * [[DirectXHelpers]] - misc C++ helpers for D3D programming
 * [[EffectPipelineStateDescription]] - helper for creating <abbr title="Pipeline State Objects">PSOs</abbr>
 * [[Effects]] - set of built-in shaders for common rendering tasks
-    * [[IEffectFactory|EffectFactory]], [[EffectFactory]], [[PBREffectFactory|EffectFactory]]
+    * [[IEffectFactory|EffectFactory]], [[EffectFactory]], [[NPREffectFactory|EffectFactory]], [[PBREffectFactory|EffectFactory]]
     * [[IEffectTextureFactory|EffectTextureFactory]], [[EffectTextureFactory]]
     * [[IEffect]], [[IEffectMatrices]], [[IEffectLights]], [[IEffectFog]], [[IEffectSkinning]]
     * [[AlphaTestEffect]], [[BasicEffect]], [[DualTextureEffect]], [[EnvironmentMapEffect]], [[SkinnedEffect]]

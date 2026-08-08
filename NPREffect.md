@@ -5,6 +5,8 @@
 
 **SkinnedNPREffect** extends *NPREffect* to support vertex skinning. The skinned effect does not support per-vertex colors or GPU instancing. Texturing is always enabled for the skinned effect as well.
 
+See also [[NPREffectFactory|EffectFactory]]
+
 ![NPR effect](https://github.com/Microsoft/DirectXTK12/wiki/images/npreffect.png)
 
 ```mermaid

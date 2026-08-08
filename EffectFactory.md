@@ -16,9 +16,26 @@ class IEffectFactory{
     <<Interface>>
     +CreateEffect()
 }
-class EffectFactory
+class EffectFactory{
+    +SetSharing
+    +EnablePerPixelLighting
+    +EnableNormalMapEffect
+    +EnableFogging
+    +EnableInstancing
+}
 EffectFactory --> IEffectFactory
-class PBREffectFactory
+class NPREffectFactory{
+    +SetSharing
+    +EnableInstancing
+    +SetMode
+    +SetDefaultMatCap
+    +SetEmissiveAsMatCap
+}
+NPREffectFactory --> IEffectFactory
+class PBREffectFactory{
+    +SetSharing
+    +EnableInstancing
+}
 PBREffectFactory --> IEffectFactory
 ```
 
@@ -57,17 +74,28 @@ class DirectX::EffectFactory : public DirectX::IEffectFactory
 ```
 
 ```cpp
+class DirectX::NPREffectFactory : public DirectX::IEffectFactory
+```
+
+```cpp
 class DirectX::PBREffectFactory : public DirectX::IEffectFactory
 ```
 
 # Usage
 
 ## Initialization
-The **EffectFactory**  and **PBREffectFactory** constructor requires a Direct3D 12 device, assuming you don't have any textures used in your effects.
+The **EffectFactory**, **NPREffectFactory**, and **PBREffectFactory** constructor requires a Direct3D 12 device, assuming you don't have any textures used in your effects.
 
 ```cpp
 std::unique_ptr<EffectFactory> fxFactory;
 fxFactory = std::make_unique<EffectFactory>( device );
+```
+
+-or-
+
+```cpp
+std::unique_ptr<NPREffectFactory> fxFactory;
+fxFactory = std::make_unique<NPREffectFactory>( device );
 ```
 
 -or-
@@ -89,6 +117,7 @@ fxFactory = std::make_unique<EffectFactory>( device,
 For exception safety, it is recommended you make use of the C++ [RAII](https://wikipedia.org/wiki/Resource_Acquisition_Is_Initialization) pattern and use a ``std::unique_ptr`` or ``std::shared_ptr``
 
 ## Creating effects
+
 Fill out the ``EffectInfo`` structure, then call **CreateEffect** to obtain an [[Effects]] instance. If the _info.name_ string is provided then any already created effect from the factory that has the same name will be returned as a shared instance rather than a new instance created. If there is a name match, then all the other parameters in the ``EffectInfo`` are ignored.  Otherwise a new effect is created from the provided ``EffectInfo`` parameters.
 
 ```cpp
@@ -116,7 +145,18 @@ These are kept in distinct 'sharing' lists since they have different input layou
 
 > ``NormalMapEffect`` or ``SkinnedNormalMapEffect`` are only created if the material defines a normal map texture, _info.enableNormalMaps_ is set, and **EnableNormalMapEffect** is true (the default).
 
+## Creating NPR Effects
+
+The **NPREffectFactory** will create instances of [[NPREffect]]. If _info.enableSkinning_ is true, it creates instances of [[SkinnedNPREffect|NPREffect]]. If _info.enableDualTexture_ is true, it returns a [[DualTextureEffect]] instance.
+
+The rendering mode is set by the factory via the **SetMode** method which defaults to cel shading.
+
+For material capture shading, there is a default material capture texture set by **SetDefaultMatCap** that is used unless the material information includes an emissive texture which is interpreted to be the lit-sphere texture--this behavior can be disabled via ``SetEmissiveAsMatCap(false)``.
+
+> Note that the matcap shares the same sampler slot as any base texture.
+
 ## Creating PBR Effects
+
 The **PBREffectFactory** will create instances of [[PBREffect]], and is intended for use with the ``.SDKMESH`` version 2 file variant which defines PBR materials. If _info.enableSkinning_ is true, it creates instances of [[SkinnedPBREffect|PBREffect]].
 
 The albedo (RGB) texture & alpha texture channel is provided in ``info.diffuseTextureIndex``, and the tangent-space normal map is provided in ``info.normalTextureIndex``.
@@ -128,9 +168,11 @@ You can also optionally provide an emissive channel texture as ``info.emissiveTe
 > Note that the resulting effects still need to have Image-Based-Lighting textures assigned which is typically done as part of rendering.
 
 # Interfaces
-The _EffectFactory_ and _PBREffectFactory_ are concrete implementations of the _IEffectFactory_ interface, and provides a default implementation and caching policy. This allows the developer to create their own custom version of the Effect Factory by deriving from _IEffectFactory_, which can be used with Model loaders. This could be used for alternative caching policies, substituting special [[Effects]] triggered material name, etc.
+
+The _EffectFactory_, _NPREffectFactory_, and _PBREffectFactory_ are concrete implementations of the _IEffectFactory_ interface, and provides a default implementation and caching policy. This allows the developer to create their own custom version of the Effect Factory by deriving from _IEffectFactory_, which can be used with Model loaders. This could be used for alternative caching policies, substituting special [[Effects]] triggered material name, etc.
 
 # Sharing
+
 You can control the sharing cache with two methods that are implemented for all the built-in effect factories.
 
 This method sets the sharing mode which defaults to true. By setting it to false, **CreateEffect** will always return a new instance rather than returning a cached instance.
@@ -146,6 +188,7 @@ fxFactory->ReleaseCache();
 ```
 
 # Effects options
+
 Because of the DirectX 12 Pipeline State Object (PSO) model, all effect options must be determined at the time the effect is created.
 
 > These methods are specific to EffectFactory and are not part of the ``IEffectFactory`` interface.
@@ -183,4 +226,5 @@ Error reporting uses standard C++ exceptions ``std::invalid_argument``, ``std::r
 Most accessor methods are marked `noexcept`, and do not throw C++ exceptions.
 
 # Threading model
+
 Creation of resources is fully asynchronous, so you can create many effects at the same time.
