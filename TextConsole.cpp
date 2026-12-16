@@ -23,33 +23,30 @@ using namespace DX;
 
 TextConsole::TextConsole() noexcept
     : m_layout{},
-    m_textColor(1.f, 1.f, 1.f, 1.f),
-    m_debugOutput(false),
-    m_columns(0),
-    m_rows(0)
+      m_textColor(1.f, 1.f, 1.f, 1.f),
+      m_debugOutput(false),
+      m_columns(0),
+      m_rows(0)
 {
     Clear();
 }
 
-
-_Use_decl_annotations_
-TextConsole::TextConsole(
-    ID3D12Device* device,
-    ResourceUploadBatch& upload,
-    const RenderTargetState& rtState,
-    const wchar_t* fontName,
-    D3D12_CPU_DESCRIPTOR_HANDLE cpuDescriptor, D3D12_GPU_DESCRIPTOR_HANDLE gpuDescriptor) noexcept(false)
+_Use_decl_annotations_ TextConsole::TextConsole(ID3D12Device* device,
+    ResourceUploadBatch&                                      upload,
+    RenderTargetState const&                                  rtState,
+    wchar_t const*                                            fontName,
+    D3D12_CPU_DESCRIPTOR_HANDLE                               cpuDescriptor,
+    D3D12_GPU_DESCRIPTOR_HANDLE                               gpuDescriptor) noexcept(false)
     : m_layout{},
-    m_textColor(1.f, 1.f, 1.f, 1.f),
-    m_debugOutput(false),
-    m_columns(0),
-    m_rows(0)
+      m_textColor(1.f, 1.f, 1.f, 1.f),
+      m_debugOutput(false),
+      m_columns(0),
+      m_rows(0)
 {
     RestoreDevice(device, upload, rtState, fontName, cpuDescriptor, gpuDescriptor);
 
     Clear();
 }
-
 
 void TextConsole::Render(_In_ ID3D12GraphicsCommandList* commandList)
 {
@@ -58,10 +55,10 @@ void TextConsole::Render(_In_ ID3D12GraphicsCommandList* commandList)
 
     std::lock_guard<std::mutex> lock(m_mutex);
 
-    const float lineSpacing = m_font->GetLineSpacing();
+    float const lineSpacing = m_font->GetLineSpacing();
 
-    const float x = float(m_layout.left);
-    const float y = float(m_layout.top);
+    float const x = float(m_layout.left);
+    float const y = float(m_layout.top);
 
     const XMVECTOR color = XMLoadFloat4(&m_textColor);
 
@@ -84,7 +81,6 @@ void TextConsole::Render(_In_ ID3D12GraphicsCommandList* commandList)
     m_batch->End();
 }
 
-
 void TextConsole::Clear() noexcept
 {
     std::lock_guard<std::mutex> lock(m_mutex);
@@ -97,9 +93,7 @@ void TextConsole::Clear() noexcept
     m_currentColumn = m_currentLine = 0;
 }
 
-
-_Use_decl_annotations_
-void TextConsole::Write(const wchar_t* str)
+_Use_decl_annotations_ void TextConsole::Write(wchar_t const* str)
 {
     std::lock_guard<std::mutex> lock(m_mutex);
 
@@ -113,9 +107,7 @@ void TextConsole::Write(const wchar_t* str)
 #endif
 }
 
-
-_Use_decl_annotations_
-void TextConsole::WriteLine(const wchar_t* str)
+_Use_decl_annotations_ void TextConsole::WriteLine(wchar_t const* str)
 {
     std::lock_guard<std::mutex> lock(m_mutex);
 
@@ -131,16 +123,14 @@ void TextConsole::WriteLine(const wchar_t* str)
 #endif
 }
 
-
-_Use_decl_annotations_
-void TextConsole::Format(const wchar_t* strFormat, ...)
+_Use_decl_annotations_ void TextConsole::Format(wchar_t const* strFormat, ...)
 {
     std::lock_guard<std::mutex> lock(m_mutex);
 
     va_list argList;
     va_start(argList, strFormat);
 
-    const auto len = size_t(_vscwprintf(strFormat, argList) + 1);
+    auto const len = size_t(_vscwprintf(strFormat, argList) + 1);
 
     if (m_tempBuffer.size() < len)
         m_tempBuffer.resize(len);
@@ -161,7 +151,6 @@ void TextConsole::Format(const wchar_t* strFormat, ...)
 #endif
 }
 
-
 void TextConsole::SetWindow(const RECT& layout)
 {
     std::lock_guard<std::mutex> lock(m_mutex);
@@ -170,16 +159,17 @@ void TextConsole::SetWindow(const RECT& layout)
 
     assert(m_font != nullptr);
 
-    const float lineSpacing = m_font->GetLineSpacing();
-    unsigned int rows = std::max<unsigned int>(1, static_cast<unsigned int>(float(layout.bottom - layout.top) / lineSpacing));
+    float const  lineSpacing = m_font->GetLineSpacing();
+    unsigned int rows        = std::max<unsigned int>(1, static_cast<unsigned int>(float(layout.bottom - layout.top) / lineSpacing));
 
-    const RECT fontLayout = m_font->MeasureDrawBounds(L"X", XMFLOAT2(0, 0));
-    unsigned int columns = std::max<unsigned int>(1, static_cast<unsigned int>(float(layout.right - layout.left) / float(fontLayout.right - fontLayout.left)));
+    const RECT   fontLayout = m_font->MeasureDrawBounds(L"X", XMFLOAT2(0, 0));
+    unsigned int columns    = std::max<unsigned int>(1,
+        static_cast<unsigned int>(float(layout.right - layout.left) / float(fontLayout.right - fontLayout.left)));
 
     auto buffer = std::make_unique<wchar_t[]>((columns + 1) * rows);
     memset(buffer.get(), 0, sizeof(wchar_t) * (columns + 1) * rows);
 
-    auto lines = std::make_unique<wchar_t* []>(rows);
+    auto lines = std::make_unique<wchar_t*[]>(rows);
     for (unsigned int line = 0; line < rows; ++line)
     {
         lines[line] = buffer.get() + (columns + 1) * line;
@@ -187,8 +177,8 @@ void TextConsole::SetWindow(const RECT& layout)
 
     if (m_lines)
     {
-        const unsigned int c = std::min<unsigned int>(columns, m_columns);
-        const unsigned int r = std::min<unsigned int>(rows, m_rows);
+        unsigned int const c = std::min<unsigned int>(columns, m_columns);
+        unsigned int const r = std::min<unsigned int>(rows, m_rows);
 
         for (unsigned int line = 0; line < r; ++line)
         {
@@ -207,20 +197,18 @@ void TextConsole::SetWindow(const RECT& layout)
     }
 }
 
-
 void TextConsole::ReleaseDevice() noexcept
 {
     m_batch.reset();
     m_font.reset();
 }
 
-_Use_decl_annotations_
-void TextConsole::RestoreDevice(
-    ID3D12Device* device,
-    ResourceUploadBatch& upload,
-    const RenderTargetState& rtState,
-    const wchar_t* fontName,
-    D3D12_CPU_DESCRIPTOR_HANDLE cpuDescriptor, D3D12_GPU_DESCRIPTOR_HANDLE gpuDescriptor)
+_Use_decl_annotations_ void TextConsole::RestoreDevice(ID3D12Device* device,
+    ResourceUploadBatch&                                             upload,
+    RenderTargetState const&                                         rtState,
+    wchar_t const*                                                   fontName,
+    D3D12_CPU_DESCRIPTOR_HANDLE                                      cpuDescriptor,
+    D3D12_GPU_DESCRIPTOR_HANDLE                                      gpuDescriptor)
 
 {
     {
@@ -233,7 +221,6 @@ void TextConsole::RestoreDevice(
     m_font->SetDefaultCharacter(L' ');
 }
 
-
 void TextConsole::SetViewport(const D3D12_VIEWPORT& viewPort)
 {
     if (m_batch)
@@ -241,7 +228,6 @@ void TextConsole::SetViewport(const D3D12_VIEWPORT& viewPort)
         m_batch->SetViewport(viewPort);
     }
 }
-
 
 void TextConsole::SetRotation(DXGI_MODE_ROTATION rotation)
 {
@@ -251,15 +237,14 @@ void TextConsole::SetRotation(DXGI_MODE_ROTATION rotation)
     }
 }
 
-
 void TextConsole::ProcessString(_In_z_ const wchar_t* str)
 {
     if (!m_lines)
         return;
 
-    const float width = float(m_layout.right - m_layout.left);
+    float const width = float(m_layout.right - m_layout.left);
 
-    for (const wchar_t* ch = str; *ch != 0; ++ch)
+    for (wchar_t const* ch = str; *ch != 0; ++ch)
     {
         if (*ch == '\n')
         {
@@ -277,7 +262,7 @@ void TextConsole::ProcessString(_In_z_ const wchar_t* str)
         {
             m_lines[m_currentLine][m_currentColumn] = *ch;
 
-            const auto fontSize = m_font->MeasureString(m_lines[m_currentLine]);
+            auto const fontSize = m_font->MeasureString(m_lines[m_currentLine]);
             if (XMVectorGetX(fontSize) > width)
             {
                 m_lines[m_currentLine][m_currentColumn] = L'\0';
@@ -296,13 +281,12 @@ void TextConsole::ProcessString(_In_z_ const wchar_t* str)
     }
 }
 
-
 void TextConsole::IncrementLine()
 {
     if (!m_lines)
         return;
 
-    m_currentLine = (m_currentLine + 1) % m_rows;
+    m_currentLine   = (m_currentLine + 1) % m_rows;
     m_currentColumn = 0;
     memset(m_lines[m_currentLine], 0, sizeof(wchar_t) * (m_columns + 1));
 }

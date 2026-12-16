@@ -53,9 +53,11 @@ namespace DX
     class com_exception : public std::exception
     {
     public:
-        com_exception(HRESULT hr) noexcept : result(hr) {}
+        com_exception(HRESULT hr) noexcept
+            : result(hr)
+        {}
 
-        const char* what() const noexcept override
+        char const* what() const noexcept override
         {
             static char s_str[64] = {};
             sprintf_s(s_str, "Failure with HRESULT of %08X", static_cast<unsigned int>(result));
@@ -74,4 +76,4 @@ namespace DX
             throw com_exception(hr);
         }
     }
-}
+} // namespace DX

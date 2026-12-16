@@ -13,19 +13,18 @@
 #include <GraphicsMemory.h>
 #include <SimpleMath.h>
 
-
 namespace DX
 {
     class SkyboxEffect : public DirectX::IEffect, public DirectX::IEffectMatrices
     {
     public:
-        SkyboxEffect(_In_ ID3D12Device* device, const DirectX::EffectPipelineStateDescription& pipelineStateDesc);
+        SkyboxEffect(_In_ ID3D12Device* device, DirectX::EffectPipelineStateDescription const& pipelineStateDesc);
 
-        SkyboxEffect(SkyboxEffect&&) = delete;
-        SkyboxEffect& operator= (SkyboxEffect&&) = delete;
+        SkyboxEffect(SkyboxEffect&&)            = delete;
+        SkyboxEffect& operator=(SkyboxEffect&&) = delete;
 
-        SkyboxEffect(SkyboxEffect const&) = delete;
-        SkyboxEffect& operator= (SkyboxEffect const&) = delete;
+        SkyboxEffect(SkyboxEffect const&)            = delete;
+        SkyboxEffect& operator=(SkyboxEffect const&) = delete;
 
         // IEffect methods.
         void __cdecl Apply(_In_ ID3D12GraphicsCommandList* commandList) override;
@@ -37,8 +36,7 @@ namespace DX
         void XM_CALLCONV SetMatrices(DirectX::FXMMATRIX world, DirectX::CXMMATRIX view, DirectX::CXMMATRIX projection) override;
 
         // Texture settings.
-        void __cdecl SetTexture(_In_ D3D12_GPU_DESCRIPTOR_HANDLE srvDescriptor,
-            _In_ D3D12_GPU_DESCRIPTOR_HANDLE samplerDescriptor);
+        void __cdecl SetTexture(_In_ D3D12_GPU_DESCRIPTOR_HANDLE srvDescriptor, _In_ D3D12_GPU_DESCRIPTOR_HANDLE samplerDescriptor);
 
     private:
         enum Descriptors
@@ -62,6 +60,6 @@ namespace DX
         DirectX::SimpleMath::Matrix m_proj;
         DirectX::SimpleMath::Matrix m_worldViewProj;
 
-        DirectX::GraphicsResource   m_constantBuffer;
+        DirectX::GraphicsResource m_constantBuffer;
     };
-}
+} // namespace DX

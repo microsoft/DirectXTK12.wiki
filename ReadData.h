@@ -20,7 +20,6 @@
 #include <system_error>
 #include <vector>
 
-
 namespace DX
 {
     inline std::vector<uint8_t> ReadData(_In_z_ const wchar_t* name)
@@ -51,7 +50,7 @@ namespace DX
         if (!inFile)
             throw std::runtime_error("ReadData");
 
-        const std::streampos len = inFile.tellg();
+        std::streampos const len = inFile.tellg();
         if (!inFile)
             throw std::runtime_error("ReadData");
 
@@ -70,4 +69,4 @@ namespace DX
 
         return blob;
     }
-}
+} // namespace DX

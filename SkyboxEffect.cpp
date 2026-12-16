@@ -17,7 +17,6 @@
 
 #include <stdexcept>
 
-
 using namespace DirectX;
 using namespace DX;
 
@@ -31,23 +30,19 @@ namespace
     static_assert((sizeof(SkyboxEffectConstants) % 16) == 0, "CB size alignment");
 
     constexpr uint32_t DirtyConstantBuffer = 0x1;
-    constexpr uint32_t DirtyWVPMatrix = 0x2;
-}
+    constexpr uint32_t DirtyWVPMatrix      = 0x2;
+} // namespace
 
-SkyboxEffect::SkyboxEffect(
-    _In_ ID3D12Device* device,
-    const EffectPipelineStateDescription& pipelineStateDesc) :
-        m_device(device),
-        m_texture{},
-        m_textureSampler{},
-        m_dirtyFlags(uint32_t(-1))
+SkyboxEffect::SkyboxEffect(_In_ ID3D12Device* device, EffectPipelineStateDescription const& pipelineStateDesc)
+    : m_device(device),
+      m_texture{},
+      m_textureSampler{},
+      m_dirtyFlags(uint32_t(-1))
 {
     // Create root signature
-    D3D12_ROOT_SIGNATURE_FLAGS rootSignatureFlags =
-        D3D12_ROOT_SIGNATURE_FLAG_ALLOW_INPUT_ASSEMBLER_INPUT_LAYOUT |
-        D3D12_ROOT_SIGNATURE_FLAG_DENY_DOMAIN_SHADER_ROOT_ACCESS |
-        D3D12_ROOT_SIGNATURE_FLAG_DENY_GEOMETRY_SHADER_ROOT_ACCESS |
-        D3D12_ROOT_SIGNATURE_FLAG_DENY_HULL_SHADER_ROOT_ACCESS;
+    D3D12_ROOT_SIGNATURE_FLAGS rootSignatureFlags
+        = D3D12_ROOT_SIGNATURE_FLAG_ALLOW_INPUT_ASSEMBLER_INPUT_LAYOUT | D3D12_ROOT_SIGNATURE_FLAG_DENY_DOMAIN_SHADER_ROOT_ACCESS
+          | D3D12_ROOT_SIGNATURE_FLAG_DENY_GEOMETRY_SHADER_ROOT_ACCESS | D3D12_ROOT_SIGNATURE_FLAG_DENY_HULL_SHADER_ROOT_ACCESS;
 
     CD3DX12_DESCRIPTOR_RANGE textureSRVs(D3D12_DESCRIPTOR_RANGE_TYPE_SRV, 1, 0);
     CD3DX12_DESCRIPTOR_RANGE textureSamplers(D3D12_DESCRIPTOR_RANGE_TYPE_SAMPLER, 1, 0);
@@ -58,24 +53,19 @@ SkyboxEffect::SkyboxEffect(
     rootParameters[ConstantBuffer].InitAsConstantBufferView(0, 0, D3D12_SHADER_VISIBILITY_ALL);
 
     CD3DX12_ROOT_SIGNATURE_DESC rsigDesc = {};
-    rsigDesc.Init(static_cast<UINT>(std::size(rootParameters)), rootParameters,
-        0, nullptr, rootSignatureFlags);
+    rsigDesc.Init(static_cast<UINT>(std::size(rootParameters)), rootParameters, 0, nullptr, rootSignatureFlags);
 
-    DX::ThrowIfFailed(
-        CreateRootSignature(device, &rsigDesc, m_rootSig.ReleaseAndGetAddressOf())
-    );
+    DX::ThrowIfFailed(CreateRootSignature(device, &rsigDesc, m_rootSig.ReleaseAndGetAddressOf()));
 
     // Get shaders
-    auto vsBlob = DX::ReadData(L"SkyboxEffect_VS.cso");
-    D3D12_SHADER_BYTECODE vs = { vsBlob.data(), vsBlob.size() };
+    auto                  vsBlob = DX::ReadData(L"SkyboxEffect_VS.cso");
+    D3D12_SHADER_BYTECODE vs     = { vsBlob.data(), vsBlob.size() };
 
-    auto psBlob = DX::ReadData(L"SkyboxEffect_PS.cso");
-    D3D12_SHADER_BYTECODE ps = { psBlob.data(), psBlob.size() };
+    auto                  psBlob = DX::ReadData(L"SkyboxEffect_PS.cso");
+    D3D12_SHADER_BYTECODE ps     = { psBlob.data(), psBlob.size() };
 
-    pipelineStateDesc.CreatePipelineState(device, m_rootSig.Get(), vs, ps,
-        m_pso.ReleaseAndGetAddressOf());
+    pipelineStateDesc.CreatePipelineState(device, m_rootSig.Get(), vs, ps, m_pso.ReleaseAndGetAddressOf());
 }
-
 
 // IEffect methods.
 void SkyboxEffect::Apply(_In_ ID3D12GraphicsCommandList* commandList)
@@ -83,8 +73,8 @@ void SkyboxEffect::Apply(_In_ ID3D12GraphicsCommandList* commandList)
     if (m_dirtyFlags & DirtyWVPMatrix)
     {
         // Skybox ignores m_world matrix and the translation of m_view
-        XMMATRIX view = m_view;
-        view.r[3] = g_XMIdentityR3;
+        XMMATRIX view   = m_view;
+        view.r[3]       = g_XMIdentityR3;
         m_worldViewProj = XMMatrixMultiply(view, m_proj);
 
         m_dirtyFlags &= ~DirtyWVPMatrix;
@@ -118,11 +108,8 @@ void SkyboxEffect::Apply(_In_ ID3D12GraphicsCommandList* commandList)
     commandList->SetPipelineState(m_pso.Get());
 }
 
-
 // Camera settings.
-void SkyboxEffect::SetWorld(FXMMATRIX /*value*/)
-{
-}
+void SkyboxEffect::SetWorld(FXMMATRIX /*value*/) {}
 
 void SkyboxEffect::SetView(FXMMATRIX value)
 {
@@ -143,12 +130,9 @@ void SkyboxEffect::SetMatrices(FXMMATRIX /*world*/, CXMMATRIX view, CXMMATRIX pr
     m_dirtyFlags |= DirtyWVPMatrix;
 }
 
-
 // Texture settings.
-void SkyboxEffect::SetTexture(
-    _In_ D3D12_GPU_DESCRIPTOR_HANDLE srvDescriptor,
-    _In_ D3D12_GPU_DESCRIPTOR_HANDLE samplerDescriptor)
+void SkyboxEffect::SetTexture(_In_ D3D12_GPU_DESCRIPTOR_HANDLE srvDescriptor, _In_ D3D12_GPU_DESCRIPTOR_HANDLE samplerDescriptor)
 {
-    m_texture = srvDescriptor;
+    m_texture        = srvDescriptor;
     m_textureSampler = samplerDescriptor;
 }
